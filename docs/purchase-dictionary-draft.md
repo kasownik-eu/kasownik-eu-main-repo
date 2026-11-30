@@ -18,8 +18,8 @@ Oznaczenia kroków: `[zakup]`, `[kasowanie]`. Kroku `[kontrola]` nie ma: kontrol
 | 6 | `app-operator` (3 warianty) | Aplikacja operatora (może mieć pakiety i bilety niedostępne gdzie indziej, np. Transport GZM) | do weryfikacji, patrz E |
 | 7 | `app-third-party` (3 warianty) | Aplikacja zewnętrzna (SkyCash, moBiLET, zBiletem, jakdojade) | zatwierdzone, patrz E |
 | 8 | `contactless` (2 warianty) | Karta płatnicza / telefon jako mechanizm płatności bez zobowiązań (bez wcześniejszego zakupu biletu i bez konta) | zatwierdzone, patrz E |
-| 9 | `city-card` | Karta miejska (Metrokarta, Opolka, KKM). Zapisujemy też: gdzie kartę uzyskać (zwykle punkt obsługi pasażera lub automat) i link do opisu (tylko w JSON, w HTML osobnym krokiem) | do weryfikacji, patrz E |
-| 10 | `web-shop` | Sklep / portal online (eKP, e-sklep) | do podania |
+| 9 | `city-card` (2 warianty) | Karta miejska (Metrokarta, Opolka, KKM). Zapisujemy też: gdzie kartę uzyskać (zwykle punkt obsługi pasażera lub automat) i link do opisu (tylko w JSON, w HTML osobnym krokiem) | do weryfikacji, patrz E |
+| 10 | `web-shop` (2 warianty) | Sklep / portal online (eKP, e-sklep) | do weryfikacji, patrz E |
 | 11 | `sms` | Bilet SMS-em | do podania |
 
 ### Warianty `contactless` (ustalone)
@@ -118,16 +118,36 @@ Miks `[zakup]` / `[kasowanie]` jest celowy. Szczegóły w części biletowej.
 3. [zakup] Przed wyjściem ponownie zbliż kartę.
 4. [kasowanie] Bilet zostanie dobrany automatycznie. Jeśli nie zbliżyłeś karty do kasownika przy wyjściu, zostanie pobrana najwyższa opłata w danym kierunku.
 
-### `city-card` (do weryfikacji)
+### `city-card` (2 klucze, do weryfikacji)
 
 W nawiasach `<>` są parametry z danych operatora. Warianty kasowania (każdy przejazd, długookresowy zakodowany na karcie,
-pakiet, start/stop) dotyczą konkretnych biletów i są opisane na karcie biletu, nie tutaj.
+pakiet, start/stop) dotyczą konkretnych biletów i są opisane na karcie biletu, nie tutaj. Klucze różnią się tylko krokiem 1.
 
-1. [zakup] Udaj się do POP bądź wejdź na stronę <https://xxxx>, by sprawdzić, jak pozyskać <kartę miejską>.
+`city-card-office`:
+1. [zakup] Udaj się do <punkt obsługi pasażera> bądź wejdź na stronę <https://xxxx>, by sprawdzić, jak pozyskać <kartę miejską>.
 2. [kasowanie] Wchodząc do pojazdu zweryfikuj bilet, szczegółowe informacje znajdziesz w opisie konkretnego biletu.
 
-Parametry: `<https://xxxx>` = link do opisu, jak zdobyć kartę (tylko w JSON; w HTML osobnym krokiem), `<kartę miejską>` = nazwa
-karty w bierniku (np. „Metrokartę”, „Opolkę”).
+`city-card-office-or-machine`:
+1. [zakup] Udaj się do <punkt obsługi pasażera>, podejdź do automatu biletowego bądź wejdź na stronę <https://xxxx>, by sprawdzić, jak pozyskać <kartę miejską>.
+2. [kasowanie] jak wyżej.
+
+Parametry (z danych operatora):
+- `<https://xxxx>`: link do opisu, jak zdobyć kartę (tylko w JSON; w HTML osobnym krokiem).
+- `<kartę miejską>`: nazwa karty w BIERNIKU (np. „Metrokartę”, „Opolkę”), np. pole `cardNameAccusative`.
+- `<punkt obsługi pasażera>`: PEŁNA nazwa punktu obsługi u operatora (nie skrót POP/POK, bo nie dla każdego jest zrozumiały),
+  w dopełniaczu/formie pasującej do „do …”.
+
+### `web-shop` (2 klucze, do weryfikacji)
+
+`web-shop-download-ticket` (bez kodowania):
+1. [zakup] Wejdź na stronę <https://xxxx>, by kupić bilet.
+2. [kasowanie] Pobierz bilet na swoje urządzenie i zachowaj do kontroli.
+
+`web-shop-encode-on-card` (z kodowaniem):
+1. [zakup] Wejdź na stronę <https://xxxx>, by kupić bilet. Istnieje opcja zakodowania biletu na Twojej karcie płatniczej.
+2. [kasowanie] Pobierz bilet na swoje urządzenie i zachowaj do kontroli bądź weź ze sobą kartę płatniczą z zakodowanym biletem.
+
+(Uwaga: w danych z repo kodowanie dotyczy karty MIEJSKIEJ (Opolka, Jaworznicka Karta Miejska), nie płatniczej. Do potwierdzenia.)
 
 ### `driver` (9 kluczy, do weryfikacji)
 
