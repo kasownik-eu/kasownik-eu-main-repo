@@ -37,11 +37,11 @@ nie tłumaczymy (nazwy aplikacji i kart). Tłumaczenie po zakończeniu weryfikac
 | 2b | `machine-vehicle-print-unvalidated-ticket` | Biletomat w pojeździe, który drukuje papierowy bilet DO skasowania w kasowniku (np. Opole). NIE dotyczy: biletu już skasowanego, zakupu u kierowcy, płatności kartą w pojeździe | zatwierdzone, patrz E |
 | 3 | `office` | Kasa, POK, punkt obsługi pasażera | zatwierdzone, patrz E |
 | 4 | `partner-shop` | Kiosk, sklep, punkt partnerski (POS) | zatwierdzone (jak `office`), patrz E |
-| 5 | `driver` (9 wariantów: płatność × kasowanie) | Kierowca / konduktor. Zwykle wydaje podstawowe bilety papierowe | do weryfikacji, patrz E |
-| 6 | `app-operator` (3 warianty) | Aplikacja operatora (może mieć pakiety i bilety niedostępne gdzie indziej, np. Transport GZM) | do weryfikacji, patrz E |
+| 5 | `driver` (9 wariantów: płatność × kasowanie) | Kierowca (konduktor dodamy później). Zwykle wydaje podstawowe bilety papierowe | zatwierdzone, patrz E |
+| 6 | `app-operator` (3 warianty, + `webShopUrl`) | Aplikacja operatora (może mieć pakiety i bilety niedostępne gdzie indziej, np. Transport GZM) | zatwierdzone, patrz E |
 | 7 | `app-third-party` (3 warianty) | Aplikacja zewnętrzna (SkyCash, moBiLET, zBiletem, jakdojade) | zatwierdzone, patrz E |
 | 8 | `contactless` (2 warianty) | Karta płatnicza / telefon jako mechanizm płatności bez zobowiązań (bez wcześniejszego zakupu biletu i bez konta) | zatwierdzone, patrz E |
-| 9 | `city-card` (2 warianty) | Karta miejska (Metrokarta, Opolka, KKM). Zapisujemy też: gdzie kartę uzyskać (zwykle punkt obsługi pasażera lub automat) i link do opisu (tylko w JSON, w HTML osobnym krokiem) | do weryfikacji, patrz E |
+| 9 | `city-card` (2 warianty, zatwierdzone) | Karta miejska (Metrokarta, Opolka, KKM). Zapisujemy też: gdzie kartę uzyskać (zwykle punkt obsługi pasażera lub automat) i link do opisu (tylko w JSON, w HTML osobnym krokiem) | do weryfikacji, patrz E |
 | 10 | ~~`web-shop`~~ | Wchłonięty przez `app-operator` (pole `webShopUrl`); kodowanie na karcie miejskiej to warstwa 2 i `city-card` | - |
 | 11 | ~~`sms`~~ | POMINIĘTY: nie wiadomo, czy jeszcze działa; w danych nie ma operatora z SMS-em. Dopisać, gdy się trafi | - |
 
@@ -141,7 +141,7 @@ Miks `[zakup]` / `[kasowanie]` jest celowy. Szczegóły w części biletowej.
 3. [zakup] Przed wyjściem ponownie zbliż kartę.
 4. [kasowanie] Bilet zostanie dobrany automatycznie. Jeśli nie zbliżyłeś karty do kasownika przy wyjściu, zostanie pobrana najwyższa opłata w danym kierunku.
 
-### `city-card` (2 klucze, do weryfikacji)
+### `city-card` (2 klucze, zatwierdzone)
 
 W nawiasach `<>` są parametry z danych operatora. Warianty kasowania (każdy przejazd, długookresowy zakodowany na karcie,
 pakiet, start/stop) dotyczą konkretnych biletów i są opisane na karcie biletu, nie tutaj. Klucze różnią się tylko krokiem 1.
@@ -158,9 +158,9 @@ Parametry (z danych operatora):
 - `<https://xxxx>`: link do opisu, jak zdobyć kartę (tylko w JSON; w HTML osobnym krokiem).
 - `<kartę miejską>`: nazwa karty w BIERNIKU (np. „Metrokartę”, „Opolkę”), np. pole `cardNameAccusative`.
 - `<punkt obsługi pasażera>`: PEŁNA nazwa punktu obsługi u operatora (nie skrót POP/POK, bo nie dla każdego jest zrozumiały),
-  w dopełniaczu/formie pasującej do „do …”.
+  w dopełniaczu (pole np. `servicePointGenitive`), bo stoi po „do” („do punktu obsługi pasażera”).
 
-### `driver` (9 kluczy, do weryfikacji)
+### `driver` (9 kluczy, zatwierdzone; konduktor dodamy później, razem z koleją)
 
 Klucz = `driver-<płatność>-<kasowanie>`. Klucze są płaskie i zamknięte (agent nie składa tekstu z fragmentów), ale zgrupowane
 pod kanałem `driver`: agent wybiera kanał, potem wariant.
@@ -205,6 +205,9 @@ Kroki 1 i 2 są wspólne dla wszystkich wariantów. Krok 1 ma trzy formy; wybier
 | tylko stronę | Przed wejściem do pojazdu wejdź na stronę <`webShopUrl`> i zaloguj się lub załóż konto. |
 
 2. [zakup] Kup bilet, podążając za instrukcjami na ekranie.
+
+Fragment „w aplikacji” w kroku 3 `-confirm-in-vehicle` składa kod z danych operatora: „w aplikacji”, „w aplikacji lub na
+stronie” albo „na stronie” (operator bez aplikacji nie dostaje słowa „aplikacja”). Dotyczy też `app-third-party` (tam zawsze „w aplikacji”).
 
 Sens „przed wejściem do pojazdu”: nie pobierać aplikacji ani nie zakładać konta w środku pojazdu. Dotyczy aplikacji i strony.
 
