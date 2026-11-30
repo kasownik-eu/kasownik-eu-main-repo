@@ -1,0 +1,385 @@
+{
+  "tickets": [
+    {
+      "category": "single",
+      "name": {
+        "pl": "Jednorazowy – miasto lub gmina",
+        "en": "Single – city or municipality"
+      },
+      "validity": {
+        "pl": "Jeden przejazd",
+        "en": "One ride"
+      },
+      "scope": {
+        "pl": "Granice miasta Żywca lub gmin: Czernichów, Gilowice, Lipowa, Łodygowice, Radziechowy-Wieprz, Świnna",
+        "en": "Within Żywiec or the municipalities of Czernichów, Gilowice, Lipowa, Łodygowice, Radziechowy-Wieprz, Świnna"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 4.2,
+      "priceReduced": 2.4,
+      "whereToBuy": {
+        "pl": "Punkt Kontroli Ruchu, kiosk, kierowca, aplikacja moBiLET, kasownik w autobusie (karta zbliżeniowa)",
+        "en": "Traffic Control Point, kiosk, driver, moBiLET app, on-board validator (contactless card)"
+      },
+      "media": [
+        "paper",
+        "app",
+        "paymentCard"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Czasowy (1 godzina)",
+        "en": "Time ticket (1 hour)"
+      },
+      "validity": {
+        "pl": "1 godzina od skasowania",
+        "en": "1 hour from validation"
+      },
+      "scope": {
+        "pl": "Tylko w granicach miasta lub jednej gminy",
+        "en": "Only within the city or one municipality"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 5,
+      "priceReduced": 3.5,
+      "whereToBuy": {
+        "pl": "Punkt Kontroli Ruchu, kiosk, kierowca, aplikacja moBiLET, kasownik w autobusie (karta zbliżeniowa)",
+        "en": "Traffic Control Point, kiosk, driver, moBiLET app, on-board validator (contactless card)"
+      },
+      "media": [
+        "paper",
+        "app",
+        "paymentCard"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Jednorazowy – poza miastem i gminami",
+        "en": "Single – outside the city and municipalities"
+      },
+      "validity": {
+        "pl": "Jeden przejazd",
+        "en": "One ride"
+      },
+      "scope": {
+        "pl": "Poza granicami miasta Żywca i gmin",
+        "en": "Outside the borders of Żywiec and the municipalities"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 5.4,
+      "priceReduced": 3,
+      "whereToBuy": {
+        "pl": "Punkt Kontroli Ruchu, kiosk, kierowca, aplikacja moBiLET, kasownik w autobusie (karta zbliżeniowa)",
+        "en": "Traffic Control Point, kiosk, driver, moBiLET app, on-board validator (contactless card)"
+      },
+      "media": [
+        "paper",
+        "app",
+        "paymentCard"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny imienny – jedna linia (miasto lub gmina)",
+        "en": "Monthly named – one line (city or municipality)"
+      },
+      "validity": {
+        "pl": "miesiąc",
+        "en": "1 month"
+      },
+      "scope": {
+        "pl": "Jedna linia w granicach miasta Żywca lub jednej gminy",
+        "en": "One line within Żywiec or one municipality"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 140,
+      "priceReduced": 70,
+      "whereToBuy": {
+        "pl": "Punkt Kontroli Ruchu, aplikacja moBiLET",
+        "en": "Traffic Control Point, moBiLET app"
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny imienny – wszystkie linie (miasto lub gmina)",
+        "en": "Monthly named – all lines (city or municipality)"
+      },
+      "validity": {
+        "pl": "miesiąc",
+        "en": "1 month"
+      },
+      "scope": {
+        "pl": "Wszystkie linie w granicach miasta Żywca lub jednej gminy",
+        "en": "All lines within Żywiec or one municipality"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 160,
+      "priceReduced": 80,
+      "whereToBuy": {
+        "pl": "Punkt Kontroli Ruchu, aplikacja moBiLET",
+        "en": "Traffic Control Point, moBiLET app"
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny imienny – jedna linia (miasto i gmina)",
+        "en": "Monthly named – one line (city and municipality)"
+      },
+      "validity": {
+        "pl": "miesiąc",
+        "en": "1 month"
+      },
+      "scope": {
+        "pl": "Jedna linia w granicach miasta Żywca i jednej gminy",
+        "en": "One line within Żywiec and one municipality"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 170,
+      "priceReduced": 85,
+      "whereToBuy": {
+        "pl": "Punkt Kontroli Ruchu, aplikacja moBiLET",
+        "en": "Traffic Control Point, moBiLET app"
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny imienny – wszystkie linie (miasto i gmina)",
+        "en": "Monthly named – all lines (city and municipality)"
+      },
+      "validity": {
+        "pl": "miesiąc",
+        "en": "1 month"
+      },
+      "scope": {
+        "pl": "Wszystkie linie w granicach miasta Żywca i jednej gminy",
+        "en": "All lines within Żywiec and one municipality"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 180,
+      "priceReduced": 90,
+      "whereToBuy": {
+        "pl": "Punkt Kontroli Ruchu, aplikacja moBiLET",
+        "en": "Traffic Control Point, moBiLET app"
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny imienny – wszystkie linie miejskie i podmiejskie",
+        "en": "Monthly named – all city and suburban lines"
+      },
+      "validity": {
+        "pl": "miesiąc",
+        "en": "1 month"
+      },
+      "scope": {
+        "pl": "Wszystkie linie miejskie i podmiejskie",
+        "en": "All city and suburban lines"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 190,
+      "priceReduced": 95,
+      "whereToBuy": {
+        "pl": "Punkt Kontroli Ruchu, aplikacja moBiLET",
+        "en": "Traffic Control Point, moBiLET app"
+      }
+    }
+  ],
+  "media": [
+    {
+      "type": "paper",
+      "action": {
+        "pl": "Skasuj w kasowniku",
+        "en": "Validate in the validator"
+      },
+      "when": {
+        "pl": "Zaraz po wejściu do pojazdu",
+        "en": "Right after boarding"
+      },
+      "steps": [
+        {
+          "pl": "Skasuj bilet w kasowniku niezwłocznie po wejściu.",
+          "en": "Validate the ticket in the validator right after boarding."
+        },
+        {
+          "pl": "Sprawdź, czy na bilecie jest czytelny ciąg znaków.",
+          "en": "Check that the ticket has a legible print."
+        },
+        {
+          "pl": "Bez znaków skasuj bilet w innym kasowniku.",
+          "en": "If there is no print, validate it in another validator."
+        }
+      ]
+    },
+    {
+      "type": "app",
+      "action": {
+        "pl": "Aktywuj bilet w aplikacji",
+        "en": "Activate the ticket in the app"
+      },
+      "when": {
+        "pl": "Zaraz po wejściu do autobusu",
+        "en": "Right after boarding"
+      },
+      "steps": [
+        {
+          "pl": "Kup i aktywuj bilet zgodnie z zasadami aplikacji.",
+          "en": "Buy and activate the ticket following the app's rules."
+        },
+        {
+          "pl": "Pokaż kontrolerowi ważny bilet w aplikacji.",
+          "en": "Show the inspector the valid ticket in the app."
+        },
+        {
+          "pl": "Używaj biletu tylko na telefonie, na którym go kupiłeś.",
+          "en": "Use the ticket only on the phone you bought it on."
+        }
+      ]
+    },
+    {
+      "type": "paymentCard",
+      "action": {
+        "pl": "Zapłać kartą w kasowniku",
+        "en": "Pay by card at the validator"
+      },
+      "when": {
+        "pl": "Zaraz po wejściu do autobusu",
+        "en": "Right after boarding"
+      },
+      "steps": [
+        {
+          "pl": "Przeprowadź transakcję według instrukcji na kasowniku.",
+          "en": "Complete the transaction following the validator's instructions."
+        },
+        {
+          "pl": "Upewnij się, że zakup zakończył się poprawnie.",
+          "en": "Make sure the purchase finished correctly."
+        },
+        {
+          "pl": "Na kontroli pokaż tę samą kartę lub telefon.",
+          "en": "At a check show the same card or phone."
+        }
+      ]
+    }
+  ],
+  "luggage": [
+    {
+      "type": "luggage",
+      "item": {
+        "pl": "Bagaż ręczny",
+        "en": "Hand luggage"
+      },
+      "note": {
+        "pl": "Suma wymiarów do 200 cm",
+        "en": "Sum of dimensions up to 200 cm"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "conditions": {
+        "pl": "Nie kładź bagażu na siedzeniach. Plecak zdejmij na czas przejazdu.",
+        "en": "Do not put luggage on seats. Take off your backpack for the ride."
+      }
+    },
+    {
+      "type": "other",
+      "item": {
+        "pl": "Hulajnoga, deskorolka, rolki",
+        "en": "Scooter, skateboard, rollerblades"
+      },
+      "note": {
+        "pl": "Tylko złożone",
+        "en": "Folded only"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "conditions": {
+        "pl": "Nie mogą utrudniać przejścia. Nie dotyczy małych hulajnóg dziecięcych.",
+        "en": "They must not block the aisle. Does not apply to small children's scooters."
+      }
+    },
+    {
+      "type": "pet",
+      "item": {
+        "pl": "Pies",
+        "en": "Dog"
+      },
+      "note": {
+        "pl": "Smycz i kaganiec",
+        "en": "Lead and muzzle"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "conditions": {
+        "pl": "Miej dokument aktualnych szczepień. Pies asystujący jedzie bez kagańca, w uprzęży.",
+        "en": "Carry proof of current vaccinations. An assistance dog travels without a muzzle, in a harness."
+      }
+    },
+    {
+      "type": "pet",
+      "item": {
+        "pl": "Małe zwierzę domowe",
+        "en": "Small pet"
+      },
+      "note": {
+        "pl": "W koszu lub transporterze",
+        "en": "In a basket or carrier"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "conditions": {
+        "pl": "Zwierzę nie może być uciążliwe dla pasażerów, np. hałasem czy zapachem.",
+        "en": "The animal must not disturb passengers, e.g. by noise or smell."
+      }
+    },
+    {
+      "type": "stroller",
+      "item": {
+        "pl": "Wózek dziecięcy",
+        "en": "Pram"
+      },
+      "note": {
+        "pl": "Wsiadaj przodem, wysiadaj tyłem",
+        "en": "Board front first, exit rear first"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "conditions": {
+        "pl": "Zabezpiecz dziecko pasami. Użyj pasów lub uchwytów w autobusie, jeśli są.",
+        "en": "Secure the child with straps. Use the bus's straps or fixings if present."
+      }
+    }
+  ],
+  "rulesNote": {
+    "pl": "Obowiązuje cennik od 1 lipca 2026 r. Ceny ulgowe w tabeli to ulga z zarządzenia Burmistrza; ulga ustawowa (np. studenci) jest niższa przy biletach jednorazowych (2,10 / 2,50 / 2,70 zł). Jazda bez ważnego biletu kosztuje 350 zł.",
+    "en": "Price list valid from 1 July 2026. Reduced prices shown are the Mayor's decree concession; the statutory concession (e.g. students) is lower for single tickets (2.10 / 2.50 / 2.70 PLN). Travelling without a valid ticket costs 350 PLN."
+  },
+  "rulesUrl": "https://www.mzk.zywiec.pl/bilety/regulamin.html"
+}

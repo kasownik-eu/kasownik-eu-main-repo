@@ -1,0 +1,45 @@
+[
+  {
+    "slug": "zywiec",
+    "name": {
+      "pl": "Żywiec"
+    },
+    "primary": true
+  },
+  {
+    "slug": "czernichow-zywiecki",
+    "name": {
+      "pl": "Czernichów"
+    }
+  },
+  {
+    "slug": "gilowice",
+    "name": {
+      "pl": "Gilowice"
+    }
+  },
+  {
+    "slug": "lipowa",
+    "name": {
+      "pl": "Lipowa"
+    }
+  },
+  {
+    "slug": "lodygowice",
+    "name": {
+      "pl": "Łodygowice"
+    }
+  },
+  {
+    "slug": "radziechowy-wieprz",
+    "name": {
+      "pl": "Radziechowy-Wieprz"
+    }
+  },
+  {
+    "slug": "swinna",
+    "name": {
+      "pl": "Świnna"
+    }
+  }
+]
