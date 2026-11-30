@@ -26,7 +26,7 @@ type Props = {
   currency: string
 }
 
-// Fixed tab order for every city: single, short, long, luggage, other (shown only when it has tickets)
+// Fixed tab order: single, short, long, luggage, other (a tab with nothing to list is hidden)
 const tabOrder = ['single', 'short', 'long', 'luggage', 'other'] as const
 
 const fieldLabel = 'text-[0.8125rem] text-muted-foreground'
@@ -52,8 +52,11 @@ export async function TicketTabs({
   const fee = (row: Luggage) =>
     row.feeText || (row.fee == null || row.fee === 0 ? t('free') : price(row.fee))
 
-  const tabs = tabOrder.filter(
-    (id) => id !== 'other' || (tickets ?? []).some((ticket) => ticket.category === 'other'),
+  // A tab is shown only when it has something to list
+  const tabs = tabOrder.filter((id) =>
+    id === 'luggage'
+      ? (luggage ?? []).length > 0
+      : (tickets ?? []).some((ticket) => ticket.category === id),
   )
 
   const empty = <p className="text-muted-foreground">{t('empty')}</p>
@@ -245,31 +248,35 @@ export async function TicketTabs({
 
   return (
     <Section id="tickets" title={t('title')} lead={t('lead')}>
-      <Tabs defaultValue="single" className="gap-5">
-        <TabsList
-          aria-label={t('tabsLabel')}
-          className="h-auto w-full flex-wrap justify-start gap-2 rounded-2xl p-2 group-data-horizontal/tabs:h-auto sm:w-fit"
-        >
-          {tabs.map((id) => (
-            <TabsTrigger
-              key={id}
-              value={id}
-              className="min-h-11 flex-none rounded-[10px] border-foreground bg-background px-4 text-[0.9375rem] font-semibold whitespace-normal group-data-[variant=default]/tabs-list:data-active:shadow-[2px_2px_0_0_var(--foreground)]"
-            >
-              {t(`tabs.${id}`)}
-            </TabsTrigger>
-          ))}
-        </TabsList>
+      {tabs.length === 0 ? (
+        empty
+      ) : (
+        <Tabs defaultValue={tabs[0]} className="gap-5">
+          <TabsList
+            aria-label={t('tabsLabel')}
+            className="h-auto w-full flex-wrap justify-start gap-2 rounded-2xl p-2 group-data-horizontal/tabs:h-auto sm:w-fit"
+          >
+            {tabs.map((id) => (
+              <TabsTrigger
+                key={id}
+                value={id}
+                className="min-h-11 flex-none rounded-[10px] border-foreground bg-background px-4 text-[0.9375rem] font-semibold whitespace-normal group-data-[variant=default]/tabs-list:data-active:shadow-[2px_2px_0_0_var(--foreground)]"
+              >
+                {t(`tabs.${id}`)}
+              </TabsTrigger>
+            ))}
+          </TabsList>
 
-        {tabs.map((id) => (
-          <TabsContent key={id} value={id} tabIndex={0} className="text-base">
-            <p className="mb-4 text-muted-foreground">{t(`intro.${id}`)}</p>
-            {id === 'luggage'
-              ? luggagePanel(luggage ?? [])
-              : ticketPanel((tickets ?? []).filter((ticket) => ticket.category === id))}
-          </TabsContent>
-        ))}
-      </Tabs>
+          {tabs.map((id) => (
+            <TabsContent key={id} value={id} tabIndex={0} className="text-base">
+              <p className="mb-4 text-muted-foreground">{t(`intro.${id}`)}</p>
+              {id === 'luggage'
+                ? luggagePanel(luggage ?? [])
+                : ticketPanel((tickets ?? []).filter((ticket) => ticket.category === id))}
+            </TabsContent>
+          ))}
+        </Tabs>
+      )}
 
       {(rulesNote || rulesUrl) && (
         <Alert role="note" className="mt-4 px-4 py-3">
