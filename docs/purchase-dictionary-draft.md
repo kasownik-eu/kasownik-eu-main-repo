@@ -18,7 +18,7 @@ Oznaczenia kroków: `[zakup]`, `[kasowanie]`. Kroku `[kontrola]` nie ma: kontrol
 | 6 | `app-operator` (3 warianty) | Aplikacja operatora (może mieć pakiety i bilety niedostępne gdzie indziej, np. Transport GZM) | do weryfikacji, patrz E |
 | 7 | `app-third-party` (3 warianty) | Aplikacja zewnętrzna (SkyCash, moBiLET, zBiletem, jakdojade) | zatwierdzone, patrz E |
 | 8 | `contactless` (2 warianty) | Karta płatnicza / telefon jako mechanizm płatności bez zobowiązań (bez wcześniejszego zakupu biletu i bez konta) | zatwierdzone, patrz E |
-| 9 | `city-card` | Karta miejska (Metrokarta, Opolka, KKM). Zapisujemy też: gdzie kartę uzyskać (zwykle punkt obsługi pasażera lub automat) i link do opisu (tylko w JSON, w HTML osobnym krokiem) | do podania |
+| 9 | `city-card` | Karta miejska (Metrokarta, Opolka, KKM). Zapisujemy też: gdzie kartę uzyskać (zwykle punkt obsługi pasażera lub automat) i link do opisu (tylko w JSON, w HTML osobnym krokiem) | do weryfikacji, patrz E |
 | 10 | `web-shop` | Sklep / portal online (eKP, e-sklep) | do podania |
 | 11 | `sms` | Bilet SMS-em | do podania |
 
@@ -26,7 +26,7 @@ Oznaczenia kroków: `[zakup]`, `[kasowanie]`. Kroku `[kontrola]` nie ma: kontrol
 
 Zostają dwa mechanizmy płatności „bez zobowiązań” (karta miejska też taka jest). Pominięte, bo opisane gdzie indziej:
 - `vehicle-terminal` (terminal w pojeździe): w praktyce to klucz `machine-vehicle-*`.
-- `card-as-city-card` (karta płatnicza jak karta miejska): do potwierdzenia, że pokrywa je `city-card`.
+- `card-as-city-card` (karta płatnicza jak karta miejska): pokrywa je `city-card` (potwierdzone).
 
 ### Uwagi do `city-card`
 
@@ -117,6 +117,17 @@ Miks `[zakup]` / `[kasowanie]` jest celowy. Szczegóły w części biletowej.
 2. [kasowanie] Bilet jest aktywny, pamiętaj, by zbliżyć kartę przy wyjściu.
 3. [zakup] Przed wyjściem ponownie zbliż kartę.
 4. [kasowanie] Bilet zostanie dobrany automatycznie. Jeśli nie zbliżyłeś karty do kasownika przy wyjściu, zostanie pobrana najwyższa opłata w danym kierunku.
+
+### `city-card` (do weryfikacji)
+
+W nawiasach `<>` są parametry z danych operatora. Warianty kasowania (każdy przejazd, długookresowy zakodowany na karcie,
+pakiet, start/stop) dotyczą konkretnych biletów i są opisane na karcie biletu, nie tutaj.
+
+1. [zakup] Udaj się do POP bądź wejdź na stronę <https://xxxx>, by sprawdzić, jak pozyskać <kartę miejską>.
+2. [kasowanie] Wchodząc do pojazdu zweryfikuj bilet, szczegółowe informacje znajdziesz w opisie konkretnego biletu.
+
+Parametry: `<https://xxxx>` = link do opisu, jak zdobyć kartę (tylko w JSON; w HTML osobnym krokiem), `<kartę miejską>` = nazwa
+karty w bierniku (np. „Metrokartę”, „Opolkę”).
 
 ### `driver` (9 kluczy, do weryfikacji)
 
