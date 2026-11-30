@@ -19,8 +19,8 @@ Oznaczenia kroków: `[zakup]`, `[kasowanie]`. Kroku `[kontrola]` nie ma: kontrol
 | 7 | `app-third-party` (3 warianty) | Aplikacja zewnętrzna (SkyCash, moBiLET, zBiletem, jakdojade) | zatwierdzone, patrz E |
 | 8 | `contactless` (2 warianty) | Karta płatnicza / telefon jako mechanizm płatności bez zobowiązań (bez wcześniejszego zakupu biletu i bez konta) | zatwierdzone, patrz E |
 | 9 | `city-card` (2 warianty) | Karta miejska (Metrokarta, Opolka, KKM). Zapisujemy też: gdzie kartę uzyskać (zwykle punkt obsługi pasażera lub automat) i link do opisu (tylko w JSON, w HTML osobnym krokiem) | do weryfikacji, patrz E |
-| 10 | `web-shop` (2 warianty) | Sklep / portal online (eKP, e-sklep) | do weryfikacji, patrz E |
-| 11 | `sms` | Bilet SMS-em | do podania |
+| 10 | ~~`web-shop`~~ | Wchłonięty przez `app-operator` (pole `webShopUrl`); kodowanie na karcie miejskiej to warstwa 2 i `city-card` | - |
+| 11 | ~~`sms`~~ | POMINIĘTY: nie wiadomo, czy jeszcze działa; w danych nie ma operatora z SMS-em. Dopisać, gdy się trafi | - |
 
 ### Warianty `contactless` (ustalone)
 
@@ -137,18 +137,6 @@ Parametry (z danych operatora):
 - `<punkt obsługi pasażera>`: PEŁNA nazwa punktu obsługi u operatora (nie skrót POP/POK, bo nie dla każdego jest zrozumiały),
   w dopełniaczu/formie pasującej do „do …”.
 
-### `web-shop` (2 klucze, do weryfikacji)
-
-`web-shop-download-ticket` (bez kodowania):
-1. [zakup] Wejdź na stronę <https://xxxx>, by kupić bilet.
-2. [kasowanie] Pobierz bilet na swoje urządzenie i zachowaj do kontroli.
-
-`web-shop-encode-on-card` (z kodowaniem):
-1. [zakup] Wejdź na stronę <https://xxxx>, by kupić bilet. Istnieje opcja zakodowania biletu na Twojej karcie płatniczej.
-2. [kasowanie] Pobierz bilet na swoje urządzenie i zachowaj do kontroli bądź weź ze sobą kartę płatniczą z zakodowanym biletem.
-
-(Uwaga: w danych z repo kodowanie dotyczy karty MIEJSKIEJ (Opolka, Jaworznicka Karta Miejska), nie płatniczej. Do potwierdzenia.)
-
 ### `driver` (9 kluczy, do weryfikacji)
 
 Klucz = `driver-<płatność>-<kasowanie>`. Klucze są płaskie i zamknięte (agent nie składa tekstu z fragmentów), ale zgrupowane
@@ -184,10 +172,18 @@ Krok 3 `[kasowanie]`, zależy od kasowania:
 Jak to działa: w aplikacji bilet jest zwykle kupowany i „skasowany” w momencie zakupu, ale żeby dokończyć proces, trzeba udowodnić,
 że jesteś w pojeździe (kod QR, czasem inna czynność). Na to jest ograniczony czas.
 
-Kroki 1 i 2 są wspólne dla wszystkich wariantów:
+Kroki 1 i 2 są wspólne dla wszystkich wariantów. Krok 1 ma trzy formy; wybiera je kod z danych operatora (pola: aplikacja,
+`webShopUrl`), nie agent. Sklep/portal online jest więc częścią `app-operator`, nie osobnym kanałem.
 
-1. [zakup] Przed wejściem do pojazdu pobierz aplikację i zaloguj się lub załóż konto.
+| Operator ma | Krok 1 `[zakup]` |
+|---|---|
+| tylko aplikację | Przed wejściem do pojazdu pobierz aplikację i zaloguj się lub załóż konto. |
+| aplikację i stronę | Przed wejściem do pojazdu pobierz aplikację albo wejdź na stronę <`webShopUrl`> i zaloguj się lub załóż konto. |
+| tylko stronę | Przed wejściem do pojazdu wejdź na stronę <`webShopUrl`> i zaloguj się lub załóż konto. |
+
 2. [zakup] Kup bilet, podążając za instrukcjami na ekranie.
+
+Sens „przed wejściem do pojazdu”: nie pobierać aplikacji ani nie zakładać konta w środku pojazdu. Dotyczy aplikacji i strony.
 
 | Klucz | Krok 3 `[kasowanie]` |
 |---|---|
