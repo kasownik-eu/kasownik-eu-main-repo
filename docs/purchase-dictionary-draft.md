@@ -5,6 +5,29 @@ słownik ze schematem Zod (zadanie 2).
 
 Oznaczenia kroków: `[zakup]`, `[kasowanie]`. Kroku `[kontrola]` nie ma: kontrola biletów jest poza zakresem.
 
+## Plan zadań
+
+Oryginalna lista użytkownika:
+1. Znaleźć wszystkie sposoby kupowania i kasowania biletów i zgrupować je (kanały).
+2. Zdefiniować wspólny słownik.
+3. Skill sam weryfikuje kroki ze strony operatora względem słownika.
+4. Gdy kroku/sposobu brakuje lub się nie zgadza: skill wykazuje co, podaje URL, opisuje własną opcję, dodaje do słownika po potwierdzeniu.
+
+Uzgodniony porządek zadania 1: najpierw ogólna część „Jak kupić bilet i rozpocząć przejazd” (kanały, warstwa 1), potem
+„poszczególne bilety i ich opisy krok po kroku” (warstwa 2). Warstwa 2 NIE ma jeszcze własnej pozycji na liście, więc dodajemy:
+
+- **1a (zrobione, do końcowej weryfikacji):** kanały sprzedaży i ich kroki (sekcje A–E).
+- **1b (do zrobienia):** słownik kasowania per typ biletu × kanał zakupu (warstwa 2, „Bilety i cennik”): kasowanie przy każdym
+  przejeździe, bilet długookresowy zakodowany na karcie, rejestracja pakietu, start/stop, limit czasu potwierdzenia w pojeździe itd.
+- Zadanie 2 obejmuje oba słowniki (1a i 1b) oraz tłumaczenia (niżej).
+
+## Wymaganie: tłumaczenia
+
+Tekst `en` tłumaczy automatycznie Claude, ale z opisem kontekstu zapisanym przy każdym wpisie słownika, tak by dodanie
+kolejnych języków nie wymagało domyślania się. Kontekst obejmuje: cel kroku, kto mówi do kogo (rozkaźnik, 2. osoba),
+parametry (przykładowe wartości, przypadek gramatyczny), słownik terminów (kasownik, biletomat, POP…) i nazwy własne, których
+nie tłumaczymy (nazwy aplikacji i kart). Tłumaczenie po zakończeniu weryfikacji polskich tekstów.
+
 ## A. Kanały sprzedaży
 
 | # | Klucz roboczy | Opis | Kroki |
