@@ -1,0 +1,164 @@
+[
+  {
+    "type": "machine",
+    "subtitle": {
+      "pl": "Automaty biletowe na przystankach",
+      "en": "Ticket machines at stops"
+    },
+    "validation": [
+      "punch"
+    ],
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Kup bilet w automacie na przystanku.",
+          "en": "Buy a ticket at a ticket machine at a stop."
+        }
+      },
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Zapłać kartą płatniczą lub gotówką.",
+          "en": "Pay by payment card or cash."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Skasuj papierowy bilet w kasowniku w pojeździe.",
+          "en": "Validate the paper ticket in the validator on board."
+        }
+      }
+    ]
+  },
+  {
+    "type": "office",
+    "subtitle": {
+      "pl": "Wybrane kioski i punkty sprzedaży URBANCARD",
+      "en": "Selected kiosks and URBANCARD points of sale"
+    },
+    "validation": [
+      "punch"
+    ],
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Kup bilet w wybranym kiosku lub punkcie sprzedaży.",
+          "en": "Buy a ticket at a selected kiosk or point of sale."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Skasuj papierowy bilet w kasowniku w pojeździe.",
+          "en": "Validate the paper ticket in the validator on board."
+        }
+      }
+    ]
+  },
+  {
+    "type": "app",
+    "subtitle": {
+      "pl": "Aplikacja mobilna Urbancard",
+      "en": "Urbancard mobile app"
+    },
+    "validation": [
+      "qr"
+    ],
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Wybierz bilet w aplikacji Urbancard i zapłać.",
+          "en": "Choose a ticket in the Urbancard app and pay."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Bilet jest ważny od momentu zakupu.",
+          "en": "The ticket is valid from the moment of purchase."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Podczas kontroli pokaż ekran aplikacji z kodem QR.",
+          "en": "Show the app screen with the QR code during a check."
+        }
+      }
+    ]
+  },
+  {
+    "type": "contactless",
+    "subtitle": {
+      "pl": "Kasownik w pojeździe, karta płatnicza z funkcją zbliżeniową",
+      "en": "On-board validator, contactless payment card"
+    },
+    "validation": [
+      "tap"
+    ],
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Wybierz bilet na ekranie kasownika w pojeździe.",
+          "en": "Choose a ticket on the validator screen on board."
+        }
+      },
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Naciśnij „KUPUJĘ I PŁACĘ” i przyłóż kartę do czytnika.",
+          "en": "Press “KUPUJĘ I PŁACĘ” and tap your card on the reader."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Poczekaj na informację o akceptacji płatności.",
+          "en": "Wait for the payment confirmation."
+        }
+      }
+    ]
+  },
+  {
+    "type": "metrokarta",
+    "title": {
+      "pl": "URBANCARD EP",
+      "en": "URBANCARD EP"
+    },
+    "subtitle": {
+      "pl": "Elektroniczna Portmonetka na karcie URBANCARD EP",
+      "en": "Electronic Wallet on the URBANCARD EP card"
+    },
+    "validation": [
+      "tap"
+    ],
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Doładuj Elektroniczną Portmonetkę w automacie, punkcie sprzedaży lub na urbancard.pl.",
+          "en": "Top up the Electronic Wallet at a machine, point of sale or on urbancard.pl."
+        }
+      },
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "W kasowniku wybierz bilet i przyłóż kartę URBANCARD EP.",
+          "en": "On the validator choose a ticket and tap your URBANCARD EP."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Poczekaj na informację o akceptacji płatności.",
+          "en": "Wait for the payment confirmation."
+        }
+      }
+    ]
+  }
+]
