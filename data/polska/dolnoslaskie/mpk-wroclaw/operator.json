@@ -1,0 +1,122 @@
+{
+  "name": "Miejskie Przedsiębiorstwo Komunikacyjne Sp. z o.o. we Wrocławiu",
+  "shortName": "MPK",
+  "logo": {
+    "file": "logo.png",
+    "alt": {
+      "pl": "Logo MPK Wrocław",
+      "en": "MPK Wrocław logo"
+    }
+  },
+  "label": {
+    "pl": "Przewoźnik miejski · Wrocław",
+    "en": "City carrier · Wrocław"
+  },
+  "description": {
+    "pl": "Spółka miejska, która obsługuje tramwajowo-autobusową komunikację miejską we Wrocławiu i aglomeracji. Przewozy są organizowane przez Gminę Wrocław, która ustala ceny biletów. MPK realizuje przewozy, a bilety sprzedaje wspólnie z systemem URBANCARD.",
+    "en": "A municipal company running tram and bus public transport in Wrocław and its agglomeration. Services are organised by the City of Wrocław, which sets the fares. MPK runs the vehicles; tickets are sold through the URBANCARD system."
+  },
+  "websiteUrl": "https://mpk.wroc.pl/",
+  "timetableUrl": "https://www.wroclaw.pl/rozklady-jazdy",
+  "transportModes": [
+    "tram",
+    "bus"
+  ],
+  "currency": "PLN",
+  "paymentInfo": {
+    "pl": "gotówka (automaty i punkty), karta płatnicza, aplikacja Urbancard, URBANCARD EP",
+    "en": "cash (machines and points of sale), payment card, Urbancard app, URBANCARD EP"
+  },
+  "hotline": "+48 71 308 50 30",
+  "servicePoint": {
+    "pl": "Biuro Obsługi Pasażera, al. Kromera 21a, pon.–pt. 8:00–19:00",
+    "en": "Passenger Service Office, 21a Kromera Ave, Mon–Fri 8:00–19:00"
+  },
+  "verifiedAt": "2026-11-30",
+  "sources": {
+    "items": [
+      {
+        "label": {
+          "pl": "Oficjalna strona",
+          "en": "Official website"
+        },
+        "url": "https://mpk.wroc.pl/"
+      },
+      {
+        "label": {
+          "pl": "Kontakt",
+          "en": "Contact"
+        },
+        "url": "https://mpk.wroc.pl/kontakt"
+      },
+      {
+        "label": {
+          "pl": "Bilety, ceny i ich rodzaje (URBANCARD)",
+          "en": "Tickets, prices and types (URBANCARD)"
+        },
+        "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje"
+      },
+      {
+        "label": {
+          "pl": "Jak obsługiwać automat i kasownik",
+          "en": "How to use the machine and validator"
+        },
+        "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik"
+      },
+      {
+        "label": {
+          "pl": "Aplikacja mobilna Urbancard",
+          "en": "Urbancard mobile app"
+        },
+        "url": "https://www.urbancard.pl/aplikacja-mobilna-urbancard"
+      },
+      {
+        "label": {
+          "pl": "Rodzaje i ceny biletów (wroclaw.pl)",
+          "en": "Ticket types and prices (wroclaw.pl)"
+        },
+        "url": "https://www.wroclaw.pl/rodzaje-i-ceny-biletow"
+      },
+      {
+        "label": {
+          "pl": "Karta URBANCARD (wroclaw.pl)",
+          "en": "URBANCARD card (wroclaw.pl)"
+        },
+        "url": "https://www.wroclaw.pl/komunikacja/urbancard"
+      },
+      {
+        "label": {
+          "pl": "Regulamin przewozu (PDF)",
+          "en": "Carriage regulations (PDF)"
+        },
+        "url": "https://bip.mpk.wroc.pl/userfiles/regulamin%20przewozu.pdf"
+      }
+    ],
+    "aiAssisted": true
+  },
+  "tariffSources": [
+    {
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje"
+    }
+  ],
+  "luggageSources": [
+    {
+      "url": "https://bip.mpk.wroc.pl/userfiles/regulamin%20przewozu.pdf"
+    }
+  ],
+  "purchaseSources": [
+    {
+      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik"
+    },
+    {
+      "url": "https://www.urbancard.pl/aplikacja-mobilna-urbancard"
+    },
+    {
+      "url": "https://www.wroclaw.pl/rodzaje-i-ceny-biletow"
+    },
+    {
+      "url": "https://www.wroclaw.pl/komunikacja/urbancard"
+    }
+  ],
+  "zoneSources": []
+}

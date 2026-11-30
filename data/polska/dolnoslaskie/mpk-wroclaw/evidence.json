@@ -1,0 +1,733 @@
+{
+  "verifiedAt": "2026-11-30",
+  "facts": [
+    {
+      "file": "tickets",
+      "path": "tickets[0].priceNormal",
+      "value": 4.6,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet jednorazowy – na wszystkie linie – Normalny – 4,60 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].priceReduced",
+      "value": 2.3,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet jednorazowy – na wszystkie linie – Ulgowy – 2,30 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].priceNormal",
+      "value": 3.2,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 15-minutowy – na wszystkie linie – Normalny – 3,20 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].priceReduced",
+      "value": 1.6,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 15-minutowy – na wszystkie linie – Ulgowy – 1,60 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].priceNormal",
+      "value": 4,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 30-minutowy – na wszystkie linie – Normalny – 4,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].priceReduced",
+      "value": 2,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 30-minutowy – na wszystkie linie – Ulgowy – 2,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].priceNormal",
+      "value": 5.2,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 60-minutowy – na wszystkie linie – Normalny – 5,20 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].priceReduced",
+      "value": 2.6,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 60-minutowy – na wszystkie linie – Ulgowy – 2,60 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].priceNormal",
+      "value": 7,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 90-minutowy – na wszystkie linie – Normalny – 7,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].priceReduced",
+      "value": 3.5,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 90-minutowy – na wszystkie linie – Ulgowy – 3,50 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].priceNormal",
+      "value": 15,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 24-godzinny – na wszystkie linie – Normalny – 15,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].priceReduced",
+      "value": 7.5,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 24-godzinny – na wszystkie linie – Ulgowy – 7,50 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[6].priceNormal",
+      "value": 26,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 48-godzinny – na wszystkie linie – Normalny – 26,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[6].priceReduced",
+      "value": 13,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 48-godzinny – na wszystkie linie – Ulgowy – 13,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[7].priceNormal",
+      "value": 32,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 72-godzinny – na wszystkie linie – Normalny – 32,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[7].priceReduced",
+      "value": 16,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 72-godzinny – na wszystkie linie – Ulgowy – 16,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].priceNormal",
+      "value": 54,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 168-godzinny – na wszystkie linie – Normalny – 54,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].priceReduced",
+      "value": 27,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 168-godzinny – na wszystkie linie – Ulgowy – 27,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[9].priceNormal",
+      "value": 44,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet grupowy (do 15 osób) – na wszystkie linie – Normalny – 44,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[9].priceReduced",
+      "value": 22,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet grupowy (do 15 osób) – na wszystkie linie – Ulgowy – 22,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[10].priceNormal",
+      "value": 38,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 7-dniowy – na wszystkie linie – Normalny – 38,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[10].priceReduced",
+      "value": 19,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 7-dniowy – na wszystkie linie – Ulgowy – 19,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[11].priceNormal",
+      "value": 110,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 30-dniowy – na wszystkie linie – Normalny – 110,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[11].priceReduced",
+      "value": 55,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 30-dniowy – na wszystkie linie – Ulgowy – 55,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[12].priceNormal",
+      "value": 74,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 30-dniowy – na dwie dowolne linie – Normalny – 74,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[12].priceReduced",
+      "value": 37,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 30-dniowy – na dwie dowolne linie – Ulgowy – 37,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[13].priceNormal",
+      "value": 208,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 60-dniowy – na wszystkie linie – Normalny – 208,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[13].priceReduced",
+      "value": 104,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 60-dniowy – na wszystkie linie – Ulgowy – 104,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[14].priceNormal",
+      "value": 302,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 90-dniowy – na wszystkie linie – Normalny – 302,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[14].priceReduced",
+      "value": 151,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 90-dniowy – na wszystkie linie – Ulgowy – 151,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[15].priceNormal",
+      "value": 560,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 180-dniowy – na wszystkie linie – Normalny – 560,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[15].priceReduced",
+      "value": 280,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 180-dniowy – na wszystkie linie – Ulgowy – 280,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[16].priceNormal",
+      "value": 1050,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 365-dniowy – na wszystkie linie – Normalny – 1050,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[16].priceReduced",
+      "value": 525,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 365-dniowy – na wszystkie linie – Ulgowy – 525,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[17].priceNormal",
+      "value": 400,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 4-miesięczny – na wszystkie linie – Normalny – 400,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[17].priceReduced",
+      "value": 200,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 4-miesięczny – na wszystkie linie – Ulgowy – 200,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[18].priceNormal",
+      "value": 260,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 4-miesięczny – na dwie dowolne linie – Normalny – 260,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[18].priceReduced",
+      "value": 130,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 4-miesięczny – na dwie dowolne linie – Ulgowy – 130,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[19].priceNormal",
+      "value": 490,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 5-miesięczny – na wszystkie linie – Normalny – 490,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[19].priceReduced",
+      "value": 245,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 5-miesięczny – na wszystkie linie – Ulgowy – 245,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[20].priceNormal",
+      "value": 304,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 5-miesięczny – na dwie dowolne linie – Normalny – 304,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[20].priceReduced",
+      "value": 152,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 5-miesięczny – na dwie dowolne linie – Ulgowy – 152,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[21].priceNormal",
+      "value": 1,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet „Nasz Wrocław Kolej” – na wszystkie linie – Normalny – 1,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[21].priceReduced",
+      "value": 0.5,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet „Nasz Wrocław Kolej” – na wszystkie linie – Ulgowy – 0,50 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[22].priceNormal",
+      "value": 30,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 7-dniowy „Nasz Wrocław” – na wszystkie linie – Normalny – 30,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[22].priceReduced",
+      "value": 15,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 7-dniowy „Nasz Wrocław” – na wszystkie linie – Ulgowy – 15,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[23].priceNormal",
+      "value": 90,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 30-dniowy „Nasz Wrocław” – na wszystkie linie – Normalny – 90,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[23].priceReduced",
+      "value": 45,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 30-dniowy „Nasz Wrocław” – na wszystkie linie – Ulgowy – 45,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[24].priceNormal",
+      "value": 60,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 30-dniowy „Nasz Wrocław” – na dwie dowolne linie – Normalny – 60,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[24].priceReduced",
+      "value": 30,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 30-dniowy „Nasz Wrocław” – na dwie dowolne linie – Ulgowy – 30,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[25].priceNormal",
+      "value": 170,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 60-dniowy „Nasz Wrocław” – na wszystkie linie – Normalny – 170,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[25].priceReduced",
+      "value": 85,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 60-dniowy „Nasz Wrocław” – na wszystkie linie – Ulgowy – 85,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[26].priceNormal",
+      "value": 240,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 90-dniowy „Nasz Wrocław” – na wszystkie linie – Normalny – 240,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[26].priceReduced",
+      "value": 120,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 90-dniowy „Nasz Wrocław” – na wszystkie linie – Ulgowy – 120,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[27].priceNormal",
+      "value": 420,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 180-dniowy „Nasz Wrocław” – na wszystkie linie – Normalny – 420,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[27].priceReduced",
+      "value": 210,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 180-dniowy „Nasz Wrocław” – na wszystkie linie – Ulgowy – 210,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[28].priceNormal",
+      "value": 800,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 365-dniowy „Nasz Wrocław” – na wszystkie linie – Normalny – 800,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[28].priceReduced",
+      "value": 400,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 365-dniowy „Nasz Wrocław” – na wszystkie linie – Ulgowy – 400,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[29].priceNormal",
+      "value": 300,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 4-miesięczny „Nasz Wrocław” – na wszystkie linie – Normalny – 300,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[29].priceReduced",
+      "value": 150,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 4-miesięczny „Nasz Wrocław” – na wszystkie linie – Ulgowy – 150,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[30].priceNormal",
+      "value": 194,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 4-miesięczny „Nasz Wrocław” – na dwie dowolne linie – Normalny – 194,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[30].priceReduced",
+      "value": 97,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 4-miesięczny „Nasz Wrocław” – na dwie dowolne linie – Ulgowy – 97,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[31].priceNormal",
+      "value": 370,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 5-miesięczny „Nasz Wrocław” – na wszystkie linie – Normalny – 370,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[31].priceReduced",
+      "value": 185,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 5-miesięczny „Nasz Wrocław” – na wszystkie linie – Ulgowy – 185,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[32].priceNormal",
+      "value": 230,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 5-miesięczny „Nasz Wrocław” – na dwie dowolne linie – Normalny – 230,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[32].priceReduced",
+      "value": 115,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 5-miesięczny „Nasz Wrocław” – na dwie dowolne linie – Ulgowy – 115,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[33].priceNormal",
+      "value": 170,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 30-dniowy – na wszystkie linie – Normalny – 170,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[33].priceReduced",
+      "value": 85,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 30-dniowy – na wszystkie linie – Ulgowy – 85,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[34].priceNormal",
+      "value": 310,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 60-dniowy – na wszystkie linie – Normalny – 310,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[34].priceReduced",
+      "value": 155,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 60-dniowy – na wszystkie linie – Ulgowy – 155,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[35].priceNormal",
+      "value": 430,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 90-dniowy – na wszystkie linie – Normalny – 430,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[35].priceReduced",
+      "value": 215,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 90-dniowy – na wszystkie linie – Ulgowy – 215,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "media[0].action.pl",
+      "value": "Skasuj w kasowniku",
+      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
+      "quote": "skasowanie tradycyjnych biletów papierowych (zakupionych w punktach sprzedaży lub stacjonarnych automatach biletowych)"
+    },
+    {
+      "file": "tickets",
+      "path": "media[0].steps[0].pl",
+      "value": "Włóż papierowy bilet do kasownika w pojeździe.",
+      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
+      "quote": "skasowanie tradycyjnych biletów papierowych (zakupionych w punktach sprzedaży lub stacjonarnych automatach biletowych)"
+    },
+    {
+      "file": "tickets",
+      "path": "media[1].action.pl",
+      "value": "Pokaż kod QR",
+      "url": "https://www.urbancard.pl/aplikacja-mobilna-urbancard",
+      "quote": "W przypadku kontroli biletowej należy okazać ekran aplikacji z kodem QR."
+    },
+    {
+      "file": "tickets",
+      "path": "media[1].when.pl",
+      "value": "Bilet ważny od zakupu",
+      "url": "https://www.urbancard.pl/aplikacja-mobilna-urbancard",
+      "quote": "Bilety zakupione w aplikacji są ważne od momentu ich zakupu."
+    },
+    {
+      "file": "tickets",
+      "path": "media[1].steps[0].pl",
+      "value": "Podczas kontroli pokaż ekran aplikacji z kodem QR.",
+      "url": "https://www.urbancard.pl/aplikacja-mobilna-urbancard",
+      "quote": "W przypadku kontroli biletowej należy okazać ekran aplikacji z kodem QR."
+    },
+    {
+      "file": "tickets",
+      "path": "media[2].action.pl",
+      "value": "Zbliż kartę do kasownika",
+      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
+      "quote": "przyłóż kartę URBANCARD EP lub kartę płatniczą do czytnika kart"
+    },
+    {
+      "file": "tickets",
+      "path": "media[2].when.pl",
+      "value": "Kasownik w pojeździe",
+      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
+      "quote": "Bilet w kasowniku w pojeździe można kupić za pomocą karty URBANCARD EP"
+    },
+    {
+      "file": "tickets",
+      "path": "media[2].steps[0].pl",
+      "value": "Wybierz bilet na ekranie kasownika.",
+      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
+      "quote": "Wybierz na ekranie dotykowym kasownika bilet (lub bilety) który chcesz kupić"
+    },
+    {
+      "file": "tickets",
+      "path": "media[2].steps[1].pl",
+      "value": "Przyłóż kartę do czytnika i poczekaj na akceptację.",
+      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
+      "quote": "Po zakupie biletu (lub biletów) kasownik wyświetla informację o akceptacji płatności."
+    },
+    {
+      "file": "tickets",
+      "path": "media[3].action.pl",
+      "value": "Miej kartę przy sobie",
+      "url": "https://www.wroclaw.pl/komunikacja/urbancard",
+      "quote": "należy mieć przy sobie w czasie korzystania z przejazdów wrocławską komunikacją zbiorową i okazywać do kontroli osobom uprawnionym"
+    },
+    {
+      "file": "tickets",
+      "path": "media[3].when.pl",
+      "value": "Podczas kontroli biletów",
+      "url": "https://www.wroclaw.pl/komunikacja/urbancard",
+      "quote": "okazywać do kontroli osobom uprawnionym"
+    },
+    {
+      "file": "tickets",
+      "path": "media[3].steps[0].pl",
+      "value": "Zabierz kartę URBANCARD w podróż.",
+      "url": "https://www.wroclaw.pl/komunikacja/urbancard",
+      "quote": "Kartę URBANCARD lub URBANCARD EP, do której przypisany został zakupiony bilet należy mieć przy sobie"
+    },
+    {
+      "file": "tickets",
+      "path": "media[3].steps[1].pl",
+      "value": "Okaż kartę kontrolerowi.",
+      "url": "https://www.wroclaw.pl/komunikacja/urbancard",
+      "quote": "okazywać do kontroli osobom uprawnionym"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].type",
+      "value": "machine",
+      "url": "https://www.wroclaw.pl/rodzaje-i-ceny-biletow",
+      "quote": "Bilety MPK Wrocław można zakupić w automatach stojących na wielu przystankach tramwajowych i autobusowych."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].steps[0].text.pl",
+      "value": "Kup bilet w automacie na przystanku.",
+      "url": "https://www.wroclaw.pl/rodzaje-i-ceny-biletow",
+      "quote": "Bilety MPK Wrocław można zakupić w automatach stojących na wielu przystankach tramwajowych i autobusowych."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].steps[1].text.pl",
+      "value": "Zapłać kartą płatniczą lub gotówką.",
+      "url": "https://www.wroclaw.pl/rodzaje-i-ceny-biletow",
+      "quote": "Za bilety możesz zapłacić kartą płatniczą lub gotówką."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].steps[2].text.pl",
+      "value": "Skasuj papierowy bilet w kasowniku w pojeździe.",
+      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
+      "quote": "skasowanie tradycyjnych biletów papierowych (zakupionych w punktach sprzedaży lub stacjonarnych automatach biletowych)"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].type",
+      "value": "office",
+      "url": "https://www.wroclaw.pl/rodzaje-i-ceny-biletow",
+      "quote": "Istnieje również możliwość zakupienia ich w wybranych kioskach."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].steps[0].text.pl",
+      "value": "Kup bilet w wybranym kiosku lub punkcie sprzedaży.",
+      "url": "https://www.wroclaw.pl/rodzaje-i-ceny-biletow",
+      "quote": "Istnieje również możliwość zakupienia ich w wybranych kioskach."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].steps[1].text.pl",
+      "value": "Skasuj papierowy bilet w kasowniku w pojeździe.",
+      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
+      "quote": "skasowanie tradycyjnych biletów papierowych (zakupionych w punktach sprzedaży lub stacjonarnych automatach biletowych)"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].type",
+      "value": "app",
+      "url": "https://www.urbancard.pl/aplikacja-mobilna-urbancard",
+      "quote": "W aplikacji mobilnej Urbancard można szybko i wygodnie kupić bilet jednorazowy, czasowy jak również okresowy."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].steps[0].text.pl",
+      "value": "Wybierz bilet w aplikacji Urbancard i zapłać.",
+      "url": "https://www.urbancard.pl/aplikacja-mobilna-urbancard",
+      "quote": "W aplikacji mobilnej Urbancard można szybko i wygodnie kupić bilet jednorazowy, czasowy jak również okresowy."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].steps[1].text.pl",
+      "value": "Bilet jest ważny od momentu zakupu.",
+      "url": "https://www.urbancard.pl/aplikacja-mobilna-urbancard",
+      "quote": "Bilety zakupione w aplikacji są ważne od momentu ich zakupu."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].steps[2].text.pl",
+      "value": "Podczas kontroli pokaż ekran aplikacji z kodem QR.",
+      "url": "https://www.urbancard.pl/aplikacja-mobilna-urbancard",
+      "quote": "W przypadku kontroli biletowej należy okazać ekran aplikacji z kodem QR."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].type",
+      "value": "contactless",
+      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
+      "quote": "Wybierz na ekranie dotykowym kasownika bilet (lub bilety) który chcesz kupić"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].steps[0].text.pl",
+      "value": "Wybierz bilet na ekranie kasownika w pojeździe.",
+      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
+      "quote": "Wybierz na ekranie dotykowym kasownika bilet (lub bilety) który chcesz kupić"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].steps[1].text.pl",
+      "value": "Naciśnij „KUPUJĘ I PŁACĘ” i przyłóż kartę do czytnika.",
+      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
+      "quote": "naciśnij przycisk „KUPUJĘ I PŁACĘ” i przyłóż kartę URBANCARD EP lub kartę płatniczą do czytnika kart"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].steps[2].text.pl",
+      "value": "Poczekaj na informację o akceptacji płatności.",
+      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
+      "quote": "Po zakupie biletu (lub biletów) kasownik wyświetla informację o akceptacji płatności."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].type",
+      "value": "metrokarta",
+      "url": "https://www.wroclaw.pl/komunikacja/urbancard",
+      "quote": "Elektroniczną Portmonetkę można doładować w stacjonarnych automatach biletowych, Punktach Sprzedaży i na stronie www.urbancard.pl."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].steps[0].text.pl",
+      "value": "Doładuj Elektroniczną Portmonetkę w automacie, punkcie sprzedaży lub na urbancard.pl.",
+      "url": "https://www.wroclaw.pl/komunikacja/urbancard",
+      "quote": "Elektroniczną Portmonetkę można doładować w stacjonarnych automatach biletowych, Punktach Sprzedaży i na stronie www.urbancard.pl."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].steps[1].text.pl",
+      "value": "W kasowniku wybierz bilet i przyłóż kartę URBANCARD EP.",
+      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
+      "quote": "naciśnij przycisk „KUPUJĘ I PŁACĘ” i przyłóż kartę URBANCARD EP lub kartę płatniczą do czytnika kart"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].steps[2].text.pl",
+      "value": "Poczekaj na informację o akceptacji płatności.",
+      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
+      "quote": "Po zakupie biletu (lub biletów) kasownik wyświetla informację o akceptacji płatności."
+    }
+  ]
+}
