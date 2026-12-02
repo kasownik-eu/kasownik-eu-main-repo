@@ -243,6 +243,50 @@ Kroki 1 i 2 jak w `app-operator`:
   zmienny: gotówka wymaga odliczonej kwoty. Istniejące `paymentInfo` w `operator.json` to ogólna lista, nie zastępuje tego.
 - Karta miejska zakodowana w automacie to sprawa `city-card` lub warstwy 2, nie `machine-print-unvalidated-ticket`.
 
+## F. Zadanie 1b: typ biletu × kanał (w toku)
+
+Cel: kto kupuje lub chce kupić bilet, wie, co robić dalej. Opisy z witryn operatorów nic nie mówią i nie pomagają skasować
+konkretnego biletu. Bilety dostają lepsze opisy niż dotąd.
+
+Dwa poziomy: (1) opis typu biletu (raz na typ: co to jest, jak długo ważny, od kiedy, kto kupi), (2) kroki dla pary typ × kanał.
+
+### Typy biletu (zatwierdzone)
+
+| # | Klucz | Przykład z GZM | Specyfika |
+|---|---|---|---|
+| T1 | `time-single` | 20/40/120 min | ważny określony czas od skasowania |
+| T2 | `group` | Grupowy | jak T1, dla grupy; bywa tylko w części kanałów |
+| T3 | `start-stop` | Podróż Start/Stop | opłata po przejeździe; wymaga tap-out lub zakończenia w aplikacji |
+| T4 | `package` | Pakiet 20/40/80 | pula przejazdów; każdy trzeba zarejestrować; WYJĄTEK |
+| T5 | `time-short` | Dzienny, 24h, Sieć 7 | stały czas od skasowania lub aktywacji |
+| T6 | `period` | Miasto 30/90, Sieć 180, Okaziciel | ważny od daty początku; okaziciel to opcja, nie osobny typ |
+
+Kolejność prac: T1 → T2 → T3 → T5 → T6 → T4 (pakiet na końcu).
+
+### Macierz T1 `time-single` × kanały
+
+Pary rozpisujemy per RODZINA kanału i zachowanie kasowania, nie per płatność (np. u kierowcy 9 kluczy to 3 pary).
+
+| Rodzina kanału (klucze) | T1 możliwy? | Para | Co karta biletu musi powiedzieć (do uzupełnienia) |
+|---|---|---|---|
+| `machine-print-unvalidated-ticket` | tak | 1 | kiedy i gdzie skasować, od kiedy liczy się czas, co zachować |
+| `machine-vehicle-print-validated-ticket` | tak | 1 | nic do skasowania; kiedy liczy się czas |
+| `machine-vehicle-print-unvalidated-ticket` | tak | 1 | skasuj od razu po zakupie |
+| `office` | tak | 1 | jak papier do skasowania lub według biletu |
+| `partner-shop` | tak | 1 | jak `office` |
+| `driver-*-unvalidated-ticket` (3) | tak | 1 | jak papier do skasowania |
+| `driver-*-validated-ticket` (3) | tak | 1 | jak bilet już skasowany |
+| `driver-*-check-validation` (3) | tak | 1 | opis „sprawdź" |
+| `app-operator-active-on-purchase` | zależy od operatora | 1 | od kiedy ważny |
+| `app-operator-scan-qr` | tak | 1 | limit czasu na skan QR, od kiedy ważny |
+| `app-operator-confirm-in-vehicle` | zależy od operatora | 1 | co potwierdzić i w jakim czasie |
+| `app-third-party-*` (3) | tak | 3 | jak `app-operator-*` |
+| `contactless-select-then-confirm` | tak | 1 | bilet powiązany z kartą/telefonem; ta sama karta przy kontroli |
+| `contactless-start-stop` | NIE (to T3) | - | - |
+| `city-card-*` (2) | zależy od operatora | 1 | zbliżyć kartę po wejściu (i wyjściu?), wybór biletu na kasowniku |
+
+Razem ok. 16 par dla T1 (zależnie od scalania).
+
 ## Otwarte
 
 - Biletomat w pojeździe, który drukuje bilet DO skasowania w kasowniku (Opole): osobny klucz? Zob. pytanie w rozmowie.
