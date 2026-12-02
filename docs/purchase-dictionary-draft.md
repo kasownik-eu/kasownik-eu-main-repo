@@ -263,29 +263,34 @@ Dwa poziomy: (1) opis typu biletu (raz na typ: co to jest, jak długo ważny, od
 
 Kolejność prac: T1 → T2 → T3 → T5 → T6 → T4 (pakiet na końcu).
 
-### Macierz T1 `time-single` × kanały
+### Czym jest para (ustalone na podstawie karty biletu)
 
-Pary rozpisujemy per RODZINA kanału i zachowanie kasowania, nie per płatność (np. u kierowcy 9 kluczy to 3 pary).
+Karta biletu na stronie ma trzy strefy:
+- zakładki z NOŚNIKIEM biletu (`paper`, `app`, `paymentCard`, `cityCard`; nazwa bywa operatora, np. „Metrokarta”),
+- krótkie podsumowanie (`action` + `when`), np. „Pokaż bilet w aplikacji” / „Przy kontroli biletów”,
+- kroki krok po kroku, tylko dla wybranej zakładki.
 
-| Rodzina kanału (klucze) | T1 możliwy? | Para | Co karta biletu musi powiedzieć (do uzupełnienia) |
-|---|---|---|---|
-| `machine-print-unvalidated-ticket` | tak | 1 | kiedy i gdzie skasować, od kiedy liczy się czas, co zachować |
-| `machine-vehicle-print-validated-ticket` | tak | 1 | nic do skasowania; kiedy liczy się czas |
-| `machine-vehicle-print-unvalidated-ticket` | tak | 1 | skasuj od razu po zakupie |
-| `office` | tak | 1 | jak papier do skasowania lub według biletu |
-| `partner-shop` | tak | 1 | jak `office` |
-| `driver-*-unvalidated-ticket` (3) | tak | 1 | jak papier do skasowania |
-| `driver-*-validated-ticket` (3) | tak | 1 | jak bilet już skasowany |
-| `driver-*-check-validation` (3) | tak | 1 | opis „sprawdź" |
-| `app-operator-active-on-purchase` | zależy od operatora | 1 | od kiedy ważny |
-| `app-operator-scan-qr` | tak | 1 | limit czasu na skan QR, od kiedy ważny |
-| `app-operator-confirm-in-vehicle` | zależy od operatora | 1 | co potwierdzić i w jakim czasie |
-| `app-third-party-*` (3) | tak | 3 | jak `app-operator-*` |
-| `contactless-select-then-confirm` | tak | 1 | bilet powiązany z kartą/telefonem; ta sama karta przy kontroli |
-| `contactless-start-stop` | NIE (to T3) | - | - |
-| `city-card-*` (2) | zależy od operatora | 1 | zbliżyć kartę po wejściu (i wyjściu?), wybór biletu na kasowniku |
+Błąd dziś: lista kroków miesza kroki wszystkich nośników i wszystkich typów biletów i nie zmienia się po przełączeniu zakładki
+(np. dla „Start/Stop do 5 min” pokazuje kroki jednorazowego, długookresowego i pakietu).
 
-Razem ok. 16 par dla T1 (zależnie od scalania).
+Para = typ biletu × nośnik (z zachowaniem kasowania). Przykład `time-single` × `app`: 1. Włącz aplikację. 2. Wybierz bilet.
+3. Zeskanuj kod QR. Kanały sprzedaży (sekcje A–E) zostają w ogólnej części „Jak kupić bilet i rozpocząć przejazd”; karta biletu
+mówi tylko, jak skasować ten bilet na tym nośniku.
+
+### Macierz T1 `time-single` (7 par)
+
+| Nośnik | Zachowanie | Para |
+|---|---|---|
+| `paper` | do skasowania w kasowniku | `time-single` × `paper-unvalidated` |
+| `paper` | już skasowany (nic nie rób) | `time-single` × `paper-validated` |
+| `app` | aktywny od zakupu | `time-single` × `app-active-on-purchase` |
+| `app` | skan QR w pojeździe | `time-single` × `app-scan-qr` |
+| `app` | potwierdzenie w pojeździe (np. numer taborowy) | `time-single` × `app-confirm-in-vehicle` |
+| `paymentCard` | wybierz bilet i zbliż kartę lub telefon dwa razy | `time-single` × `payment-card-select-then-confirm` |
+| `cityCard` | zbliż kartę po wejściu | `time-single` × `city-card-tap` |
+
+Ta sama lista zachowań wraca dla T2, T3, T5, T6, T4, z własnymi krokami. Wyjątki do opisania na swoją kolej: T3 `start-stop`
+(tap-in i tap-out, najwyższa opłata bez tap-out) i T4 `package` (rejestracja każdego przejazdu).
 
 ## Otwarte
 
