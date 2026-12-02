@@ -40,7 +40,7 @@ nie tłumaczymy (nazwy aplikacji i kart). Tłumaczenie po zakończeniu weryfikac
 | 5 | `driver` (9 wariantów: płatność × kasowanie) | Kierowca (konduktor dodamy później). Zwykle wydaje podstawowe bilety papierowe | zatwierdzone, patrz E |
 | 6 | `app-operator` (3 warianty, + `webShopUrl`) | Aplikacja operatora (może mieć pakiety i bilety niedostępne gdzie indziej, np. Transport GZM) | zatwierdzone, patrz E |
 | 7 | `app-third-party` (3 warianty) | Aplikacja zewnętrzna (SkyCash, moBiLET, zBiletem, jakdojade) | zatwierdzone, patrz E |
-| 8 | `contactless` (2 warianty) | Karta płatnicza / telefon jako mechanizm płatności bez zobowiązań (bez wcześniejszego zakupu biletu i bez konta) | zatwierdzone, patrz E |
+| 8 | `contactless` (2 warianty, zatwierdzone) | Karta płatnicza / telefon jako mechanizm płatności bez zobowiązań (bez wcześniejszego zakupu biletu i bez konta) | zatwierdzone, patrz E |
 | 9 | `city-card` (2 warianty, zatwierdzone) | Karta miejska (Metrokarta, Opolka, KKM). Zapisujemy też: gdzie kartę uzyskać (zwykle punkt obsługi pasażera lub automat) i link do opisu (tylko w JSON, w HTML osobnym krokiem) | do weryfikacji, patrz E |
 | 10 | ~~`web-shop`~~ | Wchłonięty przez `app-operator` (pole `webShopUrl`); kodowanie na karcie miejskiej to warstwa 2 i `city-card` | - |
 | 11 | ~~`sms`~~ | POMINIĘTY: nie wiadomo, czy jeszcze działa; w danych nie ma operatora z SMS-em. Dopisać, gdy się trafi | - |
@@ -125,21 +125,21 @@ pojazdem nie dostaje `machine-print-unvalidated-ticket`.
 2. [zakup] Kup bilet w automacie biletowym.
 3. [kasowanie] Bilet z biletomatu jest skasowany od razu po zakupie - nic więcej nie rób.
 
-### `contactless` (2 klucze, do weryfikacji)
+### `contactless` (2 klucze, zatwierdzone)
 
 Miks `[zakup]` / `[kasowanie]` jest celowy. Szczegóły w części biletowej.
 
 `contactless-select-then-confirm`:
-1. [zakup] W pojeździe zbliż kartę do terminala kasownika.
+1. [zakup] W pojeździe zbliż kartę lub telefon do terminala kasownika.
 2. [zakup] Wybierz bilet.
-3. [zakup] Zbliż kartę ponownie, by potwierdzić zakup.
-4. [kasowanie] Skasowany bilet jest powiązany z kartą.
+3. [zakup] Zbliż kartę lub telefon ponownie, by potwierdzić zakup.
+4. [kasowanie] Skasowany bilet jest powiązany z kartą lub telefonem.
 
 `contactless-start-stop`:
-1. [zakup] W pojeździe zbliż kartę do terminala kasownika.
-2. [kasowanie] Bilet jest aktywny, pamiętaj, by zbliżyć kartę przy wyjściu.
-3. [zakup] Przed wyjściem ponownie zbliż kartę.
-4. [kasowanie] Bilet zostanie dobrany automatycznie. Jeśli nie zbliżyłeś karty do kasownika przy wyjściu, zostanie pobrana najwyższa opłata w danym kierunku.
+1. [zakup] W pojeździe zbliż kartę lub telefon do terminala kasownika.
+2. [kasowanie] Bilet jest aktywny, pamiętaj, by zbliżyć kartę lub telefon przy wyjściu.
+3. [zakup] Przed wyjściem ponownie zbliż kartę lub telefon.
+4. [kasowanie] Bilet zostanie dobrany automatycznie. Jeśli nie zbliżyłeś karty lub telefonu do kasownika przy wyjściu, zostanie pobrana najwyższa opłata w danym kierunku.
 
 ### `city-card` (2 klucze, zatwierdzone)
 
