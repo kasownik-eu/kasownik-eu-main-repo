@@ -266,8 +266,11 @@ Kolejność prac: T1 → T2 → T3 → T5 → T6 → T4 (pakiet na końcu).
 ### Czym jest para (ustalone na podstawie karty biletu)
 
 Karta biletu na stronie ma trzy strefy:
-- zakładki z NOŚNIKIEM biletu (`paper`, `app`, `paymentCard`, `cityCard`; nazwa bywa operatora, np. „Metrokarta”),
-- krótkie podsumowanie (`action` + `when`), np. „Pokaż bilet w aplikacji” / „Przy kontroli biletów”,
+- zakładki z NOŚNIKIEM biletu (`paper`, `app`, `paymentCard`, `cityCard`; nazwa bywa operatora, np. „Metrokarta”) oraz NOWA
+  zakładka `vehicle` („Kupiony w pojeździe”) dla biletu kupionego w pojeździe, który jest skasowany od razu po zakupie
+  (`machine-vehicle-print-validated-ticket`, `driver-*-validated-ticket`). Wymaga nowej wartości w `ticketMediaTypes` (zadanie 2),
+- krótkie podsumowanie (`action` + `when`), np. „Skasuj w kasowniku” / „Zaraz po wejściu do pojazdu”. Kontrolę biletów pomijamy
+  (jak wszędzie): żadnych „pokaż przy kontroli”,
 - kroki krok po kroku, tylko dla wybranej zakładki.
 
 Błąd dziś: lista kroków miesza kroki wszystkich nośników i wszystkich typów biletów i nie zmienia się po przełączeniu zakładki
@@ -282,7 +285,7 @@ mówi tylko, jak skasować ten bilet na tym nośniku.
 | Nośnik | Zachowanie | Para |
 |---|---|---|
 | `paper` | do skasowania w kasowniku | `time-single` × `paper-unvalidated` |
-| `paper` | już skasowany (nic nie rób) | `time-single` × `paper-validated` |
+| `vehicle` (nowa zakładka) | kupiony w pojeździe, skasowany od razu po zakupie | `time-single` × `vehicle-validated` |
 | `app` | aktywny od zakupu | `time-single` × `app-active-on-purchase` |
 | `app` | skan QR w pojeździe | `time-single` × `app-scan-qr` |
 | `app` | potwierdzenie w pojeździe (np. numer taborowy) | `time-single` × `app-confirm-in-vehicle` |
