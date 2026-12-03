@@ -7,7 +7,8 @@ import { routing } from '@/i18n/routing'
 import { DIMENSIONS } from '@/og/spec'
 
 // After `next build`, every page of every locale in out/ must point at an existing 1200×630 og:image and a
-// 1200×600 twitter:image on SITE_URL, with twitter:card summary_large_image:
+// 1200×600 twitter:image on SITE_URL, with twitter:card summary_large_image, plus og:url / og:type / description /
+// author / publication date (see below):
 //  - a city / operator page at its own pictures (og/<locale>/city|operator/<slug>-…),
 //  - every other page at the ONE picture of its language (og/<locale>/page/…), the same file on all of them.
 // Exit code 1 lists what is wrong.
@@ -85,6 +86,25 @@ for (const locale of routing.locales) {
     one('property', 'og:image:alt')
     if (one('name', 'twitter:card') !== 'summary_large_image')
       problems.push(`${page}: twitter:card`)
+    // Facebook debugger wants og:url + og:type; LinkedIn wants a description of 100+ characters, an author and (on
+    // articles) a publication date
+    const url = one('property', 'og:url')
+    if (url && !url.startsWith(`${SITE_URL}/${page}/`)) problems.push(`${page}: og:url ${url}`)
+    const type = one('property', 'og:type')
+    if (type !== (own ? 'article' : 'website') && !(own && type === 'website'))
+      problems.push(`${page}: og:type ${type}`)
+    for (const key of ['og:title', 'og:description', 'og:site_name', 'og:locale'] as const)
+      one('property', key)
+    one('name', 'author')
+    const description = one('name', 'description')
+    if (description && (description.length < 100 || description.length > 300))
+      problems.push(`${page}: description has ${description.length} characters (100–300 wanted)`)
+    if (type === 'article') {
+      for (const key of ['article:published_time', 'article:modified_time'] as const) {
+        if (!/^\d{4}-\d{2}-\d{2}/.test(one('property', key) ?? '')) problems.push(`${page}: ${key}`)
+      }
+    } else if (own)
+      problems.push(`${page}: no article:published_time (the operator has no verifiedAt)`)
     if (!own && og) {
       const key = `${og} ${twitter}`
       plain.set(key, (plain.get(key) ?? new Set()).add(page))

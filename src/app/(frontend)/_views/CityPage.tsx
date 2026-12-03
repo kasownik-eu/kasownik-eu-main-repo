@@ -5,7 +5,7 @@ import React from 'react'
 import { RenderTemplate } from '@/blocks/RenderTemplate'
 import { getCity, getCitySlugs, getOperator, getTemplate } from '@/content'
 import type { Locale } from '@/i18n/routing'
-import { ogMetadata } from '@/og/meta'
+import { pageMetadata } from '@/seo/pageMetadata'
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -20,17 +20,18 @@ export const cityPage = (locale: Locale) => ({
     if (!city) return {}
 
     const t = await getTranslations({ locale, namespace: 'Metadata' })
-    const og = await getTranslations({ locale, namespace: 'Og' })
-    const title = t('cityTitle', { city: city.name })
-    const images = ogMetadata(
-      { locale, type: 'city', slug: city.slug, name: city.name, slogan: og('slogan') },
-      og('alt', { name: city.name }),
-    )
-    return {
-      title,
-      openGraph: { title, ...images.openGraph },
-      twitter: { title, ...images.twitter },
-    }
+    const operators = city.operators
+      .slice(0, 3)
+      .map((slug) => getOperator(slug, locale)?.displayName)
+      .join(', ')
+    return pageMetadata({
+      locale,
+      route: { pathname: '/city/[slug]', params: { slug: city.slug } },
+      title: t('cityTitle', { city: city.name }),
+      description: t('cityDescription', { city: city.name, operators }),
+      picture: { type: 'city', slug: city.slug, name: city.name },
+      date: city.verifiedAt,
+    })
   },
 
   async Page({ params }: Props) {
