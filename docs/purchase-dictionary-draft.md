@@ -348,13 +348,22 @@ Uwaga: zwykle bilet kupuje się w pojeździe, chyba że to bilet długoterminowy
   2. Po wejściu do pojazdu kup bilet. Aplikacja poprosi o potwierdzenie, że jesteś w pojeździe, np. wpisanie jego numeru. Zrób to w ograniczonym czasie.
   3. Potwierdź zakup w aplikacji.
 
-**`time-single` × `app-activate-in-vehicle`** (propozycja do weryfikacji)
+**`time-single` × `app-activate-in-vehicle`** (zatwierdzone)
 - `action`: Aktywuj bilet w pojeździe
 - `when`: Po wejściu do pojazdu
 - `steps`:
   1. Włącz aplikację i kup bilet, który chcesz wykorzystać.
   2. Po wejściu do pojazdu aktywuj bilet w aplikacji.
   3. Bilet jest ważny od chwili aktywacji.
+
+**`time-single` × `payment-card-select-then-confirm`** (propozycja do weryfikacji)
+- `action`: Zbliż kartę lub telefon do kasownika
+- `when`: Po wejściu do pojazdu
+- `steps`:
+  1. Po wejściu do pojazdu zbliż kartę lub telefon do terminala kasownika.
+  2. Wybierz bilet na ekranie kasownika.
+  3. Zbliż kartę lub telefon ponownie, by potwierdzić zakup.
+  4. Bilet jest powiązany z kartą lub telefonem.
 
 ## Otwarte
 
