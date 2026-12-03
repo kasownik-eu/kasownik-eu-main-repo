@@ -365,13 +365,29 @@ Uwaga: zwykle bilet kupuje się w pojeździe, chyba że to bilet długoterminowy
   3. Zbliż kartę lub telefon ponownie, by potwierdzić zakup.
   4. Bilet jest powiązany z kartą lub telefonem.
 
-**`time-single` × `city-card-tap`** (propozycja do weryfikacji; wariant portfela elektronicznego)
+**`time-single` × `city-card-tap`** (zatwierdzone; e-portfel, wzór Wrocław)
 - `action`: Zbliż kartę miejską do kasownika
 - `when`: Po wejściu do pojazdu
 - `steps`:
   1. Przed wejściem do pojazdu doładuj konto na karcie miejskiej.
-  2. Po wejściu do pojazdu zbliż kartę do kasownika i kup bilet.
+  2. Po wejściu do pojazdu wybierz bilet w kasowniku i zbliż kartę.
   3. Bilet jest powiązany z kartą.
+
+**`time-single` × `city-card-validate-loaded`** (zatwierdzone; bilet zakodowany z góry, wzór Jaworzno/Opole)
+- `action`: Zbliż kartę miejską do kasownika
+- `when`: Po wejściu do pojazdu
+- `steps`:
+  1. Przed wejściem do pojazdu zakoduj bilet na karcie miejskiej.
+  2. Po wejściu do pojazdu zbliż kartę do kasownika.
+  3. Skasowany bilet jest powiązany z kartą.
+
+### Pary T2 `group` (propozycja do weryfikacji)
+
+Dane operatorów: bilet grupowy występuje na `paper`, `app`, `paymentCard` (Wrocław). Kroki kasowania są takie same jak w T1 na tym samym
+nośniku; różni się tylko wybór biletu i (GZM) moment ważności: papier od skasowania, elektroniczny od zakupu. GZM wyłącza grupowy
+ze sprzedaży w automatach i punktach (taryfa, § 3), ale to sprawa kanału sprzedaży, nie pary.
+Propozycja: T2 = kopia par T1 z jedną zmianą w kroku zakupu ("kup bilet grupowy"); schemat (zadanie 2) powinien pozwalać
+parze dziedziczyć kroki z innej pary i nadpisywać wybrane.
 
 ## Otwarte
 
