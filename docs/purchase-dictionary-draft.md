@@ -295,6 +295,17 @@ mówi tylko, jak skasować ten bilet na tym nośniku.
 Ta sama lista zachowań wraca dla T2, T3, T5, T6, T4, z własnymi krokami. Wyjątki do opisania na swoją kolej: T3 `start-stop`
 (tap-in i tap-out, najwyższa opłata bez tap-out) i T4 `package` (rejestracja każdego przejazdu).
 
+### Pary T1: kroki (zatwierdzone pojedynczo)
+
+**`time-single` × `paper-unvalidated`** (zatwierdzone)
+- `action`: Skasuj w kasowniku
+- `when`: Zaraz po wejściu do pojazdu
+- `steps`:
+  1. Po wejściu do pojazdu znajdź kasownik.
+  2. Włóż bilet do kasownika.
+  3. Sprawdź, czy kasownik nadrukował datę i godzinę na bilecie. Jeśli nie, spróbuj w innym kasowniku.
+  4. Zachowaj bilet do końca podróży.
+
 ## Otwarte
 
 - Biletomat w pojeździe, który drukuje bilet DO skasowania w kasowniku (Opole): osobny klucz? Zob. pytanie w rozmowie.
