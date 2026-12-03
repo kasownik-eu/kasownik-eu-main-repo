@@ -1,5 +1,6 @@
 {
   "name": "Testowy Przewoźnik",
+  "displayName": { "pl": "Testowy" },
   "shortName": "TP",
   "websiteUrl": "https://www.example.com/",
   "logo": { "file": "map.svg" },

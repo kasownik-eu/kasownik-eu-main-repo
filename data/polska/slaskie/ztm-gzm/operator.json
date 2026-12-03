@@ -1,5 +1,8 @@
 {
   "name": "Zarząd Transportu Metropolitalnego",
+  "displayName": {
+    "pl": "ZTM GZM"
+  },
   "shortName": "ZTM",
   "label": {
     "pl": "Organizator transportu · Metropolia GZM",
