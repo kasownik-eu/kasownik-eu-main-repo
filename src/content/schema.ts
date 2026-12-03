@@ -55,6 +55,14 @@ export const operatorFile = z.strictObject({
   // `background` is set by `npm run prebuild` (copyImages) from the logo's contrast with white
   logo: image.extend({ background: z.enum(logoBackgrounds).optional() }).nullish(),
   description: optionalText,
+  // Text of the page's <meta name="description"> / og:description. Optional: without it the page uses a standard
+  // sentence built from the name and cities (messages `Metadata.operatorDescription*`)
+  pageDescription: z
+    .strictObject({
+      pl: z.string().min(100).max(200),
+      en: z.string().min(100).max(200).optional(),
+    })
+    .nullish(),
   websiteUrl: url,
   timetableUrl: url,
   transportModes: modes,

@@ -28,9 +28,11 @@ export const operatorPage = (locale: Locale) => ({
       locale,
       route: { pathname: '/operator/[slug]', params: { slug: operator.slug } },
       title: t('operatorTitle', { operator: operator.name }),
-      description: places
-        ? t('operatorDescriptionWithPlaces', { operator: operator.displayName, places })
-        : t('operatorDescription', { operator: operator.displayName }),
+      description:
+        operator.pageDescription ??
+        (places
+          ? t('operatorDescriptionWithPlaces', { operator: operator.displayName, places })
+          : t('operatorDescription', { operator: operator.displayName })),
       picture: { type: 'operator', slug: operator.slug, name: operator.displayName },
       date: operator.verifiedAt,
     })

@@ -92,6 +92,8 @@ export type OperatorView = OperatorSummary & {
   sampleData: boolean
   label: string | null
   description: string | null
+  // Advertises the whole page; null = the standard sentence from messages is used
+  pageDescription: string | null
   websiteUrl: string | null
   timetableUrl: string | null
   zoneCount: number | null
@@ -184,6 +186,7 @@ const view = (operator: RawOperator, locale: Locale): OperatorView => {
     sampleData: Boolean(info.sampleData),
     label: text(info.label, locale),
     description: text(info.description, locale),
+    pageDescription: text(info.pageDescription, locale),
     websiteUrl: info.websiteUrl ?? null,
     timetableUrl: info.timetableUrl ?? null,
     zoneCount: info.zoneCount ?? null,
