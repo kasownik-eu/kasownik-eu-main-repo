@@ -11,6 +11,21 @@
 A static site: `npm run build` turns the JSON files in `data/` into plain HTML in `out/`. There is no database, CMS or
 server; any static file host can serve `out/`. Content is edited in git.
 
+## Quick start
+Node `^22.23.4` or `>=24.22.1` (see `engines`). No `.env` is needed to run the site (it only configures the operator checker).
+
+```bash
+git clone <repo> && cd transport-helper
+npm ci          # uses .npmrc (legacy-peer-deps), so run it in the project folder
+npm run dev     # http://localhost:3000
+```
+
+`npm run dev` first runs `predev`, which fills the git-ignored folders: `public/media/` (operator images from `data/`) and
+`public/og/` (Open Graph images). The first start draws all of them (about a minute for ~340 files), later starts take
+a second because only new or changed images are drawn. Then open `/pl/miasta/`.
+
+Before a PR (the same as CI): `npm run validate:data && npm run lint && npm run test:int && npm run build && npm run check:og`.
+
 ## Content
 
 ```
