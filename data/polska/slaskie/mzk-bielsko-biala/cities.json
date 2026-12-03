@@ -1,0 +1,21 @@
+[
+  {
+    "slug": "bielsko-biala",
+    "name": {
+      "pl": "Bielsko-Biała"
+    },
+    "primary": true
+  },
+  {
+    "slug": "czechowice-dziedzice",
+    "name": {
+      "pl": "Czechowice-Dziedzice"
+    }
+  },
+  {
+    "slug": "wilkowice",
+    "name": {
+      "pl": "Wilkowice"
+    }
+  }
+]

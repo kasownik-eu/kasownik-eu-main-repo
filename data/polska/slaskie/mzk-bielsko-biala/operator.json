@@ -1,0 +1,155 @@
+{
+  "name": "Miejski Zakład Komunikacyjny w Bielsku-Białej Sp. z o.o.",
+  "shortName": "MZK",
+  "logo": {
+    "file": "logo.jpg",
+    "alt": {
+      "pl": "Logo MZK Bielsko-Biała",
+      "en": "MZK Bielsko-Biała logo"
+    },
+    "background": "dark"
+  },
+  "label": {
+    "pl": "Przewoźnik miejski · Bielsko-Biała",
+    "en": "City carrier · Bielsko-Biała"
+  },
+  "description": {
+    "pl": "Miejski przewoźnik autobusowy, który z ramienia Miasta Bielsko-Biała obsługuje komunikację miejską i dystrybuuje bilety. Organizatorem transportu jest Miasto Bielsko-Biała (Wydział Komunikacji), które ustala taryfę i regulamin przewozu.",
+    "en": "City bus carrier operating public transport for the City of Bielsko-Biała and distributing tickets. The transport organiser is the City of Bielsko-Biała (Department of Transport), which sets the tariff and carriage regulations."
+  },
+  "websiteUrl": "https://komunikacja.bielsko-biala.pl/",
+  "timetableUrl": "https://rozklady.bielsko.pl/",
+  "transportModes": [
+    "bus"
+  ],
+  "currency": "PLN",
+  "paymentInfo": {
+    "pl": "gotówka, karta płatnicza, aplikacje mobilne (SkyCash, moBiLET, aplikacje banków), Karta Pasażera KMBB",
+    "en": "cash, payment card, mobile apps (SkyCash, moBiLET, bank apps), KMBB Passenger Card"
+  },
+  "hotline": "+48 33 822 80 53",
+  "servicePoint": {
+    "pl": "Punkt Obsługi Pasażera, ul. Zygmunta Krasińskiego 6/9, pon.–pt. 8:00–16:00 (śr. do 17:00)",
+    "en": "Passenger Service Point, 6/9 Zygmunta Krasińskiego St, Mon–Fri 8:00–16:00 (Wed until 17:00)"
+  },
+  "verifiedAt": "2026-11-25",
+  "sources": {
+    "items": [
+      {
+        "label": {
+          "pl": "Oficjalna strona",
+          "en": "Official website"
+        },
+        "url": "https://komunikacja.bielsko-biala.pl/"
+      },
+      {
+        "label": {
+          "pl": "Kontakt",
+          "en": "Contact"
+        },
+        "url": "https://komunikacja.bielsko-biala.pl/index.php/kontakt/"
+      },
+      {
+        "label": {
+          "pl": "Cennik i rodzaje biletów",
+          "en": "Price list and ticket types"
+        },
+        "url": "https://komunikacja.bielsko-biala.pl/index.php/cennik-i-rodzaje-biletow-obowiazuje-od-1-stycznia-2021-r/"
+      },
+      {
+        "label": {
+          "pl": "Informacje dotyczące sprzedaży biletów",
+          "en": "Ticket sales information"
+        },
+        "url": "https://komunikacja.bielsko-biala.pl/index.php/sprzedaz-biletow/"
+      },
+      {
+        "label": {
+          "pl": "Biletomaty",
+          "en": "Ticket machines"
+        },
+        "url": "https://komunikacja.bielsko-biala.pl/index.php/biletomaty/"
+      },
+      {
+        "label": {
+          "pl": "Punkty Obsługi Pasażera",
+          "en": "Passenger Service Points"
+        },
+        "url": "https://komunikacja.bielsko-biala.pl/index.php/punkty-sprzedazy-biletow/"
+      },
+      {
+        "label": {
+          "pl": "Bilety mobilne",
+          "en": "Mobile tickets"
+        },
+        "url": "https://komunikacja.bielsko-biala.pl/index.php/bilet-mobilny/"
+      },
+      {
+        "label": {
+          "pl": "Regulamin przewozu osób i rzeczy",
+          "en": "Carriage regulations"
+        },
+        "url": "https://komunikacja.bielsko-biala.pl/index.php/regulaminu-przewozu-osob-w-publicznym-transporcie-zbiorowym/"
+      },
+      {
+        "label": {
+          "pl": "Rozkład jazdy do wydruku (numeracja i kierunki linii)",
+          "en": "Printable timetables (line numbers and directions)"
+        },
+        "url": "https://komunikacja.bielsko-biala.pl/index.php/rozklad-jazdy-do-wydruku/"
+      },
+      {
+        "label": {
+          "pl": "Cennik biletów (obraz JPG)",
+          "en": "Ticket tariff (JPG image)"
+        },
+        "url": "https://komunikacja.bielsko-biala.pl/wp-content/uploads/2024/11/2025-Cennik-biletow-i-oplaty3-scaled.jpg"
+      },
+      {
+        "label": {
+          "pl": "Dostępność biletów wg kanału zakupu (obraz PNG)",
+          "en": "Ticket availability by sales channel (PNG image)"
+        },
+        "url": "https://komunikacja.bielsko-biala.pl/wp-content/uploads/2026/02/2026-Dostepnosc-poszczegolnych-typow-biletow-w-kanalach-dystrybucji.png"
+      }
+    ],
+    "aiAssisted": true
+  },
+  "tariffSources": [
+    {
+      "url": "https://komunikacja.bielsko-biala.pl/index.php/cennik-i-rodzaje-biletow-obowiazuje-od-1-stycznia-2021-r/"
+    },
+    {
+      "url": "https://komunikacja.bielsko-biala.pl/index.php/bilet-mobilny/"
+    },
+    {
+      "url": "https://komunikacja.bielsko-biala.pl/wp-content/uploads/2024/11/2025-Cennik-biletow-i-oplaty3-scaled.jpg"
+    }
+  ],
+  "luggageSources": [
+    {
+      "url": "https://komunikacja.bielsko-biala.pl/index.php/sprzedaz-biletow/"
+    },
+    {
+      "url": "https://komunikacja.bielsko-biala.pl/index.php/regulaminu-przewozu-osob-w-publicznym-transporcie-zbiorowym/"
+    }
+  ],
+  "purchaseSources": [
+    {
+      "url": "https://komunikacja.bielsko-biala.pl/index.php/sprzedaz-biletow/"
+    },
+    {
+      "url": "https://komunikacja.bielsko-biala.pl/index.php/biletomaty/"
+    },
+    {
+      "url": "https://komunikacja.bielsko-biala.pl/index.php/punkty-sprzedazy-biletow/"
+    },
+    {
+      "url": "https://komunikacja.bielsko-biala.pl/index.php/bilet-mobilny/"
+    },
+    {
+      "url": "https://komunikacja.bielsko-biala.pl/index.php/regulaminu-przewozu-osob-w-publicznym-transporcie-zbiorowym/"
+    }
+  ],
+  "zoneSources": []
+}

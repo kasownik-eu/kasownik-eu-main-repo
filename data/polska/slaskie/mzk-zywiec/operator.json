@@ -1,0 +1,112 @@
+{
+  "name": "Miejski Zakład Komunikacyjny w Żywcu Sp. z o.o.",
+  "shortName": "MZK",
+  "logo": {
+    "file": "logo.png",
+    "alt": {
+      "pl": "Logo MZK Żywiec",
+      "en": "MZK Żywiec logo"
+    },
+    "background": "light"
+  },
+  "label": {
+    "pl": "Przewoźnik miejski · Żywiec",
+    "en": "City carrier · Żywiec"
+  },
+  "description": {
+    "pl": "Spółka miejska, która od 1971 r. obsługuje autobusową komunikację miejską w Żywcu i sześciu sąsiednich gminach. Przewozy są organizowane przez Miasto Żywiec, które ustala cennik i zasady ulg. MZK realizuje przewozy i sprzedaje bilety.",
+    "en": "A municipal company that has run bus public transport in Żywiec and six neighbouring municipalities since 1971. The services are organised by the City of Żywiec, which sets the price list and concession rules. MZK runs the buses and sells tickets."
+  },
+  "websiteUrl": "https://www.mzk.zywiec.pl/",
+  "timetableUrl": "https://www.mzk.zywiec.pl/rozklad-jazdy",
+  "transportModes": [
+    "bus"
+  ],
+  "currency": "PLN",
+  "paymentInfo": {
+    "pl": "gotówka, aplikacja moBiLET, aplikacje banków, karta zbliżeniowa w kasowniku w autobusie",
+    "en": "cash, moBiLET app, bank apps, contactless card at the on-board validator"
+  },
+  "hotline": "+48 33 861 26 66",
+  "servicePoint": {
+    "pl": "Punkt Kontroli Ruchu, ul. Kościuszki 4, tel. 33 861 32 60",
+    "en": "Traffic Control Point, 4 Kościuszki St, tel. 33 861 32 60"
+  },
+  "verifiedAt": "2026-11-25",
+  "sources": {
+    "items": [
+      {
+        "label": {
+          "pl": "Oficjalna strona",
+          "en": "Official website"
+        },
+        "url": "https://www.mzk.zywiec.pl/"
+      },
+      {
+        "label": {
+          "pl": "Kontakt",
+          "en": "Contact"
+        },
+        "url": "https://www.mzk.zywiec.pl/kontakt"
+      },
+      {
+        "label": {
+          "pl": "Ceny biletów",
+          "en": "Ticket prices"
+        },
+        "url": "https://www.mzk.zywiec.pl/bilety/ceny-biletow.html"
+      },
+      {
+        "label": {
+          "pl": "Regulamin przewozu",
+          "en": "Carriage regulations"
+        },
+        "url": "https://www.mzk.zywiec.pl/bilety/regulamin.html"
+      },
+      {
+        "label": {
+          "pl": "Ulgowe i bezpłatne przejazdy",
+          "en": "Concessions and free rides"
+        },
+        "url": "https://www.mzk.zywiec.pl/bilety/ulgowe-i-bezplatne-przejazdy.html"
+      },
+      {
+        "label": {
+          "pl": "Zakończenie współpracy ze spółką mPay",
+          "en": "End of cooperation with mPay"
+        },
+        "url": "https://www.mzk.zywiec.pl/komunikaty/zakonczenie-wspolpracy-ze-spolka-mpay.html"
+      },
+      {
+        "label": {
+          "pl": "Historia",
+          "en": "History"
+        },
+        "url": "https://www.mzk.zywiec.pl/o-firmie/historia.html"
+      }
+    ],
+    "aiAssisted": true
+  },
+  "tariffSources": [
+    {
+      "url": "https://www.mzk.zywiec.pl/bilety/ceny-biletow.html"
+    }
+  ],
+  "luggageSources": [
+    {
+      "url": "https://www.mzk.zywiec.pl/bilety/regulamin.html"
+    }
+  ],
+  "purchaseSources": [
+    {
+      "url": "https://www.mzk.zywiec.pl/bilety/ceny-biletow.html"
+    },
+    {
+      "url": "https://www.mzk.zywiec.pl/bilety/regulamin.html"
+    },
+    {
+      "url": "https://www.mzk.zywiec.pl/komunikaty/zakonczenie-wspolpracy-ze-spolka-mpay.html"
+    }
+  ],
+  "zoneSources": []
+}
