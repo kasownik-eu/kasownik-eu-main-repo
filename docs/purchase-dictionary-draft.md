@@ -332,6 +332,14 @@ E-portmonetka (Wrocław URBANCARD EP, Opole Opolka) NIE jest kanałem w słownik
 
 Uwaga: zwykle bilet kupuje się w pojeździe, chyba że to bilet długoterminowy (wtedy inne kroki, w typie `period`).
 
+**`time-single` × `app-scan-qr`** (propozycja do weryfikacji; kolejność kup/skanuj celowo neutralna, do zmiany po opiniach użytkowników)
+- `action`: Zeskanuj kod QR w pojeździe
+- `when`: Po wejściu do pojazdu
+- `steps`:
+  1. Włącz aplikację i przygotuj bilet, który chcesz kupić.
+  2. Po wejściu do pojazdu kup bilet i zeskanuj kod QR w pojeździe. Zrób to w ograniczonym czasie, który podaje aplikacja.
+  3. Potwierdź zakup w aplikacji.
+
 ## Otwarte
 
 - Biletomat w pojeździe, który drukuje bilet DO skasowania w kasowniku (Opole): osobny klucz? Zob. pytanie w rozmowie.
