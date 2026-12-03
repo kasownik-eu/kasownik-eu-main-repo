@@ -8,6 +8,7 @@ import '../globals.css'
 import { SiteHeader } from '@/components/site/SiteHeader'
 import { getSearchSource } from '@/content'
 import { SearchSourceProvider } from '@/search/useSearch'
+import { SITE_URL } from '@/config/site'
 import type { Locale } from '@/i18n/routing'
 
 const roboto = Roboto({ subsets: ['latin', 'latin-ext'], weight: ['400', '500', '700', '900'], variable: '--font-sans' })
@@ -18,7 +19,7 @@ export const localeLayout = (locale: Locale) => ({
   async generateMetadata() {
     const t = await getTranslations({ locale, namespace: 'Metadata' })
     // Follow the OS text-size setting (the root font size must stay untouched, so there is no in-page size control)
-    return { title: t('siteTitle'), other: { 'text-scale': 'scale' } }
+    return { metadataBase: new URL(SITE_URL), title: t('siteTitle'), other: { 'text-scale': 'scale' } }
   },
 
   Layout({ children }: { children: React.ReactNode }) {

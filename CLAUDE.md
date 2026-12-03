@@ -13,6 +13,12 @@ The site is a static export (`output: 'export'`, HTML in `out/`) built from JSON
 - One component for every search bar: `src/components/search/SiteSearch.tsx` (`variant` inline/menu, controlled `query` for list pages). Don't add another search field; list filters use `useSearch()` from `src/search/useSearch.ts`.
 - Data comes from `getSearchData()` → `/search/<locale>.json`, cached in IndexedDB by version. Bump `SEARCH_FORMAT` in `src/search/config.ts` when the document shape or MiniSearch options change.
 
+## Open Graph images
+City and operator pages get a 1200×630 `og:image` and a 1200×600 `twitter:image` (spec and reference PNGs: `og/`). Code in `src/og/`: `spec.ts` (geometry), `fit.ts` (text size rule, measured on the real font with opentype.js; a text that does not fit fails the build), `decor.ts` (the picture as SVG), `render.ts` (satori + resvg), `meta.ts` (file names and page metadata).
+- `src/scripts/generateOgImages.ts` runs in `predev`/`prebuild` and writes `public/og/` (git-ignored). The file name holds a hash of texts + template code + font version, so an existing file is a cache hit and stale files are deleted. CI caches `public/og` with `actions/cache`. `npm run check:og` verifies the metatags and files in `out/` after a build.
+- Texts: the slogan and alt text are in `messages/*.json` (`Og`); the city name is `cities.json`, the operator's headline is its required `displayName` (operator.json). A new language needs only translations (and its font subset in `src/og/fonts.ts` if it is not Latin/Cyrillic), never a template change. Changing anything in `src/og/` redraws every image (that is what the hash of the code is for).
+- `SITE_URL` (`src/config/site.ts`) is hard-coded: the same build serves every environment.
+
 ## Templates and blocks (how pages are rendered)
 Every page is a template: `templates/<page>/<name>.json` (`page` = `home`, `city`, `operator`, `cities`, `operators`) listing blocks in four slots — `top` (above `<main>`, breadcrumbs), `hero` (full-width bands at the start of `<main>`), `main` (content column), `bottom` (full width, footers). `src/blocks/RenderTemplate.tsx` renders them; pages in `_views/` only build the context and pick the template.
 - A block is `{ "type": "<blockType>", ...settings }`. Types, the pages each is allowed on and their settings (strict Zod) live in `src/blocks/schema.ts` (no React); components in `src/blocks/*Block(s).tsx`, mapped in `src/blocks/registry.tsx`.

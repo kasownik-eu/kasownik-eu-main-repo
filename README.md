@@ -92,6 +92,12 @@ URLs are localized by real folders (no middleware in a static export): `/pl/mias
 `/`, `/pl/` and `/en/` redirect with a meta refresh. Unknown pages are served as `out/404.html` by the host; in
 `next dev` they show Next's "missing param in generateStaticParams" error instead.
 
+## Open Graph images
+Each city and operator page has a 1200×630 `og:image` and a 1200×600 `twitter:image`, drawn at build time
+(`npm run prebuild`, cached by content hash in `public/og/`; `npm run check:og` checks `out/`). A name or slogan that
+does not fit stops the build with `OG image generation failed for <locale>/<type>/<slug>`: shorten the operator's
+`displayName` (required in `operator.json`) or the text it names. Rules, spec and troubleshooting: [og/README.md](og/README.md).
+
 ## Operator research (Claude Code)
 
 `/operator-research <operator website URL>` (skill in `.claude/skills/operator-research/`) researches an operator and

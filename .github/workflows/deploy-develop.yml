@@ -28,7 +28,15 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run test:int
-      - run: npm run build # also validates data/
+      # Open Graph images are named by a hash of their content: restoring the newest cache means only new or
+      # changed pictures are drawn, and the build deletes files no page uses any more before the cache is saved
+      - uses: actions/cache@v4
+        with:
+          path: public/og
+          key: og-${{ github.sha }}
+          restore-keys: og-
+      - run: npm run build # also validates data/ and draws the Open Graph images
+      - run: npm run check:og
 
       - name: Smoke test
         working-directory: out
