@@ -8,6 +8,11 @@
     "homeTitle": "Kasownik — jak kupić i skasować bilet",
     "homeDescription": "Jak i gdzie kupić bilet komunikacji miejskiej, jak go skasować i jakie strefy obejmuje. Miasta i przewoźnicy w jednym miejscu."
   },
+  "Og": {
+    "slogan": "Bilety krok po kroku",
+    "alt": "{name} · Kasownik.eu: bilety krok po kroku",
+    "siteAlt": "Kasownik.eu — {slogan}"
+  },
   "Common": {
     "opensInNewTab": "(otwiera się w nowej karcie)"
   },

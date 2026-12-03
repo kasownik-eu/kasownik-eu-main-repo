@@ -1,5 +1,8 @@
 {
   "name": "Miejski Zakład Komunikacyjny w Bielsku-Białej Sp. z o.o.",
+  "displayName": {
+    "pl": "MZK Bielsko-Biała"
+  },
   "shortName": "MZK",
   "logo": {
     "file": "logo.jpg",

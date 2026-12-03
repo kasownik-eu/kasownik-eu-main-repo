@@ -7,6 +7,7 @@ Texts marked `{pl, en}` are `{ "pl": "…", "en": "…" }`: Polish is required, 
 | Field | Rule |
 |---|---|
 | `name` | Full official name as on the website / BIP, e.g. `Zarząd Dróg Miejskich i Komunikacji Publicznej w Bydgoszczy`. |
+| `displayName` | **Required** (no fallback: without it the operator fails validation). `{pl}` (`en` only if the name is translated, it falls back to `pl`): the short name with the city that the operator is known by, e.g. `MZK Bielsko-Biała`, `MPK Kraków`, `ZTM GZM`. It is the headline of the Open Graph image, so: no legal form (`Sp. z o.o.`), no "w/we", 30 characters at most, unique among the operators in `research:context` (several MZK and two MPK exist, so the city is part of it). Words are separated by spaces only (a long name may wrap at a space). |
 | `shortName` | The abbreviation the operator itself uses (`ZDMiKP`, `ZTM`, `MPK`), otherwise `null`. |
 | `label` | `{pl, en}`, 2–4 words on the operator's role, optionally `· <city>`. Typical values: `Organizator transportu` / `Transport authority` (sets routes, fares, tickets), `Przewoźnik miejski` / `City carrier` (runs vehicles), `Przewoźnik regionalny` / `Regional carrier`, `Związek komunalny` / `Municipal transport union`, `Gminna komunikacja` / `Municipal bus service`. |
 | `description` | `{pl, en}`, 2–3 plain sentences: who it is, which area it serves, which vehicles / what it is responsible for (routes, tickets). No marketing, no prices, no dates that will go stale. |

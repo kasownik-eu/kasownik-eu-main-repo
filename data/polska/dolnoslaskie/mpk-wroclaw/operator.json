@@ -1,5 +1,8 @@
 {
   "name": "Miejskie Przedsiębiorstwo Komunikacyjne Sp. z o.o. we Wrocławiu",
+  "displayName": {
+    "pl": "MPK Wrocław"
+  },
   "shortName": "MPK",
   "logo": {
     "file": "logo.png",

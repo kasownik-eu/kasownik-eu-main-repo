@@ -59,6 +59,7 @@ export type CityRef = { slug: string; name: string; region: string | null }
 export type OperatorSummary = {
   slug: string
   name: string
+  displayName: string
   shortName: string | null
   logo: LogoView | null
   transportModes: TransportMode[]
@@ -161,6 +162,7 @@ const summary = (operator: RawOperator, locale: Locale): OperatorSummary => {
   return {
     slug: operator.slug,
     name: operator.info.name,
+    displayName: pickLocale(operator.info.displayName, locale),
     shortName: operator.info.shortName ?? null,
     logo: logoOf(operator, locale),
     transportModes: operator.info.transportModes ?? [],
