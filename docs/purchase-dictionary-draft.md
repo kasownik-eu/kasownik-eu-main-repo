@@ -322,6 +322,16 @@ E-portmonetka (Wrocław URBANCARD EP, Opole Opolka) NIE jest kanałem w słownik
   1. Po wejściu do pojazdu od razu kup bilet.
   2. Bilet po zakupie jest już skasowany.
 
+**`time-single` × `app-active-on-purchase`** (zatwierdzone, kroki użytkownika)
+- `action`: Kup bilet w aplikacji
+- `when`: Bilet jest aktywny zaraz po zakupie
+- `steps`:
+  1. Włącz aplikację i przygotuj bilet, który chcesz kupić.
+  2. Po wejściu do pojazdu kup bilet.
+  3. Bilet jest aktywny zaraz po zakupie.
+
+Uwaga: zwykle bilet kupuje się w pojeździe, chyba że to bilet długoterminowy (wtedy inne kroki, w typie `period`).
+
 ## Otwarte
 
 - Biletomat w pojeździe, który drukuje bilet DO skasowania w kasowniku (Opole): osobny klucz? Zob. pytanie w rozmowie.
