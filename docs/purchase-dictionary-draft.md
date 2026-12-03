@@ -71,7 +71,7 @@ Zostają dwa mechanizmy płatności „bez zobowiązań” (karta miejska też t
 2. Karta płatnicza / telefon do kasownika, z podwariantami z sekcji A (`contactless`).
 3. Karta miejska do kasownika: za każdym razem, albo wcale, gdy ma zakodowany bilet długoterminowy.
 4. Skan kodu QR w pojeździe (aplikacja).
-5. Wpisanie numeru taborowego pojazdu (zamiast QR).
+5. Wpisanie numeru pojazdu (zamiast QR).
 6. Aktywacja biletu w aplikacji.
 7. Zakończenie podróży (stop): w aplikacji lub tap-out kartą. Przy braku stop: największa opłata.
 8. Rejestracja przejazdu z pakietu: w aplikacji, w kasowniku lub kartą miejską.
@@ -215,7 +215,7 @@ Sens „przed wejściem do pojazdu”: nie pobierać aplikacji ani nie zakłada�
 |---|---|
 | `app-operator-active-on-purchase` | Bilet jest aktywny zaraz po zakupie. |
 | `app-operator-scan-qr` | Niektóre bilety trzeba potwierdzić w pojeździe. Po zakupie masz ograniczony czas, aby zeskanować kod QR w pojeździe i udowodnić, że jesteś na pokładzie. Dodatkowe informacje znajdziesz w liście biletów poniżej. |
-| `app-operator-confirm-in-vehicle` | Niektóre bilety trzeba potwierdzić w pojeździe, np. wpisując numer taborowy. Sprawdź informacje w aplikacji. Po zakupie masz na to ograniczony czas. Dodatkowe informacje znajdziesz w liście biletów poniżej. |
+| `app-operator-confirm-in-vehicle` | Niektóre bilety trzeba potwierdzić w pojeździe, np. wpisując numer pojazdu. Sprawdź informacje w aplikacji. Po zakupie masz na to ograniczony czas. Dodatkowe informacje znajdziesz w liście biletów poniżej. |
 | `app-operator-activate-in-vehicle` (nowy, zatwierdzone) | Zaraz po wejściu do pojazdu aktywuj bilet w aplikacji. |
 
 Szczegóły (które bilety, jaki limit czasu, stop, rejestracja pakietu) to warstwa 2, na karcie biletu.
@@ -234,7 +234,7 @@ Kroki 1 i 2 jak w `app-operator`:
 |---|---|
 | `app-third-party-active-on-purchase` | Bilet jest aktywny zaraz po zakupie. |
 | `app-third-party-scan-qr` | Zeskanuj kod QR i potwierdź zakup. |
-| `app-third-party-confirm-in-vehicle` | Niektóre bilety trzeba potwierdzić w pojeździe, np. wpisując numer taborowy. Sprawdź informacje w aplikacji. Masz na to ograniczony czas. |
+| `app-third-party-confirm-in-vehicle` | Niektóre bilety trzeba potwierdzić w pojeździe, np. wpisując numer pojazdu. Sprawdź informacje w aplikacji. Masz na to ograniczony czas. |
 | `app-third-party-activate-in-vehicle` (nowy, zatwierdzone) | Zaraz po wejściu do pojazdu aktywuj bilet w aplikacji. |
 
 ## Wymagania na słownik (z rozmowy, do zadania 2)
@@ -290,7 +290,7 @@ mówi tylko, jak skasować ten bilet na tym nośniku.
 | `vehicle` (nowa zakładka) | kupiony w pojeździe, skasowany od razu po zakupie | `time-single` × `vehicle-validated` |
 | `app` | aktywny od zakupu | `time-single` × `app-active-on-purchase` |
 | `app` | skan QR w pojeździe | `time-single` × `app-scan-qr` |
-| `app` | potwierdzenie w pojeździe (np. numer taborowy) | `time-single` × `app-confirm-in-vehicle` |
+| `app` | potwierdzenie w pojeździe (np. numer pojazdu) | `time-single` × `app-confirm-in-vehicle` |
 | `app` | aktywacja w aplikacji po wejściu (np. Żywiec) | `time-single` × `app-activate-in-vehicle` |
 | `paymentCard` | wybierz bilet i zbliż kartę lub telefon dwa razy | `time-single` × `payment-card-select-then-confirm` |
 | `cityCard` | zbliż kartę po wejściu | `time-single` × `city-card-tap` |
@@ -340,12 +340,12 @@ Uwaga: zwykle bilet kupuje się w pojeździe, chyba że to bilet długoterminowy
   2. Po wejściu do pojazdu kup bilet i zeskanuj kod QR w pojeździe. Zrób to w ograniczonym czasie, który podaje aplikacja.
   3. Potwierdź zakup w aplikacji.
 
-**`time-single` × `app-confirm-in-vehicle`** (propozycja do weryfikacji)
+**`time-single` × `app-confirm-in-vehicle`** (zatwierdzone, wersja B)
 - `action`: Potwierdź bilet w pojeździe
 - `when`: Po wejściu do pojazdu
 - `steps`:
   1. Włącz aplikację i przygotuj bilet, który chcesz kupić.
-  2. Po wejściu do pojazdu kup bilet i potwierdź, że jesteś w pojeździe, np. wpisując numer taborowy. Zrób to w ograniczonym czasie, który podaje aplikacja.
+  2. Po wejściu do pojazdu kup bilet. Aplikacja poprosi o potwierdzenie, że jesteś w pojeździe, np. wpisanie jego numeru. Zrób to w ograniczonym czasie.
   3. Potwierdź zakup w aplikacji.
 
 ## Otwarte
