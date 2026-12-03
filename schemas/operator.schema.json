@@ -131,6 +131,32 @@
         }
       ]
     },
+    "pageDescription": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "pl": {
+              "type": "string",
+              "minLength": 100,
+              "maxLength": 200
+            },
+            "en": {
+              "type": "string",
+              "minLength": 100,
+              "maxLength": 200
+            }
+          },
+          "required": [
+            "pl"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
     "websiteUrl": {
       "anyOf": [
         {
