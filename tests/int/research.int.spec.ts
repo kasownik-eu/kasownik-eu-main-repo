@@ -54,7 +54,7 @@ describe('operatorContext', () => {
 })
 
 describe('operator source pages', () => {
-  const base = { name: 'X' }
+  const base = { name: 'X', displayName: { pl: 'X' } }
 
   it('accepts purchase and zone pages next to tariff pages', () => {
     const parsed = operatorFile.safeParse({

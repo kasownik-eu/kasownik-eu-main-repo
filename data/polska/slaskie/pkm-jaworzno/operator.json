@@ -1,5 +1,8 @@
 {
   "name": "Przedsiębiorstwo Komunikacji Miejskiej Spółka z o.o. w Jaworznie",
+  "displayName": {
+    "pl": "PKM Jaworzno"
+  },
   "shortName": "PKM",
   "label": {
     "pl": "Przewoźnik miejski · Jaworzno",

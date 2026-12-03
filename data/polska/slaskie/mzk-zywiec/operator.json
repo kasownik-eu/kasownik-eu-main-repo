@@ -1,5 +1,8 @@
 {
   "name": "Miejski Zakład Komunikacyjny w Żywcu Sp. z o.o.",
+  "displayName": {
+    "pl": "MZK Żywiec"
+  },
   "shortName": "MZK",
   "logo": {
     "file": "logo.png",

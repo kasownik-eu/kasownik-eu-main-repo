@@ -8,6 +8,11 @@
     "homeTitle": "Kasownik — how to buy and validate a ticket",
     "homeDescription": "How and where to buy a public transport ticket, how to validate it and which zones it covers. Cities and operators in one place."
   },
+  "Og": {
+    "slogan": "Tickets step by step",
+    "alt": "{name} · Kasownik.eu: tickets step by step",
+    "siteAlt": "Kasownik.eu — {slogan}"
+  },
   "Common": {
     "opensInNewTab": "(opens in a new tab)"
   },

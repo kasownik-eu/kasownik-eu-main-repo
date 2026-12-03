@@ -1,5 +1,8 @@
 {
   "name": "Miejski Zakład Komunikacyjny Sp. z o.o. w Opolu",
+  "displayName": {
+    "pl": "MZK Opole"
+  },
   "shortName": "MZK",
   "label": {
     "pl": "Przewoźnik miejski · Opole",

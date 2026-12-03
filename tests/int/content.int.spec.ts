@@ -156,6 +156,7 @@ describe('content validation', () => {
   it('checks references between files', async () => {
     await write('operator.json', {
       name: 'Testowy',
+      displayName: { pl: 'Testowy' },
       related: [{ operator: 'ghost', relation: 'regional', ticketValidity: 'invalid' }],
     })
     await write('cities.json', [

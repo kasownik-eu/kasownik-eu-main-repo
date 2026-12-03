@@ -2,7 +2,8 @@
 
 FROM node:22.23.4-alpine AS builder
 WORKDIR /app
-COPY package.json package-lock.json ./
+# .npmrc (legacy-peer-deps) must be there too, or npm ci resolves peers differently from the lock file
+COPY package.json package-lock.json .npmrc ./
 RUN npm ci
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1

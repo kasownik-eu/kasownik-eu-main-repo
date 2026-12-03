@@ -1,5 +1,8 @@
 {
   "name": "Miejskie Przedsiębiorstwo Komunikacyjne S.A. w Krakowie",
+  "displayName": {
+    "pl": "MPK Kraków"
+  },
   "shortName": "MPK",
   "label": {
     "pl": "Przewoźnik miejski · Kraków",

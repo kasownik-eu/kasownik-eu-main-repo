@@ -11,6 +11,21 @@
 A static site: `npm run build` turns the JSON files in `data/` into plain HTML in `out/`. There is no database, CMS or
 server; any static file host can serve `out/`. Content is edited in git.
 
+## Quick start
+Node `^22.23.4` or `>=24.22.1` (see `engines`). No `.env` is needed to run the site (it only configures the operator checker).
+
+```bash
+git clone <repo> && cd transport-helper
+npm ci          # uses .npmrc (legacy-peer-deps), so run it in the project folder
+npm run dev     # http://localhost:3000
+```
+
+`npm run dev` first runs `predev`, which fills the git-ignored folders: `public/media/` (operator images from `data/`) and
+`public/og/` (Open Graph images). The first start draws all of them (about a minute for ~340 files), later starts take
+a second because only new or changed images are drawn. Then open `/pl/miasta/`.
+
+Before a PR (the same as CI): `npm run validate:data && npm run lint && npm run test:int && npm run build && npm run check:og`.
+
 ## Content
 
 ```
@@ -91,6 +106,12 @@ npm run test:e2e       # Playwright against next dev
 URLs are localized by real folders (no middleware in a static export): `/pl/miasta/`, `/en/cities/`, and so on.
 `/`, `/pl/` and `/en/` redirect with a meta refresh. Unknown pages are served as `out/404.html` by the host; in
 `next dev` they show Next's "missing param in generateStaticParams" error instead.
+
+## Open Graph images
+Each city and operator page has its own 1200×630 `og:image` and 1200×600 `twitter:image`; every other page (home, lists) shares one picture per language. They are drawn at build time
+(`npm run prebuild`, cached by content hash in `public/og/`; `npm run check:og` checks `out/`). A name or slogan that
+does not fit stops the build with `OG image generation failed for <locale>/<type>/<slug>`: shorten the operator's
+`displayName` (required in `operator.json`) or the text it names. Rules, spec and troubleshooting: [og/README.md](og/README.md).
 
 ## Operator research (Claude Code)
 

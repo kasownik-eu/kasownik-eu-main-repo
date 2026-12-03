@@ -46,6 +46,8 @@ export const voivodeshipFile = z.strictObject({
 
 export const operatorFile = z.strictObject({
   name: z.string().min(1),
+  // Short name with the city ("MZK Bielsko-Biała"): shown on the Open Graph image, so it must fit in two lines of it
+  displayName: localizedText,
   shortName: z.string().nullish(),
   // Shows a notice that names, prices and rules are made up
   sampleData: z.boolean().optional(),
