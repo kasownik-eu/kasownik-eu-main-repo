@@ -216,6 +216,7 @@ Sens „przed wejściem do pojazdu”: nie pobierać aplikacji ani nie zakłada�
 | `app-operator-active-on-purchase` | Bilet jest aktywny zaraz po zakupie. |
 | `app-operator-scan-qr` | Niektóre bilety trzeba potwierdzić w pojeździe. Po zakupie masz ograniczony czas, aby zeskanować kod QR w pojeździe i udowodnić, że jesteś na pokładzie. Dodatkowe informacje znajdziesz w liście biletów poniżej. |
 | `app-operator-confirm-in-vehicle` | Niektóre bilety trzeba potwierdzić w pojeździe, np. wpisując numer taborowy. Sprawdź informacje w aplikacji. Po zakupie masz na to ograniczony czas. Dodatkowe informacje znajdziesz w liście biletów poniżej. |
+| `app-operator-activate-in-vehicle` (nowy, do weryfikacji) | Zaraz po wejściu do pojazdu aktywuj bilet w aplikacji. |
 
 Szczegóły (które bilety, jaki limit czasu, stop, rejestracja pakietu) to warstwa 2, na karcie biletu.
 
@@ -234,6 +235,7 @@ Kroki 1 i 2 jak w `app-operator`:
 | `app-third-party-active-on-purchase` | Bilet jest aktywny zaraz po zakupie. |
 | `app-third-party-scan-qr` | Zeskanuj kod QR i potwierdź zakup. |
 | `app-third-party-confirm-in-vehicle` | Niektóre bilety trzeba potwierdzić w pojeździe, np. wpisując numer taborowy. Sprawdź informacje w aplikacji. Masz na to ograniczony czas. |
+| `app-third-party-activate-in-vehicle` (nowy, do weryfikacji) | Zaraz po wejściu do pojazdu aktywuj bilet w aplikacji. |
 
 ## Wymagania na słownik (z rozmowy, do zadania 2)
 
@@ -280,7 +282,7 @@ Para = typ biletu × nośnik (z zachowaniem kasowania). Przykład `time-single` 
 3. Zeskanuj kod QR. Kanały sprzedaży (sekcje A–E) zostają w ogólnej części „Jak kupić bilet i rozpocząć przejazd”; karta biletu
 mówi tylko, jak skasować ten bilet na tym nośniku.
 
-### Macierz T1 `time-single` (7 par)
+### Macierz T1 `time-single` (8 par)
 
 | Nośnik | Zachowanie | Para |
 |---|---|---|
@@ -289,6 +291,7 @@ mówi tylko, jak skasować ten bilet na tym nośniku.
 | `app` | aktywny od zakupu | `time-single` × `app-active-on-purchase` |
 | `app` | skan QR w pojeździe | `time-single` × `app-scan-qr` |
 | `app` | potwierdzenie w pojeździe (np. numer taborowy) | `time-single` × `app-confirm-in-vehicle` |
+| `app` | aktywacja w aplikacji po wejściu (np. Żywiec) | `time-single` × `app-activate-in-vehicle` |
 | `paymentCard` | wybierz bilet i zbliż kartę lub telefon dwa razy | `time-single` × `payment-card-select-then-confirm` |
 | `cityCard` | zbliż kartę po wejściu | `time-single` × `city-card-tap` |
 
@@ -305,6 +308,19 @@ Ta sama lista zachowań wraca dla T2, T3, T5, T6, T4, z własnymi krokami. Wyją
   2. Włóż bilet do kasownika.
   3. Sprawdź, czy kasownik nadrukował datę i godzinę na bilecie. Jeśli nie, spróbuj w innym kasowniku.
   4. Zachowaj bilet do końca podróży.
+
+### Karta miejska z e-portmonetką (warstwa 2, ustalone)
+
+E-portmonetka (Wrocław URBANCARD EP, Opole Opolka) NIE jest kanałem w słowniku 1a. Opisujemy ją przy bilecie, w zakładce `cityCard`:
+1. Doładuj konto (e-portmonetkę) karty.
+2. Kup bilet w kasowniku (wybierz bilet i zbliż kartę).
+
+**`time-single` × `vehicle-validated`** (propozycja do weryfikacji)
+- `action`: Nic nie kasujesz
+- `when`: Od razu po zakupie
+- `steps`:
+  1. Nie wkładaj biletu do kasownika, jest już skasowany.
+  2. Zachowaj bilet do końca podróży.
 
 ## Otwarte
 
