@@ -3,7 +3,7 @@ import { textWidth } from './fonts'
 // The text size rule of the Open Graph image (og/README.md). Widths are measured on the real font.
 //  - name (base 64 px): one line from 64 to 48 px in steps of 2, then two lines from 56 down to 36 px;
 //  - slogan (base 48 px): one line from 48 to 36 px, then two lines (40 down to 28 px);
-//  - slogan of the shared page picture (base 54 px, og/reference/pages-*.png): one line from 54 to 42 px, then two
+//  - slogan of the shared page picture (base 54 px, og/README.md): one line from 54 to 42 px, then two
 //    lines from 40 down to 28 px.
 // Lines break at spaces only, never at a hyphen. What does not fit is an error: the build stops with a message
 // naming the text instead of printing something cut off.

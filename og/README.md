@@ -1,6 +1,6 @@
 # Obrazki Open Graph: strony miast i przewoźników
 
-Zatwierdzony projekt: układ "3B". Wzorce w `reference/` (HTML z dokładnymi wymiarami i PNG).
+Zatwierdzony projekt: układ "3B". Geometria jest w tabelach poniżej i w `src/og/spec.ts`. Wzorcowe PNG i HTML (miasto, przewoźnik, dwie linie, zwykłe strony) były w `og/reference/`, usunięte po wdrożeniu: dostępne w historii gita (commit `6636186` i wcześniejsze).
 
 ## Zakres
 - Strony: `/pl/miasto/[slug]`, `/pl/przewoznik/[slug]`, `/en/city/[slug]`, `/en/operator/[slug]`.
@@ -48,7 +48,6 @@ To HTML pod przeglądarkę. Satori obsługuje tylko część CSS, więc perforac
 Wiążący jest wygląd z PNG, nie kod.
 
 ## Obrazek zwykłych stron
-Wzorce: `reference/pages-{pl,en}-1200x630.png`, `pages-{pl,en}-1200x600.png`, `pages-two-lines-1200x630.png`.
 Jeden plik na język i rozmiar (`public/og/<locale>/page/site-<hash>-<w>x<h>.png`), współdzielony przez stronę główną,
 listy i każdą przyszłą stronę, która nie jest miastem ani przewoźnikiem. Ustawiany raz, w `LocaleLayout`
 (miasto i przewoźnik nadpisują go własnym). Slogan z `messages/<locale>.json` (`Og.slogan`, to samo źródło co wyżej),
@@ -61,7 +60,7 @@ alt z `Og.siteAlt`. Nie ma nazwy: sama linia sloganu w niskim czarnym bloku.
 | Kasownik: lewa krawędź | 77 | 85 |
 
 Slogan: baza 54 px, line-height 1.12, jedna linia od 54 do 42 px, potem dwie linie od 40 w dół, minimum 28 px
-(rozmiar dwóch linii odczytany z `pages-two-lines`: 40 px). Pozostałe zasady jak dla nazw (łamanie tylko na spacjach,
+(rozmiar dwóch linii odczytany z wzorca z dwuliniowym sloganem: 40 px). Pozostałe zasady jak dla nazw (łamanie tylko na spacjach,
 pomiar na prawdziwym foncie, szerokość linii 600 px, zapas 16 px w bloku). Nie mieści się: błąd
 `OG image generation failed for <locale>/page/site`, poprawka to skrócenie `Og.slogan` w tym języku.
 

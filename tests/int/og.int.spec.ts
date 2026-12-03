@@ -79,7 +79,7 @@ describe('Open Graph slogan of the shared page picture', () => {
     }
   })
 
-  it('wraps a longer slogan in two lines at spaces, at 40 px (og/reference/pages-two-lines)', () => {
+  it('wraps a longer slogan in two lines at spaces, at 40 px', () => {
     const fitted = fitText('Alle Fahrkarten einfach Schritt für Schritt erklärt', 'pageSlogan')
     expect(fitted).toEqual({
       lines: ['Alle Fahrkarten einfach', 'Schritt für Schritt erklärt'],

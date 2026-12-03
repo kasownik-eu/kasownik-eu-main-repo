@@ -1,4 +1,4 @@
-// Geometry of the Open Graph images ("3B" layout, og/README.md and og/reference/*.png). No dependencies on fonts
+// Geometry of the Open Graph images ("3B" layout, geometry tables in og/README.md). No dependencies on fonts
 // or renderers, so the pages can import it for their metadata.
 
 export const OG_SIZES = ['og', 'twitter'] as const
@@ -97,7 +97,7 @@ const ENTITY: Record<OgSize, Geometry> = {
   },
 }
 
-// Slogan-only layout (og/reference/pages-*.png): bigger brand, a low black block with one line of slogan
+// Slogan-only layout (og/README.md, "Obrazek zwykłych stron"): bigger brand, a low black block with one line of slogan
 const page = (
   size: OgSize,
   brand: Geometry['brand'],
