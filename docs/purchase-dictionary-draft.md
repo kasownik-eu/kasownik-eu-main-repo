@@ -356,7 +356,7 @@ Uwaga: zwykle bilet kupuje się w pojeździe, chyba że to bilet długoterminowy
   2. Po wejściu do pojazdu aktywuj bilet w aplikacji.
   3. Bilet jest ważny od chwili aktywacji.
 
-**`time-single` × `payment-card-select-then-confirm`** (propozycja do weryfikacji)
+**`time-single` × `payment-card-select-then-confirm`** (zatwierdzone)
 - `action`: Zbliż kartę lub telefon do kasownika
 - `when`: Po wejściu do pojazdu
 - `steps`:
@@ -364,6 +364,14 @@ Uwaga: zwykle bilet kupuje się w pojeździe, chyba że to bilet długoterminowy
   2. Wybierz bilet na ekranie kasownika.
   3. Zbliż kartę lub telefon ponownie, by potwierdzić zakup.
   4. Bilet jest powiązany z kartą lub telefonem.
+
+**`time-single` × `city-card-tap`** (propozycja do weryfikacji; wariant portfela elektronicznego)
+- `action`: Zbliż kartę miejską do kasownika
+- `when`: Po wejściu do pojazdu
+- `steps`:
+  1. Przed wejściem do pojazdu doładuj konto na karcie miejskiej.
+  2. Po wejściu do pojazdu zbliż kartę do kasownika i kup bilet.
+  3. Bilet jest powiązany z kartą.
 
 ## Otwarte
 
