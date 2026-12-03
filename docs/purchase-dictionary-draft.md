@@ -216,7 +216,7 @@ Sens „przed wejściem do pojazdu”: nie pobierać aplikacji ani nie zakłada�
 | `app-operator-active-on-purchase` | Bilet jest aktywny zaraz po zakupie. |
 | `app-operator-scan-qr` | Niektóre bilety trzeba potwierdzić w pojeździe. Po zakupie masz ograniczony czas, aby zeskanować kod QR w pojeździe i udowodnić, że jesteś na pokładzie. Dodatkowe informacje znajdziesz w liście biletów poniżej. |
 | `app-operator-confirm-in-vehicle` | Niektóre bilety trzeba potwierdzić w pojeździe, np. wpisując numer taborowy. Sprawdź informacje w aplikacji. Po zakupie masz na to ograniczony czas. Dodatkowe informacje znajdziesz w liście biletów poniżej. |
-| `app-operator-activate-in-vehicle` (nowy, do weryfikacji) | Zaraz po wejściu do pojazdu aktywuj bilet w aplikacji. |
+| `app-operator-activate-in-vehicle` (nowy, zatwierdzone) | Zaraz po wejściu do pojazdu aktywuj bilet w aplikacji. |
 
 Szczegóły (które bilety, jaki limit czasu, stop, rejestracja pakietu) to warstwa 2, na karcie biletu.
 
@@ -235,7 +235,7 @@ Kroki 1 i 2 jak w `app-operator`:
 | `app-third-party-active-on-purchase` | Bilet jest aktywny zaraz po zakupie. |
 | `app-third-party-scan-qr` | Zeskanuj kod QR i potwierdź zakup. |
 | `app-third-party-confirm-in-vehicle` | Niektóre bilety trzeba potwierdzić w pojeździe, np. wpisując numer taborowy. Sprawdź informacje w aplikacji. Masz na to ograniczony czas. |
-| `app-third-party-activate-in-vehicle` (nowy, do weryfikacji) | Zaraz po wejściu do pojazdu aktywuj bilet w aplikacji. |
+| `app-third-party-activate-in-vehicle` (nowy, zatwierdzone) | Zaraz po wejściu do pojazdu aktywuj bilet w aplikacji. |
 
 ## Wymagania na słownik (z rozmowy, do zadania 2)
 
@@ -315,12 +315,12 @@ E-portmonetka (Wrocław URBANCARD EP, Opole Opolka) NIE jest kanałem w słownik
 1. Doładuj konto (e-portmonetkę) karty.
 2. Kup bilet w kasowniku (wybierz bilet i zbliż kartę).
 
-**`time-single` × `vehicle-validated`** (propozycja do weryfikacji)
-- `action`: Nic nie kasujesz
-- `when`: Od razu po zakupie
+**`time-single` × `vehicle-validated`** (zatwierdzone, wersja użytkownika)
+- `action`: Kup bilet w pojeździe
+- `when`: Bilet jest już skasowany
 - `steps`:
-  1. Nie wkładaj biletu do kasownika, jest już skasowany.
-  2. Zachowaj bilet do końca podróży.
+  1. Po wejściu do pojazdu od razu kup bilet.
+  2. Bilet po zakupie jest już skasowany.
 
 ## Otwarte
 
