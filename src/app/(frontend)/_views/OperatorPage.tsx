@@ -5,7 +5,7 @@ import React from 'react'
 import { RenderTemplate } from '@/blocks/RenderTemplate'
 import { getOperator, getOperatorSlugs, getTemplate } from '@/content'
 import type { Locale } from '@/i18n/routing'
-import { ogMetadata } from '@/og/meta'
+import { pageMetadata } from '@/seo/pageMetadata'
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -20,17 +20,20 @@ export const operatorPage = (locale: Locale) => ({
     if (!operator) return {}
 
     const t = await getTranslations({ locale, namespace: 'Metadata' })
-    const og = await getTranslations({ locale, namespace: 'Og' })
-    const title = t('operatorTitle', { operator: operator.name })
-    const images = ogMetadata(
-      { locale, type: 'operator', slug: operator.slug, name: operator.displayName, slogan: og('slogan') },
-      og('alt', { name: operator.displayName }),
-    )
-    return {
-      title,
-      openGraph: { title, ...images.openGraph },
-      twitter: { title, ...images.twitter },
-    }
+    const places = operator.cities
+      .slice(0, 3)
+      .map((city) => city.name)
+      .join(', ')
+    return pageMetadata({
+      locale,
+      route: { pathname: '/operator/[slug]', params: { slug: operator.slug } },
+      title: t('operatorTitle', { operator: operator.name }),
+      description: places
+        ? t('operatorDescriptionWithPlaces', { operator: operator.displayName, places })
+        : t('operatorDescription', { operator: operator.displayName }),
+      picture: { type: 'operator', slug: operator.slug, name: operator.displayName },
+      date: operator.verifiedAt,
+    })
   },
 
   async Page({ params }: Props) {

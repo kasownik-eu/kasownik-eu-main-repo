@@ -122,6 +122,8 @@ export type CityView = {
   region: string | null
   // Primary operator first
   operators: string[]
+  // The latest `verifiedAt` of its operators (the date the data was last checked against the official pages)
+  verifiedAt: string | null
 }
 
 // Images are copied to public/media/<operator>/ by src/scripts/copyImages.ts (predev / prebuild)
@@ -246,8 +248,15 @@ export const getOperatorSummaries = (locale: Locale): OperatorSummary[] =>
 export const getCitySlugs = () => [...getCatalog().cities.keys()]
 
 export const getCity = (slug: string, locale: Locale): CityView | null => {
-  const city = getCatalog().cities.get(slug)
-  return city ? { ...cityRef(city, locale), operators: city.operators } : null
+  const { cities, operators } = getCatalog()
+  const city = cities.get(slug)
+  if (!city) return null
+  const dates = city.operators.flatMap((id) => operators.get(id)?.info.verifiedAt ?? [])
+  return {
+    ...cityRef(city, locale),
+    operators: city.operators,
+    verifiedAt: dates.length ? dates.reduce((a, b) => (a > b ? a : b)) : null,
+  }
 }
 
 // Only cities some operator serves exist at all, so every one has a page
