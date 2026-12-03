@@ -5,7 +5,7 @@ Zatwierdzony projekt: układ "3B". Wzorce w `reference/` (HTML z dokładnymi wym
 ## Zakres
 - Strony: `/pl/miasto/[slug]`, `/pl/przewoznik/[slug]`, `/en/city/[slug]`, `/en/operator/[slug]`.
 - Rozmiary: 1200×630 (`og:image`) i 1200×600 (`twitter:image`). Bez kwadratu i 1200×627.
-- Poza zakresem: strona główna, listy.
+- Strona główna, listy i każda inna strona bez własnego obrazka: jeden wspólny obrazek na język (patrz „Obrazek zwykłych stron”).
 - Bez logo przewoźnika.
 
 ## Treść i parametry
@@ -47,6 +47,24 @@ To HTML pod przeglądarkę. Satori obsługuje tylko część CSS, więc perforac
 (`repeating-linear-gradient`), cienie i łamanie tekstu mogą wymagać innego zapisu (np. SVG).
 Wiążący jest wygląd z PNG, nie kod.
 
+## Obrazek zwykłych stron
+Wzorce: `reference/pages-{pl,en}-1200x630.png`, `pages-{pl,en}-1200x600.png`, `pages-two-lines-1200x630.png`.
+Jeden plik na język i rozmiar (`public/og/<locale>/page/site-<hash>-<w>x<h>.png`), współdzielony przez stronę główną,
+listy i każdą przyszłą stronę, która nie jest miastem ani przewoźnikiem. Ustawiany raz, w `LocaleLayout`
+(miasto i przewoźnik nadpisują go własnym). Slogan z `messages/<locale>.json` (`Og.slogan`, to samo źródło co wyżej),
+alt z `Og.siteAlt`. Nie ma nazwy: sama linia sloganu w niskim czarnym bloku.
+
+| Element | 1200×630 | 1200×600 |
+|---|---|---|
+| Blok marki: wysokość / ikona / promień ikony / nazwa / odstęp | 342 / 168 / 37 / 100 / 26 | 336 / 164 / 36 / 98 / 24 |
+| Czarny blok: wysokość | 112 | 108 |
+| Kasownik: lewa krawędź | 77 | 85 |
+
+Slogan: baza 54 px, line-height 1.12, jedna linia od 54 do 42 px, potem dwie linie od 40 w dół, minimum 28 px
+(rozmiar dwóch linii odczytany z `pages-two-lines`: 40 px). Pozostałe zasady jak dla nazw (łamanie tylko na spacjach,
+pomiar na prawdziwym foncie, szerokość linii 600 px, zapas 16 px w bloku). Nie mieści się: błąd
+`OG image generation failed for <locale>/page/site`, poprawka to skrócenie `Og.slogan` w tym języku.
+
 ## Zasady budowania i błędy
 - **Reguła rozmiaru tekstu** (patrz wyżej) jest sprawdzana przy każdym obrazku. Dodatkowo nazwa i slogan razem
   (z odstępem 16 px) muszą się zmieścić w czarnym bloku z zapasem 16 px (230 px dla 1200×630, 224 px dla 1200×600).
@@ -55,7 +73,8 @@ Wiążący jest wygląd z PNG, nie kod.
 - **Cache:** nazwa pliku zawiera hash tekstów, kodu `src/og/` i wersji fontu. Istniejący plik nie jest rysowany
   ponownie, nieużywane są usuwane. W CI cache to katalog `public/og` (`actions/cache`). Zmiana czegokolwiek w `src/og/`
   przerysowuje wszystko.
-- **Metatagi** po buildzie sprawdza `npm run check:og` (strony, rozmiary, adresy, istnienie plików).
+- **Metatagi** po buildzie sprawdza `npm run check:og`: każda strona w `out/<język>/` (rozmiary, adresy, istnienie plików),
+  miasta i przewoźnicy z własnym obrazkiem, wszystkie pozostałe z tym samym wspólnym.
 - **Domena** `https://kasownik.eu` jest stałą w `src/config/site.ts`.
 
 ### Błąd „OG image generation failed for …”
@@ -66,7 +85,7 @@ OG image generation failed for pl/operator/mzk-bielsko-biala ("MZK Bielsko-Biał
   Fix: shorten displayName in the operator.json of this operator or the Og.slogan translation in messages/pl.json. Rules and other causes: og/README.md
 ```
 
-Po `for` jest `<język>/<city|operator>/<slug>`, w nawiasie tekst i rozmiar obrazka (`og` = 1200×630, `twitter` = 1200×600).
+Po `for` jest `<język>/<city|operator|page>/<slug>`, w nawiasie tekst i rozmiar obrazka (`og` = 1200×630, `twitter` = 1200×600).
 Co zrobić:
 1. **Tekst się nie mieści** (`does not fit …`, `need …px, the black block is …px`): skróć `displayName` w
    `data/<kraj>/<województwo>/<operator>/operator.json` (np. „MZK Bielsko-Biała”, bez formy prawnej i „w/we”;

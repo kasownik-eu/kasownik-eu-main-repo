@@ -10,7 +10,8 @@
   },
   "Og": {
     "slogan": "Bilety krok po kroku",
-    "alt": "{name} · Kasownik.eu: bilety krok po kroku"
+    "alt": "{name} · Kasownik.eu: bilety krok po kroku",
+    "siteAlt": "Kasownik.eu — {slogan}"
   },
   "Common": {
     "opensInNewTab": "(otwiera się w nowej karcie)"

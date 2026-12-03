@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import { readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 
-import { GEOMETRY, OG_DIR, OG_SIZES, type OgSize, type OgType } from './spec'
+import { DIMENSIONS, OG_DIR, OG_SIZES, type OgSize, type OgType } from './spec'
 
 // File names and URLs of the images. Used by the generator script and by the page metadata, so the two cannot
 // disagree. The name carries a hash of everything the picture depends on: texts, the template code and the
@@ -36,7 +36,7 @@ export type OgFile = { size: OgSize; width: number; height: number; file: string
 export const ogFiles = (input: OgInput): Record<OgSize, OgFile> => {
   const result = {} as Record<OgSize, OgFile>
   for (const size of OG_SIZES) {
-    const { width, height } = GEOMETRY[size]
+    const { width, height } = DIMENSIONS[size]
     const file = `${input.locale}/${input.type}/${input.slug}-${ogHash(input, size)}-${width}x${height}.png`
     result[size] = { size, width, height, file, url: `/${OG_DIR}/${file}` }
   }

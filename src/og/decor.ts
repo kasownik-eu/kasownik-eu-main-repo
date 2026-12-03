@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 
-import { COLORS, GEOMETRY, type OgSize } from './spec'
+import { COLORS, GEOMETRY, type Layout, type OgSize } from './spec'
 
 // Everything of the picture that is not text, as one SVG: the ticket, the perforation, the validator, the app icon
 // and the black block. Text is laid over it by the template. SVG draws what satori's CSS subset cannot:
@@ -14,20 +14,20 @@ const iconMarkup = () => {
 }
 
 // Where the brand block puts its icon and its title (the column's top block, content centred)
-export const brandLayout = (size: OgSize) => {
-  const { column, brand } = GEOMETRY[size]
+export const brandLayout = (layout: Layout, size: OgSize) => {
+  const { column, brand } = GEOMETRY[layout][size]
   const content = brand.icon + brand.gap + brand.text
   const top = column.y + (brand.h - content) / 2
   return { centerX: column.x + column.w / 2, iconTop: top, textTop: top + brand.icon + brand.gap }
 }
 
-export const blockRect = (size: OgSize) => {
-  const { column, block } = GEOMETRY[size]
+export const blockRect = (layout: Layout, size: OgSize) => {
+  const { column, block } = GEOMETRY[layout][size]
   return { x: column.x, y: column.y + column.h - block.h, w: column.w, h: block.h }
 }
 
-const machine = (size: OgSize) => {
-  const { machine: m } = GEOMETRY[size]
+const machine = (layout: Layout, size: OgSize) => {
+  const { machine: m } = GEOMETRY[layout][size]
   const { ink, white, yellow, lamp, lampRim, check, panel } = COLORS
   const screenCx = m.screen.x + m.screen.w / 2
   const screenCy = m.screen.y + m.screen.h / 2
@@ -62,20 +62,20 @@ const machine = (size: OgSize) => {
   )
 }
 
-export const decorSvg = (size: OgSize) => {
-  const g = GEOMETRY[size]
+export const decorSvg = (layout: Layout, size: OgSize) => {
+  const g = GEOMETRY[layout][size]
   const { ink, yellow } = COLORS
   const { brand } = g
-  const { centerX, iconTop } = brandLayout(size)
+  const { centerX, iconTop } = brandLayout(layout, size)
   const iconX = centerX - brand.icon / 2
   const ring = 6
-  const radius = (26 / 120) * brand.icon
-  const block = blockRect(size)
+  const radius = brand.iconRadius
+  const block = blockRect(layout, size)
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" width="${g.width}" height="${g.height}" viewBox="0 0 ${g.width} ${g.height}">` +
     `<rect width="${g.width}" height="${g.height}" fill="${ink}"/>` +
     `<rect x="40" y="40" width="${g.width - 80}" height="${g.height - 80}" rx="28" fill="${yellow}"/>` +
-    machine(size) +
+    machine(layout, size) +
     `<line x1="416" y1="80" x2="416" y2="${g.height - 80}" stroke="${ink}" stroke-width="4" stroke-dasharray="18 14"/>` +
     `<circle cx="416" cy="40" r="28" fill="${ink}"/><circle cx="416" cy="${g.height - 40}" r="28" fill="${ink}"/>` +
     `<rect x="${iconX - ring}" y="${iconTop - ring}" width="${brand.icon + 2 * ring}" height="${brand.icon + 2 * ring}" rx="${radius + ring}" fill="${ink}"/>` +

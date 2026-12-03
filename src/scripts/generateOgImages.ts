@@ -25,6 +25,8 @@ const slogan = async (locale: string): Promise<string> => {
 const jobs: OgInput[] = []
 for (const locale of routing.locales) {
   const text = await slogan(locale)
+  // The one picture every other page of this language shares
+  jobs.push({ locale, type: 'page', slug: 'site', name: '', slogan: text })
   for (const slug of getCitySlugs()) {
     jobs.push({ locale, type: 'city', slug, name: getCity(slug, locale)!.name, slogan: text })
   }
@@ -45,9 +47,11 @@ const ogFailure = (job: OgInput, size: string, cause: unknown) =>
     `OG image generation failed for ${job.locale}/${job.type}/${job.slug} ("${job.name}", ${size}): ` +
       `${cause instanceof Error ? cause.message : String(cause)}\n` +
       (job.type === 'operator'
-        ? '  Fix: shorten displayName in the operator.json of this operator'
-        : '  Fix: this city name does not fit, check its name in cities.json') +
-      ` or the Og.slogan translation in messages/${job.locale}.json. Rules and other causes: og/README.md`,
+        ? '  Fix: shorten displayName in the operator.json of this operator or'
+        : job.type === 'city'
+          ? '  Fix: this city name does not fit, check its name in cities.json or'
+          : '  Fix:') +
+      ` the Og.slogan translation in messages/${job.locale}.json. Rules and other causes: og/README.md`,
     { cause },
   )
 

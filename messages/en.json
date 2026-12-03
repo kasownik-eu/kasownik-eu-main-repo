@@ -10,7 +10,8 @@
   },
   "Og": {
     "slogan": "Tickets step by step",
-    "alt": "{name} · Kasownik.eu: tickets step by step"
+    "alt": "{name} · Kasownik.eu: tickets step by step",
+    "siteAlt": "Kasownik.eu — {slogan}"
   },
   "Common": {
     "opensInNewTab": "(opens in a new tab)"

@@ -3,7 +3,15 @@
 
 export const OG_SIZES = ['og', 'twitter'] as const
 export type OgSize = (typeof OG_SIZES)[number]
-export type OgType = 'city' | 'operator'
+// `page`: the one picture per language that every other page shares (home, lists): brand + slogan, no name
+export type OgType = 'city' | 'operator' | 'page'
+// Two layouts: a name block (city, operator) and a slogan-only block (page)
+export type Layout = 'entity' | 'page'
+export const layoutOf = (type: OgType): Layout => (type === 'page' ? 'page' : 'entity')
+export const DIMENSIONS: Record<OgSize, { width: number; height: number }> = {
+  og: { width: 1200, height: 630 },
+  twitter: { width: 1200, height: 600 },
+}
 
 export const OG_DIR = 'og'
 export const MAX_FILE_BYTES = 300 * 1024
@@ -15,7 +23,7 @@ export type Geometry = {
   height: number
   // The right column: brand block on top, black name block below
   column: { x: number; y: number; w: number; h: number }
-  brand: { h: number; icon: number; text: number; gap: number }
+  brand: { h: number; icon: number; iconRadius: number; text: number; gap: number }
   block: { h: number }
   machine: {
     x: number
@@ -34,12 +42,12 @@ export type Geometry = {
   }
 }
 
-export const GEOMETRY: Record<OgSize, Geometry> = {
+const ENTITY: Record<OgSize, Geometry> = {
   og: {
     width: 1200,
     height: 630,
     column: { x: 456, y: 76, w: 668, h: 478 },
-    brand: { h: 228, icon: 120, text: 90, gap: 18 },
+    brand: { h: 228, icon: 120, iconRadius: 26, text: 90, gap: 18 },
     block: { h: 230 },
     machine: {
       x: 80,
@@ -65,7 +73,7 @@ export const GEOMETRY: Record<OgSize, Geometry> = {
     width: 1200,
     height: 600,
     column: { x: 456, y: 66, w: 668, h: 468 },
-    brand: { h: 224, icon: 112, text: 88, gap: 14 },
+    brand: { h: 224, icon: 112, iconRadius: 24, text: 88, gap: 14 },
     block: { h: 224 },
     machine: {
       x: 85,
@@ -86,6 +94,27 @@ export const GEOMETRY: Record<OgSize, Geometry> = {
       check: 68,
       lamps: { xs: [80, 131, 182], y: 314, size: 21 },
     },
+  },
+}
+
+// Slogan-only layout (og/reference/pages-*.png): bigger brand, a low black block with one line of slogan
+const page = (
+  size: OgSize,
+  brand: Geometry['brand'],
+  blockH: number,
+  machineX: number,
+): Geometry => ({
+  ...ENTITY[size],
+  brand,
+  block: { h: blockH },
+  machine: { ...ENTITY[size].machine, x: machineX },
+})
+
+export const GEOMETRY: Record<Layout, Record<OgSize, Geometry>> = {
+  entity: ENTITY,
+  page: {
+    og: page('og', { h: 342, icon: 168, iconRadius: 37, text: 100, gap: 26 }, 112, 77),
+    twitter: page('twitter', { h: 336, icon: 164, iconRadius: 36, text: 98, gap: 24 }, 108, 85),
   },
 }
 
