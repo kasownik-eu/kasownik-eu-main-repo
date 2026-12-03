@@ -332,12 +332,12 @@ E-portmonetka (Wrocław URBANCARD EP, Opole Opolka) NIE jest kanałem w słownik
 
 Uwaga: zwykle bilet kupuje się w pojeździe, chyba że to bilet długoterminowy (wtedy inne kroki, w typie `period`).
 
-**`time-single` × `app-scan-qr`** (zatwierdzone; kolejność kup/skanuj celowo neutralna, do zmiany po opiniach użytkowników)
+**`time-single` × `app-scan-qr`** (zatwierdzone, krok 2 w stylu B; kolejność kup/skanuj celowo neutralna, do zmiany po opiniach użytkowników)
 - `action`: Zeskanuj kod QR w pojeździe
 - `when`: Po wejściu do pojazdu
 - `steps`:
   1. Włącz aplikację i przygotuj bilet, który chcesz kupić.
-  2. Po wejściu do pojazdu kup bilet i zeskanuj kod QR w pojeździe. Zrób to w ograniczonym czasie, który podaje aplikacja.
+  2. Po wejściu do pojazdu kup bilet. Aplikacja poprosi o zeskanowanie kodu QR w pojeździe. Zrób to w ograniczonym czasie.
   3. Potwierdź zakup w aplikacji.
 
 **`time-single` × `app-confirm-in-vehicle`** (zatwierdzone, wersja B)
@@ -347,6 +347,14 @@ Uwaga: zwykle bilet kupuje się w pojeździe, chyba że to bilet długoterminowy
   1. Włącz aplikację i przygotuj bilet, który chcesz kupić.
   2. Po wejściu do pojazdu kup bilet. Aplikacja poprosi o potwierdzenie, że jesteś w pojeździe, np. wpisanie jego numeru. Zrób to w ograniczonym czasie.
   3. Potwierdź zakup w aplikacji.
+
+**`time-single` × `app-activate-in-vehicle`** (propozycja do weryfikacji)
+- `action`: Aktywuj bilet w pojeździe
+- `when`: Po wejściu do pojazdu
+- `steps`:
+  1. Włącz aplikację i kup bilet, który chcesz wykorzystać.
+  2. Po wejściu do pojazdu aktywuj bilet w aplikacji.
+  3. Bilet jest ważny od chwili aktywacji.
 
 ## Otwarte
 
