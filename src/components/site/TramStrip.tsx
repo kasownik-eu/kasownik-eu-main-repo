@@ -4,14 +4,173 @@ import React, { useEffect, useRef } from 'react'
 
 // Tram track along the top of the black footer, with a stop platform; the tram rolls in to the platform
 // once the track is fully in view.
-// Without JS or with reduced motion it simply stands still.
+// The tram can be dragged along the track; it wraps around at the screen edges and, after 5 s of
+// inactivity, rolls back to the platform front first (always driving forward, wrapping around the edge if needed).
+// Without JS or with reduced motion it simply stands still (reduced motion: it jumps back, no animation).
+const HOME_RATIO = 0.62
+const IDLE_MS = 4500
+// Momentum: release speed (px/ms) decays exponentially with this time constant, so the coasting distance
+// is speed × FRICTION_MS and grows with how hard the tram was thrown.
+const FRICTION_MS = 450
+const MAX_SPEED = 4
+const MIN_SPEED = 0.02
+const SAMPLE_MS = 100
+
+function Tram({
+  className,
+  style,
+  main,
+}: {
+  className?: string
+  style?: React.CSSProperties
+  main?: boolean
+}) {
+  return (
+    <svg
+      viewBox="0 0 112 14"
+      width="112"
+      height="14"
+      data-tram={main ? 'main' : 'clone'}
+      style={style}
+      className={className}
+    >
+      <g className="fill-rail">
+        <rect x="32" y="3" width="7" height="8" />
+        <rect x="69" y="3" width="7" height="8" />
+      </g>
+      <g className="fill-highlight">
+        <rect x="0" y="1" width="34" height="12" rx="3" />
+        <rect x="37" y="1" width="34" height="12" rx="3" />
+        <path d="M77 1h25a8 6 0 0 1 8 6 8 6 0 0 1-8 6H77a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3z" />
+      </g>
+      <g className="fill-primary">
+        <rect x="7" y="4" width="20" height="6" rx="1.5" />
+        <rect x="44" y="4" width="20" height="6" rx="1.5" />
+        <rect x="80" y="4" width="16" height="6" rx="1.5" />
+      </g>
+      <path
+        d="M50 3.5v7M58 3.5v7M50 7h8"
+        fill="none"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        className="stroke-chrome"
+      />
+      <path d="M101 3.5a5 4 0 0 1 0 7z" className="fill-chrome" />
+    </svg>
+  )
+}
 export function TramStrip() {
   const ref = useRef<HTMLDivElement>(null)
+  const x = useRef<number | null>(null) // px from the left edge; null = parked at the platform
 
   useEffect(() => {
     const track = ref.current
-    if (!track || typeof IntersectionObserver === 'undefined') return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!track) return
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const width = () => track.clientWidth
+    const setX = (value: number) => {
+      x.current = value
+      track.style.setProperty('--tram-x', `${value}px`)
+      track.style.setProperty('--tram-w', `${width()}px`)
+    }
+    const wrap = (value: number) => ((value % width()) + width()) % width()
+
+    let idle = 0
+    let grab = 0
+    let dragging = false
+    let coast = 0
+    let samples: { t: number; x: number }[] = []
+    const stopCoast = () => cancelAnimationFrame(coast)
+    const startCoast = (speed: number) => {
+      let last = performance.now()
+      let v = speed
+      const step = (now: number) => {
+        const dt = Math.min(now - last, 50)
+        last = now
+        setX(wrap((x.current ?? 0) + v * dt))
+        v *= Math.exp(-dt / FRICTION_MS)
+        if (Math.abs(v) < MIN_SPEED) return armIdle()
+        coast = requestAnimationFrame(step)
+      }
+      coast = requestAnimationFrame(step)
+    }
+    const goHome = () => {
+      if (dragging || x.current === null) return
+      const home = width() * HOME_RATIO
+      const delta = wrap(home - x.current)
+      if (reduced) {
+        track.dataset.phase = 'drag'
+        x.current = null
+        track.style.removeProperty('--tram-x')
+        track.dataset.moved = 'false'
+        return
+      }
+      track.dataset.phase = 'home'
+      setX(x.current + delta)
+    }
+    const armIdle = () => {
+      window.clearTimeout(idle)
+      idle = window.setTimeout(goHome, IDLE_MS)
+    }
+    const onTransitionEnd = (event: TransitionEvent) => {
+      if (track.dataset.phase !== 'home' || event.propertyName !== 'left') return
+      // Arrived: drop the override so the tram is parked by the stylesheet again (also after resizes)
+      track.dataset.phase = 'drag'
+      track.dataset.moved = 'false'
+      track.style.removeProperty('--tram-x')
+      x.current = null
+    }
+    const onDown = (event: PointerEvent) => {
+      if (!(event.target as Element).closest('[data-tram]')) return
+      const current =
+        x.current ??
+        track.querySelector('[data-tram="main"]')!.getBoundingClientRect().left -
+          track.getBoundingClientRect().left
+      dragging = true
+      grab = event.clientX - current
+      track.dataset.phase = 'drag'
+      track.dataset.moved = 'true'
+      setX(current)
+      track.setPointerCapture(event.pointerId)
+      window.clearTimeout(idle)
+      event.preventDefault()
+    }
+    const onMove = (event: PointerEvent) => {
+      if (!dragging) return
+      // Unwrapped position keeps the velocity right across the screen edge
+      const next = event.clientX - grab
+      const now = performance.now()
+      samples = [...samples.filter((sample) => now - sample.t < SAMPLE_MS), { t: now, x: next }]
+      setX(wrap(next))
+    }
+    const onUp = () => {
+      if (!dragging) return
+      dragging = false
+      const first = samples[0]
+      const lastSample = samples[samples.length - 1]
+      const age = lastSample ? performance.now() - lastSample.t : Infinity
+      const elapsed = first && lastSample ? lastSample.t - first.t : 0
+      // Held still before letting go (stale samples) = no throw
+      const speed = elapsed > 0 && age < 60 ? (lastSample.x - first.x) / elapsed : 0
+      const capped = Math.max(-MAX_SPEED, Math.min(MAX_SPEED, speed))
+      if (reduced || Math.abs(capped) < MIN_SPEED * 5) armIdle()
+      else startCoast(capped)
+    }
+    track.addEventListener('pointerdown', onDown)
+    track.addEventListener('pointermove', onMove)
+    track.addEventListener('pointerup', onUp)
+    track.addEventListener('pointercancel', onUp)
+    track.addEventListener('transitionend', onTransitionEnd)
+    const cleanupDrag = () => {
+      window.clearTimeout(idle)
+      stopCoast()
+      track.removeEventListener('pointerdown', onDown)
+      track.removeEventListener('pointermove', onMove)
+      track.removeEventListener('pointerup', onUp)
+      track.removeEventListener('pointercancel', onUp)
+      track.removeEventListener('transitionend', onTransitionEnd)
+    }
+    if (reduced || typeof IntersectionObserver === 'undefined') return cleanupDrag
 
     // Phase lives in a data attribute so the server render (tram parked) needs no state
     track.dataset.phase = 'start'
@@ -32,13 +191,18 @@ export function TramStrip() {
     observer.observe(track)
 
     return () => {
+      cleanupDrag()
       observer.disconnect()
       cancelAnimationFrame(frame)
     }
   }, [])
 
   return (
-    <div ref={ref} aria-hidden="true" className="group/track relative mb-6 h-[26px] overflow-hidden print:hidden">
+    <div
+      ref={ref}
+      aria-hidden="true"
+      className="group/track relative mb-6 h-[26px] touch-pan-y overflow-hidden select-none print:hidden"
+    >
       {/* sleepers */}
       <div className="absolute inset-x-0 top-0 h-3.5 bg-[repeating-linear-gradient(90deg,var(--rail)_0_4px,transparent_4px_16px)]" />
       {/* rails */}
@@ -46,29 +210,20 @@ export function TramStrip() {
       <div className="absolute inset-x-0 top-[9px] h-0.5 bg-primary" />
       {/* platform under the stopped tram */}
       <div className="absolute top-4 left-[calc(62%-16px)] h-2.5 w-36 border-t-2 border-primary bg-platform" />
-      <svg
-        viewBox="0 0 112 14"
-        width="112"
-        height="14"
-        className="absolute top-0 left-[62%] group-data-[phase=go]/track:transition-[left] group-data-[phase=go]/track:duration-[4s] group-data-[phase=go]/track:ease-[cubic-bezier(0.2,0.7,0.3,1)] group-data-[phase=start]/track:-left-[120px]"
-      >
-        <g className="fill-rail">
-          <rect x="32" y="3" width="7" height="8" />
-          <rect x="69" y="3" width="7" height="8" />
-        </g>
-        <g className="fill-highlight">
-          <rect x="0" y="1" width="34" height="12" rx="3" />
-          <rect x="37" y="1" width="34" height="12" rx="3" />
-          <path d="M77 1h25a8 6 0 0 1 8 6 8 6 0 0 1-8 6H77a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3z" />
-        </g>
-        <g className="fill-primary">
-          <rect x="7" y="4" width="20" height="6" rx="1.5" />
-          <rect x="44" y="4" width="20" height="6" rx="1.5" />
-          <rect x="80" y="4" width="16" height="6" rx="1.5" />
-        </g>
-        <path d="M50 3.5v7M58 3.5v7M50 7h8" fill="none" strokeWidth="1.5" strokeLinecap="round" className="stroke-chrome" />
-        <path d="M101 3.5a5 4 0 0 1 0 7z" className="fill-chrome" />
-      </svg>
+      <Tram
+        main
+        style={{ left: 'var(--tram-x, 62%)' }}
+        className="absolute top-0 cursor-grab group-data-[phase=drag]/track:cursor-grabbing group-data-[phase=go]/track:transition-[left] group-data-[phase=go]/track:duration-[4s] group-data-[phase=go]/track:ease-[cubic-bezier(0.2,0.7,0.3,1)] group-data-[phase=home]/track:transition-[left] group-data-[phase=home]/track:duration-[2s] group-data-[phase=home]/track:ease-in-out group-data-[phase=start]/track:-left-[120px]!"
+      />
+      {/* wrap-around copies, only shown once the tram has been moved */}
+      <Tram
+        style={{ left: 'calc(var(--tram-x, 62%) - var(--tram-w, 100%))' }}
+        className="absolute top-0 hidden cursor-grab group-data-[moved=true]/track:block group-data-[phase=home]/track:transition-[left] group-data-[phase=home]/track:duration-[2s] group-data-[phase=home]/track:ease-in-out"
+      />
+      <Tram
+        style={{ left: 'calc(var(--tram-x, 62%) + var(--tram-w, 100%))' }}
+        className="absolute top-0 hidden cursor-grab group-data-[moved=true]/track:block group-data-[phase=home]/track:transition-[left] group-data-[phase=home]/track:duration-[2s] group-data-[phase=home]/track:ease-in-out"
+      />
     </div>
   )
 }
