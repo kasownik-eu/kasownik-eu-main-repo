@@ -20,6 +20,10 @@
     "pl": "Spółka miejska, która od 1971 r. obsługuje autobusową komunikację miejską w Żywcu i sześciu sąsiednich gminach. Przewozy są organizowane przez Miasto Żywiec, które ustala cennik i zasady ulg. MZK realizuje przewozy i sprzedaje bilety.",
     "en": "A municipal company that has run bus public transport in Żywiec and six neighbouring municipalities since 1971. The services are organised by the City of Żywiec, which sets the price list and concession rules. MZK runs the buses and sells tickets."
   },
+  "pageDescription": {
+    "pl": "MZK Żywiec: ceny biletów autobusowych, zakup u kierowcy, w kasie, aplikacji lub kartą płatniczą oraz skasowanie biletu krok po kroku. Bagaż i kontakt.",
+    "en": "MZK Żywiec: bus ticket prices, buying from the driver, at the office, in the app or by payment card, and how to validate your ticket step by step. Luggage and contact."
+  },
   "websiteUrl": "https://www.mzk.zywiec.pl/",
   "timetableUrl": "https://www.mzk.zywiec.pl/rozklad-jazdy",
   "transportModes": [

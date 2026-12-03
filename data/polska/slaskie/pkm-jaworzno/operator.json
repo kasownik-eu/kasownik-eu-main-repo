@@ -20,6 +20,10 @@
     "pl": "Miejski przewoźnik autobusowy z Jaworzna, obsługujący linie dzienne i nocne w mieście oraz połączenia do Katowic, Sosnowca, Mysłowic i Chrzanowa. Sprzedaje bilety i prowadzi kontrolę biletów, a organizatorem transportu w mieście jest Miejski Zarząd Dróg i Mostów.",
     "en": "Municipal bus operator from Jaworzno, running day and night lines in the city and links to Katowice, Sosnowiec, Mysłowice and Chrzanów. It sells tickets and checks them on board, while the transport authority of the city is the Municipal Roads and Bridges Authority (MZDiM)."
   },
+  "pageDescription": {
+    "pl": "PKM Jaworzno: ceny biletów autobusowych, zakup w automacie, aplikacji, u kierowcy lub kartą płatniczą oraz skasowanie biletu krok po kroku. Bagaż i kontakt.",
+    "en": "PKM Jaworzno: bus ticket prices, buying at a machine, in the app, from the driver or by payment card, and how to validate your ticket step by step. Luggage and contact."
+  },
   "websiteUrl": "https://www.pkm.jaworzno.pl/www/",
   "timetableUrl": "https://www.pkm.jaworzno.pl/rozklady/",
   "transportModes": [

@@ -20,6 +20,10 @@
     "pl": "Organizator publicznego transportu zbiorowego w Górnośląsko-Zagłębiowskiej Metropolii, działający pod marką Transport GZM. Odpowiada za autobusy, tramwaje i trolejbusy, taryfę, system biletowy i punkty obsługi pasażera.",
     "en": "Organiser of public transport in the Upper Silesian–Zagłębie Metropolis, operating under the Transport GZM brand. It is responsible for buses, trams and trolleybuses, the tariff, the ticketing system and passenger service points."
   },
+  "pageDescription": {
+    "pl": "ZTM GZM: ceny biletów na autobusy, tramwaje, trolejbusy i pociągi, zakup w automacie, aplikacji lub kartą płatniczą oraz skasowanie biletu krok po kroku. Bagaż i kontakt.",
+    "en": "ZTM GZM: ticket prices for buses, trams, trolleybuses and trains, buying at a machine, in the app or by payment card, and how to validate your ticket step by step. Luggage and contact."
+  },
   "websiteUrl": "https://transportgzm.pl/",
   "timetableUrl": "https://rj.transportgzm.pl/",
   "transportModes": [
