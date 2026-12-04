@@ -1,10 +1,9 @@
 'use client'
 
 import { REPORT_URL } from '@/lib/links'
-import { cn } from 'cn'
 import { ChevronRightIcon } from 'lucide-react'
 import { useTranslations } from 'next-intl'
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useMemo, useState } from 'react'
 
 import { StopDot } from '@/components/site/decor'
 import { Badge } from '@/components/ui/badge'
@@ -50,7 +49,6 @@ export function CitiesBrowser({ groups, reportUrl = REPORT_URL }: Props) {
       return cities.length ? [{ ...group, cities }] : []
     })
   }, [groups, hits, active])
-  const columns = useColumnCount()
   const total = visible.reduce((sum, group) => sum + group.cities.length, 0)
 
   return (
@@ -84,58 +82,33 @@ export function CitiesBrowser({ groups, reportUrl = REPORT_URL }: Props) {
           </EmptyContent>
         </Empty>
       ) : (
-        <div
-          className={
-            columns
-              ? cn('mt-6 grid items-start gap-6', columns === 3 ? 'grid-cols-3' : 'grid-cols-2')
-              : // No JS (or one column): plain CSS columns, every region stays one intact card
-                'mt-6 gap-6 md:columns-2 lg:columns-3'
-          }
-        >
-          {columns
-            ? splitIntoColumns(visible, columns).map((column, index) => (
-                <div key={index} className="flex flex-col gap-6">
-                  {column.map((part) => (
-                    <GroupCard key={`${part.group.id}-${part.continued}`} {...part} />
-                  ))}
-                </div>
-              ))
-            : visible.map((group) => (
-                <div key={group.id} className="mb-6 break-inside-avoid">
-                  <GroupCard group={group} cities={group.cities} continued={false} />
-                </div>
-              ))}
+        <div className="mt-6 gap-6 md:columns-2 lg:columns-3">
+          {visible.map((group) => (
+            <div key={group.id} className="mb-6 break-inside-avoid">
+              <GroupCard group={group} />
+            </div>
+          ))}
         </div>
       )}
     </>
   )
 }
 
-type Part = { group: CityGroup; cities: CityGroup['cities']; continued: boolean }
-
-// One card = a region header + a run of its cities. A long region is cut into several
-// cards, each with its own header, so no column ever starts with a header-less list.
-function GroupCard({ group, cities, continued }: Part) {
-  const t = useTranslations('CitiesList')
+// One region = one intact card (never split between columns)
+function GroupCard({ group }: { group: CityGroup }) {
   return (
     <section aria-labelledby={group.id}>
       <Card className="gap-0 py-0 shadow-xs">
         <CardHeader className="flex items-center justify-between gap-3 border-b-2 bg-highlight px-5 py-3.5 [.border-b]:pb-3.5">
           <CardTitle className="text-lg font-semibold">
-            {continued ? (
-              <p aria-hidden="true">
-                {group.name} <span className="text-sm font-normal text-muted-foreground">{t('continued')}</span>
-              </p>
-            ) : (
-              <h2 id={group.id}>{group.name}</h2>
-            )}
+            <h2 id={group.id}>{group.name}</h2>
           </CardTitle>
           <Badge className="h-auto rounded-full border-border px-3 text-[0.8125rem] font-bold">
             {group.cities.length}
           </Badge>
         </CardHeader>
         <ul>
-          {cities.map((city) => (
+          {group.cities.map((city) => (
             <li key={city.slug} className="border-b last:border-b-0">
               <Link
                 href={{ pathname: '/city/[slug]', params: { slug: city.slug } }}
@@ -156,56 +129,4 @@ function GroupCard({ group, cities, continued }: Part) {
       </Card>
     </section>
   )
-}
-
-// Same breakpoints as Tailwind md / lg. null = server render, no JS, or a single column.
-function useColumnCount(): 2 | 3 | null {
-  const [count, setCount] = useState<2 | 3 | null>(null)
-  useEffect(() => {
-    const md = window.matchMedia('(min-width: 768px)')
-    const lg = window.matchMedia('(min-width: 1024px)')
-    const update = () => setCount(lg.matches ? 3 : md.matches ? 2 : null)
-    update()
-    md.addEventListener('change', update)
-    lg.addEventListener('change', update)
-    return () => {
-      md.removeEventListener('change', update)
-      lg.removeEventListener('change', update)
-    }
-  }, [])
-  return count
-}
-
-// Fills the columns one after another with equal numbers of rows (a header counts as one row).
-// A region may be cut between columns; the next column repeats its header. A cut never leaves
-// fewer than 2 cities on either side.
-function splitIntoColumns(groups: CityGroup[], count: number): Part[][] {
-  const rows = groups.reduce((sum, group) => sum + 1 + group.cities.length, 0)
-  const capacity = Math.ceil(rows / count)
-  const columns: Part[][] = Array.from({ length: count }, () => [])
-  let column = 0
-  let free = capacity
-
-  for (const group of groups) {
-    let done = 0
-    while (done < group.cities.length) {
-      const left = group.cities.length - done
-      const last = column === count - 1
-      if (!last && free < 3 && left >= 1) {
-        column++
-        free = capacity
-        continue
-      }
-      let take = last ? left : Math.min(left, free - 1)
-      if (!last && left - take === 1) take = take > 2 ? take - 1 : left
-      columns[column].push({ group, cities: group.cities.slice(done, done + take), continued: done > 0 })
-      done += take
-      free -= 1 + take
-      if (!last && free <= 0) {
-        column++
-        free = capacity
-      }
-    }
-  }
-  return columns
 }

@@ -45,7 +45,6 @@
     "country": "Kraj",
     "countryPoland": "Polska",
     "moreCountriesSoon": "Kolejne kraje wkrótce",
-    "continued": "(cd.)",
     "clearSearch": "Wyczyść wyszukiwanie",
     "statusAll": "{cities, plural, one {# miasto} few {# miasta} other {# miast}} w {regions, plural, one {# regionie} other {# regionach}}",
     "statusFound": "Znaleziono: {count, plural, one {# miasto} few {# miasta} other {# miast}}",
