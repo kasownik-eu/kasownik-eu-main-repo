@@ -14,8 +14,36 @@ export const ticketCategories = ['single', 'short', 'long', 'other'] as const
 export const luggageTypes = ['luggage', 'bike', 'pet', 'stroller', 'other'] as const
 
 // The form a ticket comes in, which decides how the ride is started with it (tickets.json `media`): a paper ticket
-// (validator), a ticket in the app (QR code / activation), a payment card or phone on the reader, the city card
-export const ticketMediaTypes = ['paper', 'app', 'paymentCard', 'cityCard'] as const
+// (validator), a ticket in the app (QR code / activation), a payment card or phone on the reader, the city card, or a
+// ticket bought in the vehicle (from the driver or a machine on board) that is validated the moment it is bought
+export const ticketMediaTypes = ['paper', 'app', 'paymentCard', 'cityCard', 'vehicle'] as const
+
+// Shared dictionary of purchase channels and ticket pairs (data/dictionary/): the channel a ticket is bought through
+export const channelKinds = [
+  'machine',
+  'machine-vehicle',
+  'office',
+  'partner-shop',
+  'driver',
+  'app-operator',
+  'app-third-party',
+  'contactless',
+  'city-card',
+] as const
+
+// The ticket types of the dictionary's ticket pairs. `time-short` (day, 24h, weekend, 7-day) shares the keys of
+// `time-single` with a `-timed` suffix; group tickets use the keys of `time-single`
+export const ticketTypes = ['time-single', 'time-short', 'start-stop', 'period', 'package'] as const
+
+// Values that dictionary texts may use as `<name>` placeholders (each declared in the entry's `params`): taken from the
+// operator's data, or (`accessPlace`: "in the app" / "in the app or on the website" / "on the website") composed by code
+export const dictionaryParams = [
+  'webShopUrl',
+  'servicePoint',
+  'infoUrl',
+  'cityCard',
+  'accessPlace',
+] as const
 
 // Decides the icon shown next to a purchase method; labels live in the method itself
 export const purchaseMethodTypes = [
@@ -49,4 +77,7 @@ export type TransportMode = (typeof transportModes)[number]
 export type LogoBackground = (typeof logoBackgrounds)[number]
 export type ValidationKind = (typeof validationKinds)[number]
 export type TicketMediaType = (typeof ticketMediaTypes)[number]
+export type ChannelKind = (typeof channelKinds)[number]
+export type TicketType = (typeof ticketTypes)[number]
+export type DictionaryParam = (typeof dictionaryParams)[number]
 export type PurchaseMethodType = (typeof purchaseMethodTypes)[number]

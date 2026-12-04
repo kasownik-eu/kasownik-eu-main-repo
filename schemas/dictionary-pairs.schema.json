@@ -1,0 +1,260 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "key": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "ticketType": {
+        "type": "string",
+        "enum": [
+          "time-single",
+          "time-short",
+          "start-stop",
+          "period",
+          "package"
+        ]
+      },
+      "medium": {
+        "type": "string",
+        "enum": [
+          "paper",
+          "app",
+          "paymentCard",
+          "cityCard",
+          "vehicle"
+        ]
+      },
+      "title": {
+        "type": "object",
+        "properties": {
+          "pl": {
+            "type": "string",
+            "minLength": 1
+          },
+          "en": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "pl",
+          "en"
+        ],
+        "additionalProperties": false
+      },
+      "useWhen": {
+        "type": "object",
+        "properties": {
+          "pl": {
+            "type": "string",
+            "minLength": 1
+          },
+          "en": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "pl",
+          "en"
+        ],
+        "additionalProperties": false
+      },
+      "doNotUseWhen": {
+        "type": "object",
+        "properties": {
+          "pl": {
+            "type": "string",
+            "minLength": 1
+          },
+          "en": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "pl",
+          "en"
+        ],
+        "additionalProperties": false
+      },
+      "context": {
+        "type": "string",
+        "minLength": 1
+      },
+      "basedOn": {
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "action": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "pl": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "pl",
+              "en"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "when": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "pl": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "pl",
+              "en"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "steps": {
+        "anyOf": [
+          {
+            "maxItems": 6,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "object",
+                  "properties": {
+                    "pl": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "en": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "pl",
+                    "en"
+                  ],
+                  "additionalProperties": false
+                },
+                "context": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "appendSteps": {
+        "anyOf": [
+          {
+            "maxItems": 2,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "object",
+                  "properties": {
+                    "pl": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "en": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "pl",
+                    "en"
+                  ],
+                  "additionalProperties": false
+                },
+                "context": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "key",
+      "ticketType",
+      "medium",
+      "title",
+      "useWhen",
+      "doNotUseWhen",
+      "context"
+    ],
+    "additionalProperties": false
+  }
+}

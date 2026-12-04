@@ -10,6 +10,9 @@
     { "fileMatch": ["data/*/*/*/tickets.json"], "url": "./schemas/tickets.schema.json" },
     { "fileMatch": ["data/*/*/*/zones.json"], "url": "./schemas/zones.schema.json" },
     { "fileMatch": ["data/*/*/*/evidence.json"], "url": "./schemas/evidence.schema.json" },
+    { "fileMatch": ["data/dictionary/channels.json"], "url": "./schemas/dictionary-channels.schema.json" },
+    { "fileMatch": ["data/dictionary/ticket-pairs.json"], "url": "./schemas/dictionary-pairs.schema.json" },
+    { "fileMatch": ["data/dictionary/glossary.json"], "url": "./schemas/dictionary-glossary.schema.json" },
     { "fileMatch": ["templates/*/*.json"], "url": "./schemas/template.schema.json" }
   ],
   "editor.defaultFormatter": "esbenp.prettier-vscode",

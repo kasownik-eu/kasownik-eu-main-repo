@@ -13,6 +13,12 @@ import {
 
 import {
   citiesFile,
+  dictionaryChannelsFile,
+  type DictionaryChannelsFile,
+  dictionaryGlossaryFile,
+  type DictionaryGlossaryFile,
+  dictionaryPairsFile,
+  type DictionaryPairsFile,
   countryFile,
   evidenceFile,
   type EvidenceFile,
@@ -41,6 +47,13 @@ export const OPERATOR_FILES = {
   evidence: 'evidence.json',
 } as const
 export const IMAGES_DIR = 'images'
+// data/dictionary/: the shared wording of purchase channels and ticket pairs; not a country, so the loader skips it
+export const DICTIONARY_DIR = 'dictionary'
+export const DICTIONARY_FILES = {
+  channels: 'channels.json',
+  pairs: 'ticket-pairs.json',
+  glossary: 'glossary.json',
+} as const
 const COUNTRY_FILE = 'country.json'
 const VOIVODESHIP_FILE = 'voivodeship.json'
 
@@ -73,7 +86,14 @@ export type RawCity = {
   operators: string[]
 }
 
+export type Dictionary = {
+  channels: DictionaryChannelsFile
+  pairs: DictionaryPairsFile
+  glossary: DictionaryGlossaryFile
+}
+
 export type Catalog = {
+  dictionary: Dictionary
   countries: Country[]
   voivodeships: Map<string, Voivodeship>
   operators: Map<string, RawOperator>
@@ -194,12 +214,53 @@ const loadTemplates = (root: string, problems: string[]) => {
   return templates
 }
 
+// data/dictionary/{channels,ticket-pairs,glossary}.json; keys are unique and `basedOn` points at a base pair of the same medium
+const loadDictionary = (root: string, problems: string[]): Dictionary => {
+  const dir = path.join(root, DICTIONARY_DIR)
+  const { read, rel } = createReader(root, problems)
+  const channels = read(path.join(dir, DICTIONARY_FILES.channels), dictionaryChannelsFile, true)
+  const pairs = read(path.join(dir, DICTIONARY_FILES.pairs), dictionaryPairsFile, true)
+  const glossary = read(path.join(dir, DICTIONARY_FILES.glossary), dictionaryGlossaryFile, true)
+
+  const duplicates = (file: string, keys: string[]) => {
+    const seen = new Set<string>()
+    for (const key of keys) {
+      if (seen.has(key)) problems.push(`${rel(path.join(dir, file))}: key "${key}" is used twice`)
+      seen.add(key)
+    }
+  }
+  duplicates(
+    DICTIONARY_FILES.channels,
+    (channels ?? []).map((entry) => entry.key),
+  )
+  duplicates(
+    DICTIONARY_FILES.pairs,
+    (pairs ?? []).map((entry) => entry.key),
+  )
+
+  const byKey = new Map((pairs ?? []).map((entry) => [entry.key, entry]))
+  for (const entry of pairs ?? []) {
+    if (!entry.basedOn) continue
+    const base = byKey.get(entry.basedOn)
+    const at = `${rel(path.join(dir, DICTIONARY_FILES.pairs))}: pair "${entry.key}"`
+    if (!base) problems.push(`${at} is based on "${entry.basedOn}", which does not exist`)
+    else if (base.basedOn)
+      problems.push(`${at} is based on "${base.key}", which is itself based on another pair`)
+    else if (base.medium !== entry.medium)
+      problems.push(
+        `${at} has medium "${entry.medium}" but its base "${base.key}" has "${base.medium}"`,
+      )
+  }
+  return { channels: channels ?? [], pairs: pairs ?? [], glossary: glossary ?? [] }
+}
+
 export const loadCatalog = (root = contentDir(), templatesRoot = templatesDir()): Catalog => {
   if (!existsSync(root)) throw new ContentError([`content folder ${root} does not exist`])
 
   const problems: string[] = []
   const { read, rel } = createReader(root, problems)
   const catalog: Catalog = {
+    dictionary: loadDictionary(root, problems),
     countries: [],
     voivodeships: new Map(),
     operators: new Map(),
@@ -212,7 +273,7 @@ export const loadCatalog = (root = contentDir(), templatesRoot = templatesDir())
     return false
   }
 
-  for (const countrySlug of subdirs(root)) {
+  for (const countrySlug of subdirs(root).filter((name) => name !== DICTIONARY_DIR)) {
     const countryDir = path.join(root, countrySlug)
     if (!checkSlug(countryDir)) continue
     const country = read(path.join(countryDir, COUNTRY_FILE), countryFile)

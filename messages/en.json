@@ -157,7 +157,8 @@
       "paper": "Paper",
       "app": "App",
       "paymentCard": "Payment card",
-      "cityCard": "City card"
+      "cityCard": "City card",
+      "vehicle": "Bought on board"
     },
     "empty": "No tickets in this category.",
     "rules": "Discounts and rules",

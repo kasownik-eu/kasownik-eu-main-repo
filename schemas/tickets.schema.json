@@ -151,7 +151,7 @@
           "media": {
             "anyOf": [
               {
-                "maxItems": 4,
+                "maxItems": 5,
                 "type": "array",
                 "items": {
                   "type": "string",
@@ -159,9 +159,34 @@
                     "paper",
                     "app",
                     "paymentCard",
-                    "cityCard"
+                    "cityCard",
+                    "vehicle"
                   ]
                 }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "pl": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "pl"
+                ],
+                "additionalProperties": false
               },
               {
                 "type": "null"
@@ -190,7 +215,8 @@
                   "paper",
                   "app",
                   "paymentCard",
-                  "cityCard"
+                  "cityCard",
+                  "vehicle"
                 ]
               },
               "name": {

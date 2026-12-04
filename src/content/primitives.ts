@@ -13,3 +13,10 @@ export const localizedText = z.strictObject({
 })
 
 export const optionalText = localizedText.nullish()
+
+// Text of the shared dictionary: every language is required (Claude translates the Polish original, see `context`).
+// A new language = a new key here and in `locales`
+export const dictionaryText = z.strictObject({
+  pl: z.string().min(1),
+  en: z.string().min(1),
+})

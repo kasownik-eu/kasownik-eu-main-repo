@@ -1,7 +1,7 @@
 # Słownik sposobów zakupu i kasowania biletów (ROBOCZY)
 
-Status: iteracja 1, zadanie 1 (inwentaryzacja). Plik roboczy, nie źródło prawdy. Po zatwierdzeniu trafi do `data/` jako
-słownik ze schematem Zod (zadanie 2).
+Status: zadania 1 i 2 zakończone. Źródłem prawdy jest `data/dictionary/` (schemat w `src/content/schema.ts`); ten plik zostaje
+jako uzasadnienie decyzji.
 
 Oznaczenia kroków: `[zakup]`, `[kasowanie]`. Kroku `[kontrola]` nie ma: kontrola biletów jest poza zakresem.
 

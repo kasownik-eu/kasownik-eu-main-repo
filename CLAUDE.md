@@ -26,6 +26,14 @@ Every page is a template: `templates/<page>/<name>.json` (`page` = `home`, `city
 - Styling with Tailwind only, mobile-first (default to mobile, then sm:/md:/lg:).
 - Before adding a new component, check whether it already exists in /components/ui.
 
+## Shared dictionary of purchase and validation (`data/dictionary/`)
+One wording for "how to buy a ticket and start a ride", so operators do not drift apart. Not a country: the loader skips the folder. Zod schemas `dictionaryChannelsFile`, `dictionaryPairsFile`, `dictionaryGlossaryFile` in `src/content/schema.ts`; the working draft with the reasoning is `docs/purchase-dictionary-draft.md`.
+- `channels.json`: purchase channels (layer 1, "Jak kupić bilet i rozpocząć przejazd"). Flat, closed keys, one per variant that behaves differently (e.g. `machine-vehicle-print-validated-ticket`, `driver-cash-unvalidated-ticket`, `app-operator-scan-qr`); steps are `buy` ([zakup]) or `validate` ([kasowanie]); there is no inspection step. `<placeholders>` (`webShopUrl`, `servicePoint`, `infoUrl`, `cityCard`, `accessPlace`) come from operator data and must be listed in `params`.
+- `ticket-pairs.json`: ticket type x medium (layer 2, the ticket card: `action`, `when`, `steps`). A `-timed` pair is `basedOn` the single-ride pair and appends one step; group tickets share the keys of `time-single`.
+- Each entry has `useWhen` / `doNotUseWhen` (read by `operator-research` to pick or propose a key) and a `context` briefing for the translator. Texts need `pl` and `en`; `en` is written by Claude from the Polish original, using `glossary.json` for fixed terms. A new language = a new key in `dictionaryText` and `locales`.
+- Never edit the dictionary on your own while researching an operator: show the user the mismatch, the source URL and your proposal, and add the entry only after they confirm. Bump nothing else; run `npm run generate:schemas` after schema changes.
+- A ticket's own remarks that no step covers (e.g. an unused package can be refunded) go in `notes` of that ticket in `tickets.json`.
+
 ## Data research and checks
 Operator data is **researched by Claude Code, not extracted by small LLMs**: the `operator-research` skill (`.claude/skills/operator-research/`, `/operator-research <url>`) writes every file of an operator (`operator.json`, `cities.json`, `tickets.json`, `zones.json`, `purchase.json`) plus `evidence.json`: one fact per price/fee/method/step/zone/contact with the source `url` (+ `xpath`) and a verbatim `quote` from the page text.
 - Buying and starting the ride is one flow: a `purchase.json` method has one ordered `steps` list (`kind` `buy` then `validate`); there is a single `purchaseSources` list.
