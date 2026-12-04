@@ -8,28 +8,8 @@
     "validation": [
       "punch"
     ],
-    "steps": [
-      {
-        "kind": "buy",
-        "text": {
-          "pl": "Kup bilet w automacie na przystanku.",
-          "en": "Buy a ticket at a ticket machine at a stop."
-        }
-      },
-      {
-        "kind": "buy",
-        "text": {
-          "pl": "Zapłać kartą płatniczą lub gotówką.",
-          "en": "Pay by payment card or cash."
-        }
-      },
-      {
-        "kind": "validate",
-        "text": {
-          "pl": "Skasuj papierowy bilet w kasowniku w pojeździe.",
-          "en": "Validate the paper ticket in the validator on board."
-        }
-      }
+    "channels": [
+      "machine-print-unvalidated-ticket"
     ]
   },
   {
@@ -41,21 +21,8 @@
     "validation": [
       "punch"
     ],
-    "steps": [
-      {
-        "kind": "buy",
-        "text": {
-          "pl": "Kup bilet w wybranym kiosku lub punkcie sprzedaży.",
-          "en": "Buy a ticket at a selected kiosk or point of sale."
-        }
-      },
-      {
-        "kind": "validate",
-        "text": {
-          "pl": "Skasuj papierowy bilet w kasowniku w pojeździe.",
-          "en": "Validate the paper ticket in the validator on board."
-        }
-      }
+    "channels": [
+      "partner-shop"
     ]
   },
   {
@@ -67,29 +34,12 @@
     "validation": [
       "qr"
     ],
-    "steps": [
-      {
-        "kind": "buy",
-        "text": {
-          "pl": "Wybierz bilet w aplikacji Urbancard i zapłać.",
-          "en": "Choose a ticket in the Urbancard app and pay."
-        }
-      },
-      {
-        "kind": "validate",
-        "text": {
-          "pl": "Bilet jest ważny od momentu zakupu.",
-          "en": "The ticket is valid from the moment of purchase."
-        }
-      },
-      {
-        "kind": "validate",
-        "text": {
-          "pl": "Podczas kontroli pokaż ekran aplikacji z kodem QR.",
-          "en": "Show the app screen with the QR code during a check."
-        }
-      }
-    ]
+    "channels": [
+      "app-operator-active-on-purchase"
+    ],
+    "params": {
+      "access": "app"
+    }
   },
   {
     "type": "contactless",
