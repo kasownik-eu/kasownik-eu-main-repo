@@ -531,20 +531,20 @@
     {
       "file": "purchase",
       "path": "purchase[1].subtitle.pl",
-      "value": "Transport GZM, SkyCash, moBiLET, zBiletem, jakdojade",
+      "value": "Transport GZM",
       "url": "https://transportgzm.pl/documents/kup-bilet-przez-telefon",
       "quote": "aplikacja Transport GZM oraz aplikacje zewnętrzne: SkyCash, moBiLET, zBiletem, jakdojade."
     },
     {
       "file": "purchase",
-      "path": "purchase[2].type",
+      "path": "purchase[3].type",
       "value": "office",
       "url": "https://transportgzm.pl/pages/punkty-obsugi-pasazera",
       "quote": "W Punktach Obsługi Pasażera można kupić bilety, uzyskać informacje dotyczące komunikacji miejskiej Transport GZM, złożyć reklamację, skargę, wniosek."
     },
     {
       "file": "purchase",
-      "path": "purchase[3].type",
+      "path": "purchase[4].type",
       "value": "contactless",
       "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
       "xpath": "//p[normalize-space(.)='§ 3']/following-sibling::*[following-sibling::p[normalize-space(.)='§ 5']]",
@@ -552,7 +552,7 @@
     },
     {
       "file": "purchase",
-      "path": "purchase[4].type",
+      "path": "purchase[5].type",
       "value": "metrokarta",
       "url": "https://transportgzm.pl/pages/punkty-obsugi-pasazera",
       "quote": "Dodatkowo w POP-ach można także odebrać Metrokartę."
@@ -747,14 +747,14 @@
     },
     {
       "file": "purchase",
-      "path": "purchase[2].channels[0]",
+      "path": "purchase[3].channels[0]",
       "value": "office",
       "url": "https://transportgzm.pl/pages/punkty-obsugi-pasazera",
       "quote": "W Punktach Obsługi Pasażera można kupić bilety, uzyskać informacje dotyczące komunikacji miejskiej Transport GZM, złożyć reklamację, skargę, wniosek."
     },
     {
       "file": "purchase",
-      "path": "purchase[3].channels[0]",
+      "path": "purchase[4].channels[0]",
       "value": "contactless-start-stop",
       "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
       "xpath": "//p[normalize-space(.)='§ 3']/following-sibling::*[following-sibling::p[normalize-space(.)='§ 5']]",
@@ -762,28 +762,28 @@
     },
     {
       "file": "purchase",
-      "path": "purchase[4].channels[0]",
+      "path": "purchase[5].channels[0]",
       "value": "city-card-office",
       "url": "https://transportgzm.pl/pages/punkty-obsugi-pasazera",
       "quote": "Dodatkowo w POP-ach można także odebrać Metrokartę."
     },
     {
       "file": "purchase",
-      "path": "purchase[4].params.servicePoint.pl",
+      "path": "purchase[5].params.servicePoint.pl",
       "value": "Punktu Obsługi Pasażera",
       "url": "https://transportgzm.pl/pages/punkty-obsugi-pasazera",
       "quote": "Dodatkowo w POP-ach można także odebrać Metrokartę."
     },
     {
       "file": "purchase",
-      "path": "purchase[4].params.infoUrl",
+      "path": "purchase[5].params.infoUrl",
       "value": "https://transportgzm.pl/pages/punkty-obsugi-pasazera",
       "url": "https://transportgzm.pl/pages/punkty-obsugi-pasazera",
       "quote": "Dodatkowo w POP-ach można także odebrać Metrokartę."
     },
     {
       "file": "purchase",
-      "path": "purchase[4].params.cityCard.pl",
+      "path": "purchase[5].params.cityCard.pl",
       "value": "Metrokartę",
       "url": "https://transportgzm.pl/pages/punkty-obsugi-pasazera",
       "quote": "Dodatkowo w POP-ach można także odebrać Metrokartę."
@@ -840,6 +840,42 @@
       "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
       "xpath": "//p[normalize-space(.)='§ 3']/following-sibling::*[following-sibling::p[normalize-space(.)='§ 5']]",
       "quote": "okres ważności biletów długookresowych rozpoczyna się od daty wybranej podczas zakupu"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].type",
+      "value": "app",
+      "url": "https://transportgzm.pl/documents/kup-bilet-przez-telefon",
+      "quote": "aplikacja Transport GZM oraz aplikacje zewnętrzne: SkyCash, moBiLET, zBiletem, jakdojade."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].subtitle.pl",
+      "value": "SkyCash, moBiLET, zBiletem, jakdojade",
+      "url": "https://transportgzm.pl/documents/kup-bilet-przez-telefon",
+      "quote": "aplikacja Transport GZM oraz aplikacje zewnętrzne: SkyCash, moBiLET, zBiletem, jakdojade."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].channels[0]",
+      "value": "app-third-party-scan-qr",
+      "url": "https://transportgzm.pl/help/bilety/zakup-biletu",
+      "quote": "Dostępne są one po zeskanowaniu w pojeździe specjalnego kodu QR."
+    },
+    {
+      "file": "tickets",
+      "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
+      "quote": "każdorazowej rejestracji przejazdu w kasowniku lub w aplikacji Transport GZM",
+      "xpath": "//p[normalize-space(.)='§ 3']/following-sibling::*[following-sibling::p[normalize-space(.)='§ 5']]",
+      "path": "tickets[16].pairs[1]",
+      "value": "city-card-package-register"
+    },
+    {
+      "file": "tickets",
+      "url": "https://transportgzm.pl/help/bilety/zakup-biletu",
+      "quote": "Dostępne są one po zeskanowaniu w pojeździe specjalnego kodu QR.",
+      "path": "tickets[19].pairs[0]",
+      "value": "app-scan-qr-timed"
     }
   ]
 }

@@ -11,8 +11,8 @@
   {
     "type": "app",
     "subtitle": {
-      "pl": "Transport GZM, SkyCash, moBiLET, zBiletem, jakdojade",
-      "en": "Transport GZM, SkyCash, moBiLET, zBiletem, jakdojade"
+      "pl": "Transport GZM",
+      "en": "Transport GZM"
     },
     "validation": [
       "qr"
@@ -23,6 +23,19 @@
     "params": {
       "access": "app"
     }
+  },
+  {
+    "type": "app",
+    "subtitle": {
+      "pl": "SkyCash, moBiLET, zBiletem, jakdojade",
+      "en": "SkyCash, moBiLET, zBiletem, jakdojade"
+    },
+    "validation": [
+      "qr"
+    ],
+    "channels": [
+      "app-third-party-scan-qr"
+    ]
   },
   {
     "type": "office",

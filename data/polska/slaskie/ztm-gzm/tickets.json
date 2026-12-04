@@ -141,11 +141,9 @@
         "pl": "aplikacja, kasownik (karta płatnicza, Metrokarta)",
         "en": "app, validator (payment card, Metrokarta)"
       },
-      "media": [
-        "paymentCard"
-      ],
       "pairs": [
-        "app-scan-qr"
+        "app-scan-qr",
+        "payment-card-start-stop"
       ]
     },
     {
@@ -173,11 +171,9 @@
         "pl": "aplikacja, kasownik (karta płatnicza, Metrokarta)",
         "en": "app, validator (payment card, Metrokarta)"
       },
-      "media": [
-        "paymentCard"
-      ],
       "pairs": [
-        "app-scan-qr"
+        "app-scan-qr",
+        "payment-card-start-stop"
       ]
     },
     {
@@ -205,11 +201,9 @@
         "pl": "aplikacja, kasownik (karta płatnicza, Metrokarta)",
         "en": "app, validator (payment card, Metrokarta)"
       },
-      "media": [
-        "paymentCard"
-      ],
       "pairs": [
-        "app-scan-qr"
+        "app-scan-qr",
+        "payment-card-start-stop"
       ]
     },
     {
@@ -515,7 +509,8 @@
         "en": "Transport GZM app, sales point, passenger service point (POP), ticket machine"
       },
       "pairs": [
-        "app-package-register"
+        "app-package-register",
+        "city-card-package-register"
       ]
     },
     {
@@ -544,7 +539,8 @@
         "en": "Transport GZM app, sales point, passenger service point (POP), ticket machine"
       },
       "pairs": [
-        "app-package-register"
+        "app-package-register",
+        "city-card-package-register"
       ]
     },
     {
@@ -573,7 +569,8 @@
         "en": "Transport GZM app, sales point, passenger service point (POP), ticket machine"
       },
       "pairs": [
-        "app-package-register"
+        "app-package-register",
+        "city-card-package-register"
       ]
     },
     {
@@ -603,8 +600,10 @@
       },
       "media": [
         "paper",
-        "app",
         "paymentCard"
+      ],
+      "pairs": [
+        "app-scan-qr-timed"
       ]
     },
     {
@@ -634,8 +633,10 @@
         "en": "ticket machine, sales point, passenger service point (POP), app, validator (payment card, Metrokarta)"
       },
       "media": [
-        "paper",
-        "app"
+        "paper"
+      ],
+      "pairs": [
+        "app-scan-qr-timed"
       ]
     },
     {
