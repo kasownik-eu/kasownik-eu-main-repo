@@ -20,7 +20,8 @@ facts whose quote is gone; a stale operator is researched again with this skill.
 Field-by-field rules: [reference.md](reference.md). Read it before writing anything.
 Schema (source of truth, strict: unknown keys fail): `src/content/schema.ts` (`operatorFile`, `citiesFile`, `ticketsFile`,
 `purchaseFile`, `zonesFile`, `evidenceFile`).
-Complete example: `data/polska/slaskie/ztm-gzm/`.
+Complete example: `data/polska/slaskie/ztm-gzm/` (already on dictionary keys).
+Shared dictionary of buying and starting a ride: `data/dictionary/` (`channels.json`, `ticket-pairs.json`, `glossary.json`); read it before steps 4 and 6 and follow "Dictionary and mismatches" below.
 
 ## 1. Context
 
@@ -70,14 +71,17 @@ Work **in this order**, because later steps depend on earlier ones (tickets need
 2. **Cities list**: `cities.json` (reuse existing slugs and names exactly, `primary` rules; see reference.md).
 3. **Zones in detail, if the operator has any**: `zones.json` with every zone, what it covers and the zone rules. No
    fare zones (one fare area, time-based or flat fares) means `{ "enabled": false }`; say so in the report.
-4. **Purchase methods**: `purchase.json` (methods, each with ONE ordered `steps` list: buy steps first, then the steps
-   that start the ride). These decide what `whereToBuy` of a ticket may say.
+4. **Purchase methods**: `purchase.json`. Each method names the dictionary `channels` (keys from
+   `data/dictionary/channels.json`, picked with `useWhen` / `doNotUseWhen`) and the `params` the chosen keys need. The
+   step texts come from the dictionary, never write your own `steps` for a way the dictionary covers. These decide
+   what `whereToBuy` of a ticket may say.
 5. **Tickets list**: `tickets.json` (tickets, luggage, rules note), using the zones from step 3 for `scope` and the
    methods from step 4 for `whereToBuy` (reference.md has the rules).
-6. **How each ticket is validated**: the file-level `media` list of `tickets.json` (one entry per ticket form: paper,
-   app, payment card, city card, each with a short `action`, `when` and the steps that start the ride) and every
-   ticket's `media` (the forms it comes in, most common first). The page shows them on every ticket card as "Jak
-   skasować? Masz bilet:", so they must agree with the `validate` steps of step 4.
+6. **How each ticket is validated**: every ticket's `pairs` (keys from `data/dictionary/ticket-pairs.json`: ticket type
+   x medium, one pair per medium the ticket comes in, most common first). The page shows them on every ticket card as
+   "Jak skasować? Masz bilet:", so they must agree with the channels of step 4. A form with no fitting pair stays in
+   the ticket's `media` with an own entry in the file-level `media` list (see reference.md) and goes into the report.
+   File-level `media` entries are otherwise only for the operator's name of a form (`Metrokarta`) and a photo.
 
 Around the steps:
 - **Source pages** the content comes from: `tariffSources`, `luggageSources`, `purchaseSources` (buying **and**
@@ -102,8 +106,8 @@ Around the steps:
   once the checker can fetch that PDF.
 - **Provenance**: `sources.items` = the official pages you actually used (with `{ pl, en }` labels),
   `sources.aiAssisted: true`, `verifiedAt` = `today` from the context.
-- **Evidence** (after step 6): `evidence.json` with one fact per price, luggage fee, purchase method, purchase step,
-  ticket form (`action`, `when`, steps) and zone, each with the page `url` (+ `xpath`) it was read on and a verbatim `quote` (reference.md).
+- **Evidence** (after step 6): `evidence.json` with one fact per price, luggage fee, purchase method, dictionary key
+  (`purchase[i].channels[k]`, `tickets[n].pairs[k]`), param, own ticket form (`action`, `when`, steps) and zone, each with the page `url` (+ `xpath`) it was read on and a verbatim `quote` (reference.md).
 - Never touch `sampleData`, `related`, `templates`, `blocks`, `zoneCount`, `validationPhotos`/`photos` (photos are
   added by hand), `templates/` or another operator's folder.
 
@@ -140,6 +144,32 @@ For testing approaches: the existing data is treated as wrong and is **not** the
   longer apply. Keep values you could not check.
 - Remember each change (field, old → new, source URL) for the report.
 
+## Dictionary and mismatches
+
+The dictionary is the one wording of buying and starting a ride. Operator data points at it; it is never edited
+silently. For every method and every ticket form check two things:
+
+1. **Does the key exist?** Does the dictionary have a channel / pair that describes what the operator's page says?
+2. **Do its steps agree with the page?** Read the dictionary steps next to the operator's sentences (order, who acts,
+   what is needed, what happens when something is skipped). A key whose steps contradict or add a claim the page does
+   not make is a mismatch, not a match.
+
+When there is a match, write the key and quote the sentence that justifies it (evidence, see reference.md). When
+something is missing or differs, **stop guessing and report each case to the user** (in the final report and, for
+anything that blocks a ticket card, right away) in this shape:
+- what is wrong (the dictionary entry key and the exact step or the missing option);
+- the source URL (and XPath) with the operator's sentence;
+- your own proposal: the new channel or pair (key, `channel`/`ticketType`, `medium`, `useWhen`, `doNotUseWhen`, steps
+  in Polish with `[zakup]` / `[kasowanie]` kinds for a channel, `action` / `when` / steps for a pair) or the change to
+  the existing one. Follow the glossary and the conventions in `CLAUDE.md` ("Shared dictionary").
+- Until the user confirms, leave the dictionary untouched and keep the nearest key only if its steps are not wrong;
+  otherwise keep the form out of `pairs` (a ticket form in `media`) and the method without `channels` (own `steps`).
+After the user confirms, add the entry to `data/dictionary/` (Polish text, English translation written by you, a
+translator `context`, `useWhen` / `doNotUseWhen`), run `npm run -s generate:schemas` and `npm run -s validate:data`,
+then use the new key in the operator data.
+
+There is no inspection step: never write what to show at a ticket check.
+
 ## 4. Write and validate
 
 - Write JSON as `JSON.stringify(value, null, 2) + '\n'` (2-space indent, trailing newline, key order as in the schema).
@@ -153,8 +183,10 @@ For testing approaches: the existing data is treated as wrong and is **not** the
 - Mode and operator folder.
 - Table of header fields: new / corrected (`old → new`, source URL) / unchanged / not found.
 - Cities: added, removed, `primary` set or skipped (and why).
-- Content: number of tickets, luggage rows, purchase methods, ticket forms (`media`, and tickets without one) and zones
-  written; what changed in verify mode.
+- Content: number of tickets, luggage rows, purchase methods (with their channel keys), ticket forms (`pairs`, and
+  forms left in `media`) and zones written; what changed in verify mode.
+- Dictionary: every mismatch or missing key in the shape above (what is wrong, URL, your proposal), waiting for the
+  user's decision.
 - Evidence: number of facts, and which data has none (and why).
 - Source pages per list (`tariffSources`, `luggageSources`, `purchaseSources`, `zoneSources`), with XPath, and pages
   rejected by `check-source` with the reason.

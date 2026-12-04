@@ -92,42 +92,35 @@ work and add new ones.
   - a table heading that covers both forms ("papierowych i elektronicznych") → both lists;
   - the form is not stated → leave `whereToBuy` out. A page that names the channels explicitly beats this rule.
   Leave out a channel the operator has no purchase method for.
-- `media` on a ticket: the forms the ticket comes in, from `paper | app | paymentCard | cityCard`, the most common
-  first (the page shows the first one by default under the ticket's "Jak skasować? Masz bilet:"). Take it from the
-  same signals as `whereToBuy`: paper → `paper`; electronic / in the app → `app`, plus `paymentCard` when it can be
-  bought by tapping a bank card on the reader and `cityCard` when it is loaded on the operator's own card (Metrokarta,
-  ŚKUP…); a ticket sold on both forms gets both. Every type listed here must be described in the file's `media` list.
-  Form not stated → leave `media` out (the card then shows only where to buy).
-- `media` (file level, one entry per form used by any ticket, each type once): how a ride is **started** with a ticket of
-  that form, the same for every ticket of that form. It is what the passenger sees under every ticket card, so it must
-  agree with the `validate` steps of `purchase.json` (step 4); write it after them, from the same sentences.
+- `pairs` on a ticket: keys of `data/dictionary/ticket-pairs.json`, one per form (medium) the ticket comes in, the most
+  common first (the page shows the first one by default under "Jak skasować? Masz bilet:"). A pair is ticket type x
+  medium: it gives the action, when and the steps, so write none of them. Pick by the ticket's behaviour using each
+  pair's `useWhen` / `doNotUseWhen`: single and group tickets share the `time-single` pairs; a day / 24h / weekend /
+  7-day ticket that is valid for the whole period uses the `-timed` pair; Start/Stop, long-term (`period`) and
+  `package` tickets have their own pairs. Take the signals from the same sentences as `whereToBuy` (paper → `paper`
+  pairs, in the app → `app` pairs, bank card or phone on the reader → `paymentCard` pairs, the operator's own card →
+  `cityCard` pairs, bought on board and validated at once → a `vehicle` pair). At most one pair per medium.
+  Form not stated → leave it out. Never a form that no pair fits: see "Dictionary and mismatches" in SKILL.md.
+- `media` on a ticket (legacy): the forms with no dictionary pair, from `paper | app | paymentCard | cityCard | vehicle`.
+  Every type listed here must be described in the file's `media` list, and a form never appears in both `pairs` and
+  `media` of one ticket.
+- `notes` (`{pl,en}`, optional): the operator's own remark about this ticket that no step covers, e.g. an unused
+  package can be refunded within the deadline. Only what a source states (needs an evidence quote).
+- `media` (file level, one entry per form): the operator's **name** of a form (`name`, e.g. `Metrokarta`) and a `photo`.
+  `action`, `when` and `steps` are written **only** for a form that tickets list in `media` because no pair fits:
+  how a ride is started with a ticket of that form, from the operator's sentences.
   ```json
   "media": [
-    {
-      "type": "paper",
-      "action": { "pl": "Skasuj w kasowniku", "en": "Validate in the validator" },
-      "when": { "pl": "Zaraz po wejściu do pojazdu", "en": "Right after boarding" },
-      "steps": [
-        { "pl": "Włóż bilet do kasownika zaraz po wejściu.", "en": "Insert the ticket into the validator right after boarding." }
-      ]
-    }
+    { "type": "cityCard", "name": { "pl": "Metrokarta", "en": "Metrokarta" } }
   ]
   ```
-  - `type`: `paper` (paper ticket: punched in the validator, or valid from purchase), `app` (ticket in the mobile app:
-    activated / QR code scanned), `paymentCard` (bank card or phone tapped on the reader: buying and validating at
-    once), `cityCard` (the operator's own card, e.g. a period ticket activated with the first tap).
-  - `name` (`{pl,en}`, optional): the operator's own name of that form, shown on the selector instead of the generic
-    label (`Metrokarta`, `ŚKUP`); 1–2 words. Leave it out for paper and payment cards, and for the app (the app's name
-    goes into a step).
-  - `action` (`{pl,en}`, required): what to do, 2–5 words, imperative: `Skasuj w kasowniku`, `Zeskanuj kod QR`,
-    `Zbliż kartę do czytnika`, `Aktywuj przed wejściem`; `Nic nie kasujesz` / `No validation needed` when the ticket
-    is valid from purchase.
-  - `when` (`{pl,en}`): when to do it, a few words: `Zaraz po wejściu do pojazdu`, `Przed wejściem do pojazdu`,
-    `Przy każdym wejściu i wyjściu`, `Tylko przy pierwszej jeździe`.
-  - `steps` (`{pl,en}` each, max 6, usually 2–4, at most 12 words each, imperative, plain language): only starting the
-    ride and what to keep for a ticket check, never buying (buying is in `purchase.json`).
-  - Only what a source states, like purchase steps: a form whose validation the sources do not describe gets no entry,
-    and then no ticket lists it. `action`, `when` and every step need an evidence quote.
+  For an own entry (no fitting pair):
+  - `action` (`{pl,en}`): what to do, 2–5 words, imperative: `Skasuj w kasowniku`, `Zeskanuj kod QR`;
+  - `when` (`{pl,en}`): when to do it, a few words;
+  - `steps` (`{pl,en}` each, max 6, at most 12 words each, imperative): only starting the ride, never buying;
+  - `action`, `when` and every step need an evidence quote.
+  - `name` (`{pl,en}`, optional, 1–2 words): the operator's own name of that form; leave it out for paper and payment
+    cards and for the app.
 - `luggage`: one row per kind of thing carried, `type` one of `luggage | bike | pet | stroller | other`, `item` a short
   name (`Rower`), `note` limits in a few words, `fee` a number only when the page states a price (leave it out when
   carrying is free), `feeText` for a fee that is not a plain price (`bezpłatnie poza szczytem`), `conditions` the rules
@@ -147,24 +140,24 @@ An array, at most 6 methods, one per way to buy (except `other`): `type` is one 
 `other`. Write a method only when a source describes it. `title` stays unset (the label comes from the type) unless the
 operator has a name for it; `subtitle` is where or what exactly, e.g. the app names exactly as written on the page.
 
-Buying and starting the ride are **one flow**: `steps` is a single ordered list (max 10, usually 3–6, at most 12 words
-each, imperative, plain language for a first-time passenger):
+The **steps come from the dictionary**: a method lists `channels`, keys of `data/dictionary/channels.json` (1–4). Choose
+the key whose `useWhen` matches what the sources say and whose `doNotUseWhen` does not; one method can need several keys
+(a machine at the stop and a machine on board). Read the steps of the key against the page (SKILL.md, "Dictionary and
+mismatches"). Never write `steps` for a way a key covers. `steps` (own `kind` buy / validate steps, as before) stay only
+for a way the dictionary has no key for, until the user has confirmed a new key; a method has `channels` or `steps`, not both.
 
-```json
-"steps": [
-  { "kind": "buy", "text": { "pl": "Wybierz bilet i zapłać kartą.", "en": "Choose a ticket and pay by card." } },
-  { "kind": "validate", "text": { "pl": "Po wejściu skasuj bilet w kasowniku.", "en": "Validate the ticket in the validator after boarding." } }
-]
-```
+`params` fills the `<placeholders>` of the chosen keys; the loader says which are missing:
+- `access` (`app` | `web` | `both`): what the operator offers for `app-operator-*`: the app only, a website only, or both;
+- `webShopUrl`: the operator's web shop, when `access` is `web` or `both`;
+- `servicePoint` (`{pl,en}`): for `city-card-*`, in the **genitive** after "do", e.g. `Punktu Obsługi Pasażera` (English: `a Passenger Service Point`);
+- `infoUrl`: the page that explains how to get the city card;
+- `cityCard` (`{pl,en}`): in the **accusative**, e.g. `Metrokartę` (English: `a Metrokarta`), the operator's name of the card;
+- `commission` (`{pl,en}`, optional): the operator's statement about a fee for paying the driver, appended to the payment
+  step of `driver-*` keys. A whole sentence, as the page words it.
 
-- `buy` steps first, then `validate` steps (what to do on board to start the ride: validator, QR code, card tap, and
-  when). A method with no `validate` step is shown with the `validation` hint instead.
 - `validation`: short hint kinds of how the ride is started with a ticket bought this way: `punch` (paper ticket in the
   validator), `qr` (scan the code in the vehicle), `tap` (card or phone on the reader), `none` (nothing to do, then
-  `noValidationText` may say why). Only what a source states. Typical, only when the sources say so: machine/office/driver →
-  `punch`, app → `qr` or `punch`, contactless/metrokarta → `tap`.
-- Every step must be supported by a page sentence (its quote goes into the evidence). Never write a step the sources do
-  not support; a method without sourced steps has just `type` (and `validation`).
+  `noValidationText` may say why). Only what a source states.
 - Never write `photos`; keep existing ones.
 
 ## evidence.json
@@ -181,9 +174,12 @@ each, imperative, plain language for a first-time passenger):
 - `verifiedAt` = `today` from the context. `file`: `operator`, `tickets`, `purchase` or `zones`. `url` + `xpath` exactly as
   in one of the `*Sources` entries.
 - `path` addresses the value inside that file: `tickets[3].priceNormal`, `tickets[3].priceReduced`, `luggage[0].fee`,
-  `media[0].action.pl`, `media[0].when.pl`, `media[0].steps[1].pl`,
-  `zones` → `items[1].name.pl`, `operator` → `servicePoint.pl`, `purchase[1].type`, `purchase[1].steps[2].text.pl`
-  (`purchase` is addressed as `purchase[<index>]…`). `value` is exactly what the data holds there (number or string).
+  `media[0].action.pl`, `media[0].when.pl`, `media[0].steps[1].pl` (own entries only),
+  `zones` → `items[1].name.pl`, `operator` → `servicePoint.pl`, `purchase[1].type`, `purchase[1].channels[0]`,
+  `purchase[1].params.servicePoint.pl` (`purchase` is addressed as `purchase[<index>]…`). A dictionary key is a fact:
+  `value` is the key (e.g. `machine-print-unvalidated-ticket`) and the `quote` is the operator's sentence that justifies
+  choosing it (the key itself is never in the quote). One fact per method key and per **distinct** pair key
+  (`tickets[3].pairs[0]`, at the first ticket that uses it; the other tickets follow the same rule). `value` is exactly what the data holds there (number or string).
   A `media[…].photo` (`{ image: { file }, caption, alt }`, file in `images/`) is optional and needs no evidence; use it only for a
   photo you really have of the validator or reader.
   Indexes are positions in the file: rewrite the whole evidence file whenever rows are added, removed or reordered.
@@ -191,8 +187,8 @@ each, imperative, plain language for a first-time passenger):
   `url` + `xpath` (the checker collapses whitespace, nothing else). For a price take the whole table row as printed
   (`Bilet 20-minutowy | 3,40 | 1,70`), so it shows both the ticket and the number; for a number the quote must contain it
   (`3,40` or `3.4`). For a step, the one sentence it is based on.
-- Cover: every `priceNormal` / `priceReduced`, every luggage `fee`, every purchase method (`type`) and step, every
-  ticket form's `action`, `when` and step (`file: tickets`, `media[…]`), every zone name, and `servicePoint` when it is on a source page. `hotline` and `servicePoint` from the official contact page need no
+- Cover: every `priceNormal` / `priceReduced`, every luggage `fee`, every purchase method (`type`), channel key and
+  param, every distinct pair key, every own ticket form's `action`, `when` and step (`file: tickets`, `media[…]`), every zone name, and `servicePoint` when it is on a source page. `hotline` and `servicePoint` from the official contact page need no
   evidence. Skip values that come from no page. `scope`, `whereToBuy` and a ticket's `media` list follow from rules (not quotes) and need none.
 - Quote the part that changes when the fact changes; avoid long paragraphs (they break on a typo fix) and bare numbers
   (they match anywhere).
