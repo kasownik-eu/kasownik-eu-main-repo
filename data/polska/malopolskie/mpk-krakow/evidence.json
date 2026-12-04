@@ -380,162 +380,29 @@
       "quote": "I+II+III | 140,00"
     },
     {
-      "file": "tickets",
-      "path": "media[0].action.pl",
-      "value": "Skasuj bilet",
-      "url": "https://ztp.krakow.pl/kmk/kontrola-biletow-kmk",
-      "quote": "w pierwszej kolejności po wejściu do pojazdu jest obowiązany skasować bilet"
-    },
-    {
-      "file": "tickets",
-      "path": "media[0].when.pl",
-      "value": "Zaraz po wejściu do pojazdu",
-      "url": "https://ztp.krakow.pl/kmk/kontrola-biletow-kmk",
-      "quote": "w pierwszej kolejności po wejściu do pojazdu jest obowiązany skasować bilet"
-    },
-    {
-      "file": "tickets",
-      "path": "media[0].steps[0].pl",
-      "value": "Skasuj bilet zaraz po wejściu do pojazdu.",
-      "url": "https://ztp.krakow.pl/kmk/kontrola-biletow-kmk",
-      "quote": "w pierwszej kolejności po wejściu do pojazdu jest obowiązany skasować bilet"
-    },
-    {
-      "file": "tickets",
-      "path": "media[1].action.pl",
-      "value": "Podaj numer pojazdu",
-      "url": "https://ztp.krakow.pl/kmk/kup-bilet-kmk",
-      "quote": "podanie numeru taborowego pojazdu (wpisanie 2 liter oraz 3 cyfr lub zeskanowanie kodu QR)"
-    },
-    {
-      "file": "tickets",
-      "path": "media[1].when.pl",
-      "value": "Zaraz po wejściu do pojazdu",
-      "url": "https://ztp.krakow.pl/kmk/kup-bilet-kmk",
-      "quote": "jest zobowiązany zakupić taki bilet niezwłocznie po wejściu do pojazdu"
-    },
-    {
-      "file": "tickets",
-      "path": "media[1].steps[0].pl",
-      "value": "Wpisz numer taborowy lub zeskanuj kod QR.",
-      "url": "https://ztp.krakow.pl/kmk/kup-bilet-kmk",
-      "quote": "podanie numeru taborowego pojazdu (wpisanie 2 liter oraz 3 cyfr lub zeskanowanie kodu QR)"
-    },
-    {
-      "file": "tickets",
-      "path": "media[1].steps[1].pl",
-      "value": "Bilet kasuje się w chwili zakupu.",
-      "url": "https://ztp.krakow.pl/kmk/kup-bilet-kmk",
-      "quote": "Bilet krótkookresowy jest kasowany w momencie zakupu."
-    },
-    {
       "file": "purchase",
-      "path": "purchase[0].type",
-      "value": "machine",
-      "url": "https://mpk.krakow.pl/bilety-do-kasowania",
-      "quote": "w stacjonarnych automatach biletowych KKM (w systemie Krakowskiej Karty Miejskiej) lub MKA (w systemie Małopolskiej Karty Aglomeracyjnej)"
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[0].steps[0].text.pl",
-      "value": "Kup bilet w automacie stacjonarnym lub w pojeździe.",
-      "url": "https://mpk.krakow.pl/bilety-do-kasowania",
-      "quote": "w stacjonarnych automatach biletowych KKM (w systemie Krakowskiej Karty Miejskiej) lub MKA (w systemie Małopolskiej Karty Aglomeracyjnej)"
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[0].steps[1].text.pl",
-      "value": "W pojeździe zapłać gotówką lub kartą, jak na piktogramie.",
-      "url": "https://mpk.krakow.pl/bilety-do-kasowania",
-      "quote": "w automatach biletowych umieszczonych w pojazdach, gotówką bądź kartą płatniczą, zgodnie z formą płatności oznaczoną na piktogramie na drzwiach wejściowych pojazdu"
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[0].steps[2].text.pl",
-      "value": "Zaraz po wejściu do pojazdu skasuj bilet.",
-      "url": "https://ztp.krakow.pl/kmk/kontrola-biletow-kmk",
-      "quote": "w pierwszej kolejności po wejściu do pojazdu jest obowiązany skasować bilet"
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[1].type",
-      "value": "app",
-      "url": "https://mpk.krakow.pl/bilety-do-kasowania",
-      "quote": "w aplikacjach mobilnych: iMKA, moBiLET, SkyCash, jakdojade lub zbiletem.pl"
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[1].steps[0].text.pl",
-      "value": "Zarejestruj się i doładuj konto przed wejściem do pojazdu.",
-      "url": "https://ztp.krakow.pl/kmk/kup-bilet-kmk",
-      "quote": "Rejestracja oraz doładowanie konta w systemach aplikacji mobilnych powinny nastąpić przed wejściem do pojazdu."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[1].steps[1].text.pl",
-      "value": "Wpisz numer taborowy pojazdu lub zeskanuj kod QR.",
-      "url": "https://ztp.krakow.pl/kmk/kup-bilet-kmk",
-      "quote": "podanie numeru taborowego pojazdu (wpisanie 2 liter oraz 3 cyfr lub zeskanowanie kodu QR)"
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[1].steps[2].text.pl",
-      "value": "Bilet krótkookresowy kasuje się w chwili zakupu.",
-      "url": "https://ztp.krakow.pl/kmk/kup-bilet-kmk",
-      "quote": "Bilet krótkookresowy jest kasowany w momencie zakupu."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[1].steps[3].text.pl",
-      "value": "Okaż bilet z aplikacji podczas kontroli.",
-      "url": "https://mpk.krakow.pl/mobilna-krakowska-karta-miejska-mkkm",
-      "quote": "kupować i okazywać do kontroli mobilne, imienne bilety okresowe"
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[2].type",
-      "value": "office",
-      "url": "https://mpk.krakow.pl/karty-plastikowe",
-      "quote": "w Punktach Obsługi Pasażerów KMK (POP)"
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[2].steps[0].text.pl",
-      "value": "Kup bilet okresowy w Punkcie Obsługi Pasażerów (POP).",
-      "url": "https://mpk.krakow.pl/karty-plastikowe",
-      "quote": "w Punktach Obsługi Pasażerów KMK (POP)"
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[2].steps[1].text.pl",
-      "value": "Bilety do kasowania kupisz też w sklepach i kioskach.",
-      "url": "https://mpk.krakow.pl/bilety-do-kasowania",
-      "quote": "w niektórych punktach handlowych (np. w sklepach, w kioskach z prasą)"
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[3].type",
+      "path": "purchase[5].type",
       "value": "metrokarta",
       "url": "https://mpk.krakow.pl/karty-plastikowe",
       "quote": "w stacjonarnych automatach biletowych KKM (w systemie Krakowskiej Karty Miejskiej) lub MKA (w systemie Małopolskiej Karty Aglomeracyjnej), w formie zapisu na nośniku biletowym (m. in. KK, KKM, MKA)"
     },
     {
       "file": "purchase",
-      "path": "purchase[3].steps[0].text.pl",
+      "path": "purchase[5].steps[0].text.pl",
       "value": "Kup bilet okresowy w automacie i zapisz go na karcie.",
       "url": "https://mpk.krakow.pl/karty-plastikowe",
       "quote": "w stacjonarnych automatach biletowych KKM (w systemie Krakowskiej Karty Miejskiej) lub MKA (w systemie Małopolskiej Karty Aglomeracyjnej), w formie zapisu na nośniku biletowym (m. in. KK, KKM, MKA)"
     },
     {
       "file": "purchase",
-      "path": "purchase[4].type",
+      "path": "purchase[6].type",
       "value": "other",
       "url": "https://mpk.krakow.pl/elektroniczne-konto-pasazera-ekp",
       "quote": "Każdy użytkownik tego portalu ma możliwość zakupu każdego rodzaju biletu zapisywanego na każdym nośniku"
     },
     {
       "file": "purchase",
-      "path": "purchase[4].steps[0].text.pl",
+      "path": "purchase[6].steps[0].text.pl",
       "value": "Wejdź na ekp.mpk.krakow.pl i kup bilet okresowy.",
       "url": "https://mpk.krakow.pl/elektroniczne-konto-pasazera-ekp",
       "quote": "Każdy użytkownik tego portalu ma możliwość zakupu każdego rodzaju biletu zapisywanego na każdym nośniku"
@@ -567,6 +434,104 @@
       "value": "Punkt Obsługi Pasażerów KMK, ul. Wielopole 1, pon.–pt. 8:00–15:30",
       "url": "https://ztp.krakow.pl/kmk/punkty-obslugi-pasazerow-kmk",
       "quote": "ul. Wielopole 1 (wejście od ul. Starowiślnej) poniedziałek – piątek w godz. od 8.00 do 15:30"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].type",
+      "value": "machine",
+      "url": "https://mpk.krakow.pl/bilety-do-kasowania",
+      "quote": "w stacjonarnych automatach biletowych KKM (w systemie Krakowskiej Karty Miejskiej) lub MKA (w systemie Małopolskiej Karty Aglomeracyjnej)"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].channels[0]",
+      "value": "machine-print-unvalidated-ticket",
+      "url": "https://mpk.krakow.pl/bilety-do-kasowania",
+      "quote": "w stacjonarnych automatach biletowych KKM (w systemie Krakowskiej Karty Miejskiej) lub MKA (w systemie Małopolskiej Karty Aglomeracyjnej)"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].type",
+      "value": "machine",
+      "url": "https://mpk.krakow.pl/bilety-do-kasowania",
+      "quote": "w automatach biletowych umieszczonych w pojazdach, gotówką bądź kartą płatniczą, zgodnie z formą płatności oznaczoną na piktogramie na drzwiach wejściowych pojazdu"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].channels[0]",
+      "value": "machine-vehicle-print-unvalidated-ticket",
+      "url": "https://mpk.krakow.pl/bilety-do-kasowania",
+      "quote": "w automatach biletowych umieszczonych w pojazdach, gotówką bądź kartą płatniczą, zgodnie z formą płatności oznaczoną na piktogramie na drzwiach wejściowych pojazdu"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].type",
+      "value": "app",
+      "url": "https://mpk.krakow.pl/bilety-do-kasowania",
+      "quote": "w aplikacjach mobilnych: iMKA, moBiLET, SkyCash, jakdojade lub zbiletem.pl"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].channels[0]",
+      "value": "app-operator-confirm-in-vehicle",
+      "url": "https://ztp.krakow.pl/kmk/kup-bilet-kmk",
+      "quote": "podanie numeru taborowego pojazdu (wpisanie 2 liter oraz 3 cyfr lub zeskanowanie kodu QR)"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].type",
+      "value": "office",
+      "url": "https://mpk.krakow.pl/karty-plastikowe",
+      "quote": "w Punktach Obsługi Pasażerów KMK (POP)"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].channels[0]",
+      "value": "office",
+      "url": "https://mpk.krakow.pl/karty-plastikowe",
+      "quote": "w Punktach Obsługi Pasażerów KMK (POP)"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].type",
+      "value": "office",
+      "url": "https://mpk.krakow.pl/bilety-do-kasowania",
+      "quote": "w niektórych punktach handlowych (np. w sklepach, w kioskach z prasą)"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].channels[0]",
+      "value": "partner-shop",
+      "url": "https://mpk.krakow.pl/bilety-do-kasowania",
+      "quote": "w niektórych punktach handlowych (np. w sklepach, w kioskach z prasą)"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[0]",
+      "value": "paper-unvalidated",
+      "url": "https://ztp.krakow.pl/kmk/kontrola-biletow-kmk",
+      "quote": "w pierwszej kolejności po wejściu do pojazdu jest obowiązany skasować bilet"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[1]",
+      "value": "app-confirm-in-vehicle",
+      "url": "https://ztp.krakow.pl/kmk/kup-bilet-kmk",
+      "quote": "podanie numeru taborowego pojazdu (wpisanie 2 liter oraz 3 cyfr lub zeskanowanie kodu QR)"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].pairs[0]",
+      "value": "paper-unvalidated-timed",
+      "url": "https://ztp.krakow.pl/kmk/kontrola-biletow-kmk",
+      "quote": "w pierwszej kolejności po wejściu do pojazdu jest obowiązany skasować bilet"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].pairs[1]",
+      "value": "app-confirm-in-vehicle-timed",
+      "url": "https://ztp.krakow.pl/kmk/kup-bilet-kmk",
+      "quote": "podanie numeru taborowego pojazdu (wpisanie 2 liter oraz 3 cyfr lub zeskanowanie kodu QR)"
     }
   ]
 }

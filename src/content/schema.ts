@@ -152,7 +152,7 @@ export const purchaseFile = z
         message: 'Use either channels (dictionary keys) or steps, not both',
       }),
   )
-  .max(6)
+  .max(8)
 
 // What the operator-research skill found out and where: every fact it is sure about, with a verbatim quote from an
 // official page. The checker (`npm run check:operators`) re-reads the pages and reports facts whose quote is gone.

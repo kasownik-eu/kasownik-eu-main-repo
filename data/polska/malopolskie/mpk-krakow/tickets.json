@@ -24,9 +24,9 @@
         "pl": "automat biletowy, aplikacja mobilna, sklep lub kiosk",
         "en": "ticket machine, mobile app, shop or newsagent"
       },
-      "media": [
-        "paper",
-        "app"
+      "pairs": [
+        "paper-unvalidated",
+        "app-confirm-in-vehicle"
       ]
     },
     {
@@ -53,9 +53,9 @@
         "pl": "automat biletowy, aplikacja mobilna, sklep lub kiosk",
         "en": "ticket machine, mobile app, shop or newsagent"
       },
-      "media": [
-        "paper",
-        "app"
+      "pairs": [
+        "paper-unvalidated",
+        "app-confirm-in-vehicle"
       ]
     },
     {
@@ -82,9 +82,9 @@
         "pl": "automat biletowy, aplikacja mobilna, sklep lub kiosk",
         "en": "ticket machine, mobile app, shop or newsagent"
       },
-      "media": [
-        "paper",
-        "app"
+      "pairs": [
+        "paper-unvalidated",
+        "app-confirm-in-vehicle"
       ]
     },
     {
@@ -111,9 +111,9 @@
         "pl": "automat biletowy, aplikacja mobilna, sklep lub kiosk",
         "en": "ticket machine, mobile app, shop or newsagent"
       },
-      "media": [
-        "paper",
-        "app"
+      "pairs": [
+        "paper-unvalidated",
+        "app-confirm-in-vehicle"
       ]
     },
     {
@@ -140,9 +140,9 @@
         "pl": "automat biletowy, aplikacja mobilna, sklep lub kiosk",
         "en": "ticket machine, mobile app, shop or newsagent"
       },
-      "media": [
-        "paper",
-        "app"
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-confirm-in-vehicle-timed"
       ]
     },
     {
@@ -169,9 +169,9 @@
         "pl": "automat biletowy, aplikacja mobilna, sklep lub kiosk",
         "en": "ticket machine, mobile app, shop or newsagent"
       },
-      "media": [
-        "paper",
-        "app"
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-confirm-in-vehicle-timed"
       ]
     },
     {
@@ -198,9 +198,9 @@
         "pl": "automat biletowy, aplikacja mobilna, sklep lub kiosk",
         "en": "ticket machine, mobile app, shop or newsagent"
       },
-      "media": [
-        "paper",
-        "app"
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-confirm-in-vehicle-timed"
       ]
     },
     {
@@ -227,9 +227,9 @@
         "pl": "automat biletowy, aplikacja mobilna, sklep lub kiosk",
         "en": "ticket machine, mobile app, shop or newsagent"
       },
-      "media": [
-        "paper",
-        "app"
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-confirm-in-vehicle-timed"
       ]
     },
     {
@@ -256,9 +256,9 @@
         "pl": "automat biletowy, aplikacja mobilna, sklep lub kiosk",
         "en": "ticket machine, mobile app, shop or newsagent"
       },
-      "media": [
-        "paper",
-        "app"
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-confirm-in-vehicle-timed"
       ]
     },
     {
@@ -285,9 +285,9 @@
         "pl": "automat biletowy, aplikacja mobilna, sklep lub kiosk",
         "en": "ticket machine, mobile app, shop or newsagent"
       },
-      "media": [
-        "paper",
-        "app"
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-confirm-in-vehicle-timed"
       ]
     },
     {
@@ -313,9 +313,9 @@
         "pl": "automat biletowy, aplikacja mobilna, sklep lub kiosk",
         "en": "ticket machine, mobile app, shop or newsagent"
       },
-      "media": [
-        "paper",
-        "app"
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-confirm-in-vehicle-timed"
       ]
     },
     {
@@ -342,9 +342,9 @@
         "pl": "automat biletowy, aplikacja mobilna, sklep lub kiosk",
         "en": "ticket machine, mobile app, shop or newsagent"
       },
-      "media": [
-        "paper",
-        "app"
+      "pairs": [
+        "paper-unvalidated",
+        "app-confirm-in-vehicle"
       ]
     },
     {
@@ -371,9 +371,9 @@
         "pl": "automat biletowy, aplikacja mobilna, sklep lub kiosk",
         "en": "ticket machine, mobile app, shop or newsagent"
       },
-      "media": [
-        "paper",
-        "app"
+      "pairs": [
+        "paper-unvalidated",
+        "app-confirm-in-vehicle"
       ]
     },
     {
@@ -400,9 +400,9 @@
         "pl": "automat biletowy, aplikacja iMKA, automaty w pociągach KMŁ",
         "en": "ticket machine, iMKA app, ticket machines on KMŁ trains"
       },
-      "media": [
-        "paper",
-        "app"
+      "pairs": [
+        "paper-unvalidated",
+        "app-confirm-in-vehicle"
       ]
     },
     {
@@ -824,46 +824,7 @@
       }
     }
   ],
-  "media": [
-    {
-      "type": "paper",
-      "action": {
-        "pl": "Skasuj bilet",
-        "en": "Validate the ticket"
-      },
-      "when": {
-        "pl": "Zaraz po wejściu do pojazdu",
-        "en": "Right after boarding"
-      },
-      "steps": [
-        {
-          "pl": "Skasuj bilet zaraz po wejściu do pojazdu.",
-          "en": "Validate the ticket right after boarding."
-        }
-      ]
-    },
-    {
-      "type": "app",
-      "action": {
-        "pl": "Podaj numer pojazdu",
-        "en": "Enter the vehicle number"
-      },
-      "when": {
-        "pl": "Zaraz po wejściu do pojazdu",
-        "en": "Right after boarding"
-      },
-      "steps": [
-        {
-          "pl": "Wpisz numer taborowy lub zeskanuj kod QR.",
-          "en": "Enter the fleet number or scan the QR code."
-        },
-        {
-          "pl": "Bilet kasuje się w chwili zakupu.",
-          "en": "The ticket is validated at the moment of purchase."
-        }
-      ]
-    }
-  ],
+  "media": [],
   "luggage": [
     {
       "type": "luggage",

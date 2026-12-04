@@ -2,34 +2,27 @@
   {
     "type": "machine",
     "subtitle": {
-      "pl": "automaty stacjonarne KKM / MKA i automaty w pojazdach",
-      "en": "KKM / MKA stationary machines and machines on vehicles"
+      "pl": "Automaty stacjonarne KKM i MKA",
+      "en": "Stationary KKM and MKA machines"
     },
     "validation": [
       "punch"
     ],
-    "steps": [
-      {
-        "kind": "buy",
-        "text": {
-          "pl": "Kup bilet w automacie stacjonarnym lub w pojeździe.",
-          "en": "Buy a ticket at a stationary machine or on the vehicle."
-        }
-      },
-      {
-        "kind": "buy",
-        "text": {
-          "pl": "W pojeździe zapłać gotówką lub kartą, jak na piktogramie.",
-          "en": "On the vehicle pay by cash or card, as the pictogram shows."
-        }
-      },
-      {
-        "kind": "validate",
-        "text": {
-          "pl": "Zaraz po wejściu do pojazdu skasuj bilet.",
-          "en": "Validate the ticket right after boarding."
-        }
-      }
+    "channels": [
+      "machine-print-unvalidated-ticket"
+    ]
+  },
+  {
+    "type": "machine",
+    "subtitle": {
+      "pl": "Automaty w pojazdach (gotówka lub karta, jak na piktogramie)",
+      "en": "On-board machines (cash or card, as shown on the pictogram)"
+    },
+    "validation": [
+      "punch"
+    ],
+    "channels": [
+      "machine-vehicle-print-unvalidated-ticket"
     ]
   },
   {
@@ -41,58 +34,31 @@
     "validation": [
       "qr"
     ],
-    "steps": [
-      {
-        "kind": "buy",
-        "text": {
-          "pl": "Zarejestruj się i doładuj konto przed wejściem do pojazdu.",
-          "en": "Register and top up your account before boarding."
-        }
-      },
-      {
-        "kind": "buy",
-        "text": {
-          "pl": "Wpisz numer taborowy pojazdu lub zeskanuj kod QR.",
-          "en": "Enter the vehicle fleet number or scan the QR code."
-        }
-      },
-      {
-        "kind": "validate",
-        "text": {
-          "pl": "Bilet krótkookresowy kasuje się w chwili zakupu.",
-          "en": "A short-term ticket is validated when you buy it."
-        }
-      },
-      {
-        "kind": "validate",
-        "text": {
-          "pl": "Okaż bilet z aplikacji podczas kontroli.",
-          "en": "Show the ticket from the app during a check."
-        }
-      }
+    "channels": [
+      "app-operator-confirm-in-vehicle"
+    ],
+    "params": {
+      "access": "app"
+    }
+  },
+  {
+    "type": "office",
+    "subtitle": {
+      "pl": "Punkty Obsługi Pasażerów KMK",
+      "en": "KMK Passenger Service Points"
+    },
+    "channels": [
+      "office"
     ]
   },
   {
     "type": "office",
     "subtitle": {
-      "pl": "Punkty Obsługi Pasażerów KMK, wybrane sklepy i kioski",
-      "en": "KMK passenger service points, selected shops and newsagents"
+      "pl": "Wybrane sklepy i kioski",
+      "en": "Selected shops and kiosks"
     },
-    "steps": [
-      {
-        "kind": "buy",
-        "text": {
-          "pl": "Kup bilet okresowy w Punkcie Obsługi Pasażerów (POP).",
-          "en": "Buy a period ticket at a passenger service point (POP)."
-        }
-      },
-      {
-        "kind": "buy",
-        "text": {
-          "pl": "Bilety do kasowania kupisz też w sklepach i kioskach.",
-          "en": "Tickets to validate are also sold in shops and newsagents."
-        }
-      }
+    "channels": [
+      "partner-shop"
     ]
   },
   {

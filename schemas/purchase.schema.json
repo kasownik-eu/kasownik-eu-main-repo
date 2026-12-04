@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "maxItems": 6,
+  "maxItems": 8,
   "type": "array",
   "items": {
     "type": "object",
