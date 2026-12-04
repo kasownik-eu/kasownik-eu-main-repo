@@ -29,10 +29,17 @@
   },
   {
     "term": {
+      "pl": "identyfikator biletu",
+      "en": "ticket identifier"
+    },
+    "context": "What links a ticket to its holder: a city card or a payment card (not a person’s name)."
+  },
+  {
+    "term": {
       "pl": "automat biletowy",
       "en": "ticket machine"
     },
-    "context": "A machine that sells tickets (also \"biletomat\"). Not \"vending machine\"."
+    "context": "A machine that sells tickets. Always \"automat biletowy\", not \"biletomat\"; not \"vending machine\"."
   },
   {
     "term": {

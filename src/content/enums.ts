@@ -36,7 +36,8 @@ export const channelKinds = [
 export const ticketTypes = ['time-single', 'time-short', 'start-stop', 'period', 'package'] as const
 
 // Values that dictionary texts may use as `<name>` placeholders (each declared in the entry's `params`): taken from the
-// operator's data, or (`accessPlace`: "in the app" / "in the app or on the website" / "on the website") composed by code
+// operator's data in the grammatical case the sentence needs (`servicePoint` genitive, `cityCard` accusative, `infoUrl` and
+// `webShopUrl` URLs), or (`accessPlace`: "in the app" / "in the app or on the website" / "on the website") composed by code
 export const dictionaryParams = [
   'webShopUrl',
   'servicePoint',

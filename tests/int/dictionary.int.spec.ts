@@ -64,3 +64,20 @@ describe('shared dictionary', () => {
     ).toBe(true)
   })
 })
+
+describe('dictionary schema checks', () => {
+  it('rejects texts whose Polish and English placeholders differ', () => {
+    expect(
+      dictionaryChannelsFile.safeParse([
+        channel([{ pl: 'Idź na <infoUrl>', en: 'Go to the site' }], ['infoUrl']),
+      ]).success,
+    ).toBe(false)
+  })
+
+  it('rejects duplicate step variants', () => {
+    const variant = { only: 'app', text: text('A') }
+    const entry = channel([text('S')])
+    entry.steps[0] = { ...entry.steps[0], variants: [variant, variant] } as never
+    expect(dictionaryChannelsFile.safeParse([entry]).success).toBe(false)
+  })
+})

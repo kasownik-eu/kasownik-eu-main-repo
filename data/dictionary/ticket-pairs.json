@@ -15,7 +15,7 @@
       "pl": "Bilet jest już skasowany po zakupie.",
       "en": "The ticket is already validated after purchase."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). Texts appear on a ticket card: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Keep them short.",
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. The validator prints the date and time on the paper ticket.",
     "action": {
       "pl": "Skasuj w kasowniku",
       "en": "Validate in the validator"
@@ -67,7 +67,7 @@
       "pl": "Bilet z pojazdu trzeba jeszcze skasować.",
       "en": "The ticket from the vehicle still has to be validated."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). Texts appear on a ticket card: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Keep them short.",
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. A ticket bought from a machine or the driver on board; it is validated at purchase.",
     "action": {
       "pl": "Kup bilet w pojeździe",
       "en": "Buy a ticket on board"
@@ -107,7 +107,7 @@
       "pl": "Bilet wymaga potwierdzenia lub aktywacji w pojeździe.",
       "en": "The ticket needs confirmation or activation in the vehicle."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). Texts appear on a ticket card: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Keep them short.",
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list.",
     "action": {
       "pl": "Kup bilet w aplikacji",
       "en": "Buy a ticket in the app"
@@ -120,7 +120,7 @@
       {
         "text": {
           "pl": "Włącz aplikację i przygotuj bilet, który chcesz kupić.",
-          "en": "Open the app and get ready the ticket you want to buy."
+          "en": "Open the app and choose the ticket you want to buy."
         }
       },
       {
@@ -153,7 +153,7 @@
       "pl": "Potwierdzenie przez numer pojazdu lub aktywacja.",
       "en": "Confirmation by vehicle number, or activation."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). Texts appear on a ticket card: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Keep them short. The order of buying and scanning is deliberately neutral.",
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. The order of buying and scanning is deliberately neutral.",
     "action": {
       "pl": "Zeskanuj kod QR w pojeździe",
       "en": "Scan the QR code on board"
@@ -166,7 +166,7 @@
       {
         "text": {
           "pl": "Włącz aplikację i przygotuj bilet, który chcesz kupić.",
-          "en": "Open the app and get ready the ticket you want to buy."
+          "en": "Open the app and choose the ticket you want to buy."
         }
       },
       {
@@ -199,7 +199,7 @@
       "pl": "Potwierdzenie wyłącznie kodem QR.",
       "en": "Confirmation by QR code only."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). Texts appear on a ticket card: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Keep them short.",
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. \"Jego numeru\" = the number of the vehicle.",
     "action": {
       "pl": "Potwierdź bilet w pojeździe",
       "en": "Confirm the ticket on board"
@@ -212,7 +212,7 @@
       {
         "text": {
           "pl": "Włącz aplikację i przygotuj bilet, który chcesz kupić.",
-          "en": "Open the app and get ready the ticket you want to buy."
+          "en": "Open the app and choose the ticket you want to buy."
         }
       },
       {
@@ -245,7 +245,7 @@
       "pl": "Bilet jest aktywny od zakupu.",
       "en": "The ticket is active from purchase."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). Texts appear on a ticket card: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Keep them short.",
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. The ticket is bought in advance and activated after boarding.",
     "action": {
       "pl": "Aktywuj bilet w pojeździe",
       "en": "Activate the ticket on board"
@@ -291,7 +291,7 @@
       "pl": "Wariant Start/Stop (wejście i wyjście) lub jedno zbliżenie.",
       "en": "Start/Stop (tap in and out) or a single tap."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). Texts appear on a ticket card: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Keep them short.",
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Two taps on the validator: the first starts the purchase, the second confirms it.",
     "action": {
       "pl": "Zbliż kartę lub telefon do kasownika",
       "en": "Tap your card or phone on the validator"
@@ -343,7 +343,7 @@
       "pl": "Bilet jest już zakodowany na karcie.",
       "en": "The ticket is already written on the card."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). Texts appear on a ticket card: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Keep them short.",
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. E-wallet = prepaid balance on the city card, used to buy a ticket at the validator.",
     "action": {
       "pl": "Zbliż kartę miejską do kasownika",
       "en": "Tap your city card on the validator"
@@ -389,7 +389,7 @@
       "pl": "Bilet kupuje się z e-portfela w kasowniku.",
       "en": "The ticket is bought from the e-wallet at the validator."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). Texts appear on a ticket card: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Keep them short.",
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. The ticket is written on the card beforehand; the tap only validates it.",
     "action": {
       "pl": "Zbliż kartę miejską do kasownika",
       "en": "Tap your city card on the validator"
@@ -435,7 +435,7 @@
       "pl": "Bilet jednorazowy lub jednoprzejazdowy (użyj paper-unvalidated).",
       "en": "A single-ride ticket (use paper-unvalidated)."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). Texts appear on a ticket card: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Keep them short. Inherits the texts of \"paper-unvalidated\" and appends one step.",
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Inherits the texts of \"paper-unvalidated\" and appends one step.",
     "basedOn": "paper-unvalidated",
     "appendSteps": [
       {
@@ -462,13 +462,13 @@
       "pl": "Bilet jednorazowy lub jednoprzejazdowy (użyj vehicle-validated).",
       "en": "A single-ride ticket (use vehicle-validated)."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). Texts appear on a ticket card: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Keep them short. Inherits the texts of \"vehicle-validated\" and appends one step.",
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Inherits the texts of \"vehicle-validated\" and appends one step.",
     "basedOn": "vehicle-validated",
     "appendSteps": [
       {
         "text": {
-          "pl": "Jednorazowe skasowanie wystarczy: bilet działa przez cały okres ważności.",
-          "en": "Validating once is enough: the ticket works for its entire validity period."
+          "pl": "Bilet działa przez cały okres ważności.",
+          "en": "The ticket works for its entire validity period."
         }
       }
     ]
@@ -489,13 +489,13 @@
       "pl": "Bilet jednorazowy lub jednoprzejazdowy (użyj app-active-on-purchase).",
       "en": "A single-ride ticket (use app-active-on-purchase)."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). Texts appear on a ticket card: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Keep them short. Inherits the texts of \"app-active-on-purchase\" and appends one step.",
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Inherits the texts of \"app-active-on-purchase\" and appends one step.",
     "basedOn": "app-active-on-purchase",
     "appendSteps": [
       {
         "text": {
-          "pl": "Jednorazowe skasowanie wystarczy: bilet działa przez cały okres ważności.",
-          "en": "Validating once is enough: the ticket works for its entire validity period."
+          "pl": "Bilet działa przez cały okres ważności.",
+          "en": "The ticket works for its entire validity period."
         }
       }
     ]
@@ -516,13 +516,13 @@
       "pl": "Bilet jednorazowy lub jednoprzejazdowy (użyj app-scan-qr).",
       "en": "A single-ride ticket (use app-scan-qr)."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). Texts appear on a ticket card: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Keep them short. Inherits the texts of \"app-scan-qr\" and appends one step.",
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Inherits the texts of \"app-scan-qr\" and appends one step.",
     "basedOn": "app-scan-qr",
     "appendSteps": [
       {
         "text": {
-          "pl": "Jednorazowe skasowanie wystarczy: bilet działa przez cały okres ważności.",
-          "en": "Validating once is enough: the ticket works for its entire validity period."
+          "pl": "Bilet działa przez cały okres ważności.",
+          "en": "The ticket works for its entire validity period."
         }
       }
     ]
@@ -543,13 +543,13 @@
       "pl": "Bilet jednorazowy lub jednoprzejazdowy (użyj app-confirm-in-vehicle).",
       "en": "A single-ride ticket (use app-confirm-in-vehicle)."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). Texts appear on a ticket card: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Keep them short. Inherits the texts of \"app-confirm-in-vehicle\" and appends one step.",
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Inherits the texts of \"app-confirm-in-vehicle\" and appends one step.",
     "basedOn": "app-confirm-in-vehicle",
     "appendSteps": [
       {
         "text": {
-          "pl": "Jednorazowe skasowanie wystarczy: bilet działa przez cały okres ważności.",
-          "en": "Validating once is enough: the ticket works for its entire validity period."
+          "pl": "Bilet działa przez cały okres ważności.",
+          "en": "The ticket works for its entire validity period."
         }
       }
     ]
@@ -570,13 +570,13 @@
       "pl": "Bilet jednorazowy lub jednoprzejazdowy (użyj app-activate-in-vehicle).",
       "en": "A single-ride ticket (use app-activate-in-vehicle)."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). Texts appear on a ticket card: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Keep them short. Inherits the texts of \"app-activate-in-vehicle\" and appends one step.",
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Inherits the texts of \"app-activate-in-vehicle\" and appends one step.",
     "basedOn": "app-activate-in-vehicle",
     "appendSteps": [
       {
         "text": {
-          "pl": "Jednorazowe skasowanie wystarczy: bilet działa przez cały okres ważności.",
-          "en": "Validating once is enough: the ticket works for its entire validity period."
+          "pl": "Bilet działa przez cały okres ważności.",
+          "en": "The ticket works for its entire validity period."
         }
       }
     ]
@@ -597,7 +597,7 @@
       "pl": "Bilet jednorazowy lub jednoprzejazdowy (użyj payment-card-select-then-confirm).",
       "en": "A single-ride ticket (use payment-card-select-then-confirm)."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). Texts appear on a ticket card: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Keep them short. Inherits the texts of \"payment-card-select-then-confirm\" and appends one step.",
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Inherits the texts of \"payment-card-select-then-confirm\" and appends one step.",
     "basedOn": "payment-card-select-then-confirm",
     "appendSteps": [
       {
@@ -624,7 +624,7 @@
       "pl": "Bilet jednorazowy lub jednoprzejazdowy (użyj city-card-tap).",
       "en": "A single-ride ticket (use city-card-tap)."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). Texts appear on a ticket card: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Keep them short. Inherits the texts of \"city-card-tap\" and appends one step.",
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Inherits the texts of \"city-card-tap\" and appends one step.",
     "basedOn": "city-card-tap",
     "appendSteps": [
       {
@@ -651,7 +651,7 @@
       "pl": "Bilet jednorazowy lub jednoprzejazdowy (użyj city-card-validate-loaded).",
       "en": "A single-ride ticket (use city-card-validate-loaded)."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). Texts appear on a ticket card: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Keep them short. Inherits the texts of \"city-card-validate-loaded\" and appends one step.",
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Inherits the texts of \"city-card-validate-loaded\" and appends one step.",
     "basedOn": "city-card-validate-loaded",
     "appendSteps": [
       {
@@ -678,7 +678,7 @@
       "pl": "Aplikacja zewnętrzna (Start/Stop jest tylko w aplikacji operatora) lub zwykły bilet.",
       "en": "A third-party app (Start/Stop exists only in the operator app) or a regular ticket."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). Texts appear on a ticket card: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Keep them short. Highest fare = the most expensive fare for that direction.",
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Highest fare = the most expensive fare for that direction.",
     "action": {
       "pl": "Zeskanuj kod QR i zakończ podróż w aplikacji",
       "en": "Scan the QR code and end the trip in the app"
@@ -724,7 +724,7 @@
       "pl": "Pasażer sam wybiera bilet.",
       "en": "The passenger chooses the ticket."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). Texts appear on a ticket card: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Keep them short. Highest fare = the most expensive fare for that direction.",
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Highest fare = the most expensive fare for that direction.",
     "action": {
       "pl": "Zbliż kartę lub telefon przy wejściu i przy wyjściu",
       "en": "Tap your card or phone when boarding and when leaving"
@@ -770,7 +770,7 @@
       "pl": "Pasażer sam wybiera bilet.",
       "en": "The passenger chooses the ticket."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). Texts appear on a ticket card: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Keep them short. Highest fare = the most expensive fare for that direction.",
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Highest fare = the most expensive fare for that direction.",
     "action": {
       "pl": "Zbliż kartę miejską przy wejściu i przy wyjściu",
       "en": "Tap your city card when boarding and when leaving"
@@ -816,7 +816,7 @@
       "pl": "Bilet krótkookresowy lub jednorazowy.",
       "en": "A short-term or single ticket."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). Texts appear on a ticket card: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Keep them short. Period ticket = long-term ticket (monthly, 90-day, yearly); there is nothing to validate during the ride. Bearer ticket = not tied to a person.",
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Period ticket = long-term ticket (monthly, 90-day, yearly); nothing is validated in the vehicle.",
     "action": {
       "pl": "Kup bilet i jedź",
       "en": "Buy a ticket and ride"
@@ -856,7 +856,7 @@
       "pl": "Bilet jednorazowy lub czasowy na karcie.",
       "en": "A single or time ticket on the card."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). Texts appear on a ticket card: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Keep them short. Period ticket = long-term ticket (monthly, 90-day, yearly); there is nothing to validate during the ride. Bearer ticket = not tied to a person.",
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. A named ticket on a card is simply the city card.",
     "action": {
       "pl": "Kup bilet i jedź",
       "en": "Buy a ticket and ride"
@@ -885,8 +885,8 @@
     "ticketType": "period",
     "medium": "paymentCard",
     "title": {
-      "pl": "Karta płatnicza jako identyfikator biletu długookresowego",
-      "en": "Payment card as identifier of a long-term ticket"
+      "pl": "Karta płatnicza jako identyfikator biletu",
+      "en": "Payment card as ticket identifier"
     },
     "useWhen": {
       "pl": "Zwykła karta płatnicza jest identyfikatorem biletu długookresowego (np. GZM); bilet kupuje się w aplikacji, na stronie lub w punkcie.",
@@ -896,7 +896,7 @@
       "pl": "Karta miejska (użyj city-card-period) lub bilet jednorazowy.",
       "en": "A city card (use city-card-period) or a single ticket."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). Texts appear on a ticket card: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Keep them short. Period ticket = long-term ticket (monthly, 90-day, yearly); there is nothing to validate during the ride. Bearer ticket = not tied to a person.",
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. The payment card only identifies the ticket; it is not tapped on a validator.",
     "action": {
       "pl": "Kup bilet i jedź",
       "en": "Buy a ticket and ride"
@@ -909,7 +909,7 @@
       {
         "text": {
           "pl": "Kup bilet i wskaż swoją kartę płatniczą jako identyfikator biletu.",
-          "en": "Buy the ticket and point to your payment card as the ticket identifier."
+          "en": "Buy the ticket and select your payment card as the ticket identifier."
         }
       },
       {
@@ -936,10 +936,10 @@
       "pl": "Bilet imienny (użyj paper-period-named).",
       "en": "A named ticket (use paper-period-named)."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). Texts appear on a ticket card: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Keep them short. Period ticket = long-term ticket (monthly, 90-day, yearly); there is nothing to validate during the ride. Bearer ticket = not tied to a person.",
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Bearer = a ticket not tied to a named person.",
     "action": {
       "pl": "Zaznacz datę na bilecie i jedź",
-      "en": "Mark the date on the ticket and ride"
+      "en": "Note the date on the ticket and ride"
     },
     "when": {
       "pl": "Przed pierwszym przejazdem",
@@ -976,7 +976,7 @@
       "pl": "Bilet na okaziciela (użyj paper-period-bearer).",
       "en": "A bearer ticket (use paper-period-bearer)."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). Texts appear on a ticket card: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Keep them short. Period ticket = long-term ticket (monthly, 90-day, yearly); there is nothing to validate during the ride. Bearer ticket = not tied to a person.",
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. The passenger writes their own name on the ticket before the first ride.",
     "action": {
       "pl": "Podpisz bilet i jedź",
       "en": "Sign the ticket and ride"
@@ -1022,7 +1022,7 @@
       "pl": "Pakiet kupiony zwykłą kartą płatniczą (taki wariant nie istnieje).",
       "en": "A package bought with a plain payment card (not offered)."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). Texts appear on a ticket card: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Keep them short. Package = a pool of single rides (e.g. 20, 40 or 80); every ride must be registered, also after a transfer.",
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Package = a pool of single rides; every ride must be registered, also after a transfer.",
     "action": {
       "pl": "Zarejestruj przejazd w aplikacji",
       "en": "Register the ride in the app"
@@ -1068,7 +1068,7 @@
       "pl": "Zwykła karta płatnicza (pakietu nie kupuje się nią).",
       "en": "A plain payment card (a package cannot be bought with it)."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). Texts appear on a ticket card: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Keep them short. Package = a pool of single rides (e.g. 20, 40 or 80); every ride must be registered, also after a transfer.",
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Package = a pool of single rides; every ride must be registered, also after a transfer.",
     "action": {
       "pl": "Zbliż kartę do kasownika",
       "en": "Tap your card on the validator"

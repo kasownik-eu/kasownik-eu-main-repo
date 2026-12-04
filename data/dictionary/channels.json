@@ -14,7 +14,7 @@
       "pl": "Automat stoi w pojeździe; bilet z automatu jest już skasowany; automat koduje bilet na karcie miejskiej.",
       "en": "The machine is on board; the machine ticket is already validated; the machine writes the ticket onto a city card."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). Step 2 is a validation step: the passenger validates the paper ticket after boarding.",
+    "context": "Step 2 is a validation step: after boarding the passenger validates the paper ticket in the on-board validator. The machine stands outside the vehicle (stop, station).",
     "steps": [
       {
         "kind": "buy",
@@ -47,7 +47,7 @@
       "pl": "Bilet z automatu w pojeździe trzeba jeszcze skasować (użyj klucza machine-vehicle-print-unvalidated-ticket).",
       "en": "The ticket from the on-board machine still has to be validated (use machine-vehicle-print-unvalidated-ticket)."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). \"Automat\" = ticket machine installed inside the vehicle.",
+    "context": "\"Automat\" = a ticket machine installed inside the vehicle, not at a stop. The last step says whether the ticket still has to be validated.",
     "steps": [
       {
         "kind": "buy",
@@ -66,8 +66,8 @@
       {
         "kind": "validate",
         "text": {
-          "pl": "Bilet z biletomatu jest skasowany od razu po zakupie - nic więcej nie rób.",
-          "en": "A ticket from the machine is validated as soon as you buy it - do nothing more."
+          "pl": "Bilet z automatu biletowego jest skasowany od razu po zakupie – nic więcej nie rób.",
+          "en": "A ticket from the machine is validated as soon as you buy it – do nothing more."
         }
       }
     ]
@@ -87,7 +87,7 @@
       "pl": "Bilet z automatu jest skasowany od razu po zakupie.",
       "en": "The machine ticket is validated at the moment of purchase."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). \"Automat\" = ticket machine installed inside the vehicle.",
+    "context": "\"Automat\" = a ticket machine installed inside the vehicle, not at a stop. The last step says whether the ticket still has to be validated.",
     "steps": [
       {
         "kind": "buy",
@@ -127,7 +127,7 @@
       "pl": "Punkt sprzedaży należy do partnera (kiosk, sklep) - użyj klucza partner-shop.",
       "en": "The point of sale belongs to a partner (kiosk, shop) - use partner-shop."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). \"Punkt sprzedaży\" = point of sale.",
+    "context": "\"Punkt sprzedaży\" = a point of sale. \"Bilety i cennik\" is the name of the ticket-list card on the same page and stays a quoted section name.",
     "steps": [
       {
         "kind": "buy",
@@ -161,7 +161,7 @@
       "pl": "Punkt prowadzi sam operator - użyj klucza office.",
       "en": "The point is run by the operator itself - use office."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). \"Punkt sprzedaży\" = point of sale.",
+    "context": "\"Punkt sprzedaży\" = a point of sale. \"Bilety i cennik\" is the name of the ticket-list card on the same page and stays a quoted section name.",
     "steps": [
       {
         "kind": "buy",
@@ -184,8 +184,8 @@
     "key": "driver-cash-unvalidated-ticket",
     "channel": "driver",
     "title": {
-      "pl": "Bilet od kierowcy: płatność gotówką, bilet od kierowcy trzeba skasować",
-      "en": "Ticket from the driver: payment by cash; the driver ticket must be validated in the validator"
+      "pl": "Kierowca, gotówką, bilet do skasowania",
+      "en": "Driver, cash, ticket to validate"
     },
     "useWhen": {
       "pl": "Kierowca sprzedaje bilety i przyjmuje płatność gotówką; bilet od kierowcy trzeba skasować.",
@@ -195,7 +195,7 @@
       "pl": "Inna forma płatności lub inny sposób kasowania - wybierz właściwy z 9 kluczy driver-*. Przy konduktorze (kolej) osobny wariant.",
       "en": "A different payment form or validation - pick the right one of the 9 driver-* keys. For a conductor (rail) a separate variant applies."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). \"Kierowca\" = the vehicle driver (bus/tram), not a conductor. Step 2 says how to pay; an operator-specific commission note may be appended by code after it. Step 3 is a validation step.",
+    "context": "Driver = the bus or tram driver, not a conductor. Step 2 says how to pay (an operator-specific commission note may be appended by code). Step 3 says whether the ticket must be validated.",
     "steps": [
       {
         "kind": "buy",
@@ -224,8 +224,8 @@
     "key": "driver-cash-validated-ticket",
     "channel": "driver",
     "title": {
-      "pl": "Bilet od kierowcy: płatność gotówką, bilet od kierowcy jest skasowany od razu",
-      "en": "Ticket from the driver: payment by cash; the driver ticket is validated at purchase"
+      "pl": "Kierowca, gotówką, bilet skasowany od razu",
+      "en": "Driver, cash, ticket validated at purchase"
     },
     "useWhen": {
       "pl": "Kierowca sprzedaje bilety i przyjmuje płatność gotówką; bilet od kierowcy jest skasowany od razu.",
@@ -235,7 +235,7 @@
       "pl": "Inna forma płatności lub inny sposób kasowania - wybierz właściwy z 9 kluczy driver-*. Przy konduktorze (kolej) osobny wariant.",
       "en": "A different payment form or validation - pick the right one of the 9 driver-* keys. For a conductor (rail) a separate variant applies."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). \"Kierowca\" = the vehicle driver (bus/tram), not a conductor. Step 2 says how to pay; an operator-specific commission note may be appended by code after it. Step 3 is a validation step.",
+    "context": "Driver = the bus or tram driver, not a conductor. Step 2 says how to pay (an operator-specific commission note may be appended by code). Step 3 says whether the ticket must be validated.",
     "steps": [
       {
         "kind": "buy",
@@ -254,8 +254,8 @@
       {
         "kind": "validate",
         "text": {
-          "pl": "Bilet od kierowcy jest skasowany od razu po zakupie - nic więcej nie rób.",
-          "en": "A ticket from the driver is validated as soon as you buy it - do nothing more."
+          "pl": "Bilet od kierowcy jest skasowany od razu po zakupie – nic więcej nie rób.",
+          "en": "A ticket from the driver is validated as soon as you buy it – do nothing more."
         }
       }
     ]
@@ -264,8 +264,8 @@
     "key": "driver-cash-check-validation-ticket",
     "channel": "driver",
     "title": {
-      "pl": "Bilet od kierowcy: płatność gotówką, operator nie podaje, czy bilet od kierowcy wymaga kasowania",
-      "en": "Ticket from the driver: payment by cash; the operator does not say whether the driver ticket needs validating"
+      "pl": "Kierowca, gotówką, zapytaj o kasowanie",
+      "en": "Driver, cash, ask about validation"
     },
     "useWhen": {
       "pl": "Kierowca sprzedaje bilety i przyjmuje płatność gotówką; operator nie podaje, czy bilet od kierowcy wymaga kasowania.",
@@ -275,7 +275,7 @@
       "pl": "Inna forma płatności lub inny sposób kasowania - wybierz właściwy z 9 kluczy driver-*. Przy konduktorze (kolej) osobny wariant.",
       "en": "A different payment form or validation - pick the right one of the 9 driver-* keys. For a conductor (rail) a separate variant applies."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). \"Kierowca\" = the vehicle driver (bus/tram), not a conductor. Step 2 says how to pay; an operator-specific commission note may be appended by code after it. Step 3 is a validation step.",
+    "context": "Driver = the bus or tram driver, not a conductor. Step 2 says how to pay (an operator-specific commission note may be appended by code). Step 3 says whether the ticket must be validated.",
     "steps": [
       {
         "kind": "buy",
@@ -304,8 +304,8 @@
     "key": "driver-card-unvalidated-ticket",
     "channel": "driver",
     "title": {
-      "pl": "Bilet od kierowcy: płatność kartą, bilet od kierowcy trzeba skasować",
-      "en": "Ticket from the driver: payment by card; the driver ticket must be validated in the validator"
+      "pl": "Kierowca, kartą, bilet do skasowania",
+      "en": "Driver, card, ticket to validate"
     },
     "useWhen": {
       "pl": "Kierowca sprzedaje bilety i przyjmuje płatność kartą; bilet od kierowcy trzeba skasować.",
@@ -315,7 +315,7 @@
       "pl": "Inna forma płatności lub inny sposób kasowania - wybierz właściwy z 9 kluczy driver-*. Przy konduktorze (kolej) osobny wariant.",
       "en": "A different payment form or validation - pick the right one of the 9 driver-* keys. For a conductor (rail) a separate variant applies."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). \"Kierowca\" = the vehicle driver (bus/tram), not a conductor. Step 2 says how to pay; an operator-specific commission note may be appended by code after it. Step 3 is a validation step.",
+    "context": "Driver = the bus or tram driver, not a conductor. Step 2 says how to pay (an operator-specific commission note may be appended by code). Step 3 says whether the ticket must be validated.",
     "steps": [
       {
         "kind": "buy",
@@ -344,8 +344,8 @@
     "key": "driver-card-validated-ticket",
     "channel": "driver",
     "title": {
-      "pl": "Bilet od kierowcy: płatność kartą, bilet od kierowcy jest skasowany od razu",
-      "en": "Ticket from the driver: payment by card; the driver ticket is validated at purchase"
+      "pl": "Kierowca, kartą, bilet skasowany od razu",
+      "en": "Driver, card, ticket validated at purchase"
     },
     "useWhen": {
       "pl": "Kierowca sprzedaje bilety i przyjmuje płatność kartą; bilet od kierowcy jest skasowany od razu.",
@@ -355,7 +355,7 @@
       "pl": "Inna forma płatności lub inny sposób kasowania - wybierz właściwy z 9 kluczy driver-*. Przy konduktorze (kolej) osobny wariant.",
       "en": "A different payment form or validation - pick the right one of the 9 driver-* keys. For a conductor (rail) a separate variant applies."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). \"Kierowca\" = the vehicle driver (bus/tram), not a conductor. Step 2 says how to pay; an operator-specific commission note may be appended by code after it. Step 3 is a validation step.",
+    "context": "Driver = the bus or tram driver, not a conductor. Step 2 says how to pay (an operator-specific commission note may be appended by code). Step 3 says whether the ticket must be validated.",
     "steps": [
       {
         "kind": "buy",
@@ -374,8 +374,8 @@
       {
         "kind": "validate",
         "text": {
-          "pl": "Bilet od kierowcy jest skasowany od razu po zakupie - nic więcej nie rób.",
-          "en": "A ticket from the driver is validated as soon as you buy it - do nothing more."
+          "pl": "Bilet od kierowcy jest skasowany od razu po zakupie – nic więcej nie rób.",
+          "en": "A ticket from the driver is validated as soon as you buy it – do nothing more."
         }
       }
     ]
@@ -384,8 +384,8 @@
     "key": "driver-card-check-validation-ticket",
     "channel": "driver",
     "title": {
-      "pl": "Bilet od kierowcy: płatność kartą, operator nie podaje, czy bilet od kierowcy wymaga kasowania",
-      "en": "Ticket from the driver: payment by card; the operator does not say whether the driver ticket needs validating"
+      "pl": "Kierowca, kartą, zapytaj o kasowanie",
+      "en": "Driver, card, ask about validation"
     },
     "useWhen": {
       "pl": "Kierowca sprzedaje bilety i przyjmuje płatność kartą; operator nie podaje, czy bilet od kierowcy wymaga kasowania.",
@@ -395,7 +395,7 @@
       "pl": "Inna forma płatności lub inny sposób kasowania - wybierz właściwy z 9 kluczy driver-*. Przy konduktorze (kolej) osobny wariant.",
       "en": "A different payment form or validation - pick the right one of the 9 driver-* keys. For a conductor (rail) a separate variant applies."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). \"Kierowca\" = the vehicle driver (bus/tram), not a conductor. Step 2 says how to pay; an operator-specific commission note may be appended by code after it. Step 3 is a validation step.",
+    "context": "Driver = the bus or tram driver, not a conductor. Step 2 says how to pay (an operator-specific commission note may be appended by code). Step 3 says whether the ticket must be validated.",
     "steps": [
       {
         "kind": "buy",
@@ -424,8 +424,8 @@
     "key": "driver-cash-card-unvalidated-ticket",
     "channel": "driver",
     "title": {
-      "pl": "Bilet od kierowcy: płatność gotówką lub kartą, bilet od kierowcy trzeba skasować",
-      "en": "Ticket from the driver: payment by cash or card; the driver ticket must be validated in the validator"
+      "pl": "Kierowca, gotówką lub kartą, bilet do skasowania",
+      "en": "Driver, cash or card, ticket to validate"
     },
     "useWhen": {
       "pl": "Kierowca sprzedaje bilety i przyjmuje płatność gotówką lub kartą; bilet od kierowcy trzeba skasować.",
@@ -435,7 +435,7 @@
       "pl": "Inna forma płatności lub inny sposób kasowania - wybierz właściwy z 9 kluczy driver-*. Przy konduktorze (kolej) osobny wariant.",
       "en": "A different payment form or validation - pick the right one of the 9 driver-* keys. For a conductor (rail) a separate variant applies."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). \"Kierowca\" = the vehicle driver (bus/tram), not a conductor. Step 2 says how to pay; an operator-specific commission note may be appended by code after it. Step 3 is a validation step.",
+    "context": "Driver = the bus or tram driver, not a conductor. Step 2 says how to pay (an operator-specific commission note may be appended by code). Step 3 says whether the ticket must be validated.",
     "steps": [
       {
         "kind": "buy",
@@ -464,8 +464,8 @@
     "key": "driver-cash-card-validated-ticket",
     "channel": "driver",
     "title": {
-      "pl": "Bilet od kierowcy: płatność gotówką lub kartą, bilet od kierowcy jest skasowany od razu",
-      "en": "Ticket from the driver: payment by cash or card; the driver ticket is validated at purchase"
+      "pl": "Kierowca, gotówką lub kartą, bilet skasowany od razu",
+      "en": "Driver, cash or card, ticket validated at purchase"
     },
     "useWhen": {
       "pl": "Kierowca sprzedaje bilety i przyjmuje płatność gotówką lub kartą; bilet od kierowcy jest skasowany od razu.",
@@ -475,7 +475,7 @@
       "pl": "Inna forma płatności lub inny sposób kasowania - wybierz właściwy z 9 kluczy driver-*. Przy konduktorze (kolej) osobny wariant.",
       "en": "A different payment form or validation - pick the right one of the 9 driver-* keys. For a conductor (rail) a separate variant applies."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). \"Kierowca\" = the vehicle driver (bus/tram), not a conductor. Step 2 says how to pay; an operator-specific commission note may be appended by code after it. Step 3 is a validation step.",
+    "context": "Driver = the bus or tram driver, not a conductor. Step 2 says how to pay (an operator-specific commission note may be appended by code). Step 3 says whether the ticket must be validated.",
     "steps": [
       {
         "kind": "buy",
@@ -494,8 +494,8 @@
       {
         "kind": "validate",
         "text": {
-          "pl": "Bilet od kierowcy jest skasowany od razu po zakupie - nic więcej nie rób.",
-          "en": "A ticket from the driver is validated as soon as you buy it - do nothing more."
+          "pl": "Bilet od kierowcy jest skasowany od razu po zakupie – nic więcej nie rób.",
+          "en": "A ticket from the driver is validated as soon as you buy it – do nothing more."
         }
       }
     ]
@@ -504,8 +504,8 @@
     "key": "driver-cash-card-check-validation-ticket",
     "channel": "driver",
     "title": {
-      "pl": "Bilet od kierowcy: płatność gotówką lub kartą, operator nie podaje, czy bilet od kierowcy wymaga kasowania",
-      "en": "Ticket from the driver: payment by cash or card; the operator does not say whether the driver ticket needs validating"
+      "pl": "Kierowca, gotówką lub kartą, zapytaj o kasowanie",
+      "en": "Driver, cash or card, ask about validation"
     },
     "useWhen": {
       "pl": "Kierowca sprzedaje bilety i przyjmuje płatność gotówką lub kartą; operator nie podaje, czy bilet od kierowcy wymaga kasowania.",
@@ -515,7 +515,7 @@
       "pl": "Inna forma płatności lub inny sposób kasowania - wybierz właściwy z 9 kluczy driver-*. Przy konduktorze (kolej) osobny wariant.",
       "en": "A different payment form or validation - pick the right one of the 9 driver-* keys. For a conductor (rail) a separate variant applies."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). \"Kierowca\" = the vehicle driver (bus/tram), not a conductor. Step 2 says how to pay; an operator-specific commission note may be appended by code after it. Step 3 is a validation step.",
+    "context": "Driver = the bus or tram driver, not a conductor. Step 2 says how to pay (an operator-specific commission note may be appended by code). Step 3 says whether the ticket must be validated.",
     "steps": [
       {
         "kind": "buy",
@@ -544,8 +544,8 @@
     "key": "app-operator-active-on-purchase",
     "channel": "app-operator",
     "title": {
-      "pl": "Aplikacja lub strona operatora: aktywny od zakupu",
-      "en": "Operator's app or website: active from purchase"
+      "pl": "Aplikacja operatora: aktywny od zakupu",
+      "en": "Operator's app: active from purchase"
     },
     "useWhen": {
       "pl": "Bilet działa od razu po zakupie, bez potwierdzenia w pojeździe.",
@@ -555,7 +555,7 @@
       "pl": "Bilet trzeba potwierdzić lub aktywować w pojeździe.",
       "en": "The ticket has to be confirmed or activated in the vehicle."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). \"<webShopUrl>\" and \"<accessPlace>\" are placeholders filled from data; keep them unchanged. <accessPlace> becomes \"in the app\" / \"in the app or on the website\" / \"on the website\" and must fit the sentence grammatically. The order of buying and confirming is deliberately neutral.",
+    "context": "Placeholders are filled from data, keep them unchanged: <webShopUrl> is a URL; <accessPlace> becomes \"w aplikacji\" / \"w aplikacji lub na stronie\" / \"na stronie\" (EN: in the app / in the app or on the website / on the website) and must fit the sentence. Step 1 has variants for an operator with only the app or only a website. The order of buying and confirming is deliberately neutral.",
     "params": [
       "webShopUrl"
     ],
@@ -604,8 +604,8 @@
     "key": "app-operator-scan-qr",
     "channel": "app-operator",
     "title": {
-      "pl": "Aplikacja lub strona operatora: potwierdzenie kodem qr w pojeździe",
-      "en": "Operator's app or website: confirmation by QR code in the vehicle"
+      "pl": "Aplikacja operatora: potwierdzenie kodem QR w pojeździe",
+      "en": "Operator's app: confirmation by QR code in the vehicle"
     },
     "useWhen": {
       "pl": "Aplikacja operatora prosi o zeskanowanie kodu QR w pojeździe w ograniczonym czasie po zakupie.",
@@ -615,7 +615,7 @@
       "pl": "Inny sposób potwierdzenia (numer pojazdu, aktywacja).",
       "en": "A different way of confirming (vehicle number, activation)."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). \"<webShopUrl>\" and \"<accessPlace>\" are placeholders filled from data; keep them unchanged. <accessPlace> becomes \"in the app\" / \"in the app or on the website\" / \"on the website\" and must fit the sentence grammatically. The order of buying and confirming is deliberately neutral.",
+    "context": "Placeholders are filled from data, keep them unchanged: <webShopUrl> is a URL; <accessPlace> becomes \"w aplikacji\" / \"w aplikacji lub na stronie\" / \"na stronie\" (EN: in the app / in the app or on the website / on the website) and must fit the sentence. Step 1 has variants for an operator with only the app or only a website. The order of buying and confirming is deliberately neutral.",
     "params": [
       "webShopUrl"
     ],
@@ -664,8 +664,8 @@
     "key": "app-operator-confirm-in-vehicle",
     "channel": "app-operator",
     "title": {
-      "pl": "Aplikacja lub strona operatora: potwierdzenie w pojeździe (np. numer pojazdu)",
-      "en": "Operator's app or website: confirmation in the vehicle (e.g. vehicle number)"
+      "pl": "Aplikacja operatora: potwierdzenie w pojeździe (np. numer pojazdu)",
+      "en": "Operator's app: confirmation in the vehicle (e.g. vehicle number)"
     },
     "useWhen": {
       "pl": "Aplikacja operatora prosi o potwierdzenie obecności w pojeździe, np. wpisanie numeru pojazdu, w ograniczonym czasie po zakupie.",
@@ -675,7 +675,7 @@
       "pl": "Potwierdzenie wyłącznie kodem QR.",
       "en": "Confirmation by QR code only."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). \"<webShopUrl>\" and \"<accessPlace>\" are placeholders filled from data; keep them unchanged. <accessPlace> becomes \"in the app\" / \"in the app or on the website\" / \"on the website\" and must fit the sentence grammatically. The order of buying and confirming is deliberately neutral.",
+    "context": "Placeholders are filled from data, keep them unchanged: <webShopUrl> is a URL; <accessPlace> becomes \"w aplikacji\" / \"w aplikacji lub na stronie\" / \"na stronie\" (EN: in the app / in the app or on the website / on the website) and must fit the sentence. Step 1 has variants for an operator with only the app or only a website. The order of buying and confirming is deliberately neutral.",
     "params": [
       "webShopUrl",
       "accessPlace"
@@ -725,8 +725,8 @@
     "key": "app-operator-activate-in-vehicle",
     "channel": "app-operator",
     "title": {
-      "pl": "Aplikacja lub strona operatora: aktywacja po wejściu do pojazdu",
-      "en": "Operator's app or website: activation after boarding"
+      "pl": "Aplikacja operatora: aktywacja po wejściu do pojazdu",
+      "en": "Operator's app: activation after boarding"
     },
     "useWhen": {
       "pl": "Bilet kupuje się wcześniej, a aktywuje po wejściu do pojazdu.",
@@ -736,7 +736,7 @@
       "pl": "Bilet jest aktywny od zakupu.",
       "en": "The ticket is active from purchase."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). \"<webShopUrl>\" and \"<accessPlace>\" are placeholders filled from data; keep them unchanged. <accessPlace> becomes \"in the app\" / \"in the app or on the website\" / \"on the website\" and must fit the sentence grammatically. The order of buying and confirming is deliberately neutral.",
+    "context": "Placeholders are filled from data, keep them unchanged: <webShopUrl> is a URL; <accessPlace> becomes \"w aplikacji\" / \"w aplikacji lub na stronie\" / \"na stronie\" (EN: in the app / in the app or on the website / on the website) and must fit the sentence. Step 1 has variants for an operator with only the app or only a website. The order of buying and confirming is deliberately neutral.",
     "params": [
       "webShopUrl",
       "accessPlace"
@@ -797,7 +797,7 @@
       "pl": "Bilet trzeba potwierdzić lub aktywować w pojeździe.",
       "en": "The ticket has to be confirmed or activated in the vehicle."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). Third-party app = an app that sells tickets of several operators (e.g. SkyCash, moBiLET, a bank app). Order of buying and confirming is deliberately neutral.",
+    "context": "Third-party app = an app selling tickets of many operators (SkyCash, moBiLET, bank apps). The order of buying and confirming is deliberately neutral.",
     "steps": [
       {
         "kind": "buy",
@@ -826,7 +826,7 @@
     "key": "app-third-party-scan-qr",
     "channel": "app-third-party",
     "title": {
-      "pl": "Aplikacja zewnętrzna: potwierdzenie kodem qr",
+      "pl": "Aplikacja zewnętrzna: potwierdzenie kodem QR",
       "en": "Third-party app: confirmation by QR code"
     },
     "useWhen": {
@@ -837,7 +837,7 @@
       "pl": "Inny sposób potwierdzenia.",
       "en": "A different way of confirming."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). Third-party app = an app that sells tickets of several operators (e.g. SkyCash, moBiLET, a bank app). Order of buying and confirming is deliberately neutral.",
+    "context": "Third-party app = an app selling tickets of many operators (SkyCash, moBiLET, bank apps). The order of buying and confirming is deliberately neutral.",
     "steps": [
       {
         "kind": "buy",
@@ -877,7 +877,7 @@
       "pl": "Potwierdzenie wyłącznie kodem QR.",
       "en": "Confirmation by QR code only."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). Third-party app = an app that sells tickets of several operators (e.g. SkyCash, moBiLET, a bank app). Order of buying and confirming is deliberately neutral.",
+    "context": "Third-party app = an app selling tickets of many operators (SkyCash, moBiLET, bank apps). The order of buying and confirming is deliberately neutral.",
     "steps": [
       {
         "kind": "buy",
@@ -917,7 +917,7 @@
       "pl": "Bilet jest aktywny od zakupu.",
       "en": "The ticket is active from purchase."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). Third-party app = an app that sells tickets of several operators (e.g. SkyCash, moBiLET, a bank app). Order of buying and confirming is deliberately neutral.",
+    "context": "Third-party app = an app selling tickets of many operators (SkyCash, moBiLET, bank apps). The order of buying and confirming is deliberately neutral.",
     "steps": [
       {
         "kind": "buy",
@@ -957,7 +957,7 @@
       "pl": "Płatność zbliżeniowa działa jako Start/Stop (wejście i wyjście) - użyj contactless-start-stop.",
       "en": "Contactless works as Start/Stop (tap in and tap out) - use contactless-start-stop."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). \"Terminal kasownika\" = the card reader on the validator. The mix of buying and validating steps is deliberate.",
+    "context": "\"Terminal kasownika\" = the card reader on the validator. Steps 1-3 are the passenger's actions, step 4 states the result; buy and validate steps are mixed on purpose.",
     "steps": [
       {
         "kind": "buy",
@@ -1004,7 +1004,7 @@
       "pl": "Pasażer sam wybiera bilet na ekranie - użyj contactless-select-then-confirm.",
       "en": "The passenger chooses the ticket on the screen - use contactless-select-then-confirm."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). \"Terminal kasownika\" = the card reader on the validator. The mix of buying and validating steps is deliberate. Highest fare = the most expensive fare for that direction, charged when the passenger does not tap out.",
+    "context": "Buy and validate steps are interleaved on purpose: the first tap buys and starts the ticket, the second ends it. Highest fare = the most expensive fare for that direction, charged when the passenger does not tap out.",
     "steps": [
       {
         "kind": "buy",
@@ -1030,7 +1030,7 @@
       {
         "kind": "validate",
         "text": {
-          "pl": "Bilet zostanie dobrany automatycznie. Jeśli nie zbliżyłeś karty lub telefonu do kasownika przy wyjściu, zostanie pobrana najwyższa opłata w danym kierunku.",
+          "pl": "Bilet zostanie dobrany automatycznie. Jeśli nie zbliżysz karty lub telefonu do kasownika przy wyjściu, zostanie pobrana najwyższa opłata w danym kierunku.",
           "en": "The ticket will be chosen automatically. If you did not tap your card or phone on the validator when leaving, the highest fare for that direction will be charged."
         }
       }
@@ -1051,7 +1051,7 @@
       "pl": "Kartę lub bilet można też zakodować w automacie - użyj city-card-office-or-machine.",
       "en": "The card or ticket can also be written at a machine - use city-card-office-or-machine."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). \"<servicePoint>\", \"<infoUrl>\" and \"<cityCard>\" are placeholders filled from data; keep them unchanged. <cityCard> is in the accusative case in Polish (e.g. \"kartę miejską\"), in English a plain name (e.g. \"the city card\").",
+    "context": "Placeholders are filled from data and keep the grammatical case Polish needs: <servicePoint> in the genitive after \"do\" (e.g. \"Punktu Obsługi Pasażera\"), <cityCard> in the accusative (e.g. \"Metrokartę\"), <infoUrl> is a URL. In English they are plain names. The last step is a validation step.",
     "params": [
       "servicePoint",
       "infoUrl",
@@ -1089,7 +1089,7 @@
       "pl": "Automat nie obsługuje karty miejskiej - użyj city-card-office.",
       "en": "The machine does not handle the city card - use city-card-office."
     },
-    "context": "Polish transit instructions addressed to a passenger (imperative, informal \"ty\" form). English: plain, friendly imperative, no marketing tone. \"kasownik\" = the on-board ticket validator; \"skasować\" = to validate; \"numer pojazdu\" = vehicle number (the number painted inside/outside the vehicle). \"<servicePoint>\", \"<infoUrl>\" and \"<cityCard>\" are placeholders filled from data; keep them unchanged. <cityCard> is in the accusative case in Polish (e.g. \"kartę miejską\"), in English a plain name (e.g. \"the city card\").",
+    "context": "Placeholders are filled from data and keep the grammatical case Polish needs: <servicePoint> in the genitive after \"do\" (e.g. \"Punktu Obsługi Pasażera\"), <cityCard> in the accusative (e.g. \"Metrokartę\"), <infoUrl> is a URL. In English they are plain names. The last step is a validation step.",
     "params": [
       "servicePoint",
       "infoUrl",

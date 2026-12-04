@@ -229,7 +229,9 @@ export type ZonesFile = z.infer<typeof zonesFile>
 // instructions do not drift between operators. Operators point at keys; texts are written once, here.
 
 // A `<name>` in a text is replaced with the operator's value; `params` must list exactly the names the texts use
-const placeholders = (text: string) => [...text.matchAll(/<(\w+)>/g)].map((match) => match[1])
+const placeholders = (text: string) => [...text.matchAll(/<([^<>]*)>/g)].map((match) => match[1])
+const sameSet = (a: string[], b: string[]) =>
+  a.length === b.length && [...new Set(a)].sort().join() === [...new Set(b)].sort().join()
 
 // A step of a channel: `kind` says whether it is buying the ticket or starting the ride (shown as [zakup] / [kasowanie]).
 // `variants` replace the text when the operator offers only that way in (`only`), e.g. only the app, or only the website
@@ -256,7 +258,9 @@ const dictionaryGuard = {
   context: z.string().min(1),
 }
 
-// Purchase channels ("How to buy a ticket and start a ride"): one flat key per variant that behaves differently
+// Purchase channels ("How to buy a ticket and start a ride"): one flat key per variant that behaves differently.
+// Step kinds are not forced into buy-then-validate order: some flows interleave them on purpose (Start/Stop: tap in = buy,
+// tap out = validate), and the entry's `context` says so
 export const dictionaryChannelsFile = z.array(
   z
     .strictObject({
@@ -267,6 +271,23 @@ export const dictionaryChannelsFile = z.array(
       steps: z.array(dictionaryStep).min(1).max(6),
     })
     .superRefine((entry, ctx) => {
+      for (const [index, step] of entry.steps.entries()) {
+        for (const text of [step.text, ...(step.variants ?? []).map((variant) => variant.text)]) {
+          if (!sameSet(placeholders(text.pl), placeholders(text.en)))
+            ctx.addIssue({
+              code: 'custom',
+              path: ['steps', index],
+              message: 'The Polish and English texts must use the same <placeholders>',
+            })
+        }
+        const only = (step.variants ?? []).map((variant) => variant.only)
+        if (new Set(only).size !== only.length)
+          ctx.addIssue({
+            code: 'custom',
+            path: ['steps', index],
+            message: 'Each variant "only" value can appear once',
+          })
+      }
       const used = new Set(
         entry.steps.flatMap((step) =>
           [step.text, ...(step.variants ?? []).map((variant) => variant.text)].flatMap((text) => [
@@ -304,6 +325,9 @@ export const dictionaryPairsFile = z.array(
       appendSteps: z.array(pairStep).max(2).nullish(),
     })
     .superRefine((entry, ctx) => {
+      for (const step of [...(entry.steps ?? []), ...(entry.appendSteps ?? [])])
+        if (placeholders(step.text.pl).length || placeholders(step.text.en).length)
+          ctx.addIssue({ code: 'custom', message: 'Ticket pairs take no <placeholders>' })
       if (entry.basedOn) {
         if (entry.steps || entry.action || entry.when)
           ctx.addIssue({
