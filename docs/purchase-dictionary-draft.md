@@ -469,6 +469,27 @@ Okaziciel to opcja, nie osobny typ: na papierze to `paper-period-bearer` (bez po
   2. Wpisz lub zaznacz na bilecie datę, od której ma obowiązywać.
   3. Bilet jest ważny od tej daty.
 
+### Pary T4 `package` (propozycja do weryfikacji)
+
+Dane: tylko GZM. Taryfa: pakiet 20/40/80 „jednorazowych przejazdów (bez możliwości przesiadki)”, ważny 180 dni od wybranej daty,
+„każdorazowa rejestracja przejazdu w kasowniku lub w aplikacji”. Wyjątek: rejestruje się każdy przejazd, także przy przesiadce.
+
+**`package` × `app-package-register`**
+- `action`: Zarejestruj przejazd w aplikacji
+- `when`: Przy każdym przejeździe, zaraz po wejściu
+- `steps`:
+  1. Kup pakiet i wybierz datę, od której ma obowiązywać.
+  2. Po wejściu do pojazdu zarejestruj przejazd w aplikacji.
+  3. Powtarzaj to przy każdym kolejnym przejeździe, także przy przesiadce.
+
+**`package` × `city-card-package-register`** (identyfikator użytkownika / karta miejska)
+- `action`: Zbliż kartę do kasownika
+- `when`: Przy każdym przejeździe, zaraz po wejściu
+- `steps`:
+  1. Kup pakiet i powiąż go z kartą.
+  2. Po wejściu do pojazdu zbliż kartę do kasownika, by zarejestrować przejazd.
+  3. Powtarzaj to przy każdym kolejnym przejeździe, także przy przesiadce.
+
 ## Otwarte
 
 - Biletomat w pojeździe, który drukuje bilet DO skasowania w kasowniku (Opole): osobny klucz? Zob. pytanie w rozmowie.
