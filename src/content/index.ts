@@ -8,9 +8,16 @@ import {
   type SearchSource,
 } from '@/search/config'
 
-import { defaultLocale, type locales, type LogoBackground, type TransportMode } from './enums'
+import {
+  defaultLocale,
+  type locales,
+  type LogoBackground,
+  type TicketMediaType,
+  type TransportMode,
+} from './enums'
 import type { Block, PageKind, Template } from '@/blocks/schema'
 
+import { resolveChannel, resolvePair } from './dictionary'
 import { DEFAULT_TEMPLATE, getCatalog, type RawCity, type RawOperator } from './load'
 import type {
   ImageRef,
@@ -70,7 +77,16 @@ export type OperatorSummary = {
 export type PurchaseMethodView = Omit<Localized<PurchaseFile[number]>, 'photos'> & {
   photos: { image: MediaView; caption: string; alt: string | null }[]
 }
-export type TicketView = Localized<TicketsFile['tickets'][number]>
+// How a ride is started with a ticket on one form of it, from the dictionary pair the ticket names
+export type TicketValidationView = {
+  type: TicketMediaType
+  action: string
+  when: string | null
+  steps: string[]
+}
+export type TicketView = Localized<TicketsFile['tickets'][number]> & {
+  validation: TicketValidationView[]
+}
 export type TicketMediaView = Omit<
   Localized<NonNullable<TicketsFile['media']>[number]>,
   'photo'
@@ -173,7 +189,9 @@ const summary = (operator: RawOperator, locale: Locale): OperatorSummary => {
 
 const view = (operator: RawOperator, locale: Locale): OperatorView => {
   const { info, tickets, zones } = operator
-  const { operators } = getCatalog()
+  const { operators, dictionary } = getCatalog()
+  const channels = new Map(dictionary.channels.map((entry) => [entry.key, entry]))
+  const pairs = new Map(dictionary.pairs.map((entry) => [entry.key, entry]))
 
   return {
     ...summary(operator, locale),
@@ -190,13 +208,31 @@ const view = (operator: RawOperator, locale: Locale): OperatorView => {
     verifiedAt: info.verifiedAt ?? null,
     purchaseMethods: operator.purchase.map(({ photos, ...method }) => ({
       ...localize(method, locale),
+      // Dictionary channels give the steps; a method with its own `steps` keeps them
+      ...(method.channels?.length
+        ? {
+            steps: method.channels.flatMap((key) => {
+              const channel = channels.get(key)
+              return channel
+                ? resolveChannel(channel, method.params, dictionary.glossary, locale)
+                : []
+            }),
+          }
+        : {}),
       photos: (photos ?? []).map((photo) => ({
         image: media(operator, photo.image, locale)!,
         caption: pickLocale(photo.caption, locale),
         alt: text(photo.alt, locale),
       })),
     })),
-    tickets: localize(tickets?.tickets ?? [], locale),
+    tickets: (tickets?.tickets ?? []).map((ticket) => ({
+      ...localize(ticket, locale),
+      validation: (ticket.pairs ?? []).flatMap((key) => {
+        const pair = pairs.get(key)
+        const resolved = pair && resolvePair(pair, pairs, locale)
+        return pair && resolved ? [{ type: pair.medium, ...resolved }] : []
+      }),
+    })),
     ticketMedia: (tickets?.media ?? []).map(({ photo, ...item }) => ({
       ...localize(item, locale),
       photo: photo

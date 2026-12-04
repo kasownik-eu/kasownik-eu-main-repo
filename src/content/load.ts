@@ -11,6 +11,7 @@ import {
   templateSlots,
 } from '@/blocks/schema'
 
+import { accessPlaceTerms, missingParams } from './dictionary'
 import {
   citiesFile,
   dictionaryChannelsFile,
@@ -251,6 +252,13 @@ const loadDictionary = (root: string, problems: string[]): Dictionary => {
         `${at} has medium "${entry.medium}" but its base "${base.key}" has "${base.medium}"`,
       )
   }
+  const terms = new Set((glossary ?? []).map((entry) => entry.term.pl))
+  if (channels?.length)
+    for (const term of accessPlaceTerms)
+      if (!terms.has(term))
+        problems.push(
+          `${rel(path.join(dir, DICTIONARY_FILES.glossary))}: the term "${term}" (value of <accessPlace>) is missing`,
+        )
   return { channels: channels ?? [], pairs: pairs ?? [], glossary: glossary ?? [] }
 }
 
@@ -389,6 +397,57 @@ export const loadCatalog = (root = contentDir(), templatesRoot = templatesDir())
         }
         if (new Set(ticket.media ?? []).size !== (ticket.media ?? []).length)
           problems.push(`${ticketsRel} at tickets.${index}: a media type is listed twice`)
+      })
+    }
+
+    // Dictionary keys: they exist, and the method supplies every parameter its channels use
+    const channelsByKey = new Map(catalog.dictionary.channels.map((entry) => [entry.key, entry]))
+    const pairsByKey = new Map(catalog.dictionary.pairs.map((entry) => [entry.key, entry]))
+    const purchaseRel = rel(path.join(operator.dir, OPERATOR_FILES.purchase))
+    operator.purchase.forEach((method, index) => {
+      for (const key of method.channels ?? []) {
+        const channel = channelsByKey.get(key)
+        if (!channel) {
+          problems.push(`${purchaseRel} at ${index}.channels: "${key}" is not in the dictionary`)
+          continue
+        }
+        for (const name of missingParams(channel, method.params))
+          problems.push(`${purchaseRel} at ${index}.params: "${key}" needs "${name}"`)
+      }
+      if (
+        method.channels?.length &&
+        method.params?.access &&
+        method.params.access !== 'app' &&
+        !method.params.webShopUrl
+      )
+        problems.push(
+          `${purchaseRel} at ${index}.params: access "${method.params.access}" needs webShopUrl`,
+        )
+    })
+    if (operator.tickets) {
+      const ticketsRel = rel(path.join(operator.dir, OPERATOR_FILES.tickets))
+      operator.tickets.tickets.forEach((ticket, index) => {
+        const mediums = new Set<string>()
+        for (const key of ticket.pairs ?? []) {
+          const pair = pairsByKey.get(key)
+          if (!pair) {
+            problems.push(
+              `${ticketsRel} at tickets.${index}.pairs: "${key}" is not in the dictionary`,
+            )
+            continue
+          }
+          if (mediums.has(pair.medium))
+            problems.push(
+              `${ticketsRel} at tickets.${index}.pairs: two pairs for medium "${pair.medium}"`,
+            )
+          mediums.add(pair.medium)
+        }
+        // A form is described by a pair or by the operator's own `media`, not both
+        for (const type of ticket.media ?? [])
+          if (mediums.has(type))
+            problems.push(
+              `${ticketsRel} at tickets.${index}: medium "${type}" has a pair and is also in media`,
+            )
       })
     }
 

@@ -3,6 +3,7 @@ import { z } from 'zod'
 import {
   channelKinds,
   dictionaryParams,
+  accessKinds,
   evidenceFiles,
   operatorRelations,
   stepKinds,
@@ -111,23 +112,45 @@ export const citiesFile = z.array(
 
 export const purchaseFile = z
   .array(
-    z.strictObject({
-      type: z.enum(purchaseMethodTypes),
-      // Overrides the label of the type (messages "PurchaseMethods.type")
-      title: optionalText,
-      subtitle: optionalText,
-      validation: z.array(z.enum(validationKinds)).max(3).nullish(),
-      // One ordered flow: buying the ticket, then starting the ride with it
-      steps: z
-        .array(z.strictObject({ kind: z.enum(stepKinds), text: localizedText }))
-        .max(10)
-        .nullish(),
-      noValidationText: optionalText,
-      photos: z
-        .array(z.strictObject({ image, caption: localizedText, alt: optionalText }))
-        .max(6)
-        .nullish(),
-    }),
+    z
+      .strictObject({
+        type: z.enum(purchaseMethodTypes),
+        // Overrides the label of the type (messages "PurchaseMethods.type")
+        title: optionalText,
+        subtitle: optionalText,
+        validation: z.array(z.enum(validationKinds)).max(3).nullish(),
+        // The way to buy: keys of the shared dictionary (data/dictionary/channels.json). The steps come from there;
+        // one method may use several keys (e.g. a machine at the stop and a machine on board). Not together with `steps`
+        channels: z.array(slug).min(1).max(4).nullish(),
+        // Operator values the chosen channels fill into their texts (`<placeholders>`)
+        params: z
+          .strictObject({
+            // Which ways in the operator offers for `app-operator-*`: the app, a website, or both
+            access: z.enum(accessKinds).optional(),
+            webShopUrl: url,
+            // In the genitive after "do", e.g. "Punktu Obsługi Pasażera"
+            servicePoint: optionalText,
+            infoUrl: url,
+            // In the accusative, e.g. "Metrokartę"
+            cityCard: optionalText,
+            // Appended to the payment step of `driver-*` channels
+            commission: optionalText,
+          })
+          .nullish(),
+        // Own ordered flow, for a way to buy the dictionary has no channel for (deprecated: use `channels`)
+        steps: z
+          .array(z.strictObject({ kind: z.enum(stepKinds), text: localizedText }))
+          .max(10)
+          .nullish(),
+        noValidationText: optionalText,
+        photos: z
+          .array(z.strictObject({ image, caption: localizedText, alt: optionalText }))
+          .max(6)
+          .nullish(),
+      })
+      .refine((method) => !(method.channels?.length && method.steps?.length), {
+        message: 'Use either channels (dictionary keys) or steps, not both',
+      }),
   )
   .max(6)
 
@@ -164,6 +187,10 @@ export const ticketsFile = z.strictObject({
       // The forms this ticket comes in (each one described in `media` below), most common first: the first is shown
       // by default under the ticket's "How to validate?"
       media: z.array(z.enum(ticketMediaTypes)).max(5).nullish(),
+      // Keys of the shared dictionary (data/dictionary/ticket-pairs.json): how this ticket is started on each form it
+      // comes in, one pair per medium. A form without a dictionary pair stays in `media` (never the same form in both);
+      // the ticket card lists the pairs first, then those forms
+      pairs: z.array(slug).max(5).nullish(),
       // The operator's own remarks on this ticket that no step covers, e.g. "An unused package can be refunded"
       notes: optionalText,
     }),
@@ -175,8 +202,9 @@ export const ticketsFile = z.strictObject({
         type: z.enum(ticketMediaTypes),
         // The operator's name for it, e.g. the app ("Transport GZM") or the city card ("Metrokarta")
         name: optionalText,
-        // The action in 2–5 words, e.g. "Skasuj w kasowniku"
-        action: localizedText,
+        // The action in 2–5 words, e.g. "Skasuj w kasowniku". Left out when the tickets use dictionary `pairs`: then
+        // this entry only gives the operator's name for the form and a photo
+        action: optionalText,
         // When to do it, e.g. "Zaraz po wejściu do pojazdu"
         when: optionalText,
         steps: z.array(localizedText).max(6).nullish(),

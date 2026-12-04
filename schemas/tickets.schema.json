@@ -169,6 +169,21 @@
               }
             ]
           },
+          "pairs": {
+            "anyOf": [
+              {
+                "maxItems": 5,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "notes": {
             "anyOf": [
               {
@@ -244,21 +259,28 @@
                 ]
               },
               "action": {
-                "type": "object",
-                "properties": {
-                  "pl": {
-                    "type": "string",
-                    "minLength": 1
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "pl": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "en": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "pl"
+                    ],
+                    "additionalProperties": false
                   },
-                  "en": {
-                    "type": "string",
-                    "minLength": 1
+                  {
+                    "type": "null"
                   }
-                },
-                "required": [
-                  "pl"
-                ],
-                "additionalProperties": false
+                ]
               },
               "when": {
                 "anyOf": [
@@ -409,8 +431,7 @@
               }
             },
             "required": [
-              "type",
-              "action"
+              "type"
             ],
             "additionalProperties": false
           }

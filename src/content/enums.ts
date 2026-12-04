@@ -35,6 +35,9 @@ export const channelKinds = [
 // `time-single` with a `-timed` suffix; group tickets use the keys of `time-single`
 export const ticketTypes = ['time-single', 'time-short', 'start-stop', 'period', 'package'] as const
 
+// How a customer gets in to buy from an operator's app channel: the app only, a website only, or both
+export const accessKinds = ['app', 'web', 'both'] as const
+
 // Values that dictionary texts may use as `<name>` placeholders (each declared in the entry's `params`): taken from the
 // operator's data in the grammatical case the sentence needs (`servicePoint` genitive, `cityCard` accusative, `infoUrl` and
 // `webShopUrl` URLs), or (`accessPlace`: "in the app" / "in the app or on the website" / "on the website") composed by code

@@ -25,8 +25,8 @@
         "pl": "automat biletowy, punkt sprzedaży, POP",
         "en": "ticket machine, sales point, passenger service point (POP)"
       },
-      "media": [
-        "paper"
+      "pairs": [
+        "paper-unvalidated"
       ]
     },
     {
@@ -54,8 +54,8 @@
         "pl": "automat biletowy, punkt sprzedaży, POP",
         "en": "ticket machine, sales point, passenger service point (POP)"
       },
-      "media": [
-        "paper"
+      "pairs": [
+        "paper-unvalidated"
       ]
     },
     {
@@ -83,8 +83,8 @@
         "pl": "automat biletowy, punkt sprzedaży, POP",
         "en": "ticket machine, sales point, passenger service point (POP)"
       },
-      "media": [
-        "paper"
+      "pairs": [
+        "paper-unvalidated"
       ]
     },
     {
@@ -112,8 +112,8 @@
         "pl": "automat biletowy",
         "en": "ticket machine"
       },
-      "media": [
-        "paper"
+      "pairs": [
+        "paper-unvalidated"
       ]
     },
     {
@@ -142,8 +142,10 @@
         "en": "app, validator (payment card, Metrokarta)"
       },
       "media": [
-        "app",
         "paymentCard"
+      ],
+      "pairs": [
+        "app-scan-qr"
       ]
     },
     {
@@ -172,8 +174,10 @@
         "en": "app, validator (payment card, Metrokarta)"
       },
       "media": [
-        "app",
         "paymentCard"
+      ],
+      "pairs": [
+        "app-scan-qr"
       ]
     },
     {
@@ -202,8 +206,10 @@
         "en": "app, validator (payment card, Metrokarta)"
       },
       "media": [
-        "app",
         "paymentCard"
+      ],
+      "pairs": [
+        "app-scan-qr"
       ]
     },
     {
@@ -231,8 +237,8 @@
         "pl": "aplikacja",
         "en": "app"
       },
-      "media": [
-        "app"
+      "pairs": [
+        "app-scan-qr"
       ]
     },
     {
@@ -260,10 +266,10 @@
         "pl": "aplikacja Transport GZM, kasownik (karta płatnicza, Metrokarta)",
         "en": "Transport GZM app, validator (payment card, Metrokarta)"
       },
-      "media": [
-        "app",
-        "paymentCard",
-        "cityCard"
+      "pairs": [
+        "app-start-stop",
+        "payment-card-start-stop",
+        "city-card-start-stop"
       ]
     },
     {
@@ -291,10 +297,10 @@
         "pl": "aplikacja Transport GZM, kasownik (karta płatnicza, Metrokarta)",
         "en": "Transport GZM app, validator (payment card, Metrokarta)"
       },
-      "media": [
-        "app",
-        "paymentCard",
-        "cityCard"
+      "pairs": [
+        "app-start-stop",
+        "payment-card-start-stop",
+        "city-card-start-stop"
       ]
     },
     {
@@ -322,10 +328,10 @@
         "pl": "aplikacja Transport GZM, kasownik (karta płatnicza, Metrokarta)",
         "en": "Transport GZM app, validator (payment card, Metrokarta)"
       },
-      "media": [
-        "app",
-        "paymentCard",
-        "cityCard"
+      "pairs": [
+        "app-start-stop",
+        "payment-card-start-stop",
+        "city-card-start-stop"
       ]
     },
     {
@@ -353,10 +359,10 @@
         "pl": "aplikacja Transport GZM, kasownik (karta płatnicza, Metrokarta)",
         "en": "Transport GZM app, validator (payment card, Metrokarta)"
       },
-      "media": [
-        "app",
-        "paymentCard",
-        "cityCard"
+      "pairs": [
+        "app-start-stop",
+        "payment-card-start-stop",
+        "city-card-start-stop"
       ]
     },
     {
@@ -384,10 +390,10 @@
         "pl": "aplikacja Transport GZM, kasownik (karta płatnicza, Metrokarta)",
         "en": "Transport GZM app, validator (payment card, Metrokarta)"
       },
-      "media": [
-        "app",
-        "paymentCard",
-        "cityCard"
+      "pairs": [
+        "app-start-stop",
+        "payment-card-start-stop",
+        "city-card-start-stop"
       ]
     },
     {
@@ -415,10 +421,10 @@
         "pl": "aplikacja Transport GZM, kasownik (karta płatnicza, Metrokarta)",
         "en": "Transport GZM app, validator (payment card, Metrokarta)"
       },
-      "media": [
-        "app",
-        "paymentCard",
-        "cityCard"
+      "pairs": [
+        "app-start-stop",
+        "payment-card-start-stop",
+        "city-card-start-stop"
       ]
     },
     {
@@ -446,10 +452,10 @@
         "pl": "aplikacja Transport GZM, kasownik (karta płatnicza, Metrokarta)",
         "en": "Transport GZM app, validator (payment card, Metrokarta)"
       },
-      "media": [
-        "app",
-        "paymentCard",
-        "cityCard"
+      "pairs": [
+        "app-start-stop",
+        "payment-card-start-stop",
+        "city-card-start-stop"
       ]
     },
     {
@@ -477,10 +483,10 @@
         "pl": "aplikacja Transport GZM, kasownik (karta płatnicza, Metrokarta)",
         "en": "Transport GZM app, validator (payment card, Metrokarta)"
       },
-      "media": [
-        "app",
-        "paymentCard",
-        "cityCard"
+      "pairs": [
+        "app-start-stop",
+        "payment-card-start-stop",
+        "city-card-start-stop"
       ]
     },
     {
@@ -508,8 +514,8 @@
         "pl": "aplikacja Transport GZM, punkt sprzedaży, POP, automat biletowy",
         "en": "Transport GZM app, sales point, passenger service point (POP), ticket machine"
       },
-      "media": [
-        "app"
+      "pairs": [
+        "app-package-register"
       ]
     },
     {
@@ -537,8 +543,8 @@
         "pl": "aplikacja Transport GZM, punkt sprzedaży, POP, automat biletowy",
         "en": "Transport GZM app, sales point, passenger service point (POP), ticket machine"
       },
-      "media": [
-        "app"
+      "pairs": [
+        "app-package-register"
       ]
     },
     {
@@ -566,8 +572,8 @@
         "pl": "aplikacja Transport GZM, punkt sprzedaży, POP, automat biletowy",
         "en": "Transport GZM app, sales point, passenger service point (POP), ticket machine"
       },
-      "media": [
-        "app"
+      "pairs": [
+        "app-package-register"
       ]
     },
     {
@@ -658,8 +664,8 @@
         "pl": "aplikacja Transport GZM, punkt sprzedaży, POP, automat biletowy",
         "en": "Transport GZM app, sales point, passenger service point (POP), ticket machine"
       },
-      "media": [
-        "app"
+      "pairs": [
+        "app-period"
       ]
     },
     {
@@ -687,8 +693,8 @@
         "pl": "aplikacja Transport GZM, punkt sprzedaży, POP, automat biletowy",
         "en": "Transport GZM app, sales point, passenger service point (POP), ticket machine"
       },
-      "media": [
-        "app"
+      "pairs": [
+        "app-period"
       ]
     },
     {
@@ -717,8 +723,8 @@
         "pl": "aplikacja Transport GZM, punkt sprzedaży, POP, automat biletowy",
         "en": "Transport GZM app, sales point, passenger service point (POP), ticket machine"
       },
-      "media": [
-        "app"
+      "pairs": [
+        "app-period"
       ]
     },
     {
@@ -746,8 +752,8 @@
         "pl": "aplikacja Transport GZM, punkt sprzedaży, POP, automat biletowy",
         "en": "Transport GZM app, sales point, passenger service point (POP), ticket machine"
       },
-      "media": [
-        "app"
+      "pairs": [
+        "app-period"
       ]
     },
     {
@@ -776,8 +782,8 @@
         "pl": "aplikacja Transport GZM, punkt sprzedaży, POP, automat biletowy",
         "en": "Transport GZM app, sales point, passenger service point (POP), ticket machine"
       },
-      "media": [
-        "app"
+      "pairs": [
+        "app-period"
       ]
     },
     {
@@ -805,8 +811,8 @@
         "pl": "aplikacja Transport GZM, punkt sprzedaży, POP, automat biletowy",
         "en": "Transport GZM app, sales point, passenger service point (POP), ticket machine"
       },
-      "media": [
-        "app"
+      "pairs": [
+        "app-period"
       ]
     },
     {
@@ -835,8 +841,8 @@
         "pl": "aplikacja Transport GZM, punkt sprzedaży, POP, automat biletowy",
         "en": "Transport GZM app, sales point, passenger service point (POP), ticket machine"
       },
-      "media": [
-        "app"
+      "pairs": [
+        "app-period"
       ]
     },
     {
@@ -864,8 +870,8 @@
         "pl": "aplikacja Transport GZM, punkt sprzedaży, POP, automat biletowy",
         "en": "Transport GZM app, sales point, passenger service point (POP), ticket machine"
       },
-      "media": [
-        "app"
+      "pairs": [
+        "app-period"
       ]
     },
     {
@@ -893,8 +899,8 @@
         "pl": "aplikacja Transport GZM, punkt sprzedaży, POP, automat biletowy",
         "en": "Transport GZM app, sales point, passenger service point (POP), ticket machine"
       },
-      "media": [
-        "app"
+      "pairs": [
+        "app-period"
       ]
     },
     {
@@ -922,8 +928,8 @@
         "pl": "aplikacja Transport GZM, punkt sprzedaży, POP, automat biletowy",
         "en": "Transport GZM app, sales point, passenger service point (POP), ticket machine"
       },
-      "media": [
-        "app"
+      "pairs": [
+        "app-period"
       ]
     },
     {
@@ -951,8 +957,8 @@
         "pl": "aplikacja Transport GZM, punkt sprzedaży, POP, automat biletowy",
         "en": "Transport GZM app, sales point, passenger service point (POP), ticket machine"
       },
-      "media": [
-        "app"
+      "pairs": [
+        "app-period"
       ]
     }
   ],
