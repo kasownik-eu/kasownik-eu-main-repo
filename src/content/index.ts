@@ -59,6 +59,7 @@ export type CityRef = { slug: string; name: string; region: string | null }
 export type OperatorSummary = {
   slug: string
   name: string
+  displayName: string
   shortName: string | null
   logo: LogoView | null
   transportModes: TransportMode[]
@@ -91,6 +92,8 @@ export type OperatorView = OperatorSummary & {
   sampleData: boolean
   label: string | null
   description: string | null
+  // Advertises the whole page; null = the standard sentence from messages is used
+  pageDescription: string | null
   websiteUrl: string | null
   timetableUrl: string | null
   zoneCount: number | null
@@ -121,6 +124,8 @@ export type CityView = {
   region: string | null
   // Primary operator first
   operators: string[]
+  // The latest `verifiedAt` of its operators (the date the data was last checked against the official pages)
+  verifiedAt: string | null
 }
 
 // Images are copied to public/media/<operator>/ by src/scripts/copyImages.ts (predev / prebuild)
@@ -161,6 +166,7 @@ const summary = (operator: RawOperator, locale: Locale): OperatorSummary => {
   return {
     slug: operator.slug,
     name: operator.info.name,
+    displayName: pickLocale(operator.info.displayName, locale),
     shortName: operator.info.shortName ?? null,
     logo: logoOf(operator, locale),
     transportModes: operator.info.transportModes ?? [],
@@ -180,6 +186,7 @@ const view = (operator: RawOperator, locale: Locale): OperatorView => {
     sampleData: Boolean(info.sampleData),
     label: text(info.label, locale),
     description: text(info.description, locale),
+    pageDescription: text(info.pageDescription, locale),
     websiteUrl: info.websiteUrl ?? null,
     timetableUrl: info.timetableUrl ?? null,
     zoneCount: info.zoneCount ?? null,
@@ -244,8 +251,15 @@ export const getOperatorSummaries = (locale: Locale): OperatorSummary[] =>
 export const getCitySlugs = () => [...getCatalog().cities.keys()]
 
 export const getCity = (slug: string, locale: Locale): CityView | null => {
-  const city = getCatalog().cities.get(slug)
-  return city ? { ...cityRef(city, locale), operators: city.operators } : null
+  const { cities, operators } = getCatalog()
+  const city = cities.get(slug)
+  if (!city) return null
+  const dates = city.operators.flatMap((id) => operators.get(id)?.info.verifiedAt ?? [])
+  return {
+    ...cityRef(city, locale),
+    operators: city.operators,
+    verifiedAt: dates.length ? dates.reduce((a, b) => (a > b ? a : b)) : null,
+  }
 }
 
 // Only cities some operator serves exist at all, so every one has a page

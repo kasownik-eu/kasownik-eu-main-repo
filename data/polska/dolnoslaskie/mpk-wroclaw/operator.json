@@ -1,12 +1,16 @@
 {
   "name": "Miejskie Przedsiębiorstwo Komunikacyjne Sp. z o.o. we Wrocławiu",
+  "displayName": {
+    "pl": "MPK Wrocław"
+  },
   "shortName": "MPK",
   "logo": {
     "file": "logo.png",
     "alt": {
       "pl": "Logo MPK Wrocław",
       "en": "MPK Wrocław logo"
-    }
+    },
+    "background": "light"
   },
   "label": {
     "pl": "Przewoźnik miejski · Wrocław",
@@ -15,6 +19,10 @@
   "description": {
     "pl": "Spółka miejska, która obsługuje tramwajowo-autobusową komunikację miejską we Wrocławiu i aglomeracji. Przewozy są organizowane przez Gminę Wrocław, która ustala ceny biletów. MPK realizuje przewozy, a bilety sprzedaje wspólnie z systemem URBANCARD.",
     "en": "A municipal company running tram and bus public transport in Wrocław and its agglomeration. Services are organised by the City of Wrocław, which sets the fares. MPK runs the vehicles; tickets are sold through the URBANCARD system."
+  },
+  "pageDescription": {
+    "pl": "MPK Wrocław: ceny biletów tramwajowych i autobusowych, zakup w automacie, aplikacji lub kartą płatniczą oraz skasowanie biletu krok po kroku. Bagaż i kontakt.",
+    "en": "MPK Wrocław: tram and bus ticket prices, buying at a machine, in the app or by payment card, and how to validate your ticket step by step. Luggage and contact."
   },
   "websiteUrl": "https://mpk.wroc.pl/",
   "timetableUrl": "https://www.wroclaw.pl/rozklady-jazdy",

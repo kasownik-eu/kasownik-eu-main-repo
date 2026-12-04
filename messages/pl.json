@@ -6,7 +6,17 @@
     "operatorTitle": "{operator} — bilety i transport miejski",
     "operatorsTitle": "Przewoźnicy",
     "homeTitle": "Kasownik — jak kupić i skasować bilet",
-    "homeDescription": "Jak i gdzie kupić bilet komunikacji miejskiej, jak go skasować i jakie strefy obejmuje. Miasta i przewoźnicy w jednym miejscu."
+    "homeDescription": "Jak i gdzie kupić bilet komunikacji miejskiej, jak go skasować i jakie strefy obejmuje. Miasta i przewoźnicy w jednym miejscu.",
+    "operatorDescription": "{operator}: ceny biletów, gdzie je kupić i jak skasować bilet krok po kroku. Dane sprawdzone w oficjalnych źródłach przewoźnika.",
+    "operatorDescriptionWithPlaces": "{operator} ({places}): ceny biletów, gdzie je kupić i jak skasować bilet krok po kroku. Dane sprawdzone w oficjalnych źródłach przewoźnika.",
+    "cityDescription": "{city}: ile kosztuje bilet komunikacji miejskiej, gdzie go kupić i jak skasować. Ceny, strefy i kontakt — {operators}.",
+    "citiesDescription": "Miasta, w których sprawdzisz ceny biletów komunikacji miejskiej, miejsca ich zakupu i sposób kasowania. Wybierz miasto i kup bilet krok po kroku.",
+    "operatorsDescription": "Przewoźnicy komunikacji miejskiej: ceny biletów, sposoby kupna i kasowania oraz strefy. Wybierz przewoźnika i sprawdź bilet krok po kroku."
+  },
+  "Og": {
+    "slogan": "Bilety krok po kroku",
+    "alt": "{name} · Kasownik.eu: bilety krok po kroku",
+    "siteAlt": "Kasownik.eu — {slogan}"
   },
   "Common": {
     "opensInNewTab": "(otwiera się w nowej karcie)"

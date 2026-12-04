@@ -1,5 +1,8 @@
 {
   "name": "Miejski Zakład Komunikacyjny w Bielsku-Białej Sp. z o.o.",
+  "displayName": {
+    "pl": "MZK Bielsko-Biała"
+  },
   "shortName": "MZK",
   "logo": {
     "file": "logo.jpg",
@@ -16,6 +19,10 @@
   "description": {
     "pl": "Miejski przewoźnik autobusowy, który z ramienia Miasta Bielsko-Biała obsługuje komunikację miejską i dystrybuuje bilety. Organizatorem transportu jest Miasto Bielsko-Biała (Wydział Komunikacji), które ustala taryfę i regulamin przewozu.",
     "en": "City bus carrier operating public transport for the City of Bielsko-Biała and distributing tickets. The transport organiser is the City of Bielsko-Biała (Department of Transport), which sets the tariff and carriage regulations."
+  },
+  "pageDescription": {
+    "pl": "MZK Bielsko-Biała: ceny biletów autobusowych, zakup w automacie, aplikacji, u kierowcy lub kartą płatniczą oraz skasowanie biletu krok po kroku. Bagaż i kontakt.",
+    "en": "MZK Bielsko-Biała: bus ticket prices, buying at a machine, in the app, from the driver or by payment card, and how to validate your ticket step by step. Luggage and contact."
   },
   "websiteUrl": "https://komunikacja.bielsko-biala.pl/",
   "timetableUrl": "https://rozklady.bielsko.pl/",

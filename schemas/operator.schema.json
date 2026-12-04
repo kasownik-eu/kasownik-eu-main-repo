@@ -6,6 +6,23 @@
       "type": "string",
       "minLength": 1
     },
+    "displayName": {
+      "type": "object",
+      "properties": {
+        "pl": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "pl"
+      ],
+      "additionalProperties": false
+    },
     "shortName": {
       "type": [
         "string",
@@ -102,6 +119,32 @@
             "en": {
               "type": "string",
               "minLength": 1
+            }
+          },
+          "required": [
+            "pl"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "pageDescription": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "pl": {
+              "type": "string",
+              "minLength": 100,
+              "maxLength": 200
+            },
+            "en": {
+              "type": "string",
+              "minLength": 100,
+              "maxLength": 200
             }
           },
           "required": [
@@ -686,7 +729,8 @@
     }
   },
   "required": [
-    "name"
+    "name",
+    "displayName"
   ],
   "additionalProperties": false
 }

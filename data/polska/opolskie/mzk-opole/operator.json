@@ -1,5 +1,8 @@
 {
   "name": "Miejski Zakład Komunikacyjny Sp. z o.o. w Opolu",
+  "displayName": {
+    "pl": "MZK Opole"
+  },
   "shortName": "MZK",
   "label": {
     "pl": "Przewoźnik miejski · Opole",
@@ -16,6 +19,10 @@
   "description": {
     "pl": "Miejski przewoźnik autobusowy, który obsługuje komunikację miejską w Opolu oraz linie do sąsiednich gmin. Prowadzi sprzedaż biletów i obsługuje Opolską Kartę Autobusową (Opolka!). Taryfę i uprawnienia do ulg ustala Rada Miasta Opola.",
     "en": "City bus carrier running public transport in Opole and lines to neighbouring municipalities. It sells tickets and runs the Opole Bus Card (Opolka!). The tariff and concession rights are set by the Opole City Council."
+  },
+  "pageDescription": {
+    "pl": "MZK Opole: ceny biletów autobusowych, strefy, zakup w automacie, aplikacji lub punkcie obsługi oraz skasowanie biletu krok po kroku. Bagaż i kontakt.",
+    "en": "MZK Opole: bus ticket prices, fare zones, buying at a machine, in the app or at a service point, and how to validate your ticket step by step. Luggage and contact."
   },
   "websiteUrl": "https://www.mzkopole.pl/",
   "timetableUrl": "https://rozklady.mzkopole.pl/",

@@ -1,4 +1,5 @@
 {
   "name": "Inny Przewoźnik",
+  "displayName": { "pl": "Inny" },
   "transportModes": ["bus"]
 }

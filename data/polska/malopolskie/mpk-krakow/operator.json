@@ -1,5 +1,8 @@
 {
   "name": "Miejskie Przedsiębiorstwo Komunikacyjne S.A. w Krakowie",
+  "displayName": {
+    "pl": "MPK Kraków"
+  },
   "shortName": "MPK",
   "label": {
     "pl": "Przewoźnik miejski · Kraków",
@@ -16,6 +19,10 @@
   "description": {
     "pl": "Miejski przewoźnik, który obsługuje tramwaje i autobusy komunikacji miejskiej w Krakowie i części okolicznych gmin. Przewozi pasażerów na zlecenie Gminy Miejskiej Kraków i prowadzi dystrybucję biletów w systemie Krakowskiej Karty Miejskiej. Za organizację transportu, rozkłady i kontrolę biletów odpowiada Zarząd Transportu Publicznego (ZTP).",
     "en": "City carrier running trams and buses of public transport in Krakow and some surrounding municipalities. It carries passengers under a contract with the City of Krakow and distributes tickets in the Krakow City Card system. Transport organisation, timetables and ticket inspection are handled by the Public Transport Authority (ZTP)."
+  },
+  "pageDescription": {
+    "pl": "MPK Kraków: ceny biletów tramwajowych i autobusowych, strefy, zakup w automacie, aplikacji lub punkcie obsługi oraz skasowanie biletu krok po kroku. Bagaż i kontakt.",
+    "en": "MPK Kraków: tram and bus ticket prices, fare zones, buying at a machine, in the app or at a service point, and how to validate your ticket step by step. Luggage and contact."
   },
   "websiteUrl": "https://mpk.krakow.pl/",
   "timetableUrl": "https://mpk.krakow.pl/rozklady-jazdy",

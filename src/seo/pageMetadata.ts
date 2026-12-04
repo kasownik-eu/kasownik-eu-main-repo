@@ -1,0 +1,77 @@
+import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
+
+import { SITE_AUTHOR, SITE_URL } from '@/config/site'
+import { getPathname } from '@/i18n/navigation'
+import { routing, type Locale } from '@/i18n/routing'
+import { ogMetadata, type OgInput } from '@/og/meta'
+
+// One place that builds the metadata of every page, so none of them forgets a tag. A page's `openGraph` replaces the
+// layout's (Next.js merges top-level keys only), therefore every page states the whole set: og:type, og:url,
+// og:title, og:description, og:site_name, og:locale and the picture.
+
+export type Route =
+  | { pathname: '/' | '/cities' | '/operators' }
+  | { pathname: '/city/[slug]' | '/operator/[slug]'; params: { slug: string } }
+
+const OG_LOCALE: Record<Locale, string> = { pl: 'pl_PL', en: 'en_US' }
+
+// Absolute URL of the page with the trailing slash the static export serves it under
+export const pageUrl = (route: Route, locale: Locale) => {
+  const pathname = getPathname({ href: route as never, locale })
+  return `${SITE_URL}${pathname.endsWith('/') ? pathname : `${pathname}/`}`
+}
+
+type Options = {
+  locale: Locale
+  route: Route
+  title: string
+  description: string
+  // City and operator pages have a picture of their own; the rest share the one of their language
+  picture?: Pick<OgInput, 'type' | 'slug' | 'name'>
+  // ISO date the content was last checked against the official pages. With it the page is an `article` (LinkedIn and
+  // Facebook read the publication date from article:* tags); without it, a plain `website`
+  date?: string | null
+}
+
+export const pageMetadata = async ({
+  locale,
+  route,
+  title,
+  description,
+  picture,
+  date,
+}: Options): Promise<Metadata> => {
+  const og = await getTranslations({ locale, namespace: 'Og' })
+  const slogan = og('slogan')
+  const images = picture
+    ? ogMetadata({ locale, slogan, ...picture }, og('alt', { name: picture.name }))
+    : ogMetadata(
+        { locale, type: 'page', slug: 'site', name: '', slogan },
+        og('siteAlt', { slogan }),
+      )
+  const url = pageUrl(route, locale)
+
+  return {
+    title,
+    description,
+    authors: [{ name: SITE_AUTHOR, url: SITE_URL }],
+    alternates: {
+      canonical: url,
+      languages: Object.fromEntries(routing.locales.map((l) => [l, pageUrl(route, l)])),
+    },
+    openGraph: {
+      ...(date
+        ? { type: 'article' as const, publishedTime: date, modifiedTime: date }
+        : { type: 'website' as const }),
+      url,
+      title,
+      description,
+      siteName: SITE_AUTHOR,
+      locale: OG_LOCALE[locale],
+      alternateLocale: routing.locales.filter((l) => l !== locale).map((l) => OG_LOCALE[l]),
+      ...images.openGraph,
+    },
+    twitter: { title, description, ...images.twitter },
+  }
+}

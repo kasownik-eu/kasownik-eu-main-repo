@@ -61,8 +61,10 @@ listed in the report.
 
 Work **in this order**, because later steps depend on earlier ones (tickets need the zones and the purchase methods, ticket forms need the `validate` steps):
 
-1. **Operator info**: the `operator.json` header (`name`, `shortName`, `label`, `description`, `websiteUrl`,
+1. **Operator info**: the `operator.json` header (`name`, `displayName`, `shortName`, `label`, `description`, `websiteUrl`,
    `timetableUrl`, `transportModes`, `currency`, `hotline`, `servicePoint`, `paymentInfo`, `logo`; see reference.md).
+   `pageDescription` (the page's meta/og description, 100–200 characters, advertising everything the page offers) is the exception to this
+   order: write it **after step 6**, when you know what the page contains (see reference.md).
    A phone number or address published on the operator's official contact page is trusted: it needs no evidence quote.
    Logo: download the official logo into `<operator dir>/images/` with `curl -fsSL -o`, then check it with `file`
    (must be SVG/PNG/WebP/JPEG, not an HTML error page). Name it `logo.<ext>`. Prefer SVG, then the largest PNG/WebP.

@@ -6,7 +6,17 @@
     "operatorTitle": "{operator} — tickets and public transport",
     "operatorsTitle": "Operators",
     "homeTitle": "Kasownik — how to buy and validate a ticket",
-    "homeDescription": "How and where to buy a public transport ticket, how to validate it and which zones it covers. Cities and operators in one place."
+    "homeDescription": "How and where to buy a public transport ticket, how to validate it and which zones it covers. Cities and operators in one place.",
+    "operatorDescription": "{operator}: ticket prices, where to buy a ticket and how to validate it, step by step. Data checked against the carrier’s official sources.",
+    "operatorDescriptionWithPlaces": "{operator} ({places}): ticket prices, where to buy a ticket and how to validate it, step by step. Data checked against the carrier’s official sources.",
+    "cityDescription": "{city}: how much a public transport ticket costs, where to buy it and how to validate it. Prices, zones and contact — {operators}.",
+    "citiesDescription": "Cities where you can check public transport ticket prices, where to buy them and how to validate them. Pick a city and get your ticket step by step.",
+    "operatorsDescription": "Public transport carriers: ticket prices, how to buy and validate a ticket, and fare zones. Pick a carrier and check your ticket step by step."
+  },
+  "Og": {
+    "slogan": "Tickets step by step",
+    "alt": "{name} · Kasownik.eu: tickets step by step",
+    "siteAlt": "Kasownik.eu — {slogan}"
   },
   "Common": {
     "opensInNewTab": "(opens in a new tab)"

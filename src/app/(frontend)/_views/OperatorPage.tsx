@@ -5,6 +5,7 @@ import React from 'react'
 import { RenderTemplate } from '@/blocks/RenderTemplate'
 import { getOperator, getOperatorSlugs, getTemplate } from '@/content'
 import type { Locale } from '@/i18n/routing'
+import { pageMetadata } from '@/seo/pageMetadata'
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -19,7 +20,22 @@ export const operatorPage = (locale: Locale) => ({
     if (!operator) return {}
 
     const t = await getTranslations({ locale, namespace: 'Metadata' })
-    return { title: t('operatorTitle', { operator: operator.name }) }
+    const places = operator.cities
+      .slice(0, 3)
+      .map((city) => city.name)
+      .join(', ')
+    return pageMetadata({
+      locale,
+      route: { pathname: '/operator/[slug]', params: { slug: operator.slug } },
+      title: t('operatorTitle', { operator: operator.name }),
+      description:
+        operator.pageDescription ??
+        (places
+          ? t('operatorDescriptionWithPlaces', { operator: operator.displayName, places })
+          : t('operatorDescription', { operator: operator.displayName })),
+      picture: { type: 'operator', slug: operator.slug, name: operator.displayName },
+      date: operator.verifiedAt,
+    })
   },
 
   async Page({ params }: Props) {
