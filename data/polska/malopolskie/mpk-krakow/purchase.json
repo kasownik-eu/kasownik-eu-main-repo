@@ -83,15 +83,15 @@
       "pl": "Krakowska Karta Miejska (KKM), Karta Krakowska (KK), MKA",
       "en": "Krakow City Card (KKM), Krakow Card (KK), MKA"
     },
-    "steps": [
-      {
-        "kind": "buy",
-        "text": {
-          "pl": "Kup bilet okresowy w automacie i zapisz go na karcie.",
-          "en": "Buy a period ticket at a machine and load it onto the card."
-        }
+    "channels": [
+      "city-card-machine-load"
+    ],
+    "params": {
+      "cityCard": {
+        "pl": "Krakowską Kartę Miejską",
+        "en": "the Krakowska Karta Miejska"
       }
-    ]
+    }
   },
   {
     "type": "other",

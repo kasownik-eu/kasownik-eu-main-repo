@@ -388,13 +388,6 @@
     },
     {
       "file": "purchase",
-      "path": "purchase[6].steps[0].text.pl",
-      "value": "Kup bilet okresowy w automacie i zapisz go na karcie.",
-      "url": "https://mpk.krakow.pl/karty-plastikowe",
-      "quote": "w stacjonarnych automatach biletowych KKM (w systemie Krakowskiej Karty Miejskiej) lub MKA (w systemie Małopolskiej Karty Aglomeracyjnej), w formie zapisu na nośniku biletowym (m. in. KK, KKM, MKA)"
-    },
-    {
-      "file": "purchase",
       "path": "purchase[7].type",
       "value": "other",
       "url": "https://mpk.krakow.pl/elektroniczne-konto-pasazera-ekp",
@@ -546,6 +539,34 @@
       "value": "app-third-party-confirm-in-vehicle",
       "url": "https://ztp.krakow.pl/kmk/kup-bilet-kmk",
       "quote": "podanie numeru taborowego pojazdu (wpisanie 2 liter oraz 3 cyfr lub zeskanowanie kodu QR)"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[6].channels[0]",
+      "value": "city-card-machine-load",
+      "url": "https://mpk.krakow.pl/karty-plastikowe",
+      "quote": "w stacjonarnych automatach biletowych KKM (w systemie Krakowskiej Karty Miejskiej) lub MKA (w systemie Małopolskiej Karty Aglomeracyjnej), w formie zapisu na nośniku biletowym (m. in. KK, KKM, MKA)"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[6].params.cityCard.pl",
+      "value": "Krakowską Kartę Miejską",
+      "url": "https://mpk.krakow.pl/karty-plastikowe",
+      "quote": "w stacjonarnych automatach biletowych KKM (w systemie Krakowskiej Karty Miejskiej) lub MKA (w systemie Małopolskiej Karty Aglomeracyjnej), w formie zapisu na nośniku biletowym (m. in. KK, KKM, MKA)"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[20].pairs[0]",
+      "value": "app-period",
+      "url": "https://mpk.krakow.pl/mobilna-krakowska-karta-miejska-mkkm",
+      "quote": "kupować i okazywać do kontroli mobilne, imienne bilety okresowe"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[20].pairs[1]",
+      "value": "city-card-period",
+      "url": "https://mpk.krakow.pl/karty-plastikowe",
+      "quote": "w stacjonarnych automatach biletowych KKM (w systemie Krakowskiej Karty Miejskiej) lub MKA (w systemie Małopolskiej Karty Aglomeracyjnej), w formie zapisu na nośniku biletowym (m. in. KK, KKM, MKA)"
     }
   ]
 }

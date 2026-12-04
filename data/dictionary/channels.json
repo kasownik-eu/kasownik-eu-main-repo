@@ -1151,5 +1151,41 @@
         }
       }
     ]
+  },
+  {
+    "key": "city-card-machine-load",
+    "channel": "city-card",
+    "title": {
+      "pl": "Karta miejska: bilet z automatu zapisany na karcie",
+      "en": "City card: machine ticket written onto the card"
+    },
+    "useWhen": {
+      "pl": "Bilet okresowy kupuje się w automacie biletowym i zapisuje na karcie miejskiej, którą pasażer już ma.",
+      "en": "A period ticket is bought at a ticket machine and written onto a city card the passenger already has."
+    },
+    "doNotUseWhen": {
+      "pl": "Karta miejska jest dopiero wydawana lub odbierana w punkcie (użyj klucza city-card-office lub city-card-office-or-machine).",
+      "en": "The city card is only issued or collected at a service point (use city-card-office or city-card-office-or-machine)."
+    },
+    "context": "Placeholder filled from data, keep it unchanged: <cityCard> is the city card in the accusative after \"na\" in Polish (e.g. \"Krakowską Kartę Miejską\"); in English it is a plain name. The last step is a validation step, identical to the other city-card keys.",
+    "params": [
+      "cityCard"
+    ],
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Kup bilet w automacie biletowym i zapisz go na <cityCard>.",
+          "en": "Buy a ticket at a ticket machine and write it onto <cityCard>."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Wchodząc do pojazdu zweryfikuj bilet, szczegółowe informacje znajdziesz w opisie konkretnego biletu.",
+          "en": "When boarding, verify your ticket; you will find details in the description of the specific ticket."
+        }
+      }
+    ]
   }
 ]
