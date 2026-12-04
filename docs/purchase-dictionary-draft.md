@@ -257,7 +257,7 @@ Dwa poziomy: (1) opis typu biletu (raz na typ: co to jest, jak długo ważny, od
 | # | Klucz | Przykład z GZM | Specyfika |
 |---|---|---|---|
 | T1 | `time-single` | 20/40/120 min | ważny określony czas od skasowania |
-| T2 | `group` | Grupowy | jak T1, dla grupy; bywa tylko w części kanałów |
+| T2 | ~~`group`~~ | Grupowy | wchłonięty przez T1 (te same klucze par) |
 | T3 | `start-stop` | Podróż Start/Stop | opłata po przejeździe; wymaga tap-out lub zakończenia w aplikacji |
 | T4 | `package` | Pakiet 20/40/80 | pula przejazdów; każdy trzeba zarejestrować; WYJĄTEK |
 | T5 | `time-short` | Dzienny, 24h, Sieć 7 | stały czas od skasowania lub aktywacji |
@@ -381,13 +381,11 @@ Uwaga: zwykle bilet kupuje się w pojeździe, chyba że to bilet długoterminowy
   2. Po wejściu do pojazdu zbliż kartę do kasownika.
   3. Skasowany bilet jest powiązany z kartą.
 
-### Pary T2 `group` (propozycja do weryfikacji)
+### T2 `group` (zatwierdzone: wchłonięty przez T1)
 
-Dane operatorów: bilet grupowy występuje na `paper`, `app`, `paymentCard` (Wrocław). Kroki kasowania są takie same jak w T1 na tym samym
-nośniku; różni się tylko wybór biletu i (GZM) moment ważności: papier od skasowania, elektroniczny od zakupu. GZM wyłącza grupowy
-ze sprzedaży w automatach i punktach (taryfa, § 3), ale to sprawa kanału sprzedaży, nie pary.
-Propozycja: T2 = kopia par T1 z jedną zmianą w kroku zakupu ("kup bilet grupowy"); schemat (zadanie 2) powinien pozwalać
-parze dziedziczyć kroki z innej pary i nadpisywać wybrane.
+Bilet grupowy kasuje się tak samo jak jednorazowy, a kroki i tak mówią o szukaniu biletu na liście (bez „bilet grupowy"). Używamy
+wspólnych kluczy par T1, osobnego typu `group` w słowniku nie ma (jak okaziciel w T6). Różnice (np. GZM: grupowy nie w automatach,
+ważność od zakupu vs skasowania) zostają w danych operatora i kanałach.
 
 ## Otwarte
 
