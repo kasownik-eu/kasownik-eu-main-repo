@@ -14,6 +14,7 @@ import {
 import type { ZonesView } from '@/content'
 
 import { Section } from './Section'
+import { resolveDiagram, ZoneDiagram } from './ZoneDiagram'
 
 type Props = {
   zones: ZonesView | null
@@ -39,10 +40,19 @@ export async function ZoneInfo({ zones }: Props) {
   }
 
   const { map } = zones
+  // The operator's own map image wins; otherwise a schematic: rings sit where the map would, a line strip is wide
+  const diagram = map ? null : resolveDiagram(zones)
+  const wide = diagram?.type === 'line'
+  const hasLeft = !wide
 
   return (
     <Section id="zones" title={t('title')} lead={t('lead')}>
-      <div className="grid gap-6 md:grid-cols-[1.3fr_1fr]">
+      {wide && (
+        <div className="mb-6">
+          <ZoneDiagram zones={zones} />
+        </div>
+      )}
+      <div className={hasLeft ? 'grid gap-6 md:grid-cols-[1.3fr_1fr]' : 'grid gap-6'}>
         {map ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -52,6 +62,10 @@ export async function ZoneInfo({ zones }: Props) {
             src={map.url}
             alt={map.alt || t('mapAlt')}
           />
+        ) : diagram ? (
+          wide ? null : (
+            <ZoneDiagram zones={zones} />
+          )
         ) : (
           <div className="grid min-h-64 place-items-center rounded-xl border bg-muted text-muted-foreground">
             <span className="flex items-center gap-2">

@@ -182,6 +182,9 @@
     "noteTitle": "Good to know",
     "zone": "Zone",
     "covers": "Covers",
+    "diagramAlt": "Diagram of the zones",
+    "diagramCaption": "Schematic, not to scale.",
+    "hub": "Centre",
     "none": "No zones defined",
     "noneText": "We have no zone description for this operator yet."
   },

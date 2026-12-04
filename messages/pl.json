@@ -182,6 +182,9 @@
     "noteTitle": "Ważne",
     "zone": "Strefa",
     "covers": "Obejmuje",
+    "diagramAlt": "Schemat stref",
+    "diagramCaption": "Schemat poglądowy, nie w skali.",
+    "hub": "Centrum",
     "none": "Nie zdefiniowano stref",
     "noneText": "Dla tego przewoźnika nie mamy jeszcze opisu stref."
   },

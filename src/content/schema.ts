@@ -244,13 +244,57 @@ export const ticketsFile = z.strictObject({
   rulesUrl: url,
 })
 
-export const zonesFile = z.strictObject({
-  enabled: z.boolean(),
-  map: image.nullish(),
-  items: z.array(z.strictObject({ name: localizedText, covers: optionalText })).nullish(),
-  noteTitle: optionalText,
-  note: optionalText,
+// A zone is referenced by its index in `items` (0 = first). A stop on the border of two zones lists both.
+const zoneRef = z.number().int().nonnegative()
+const diagramStop = z.strictObject({
+  name: localizedText,
+  zone: z.union([zoneRef, z.tuple([zoneRef, zoneRef])]),
 })
+
+// Schematic picture of the zones (not to scale). `rings`: concentric zones, drawn from `items` alone (also the
+// default when an operator lists 2+ zones). `line`: places along one or more routes out of a hub, for operators
+// whose zones follow lines (rail, suburban). `none`: draw nothing.
+export const zoneDiagram = z.discriminatedUnion('type', [
+  z.strictObject({ type: z.literal('rings') }),
+  z.strictObject({ type: z.literal('none') }),
+  z.strictObject({
+    type: z.literal('line'),
+    hub: optionalText,
+    lines: z
+      .array(z.strictObject({ name: localizedText, stops: z.array(diagramStop).min(1) }))
+      .min(1),
+  }),
+])
+
+export const zonesFile = z
+  .strictObject({
+    enabled: z.boolean(),
+    map: image.nullish(),
+    items: z.array(z.strictObject({ name: localizedText, covers: optionalText })).nullish(),
+    diagram: zoneDiagram.nullish(),
+    noteTitle: optionalText,
+    note: optionalText,
+  })
+  .superRefine((zones, ctx) => {
+    const count = zones.items?.length ?? 0
+    if (zones.diagram?.type === 'line' && count === 0) {
+      ctx.addIssue({ code: 'custom', path: ['diagram'], message: 'A line diagram needs the zones listed in "items"' })
+    }
+    if (zones.diagram?.type !== 'line') return
+    zones.diagram.lines.forEach((line, l) =>
+      line.stops.forEach((stop, s) =>
+        [stop.zone].flat().forEach((zone) => {
+          if (zone >= count) {
+            ctx.addIssue({
+              code: 'custom',
+              path: ['diagram', 'lines', l, 'stops', s, 'zone'],
+              message: `Zone ${zone} does not exist: "items" has ${count} (0 = the first)`,
+            })
+          }
+        }),
+      ),
+    )
+  })
 
 export type LocalizedText = z.infer<typeof localizedText>
 export type ImageRef = z.infer<typeof image>
