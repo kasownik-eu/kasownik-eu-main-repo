@@ -28,14 +28,30 @@
   {
     "type": "app",
     "subtitle": {
-      "pl": "iMKA, moBiLET, SkyCash, jakdojade, zbiletem.pl, mKKM, mKK",
-      "en": "iMKA, moBiLET, SkyCash, jakdojade, zbiletem.pl, mKKM, mKK"
+      "pl": "iMKA, mKKM, mKK",
+      "en": "iMKA, mKKM, mKK"
     },
     "validation": [
       "qr"
     ],
     "channels": [
       "app-operator-confirm-in-vehicle"
+    ],
+    "params": {
+      "access": "app"
+    }
+  },
+  {
+    "type": "app",
+    "subtitle": {
+      "pl": "moBiLET, SkyCash, jakdojade, zbiletem.pl",
+      "en": "moBiLET, SkyCash, jakdojade, zbiletem.pl"
+    },
+    "validation": [
+      "qr"
+    ],
+    "channels": [
+      "app-third-party-confirm-in-vehicle"
     ],
     "params": {
       "access": "app"

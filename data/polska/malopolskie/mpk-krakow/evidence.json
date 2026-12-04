@@ -381,28 +381,28 @@
     },
     {
       "file": "purchase",
-      "path": "purchase[5].type",
+      "path": "purchase[6].type",
       "value": "metrokarta",
       "url": "https://mpk.krakow.pl/karty-plastikowe",
       "quote": "w stacjonarnych automatach biletowych KKM (w systemie Krakowskiej Karty Miejskiej) lub MKA (w systemie Małopolskiej Karty Aglomeracyjnej), w formie zapisu na nośniku biletowym (m. in. KK, KKM, MKA)"
     },
     {
       "file": "purchase",
-      "path": "purchase[5].steps[0].text.pl",
+      "path": "purchase[6].steps[0].text.pl",
       "value": "Kup bilet okresowy w automacie i zapisz go na karcie.",
       "url": "https://mpk.krakow.pl/karty-plastikowe",
       "quote": "w stacjonarnych automatach biletowych KKM (w systemie Krakowskiej Karty Miejskiej) lub MKA (w systemie Małopolskiej Karty Aglomeracyjnej), w formie zapisu na nośniku biletowym (m. in. KK, KKM, MKA)"
     },
     {
       "file": "purchase",
-      "path": "purchase[6].type",
+      "path": "purchase[7].type",
       "value": "other",
       "url": "https://mpk.krakow.pl/elektroniczne-konto-pasazera-ekp",
       "quote": "Każdy użytkownik tego portalu ma możliwość zakupu każdego rodzaju biletu zapisywanego na każdym nośniku"
     },
     {
       "file": "purchase",
-      "path": "purchase[6].steps[0].text.pl",
+      "path": "purchase[7].steps[0].text.pl",
       "value": "Wejdź na ekp.mpk.krakow.pl i kup bilet okresowy.",
       "url": "https://mpk.krakow.pl/elektroniczne-konto-pasazera-ekp",
       "quote": "Każdy użytkownik tego portalu ma możliwość zakupu każdego rodzaju biletu zapisywanego na każdym nośniku"
@@ -479,28 +479,28 @@
     },
     {
       "file": "purchase",
-      "path": "purchase[3].type",
-      "value": "office",
-      "url": "https://mpk.krakow.pl/karty-plastikowe",
-      "quote": "w Punktach Obsługi Pasażerów KMK (POP)"
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[3].channels[0]",
-      "value": "office",
-      "url": "https://mpk.krakow.pl/karty-plastikowe",
-      "quote": "w Punktach Obsługi Pasażerów KMK (POP)"
-    },
-    {
-      "file": "purchase",
       "path": "purchase[4].type",
+      "value": "office",
+      "url": "https://mpk.krakow.pl/karty-plastikowe",
+      "quote": "w Punktach Obsługi Pasażerów KMK (POP)"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].channels[0]",
+      "value": "office",
+      "url": "https://mpk.krakow.pl/karty-plastikowe",
+      "quote": "w Punktach Obsługi Pasażerów KMK (POP)"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[5].type",
       "value": "office",
       "url": "https://mpk.krakow.pl/bilety-do-kasowania",
       "quote": "w niektórych punktach handlowych (np. w sklepach, w kioskach z prasą)"
     },
     {
       "file": "purchase",
-      "path": "purchase[4].channels[0]",
+      "path": "purchase[5].channels[0]",
       "value": "partner-shop",
       "url": "https://mpk.krakow.pl/bilety-do-kasowania",
       "quote": "w niektórych punktach handlowych (np. w sklepach, w kioskach z prasą)"
@@ -530,6 +530,20 @@
       "file": "tickets",
       "path": "tickets[4].pairs[1]",
       "value": "app-confirm-in-vehicle-timed",
+      "url": "https://ztp.krakow.pl/kmk/kup-bilet-kmk",
+      "quote": "podanie numeru taborowego pojazdu (wpisanie 2 liter oraz 3 cyfr lub zeskanowanie kodu QR)"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].type",
+      "value": "app",
+      "url": "https://mpk.krakow.pl/bilety-do-kasowania",
+      "quote": "w aplikacjach mobilnych: iMKA, moBiLET, SkyCash, jakdojade lub zbiletem.pl"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].channels[0]",
+      "value": "app-third-party-confirm-in-vehicle",
       "url": "https://ztp.krakow.pl/kmk/kup-bilet-kmk",
       "quote": "podanie numeru taborowego pojazdu (wpisanie 2 liter oraz 3 cyfr lub zeskanowanie kodu QR)"
     }

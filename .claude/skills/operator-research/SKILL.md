@@ -170,6 +170,11 @@ then use the new key in the operator data.
 
 There is no inspection step: never write what to show at a ticket check.
 
+Known gaps (see README "Purchase dictionary: known gaps"): do NOT report these as mismatches and do not propose keys for them yet.
+- Top-up: registering and topping up an account or city-card wallet before buying (apps, URBANCARD EP, KKM) is ignored for now; the user will add it to the city-card keys later.
+- A source that names both the operator's app and other apps (moBiLET, SkyCash, jakdojade, zbiletem.pl...) is always two methods: operator app (`app-operator-*`) and other apps (`app-third-party-*`), never one method per app name.
+- If a source gives alternatives inside one key's idea (e.g. vehicle number or QR code), keep the existing key (`confirm-in-vehicle`) unless the user says otherwise.
+
 ## 4. Write and validate
 
 - Write JSON as `JSON.stringify(value, null, 2) + '\n'` (2-space indent, trailing newline, key order as in the schema).
