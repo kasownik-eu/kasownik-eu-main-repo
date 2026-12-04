@@ -82,9 +82,9 @@ export function CitiesBrowser({ groups, reportUrl = REPORT_URL }: Props) {
           </EmptyContent>
         </Empty>
       ) : (
-        <div className="mt-6 grid items-start gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 gap-6 md:columns-2 lg:columns-3">
           {visible.map((group) => (
-            <section key={group.id} aria-labelledby={group.id}>
+            <section key={group.id} aria-labelledby={group.id} className="mb-6 break-inside-avoid">
               <Card className="gap-0 py-0 shadow-xs">
                 <CardHeader className="flex items-center justify-between gap-3 border-b-2 bg-highlight px-5 py-3.5 [.border-b]:pb-3.5">
                   <CardTitle className="text-lg font-semibold">
