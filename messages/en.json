@@ -45,6 +45,7 @@
     "country": "Country",
     "countryPoland": "Poland",
     "moreCountriesSoon": "More countries coming soon",
+    "continued": "(cont.)",
     "clearSearch": "Clear search",
     "statusAll": "{cities, plural, one {# city} other {# cities}} in {regions, plural, one {# region} other {# regions}}",
     "statusFound": "Found: {count, plural, one {# city} other {# cities}}",
