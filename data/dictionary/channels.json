@@ -943,19 +943,19 @@
     ]
   },
   {
-    "key": "contactless-select-then-confirm",
+    "key": "contactless-select-double-tap",
     "channel": "contactless",
     "title": {
       "pl": "Karta lub telefon: wybierz bilet i potwierdź",
       "en": "Card or phone: choose a ticket and confirm"
     },
     "useWhen": {
-      "pl": "Pasażer zbliża kartę lub telefon do kasownika, wybiera bilet i potwierdza zakup ponownym zbliżeniem.",
-      "en": "The passenger taps a card or phone, chooses a ticket and confirms the purchase by tapping again."
+      "pl": "Pasażer zbliża kartę lub telefon do kasownika, wybiera bilet i potwierdza zakup ponownym zbliżeniem (dwa zbliżenia).",
+      "en": "The passenger taps a card or phone, chooses a ticket and confirms the purchase by tapping again (two taps)."
     },
     "doNotUseWhen": {
-      "pl": "Płatność zbliżeniowa działa jako Start/Stop (wejście i wyjście) - użyj contactless-start-stop.",
-      "en": "Contactless works as Start/Stop (tap in and tap out) - use contactless-start-stop."
+      "pl": "Płatność zbliżeniowa działa jako Start/Stop (użyj contactless-start-stop) albo zakup wymaga jednego zbliżenia po wyborze biletu (użyj contactless-select-single-tap).",
+      "en": "Contactless works as Start/Stop (use contactless-start-stop) or the purchase needs a single tap after choosing the ticket (use contactless-select-single-tap)."
     },
     "context": "\"Terminal kasownika\" = the card reader on the validator. Steps 1-3 are the passenger's actions, step 4 states the result; buy and validate steps are mixed on purpose.",
     "steps": [
@@ -990,6 +990,46 @@
     ]
   },
   {
+    "key": "contactless-select-single-tap",
+    "channel": "contactless",
+    "title": {
+      "pl": "Karta lub telefon: wybierz bilet i zbliż raz",
+      "en": "Card or phone: choose a ticket and tap once"
+    },
+    "useWhen": {
+      "pl": "Pasażer najpierw wybiera bilet na ekranie kasownika, a zakup i płatność kończy jednym zbliżeniem karty lub telefonu.",
+      "en": "The passenger first chooses a ticket on the validator screen and completes the purchase and payment with a single tap of a card or phone."
+    },
+    "doNotUseWhen": {
+      "pl": "Zbliżenie jest potrzebne dwa razy (użyj contactless-select-double-tap) albo działa Start/Stop (użyj contactless-start-stop).",
+      "en": "Two taps are needed (use contactless-select-double-tap) or Start/Stop applies (use contactless-start-stop)."
+    },
+    "context": "\"Terminal kasownika\" = the card reader on the validator. The ticket is chosen on the screen first; the only tap is the one that pays. Step 3 states the result (validation step); buy and validate steps are mixed on purpose.",
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "W pojeździe wybierz bilet na ekranie kasownika.",
+          "en": "In the vehicle, choose a ticket on the validator screen."
+        }
+      },
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Zatwierdź zakup i zbliż kartę lub telefon do czytnika kasownika.",
+          "en": "Confirm the purchase and tap your card or phone on the validator reader."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Po akceptacji płatności bilet jest skasowany i powiązany z kartą lub telefonem.",
+          "en": "Once the payment is accepted, the ticket is validated and linked to your card or phone."
+        }
+      }
+    ]
+  },
+  {
     "key": "contactless-start-stop",
     "channel": "contactless",
     "title": {
@@ -1001,8 +1041,8 @@
       "en": "The passenger taps a card or phone when boarding and when leaving; the ticket is chosen automatically."
     },
     "doNotUseWhen": {
-      "pl": "Pasażer sam wybiera bilet na ekranie - użyj contactless-select-then-confirm.",
-      "en": "The passenger chooses the ticket on the screen - use contactless-select-then-confirm."
+      "pl": "Pasażer sam wybiera bilet na ekranie - użyj contactless-select-double-tap.",
+      "en": "The passenger chooses the ticket on the screen - use contactless-select-double-tap."
     },
     "context": "Buy and validate steps are interleaved on purpose: the first tap buys and starts the ticket, the second ends it. Highest fare = the most expensive fare for that direction, charged when the passenger does not tap out.",
     "steps": [

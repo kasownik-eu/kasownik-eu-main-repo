@@ -50,28 +50,8 @@
     "validation": [
       "tap"
     ],
-    "steps": [
-      {
-        "kind": "buy",
-        "text": {
-          "pl": "Wybierz bilet na ekranie kasownika w pojeździe.",
-          "en": "Choose a ticket on the validator screen on board."
-        }
-      },
-      {
-        "kind": "buy",
-        "text": {
-          "pl": "Naciśnij „KUPUJĘ I PŁACĘ” i przyłóż kartę do czytnika.",
-          "en": "Press “KUPUJĘ I PŁACĘ” and tap your card on the reader."
-        }
-      },
-      {
-        "kind": "validate",
-        "text": {
-          "pl": "Poczekaj na informację o akceptacji płatności.",
-          "en": "Wait for the payment confirmation."
-        }
-      }
+    "channels": [
+      "contactless-select-single-tap"
     ]
   },
   {

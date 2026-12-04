@@ -129,7 +129,7 @@ pojazdem nie dostaje `machine-print-unvalidated-ticket`.
 
 Miks `[zakup]` / `[kasowanie]` jest celowy. Szczegóły w części biletowej.
 
-`contactless-select-then-confirm`:
+`contactless-select-double-tap`:
 1. [zakup] W pojeździe zbliż kartę lub telefon do terminala kasownika.
 2. [zakup] Wybierz bilet.
 3. [zakup] Zbliż kartę lub telefon ponownie, by potwierdzić zakup.
@@ -292,7 +292,7 @@ mówi tylko, jak skasować ten bilet na tym nośniku.
 | `app` | skan QR w pojeździe | `time-single` × `app-scan-qr` |
 | `app` | potwierdzenie w pojeździe (np. numer pojazdu) | `time-single` × `app-confirm-in-vehicle` |
 | `app` | aktywacja w aplikacji po wejściu (np. Żywiec) | `time-single` × `app-activate-in-vehicle` |
-| `paymentCard` | wybierz bilet i zbliż kartę lub telefon dwa razy | `time-single` × `payment-card-select-then-confirm` |
+| `paymentCard` | wybierz bilet i zbliż kartę lub telefon dwa razy | `time-single` × `payment-card-select-double-tap` |
 | `cityCard` | zbliż kartę po wejściu | `time-single` × `city-card-tap` |
 
 Ta sama lista zachowań wraca dla T2, T3, T5, T6, T4, z własnymi krokami. Wyjątki do opisania na swoją kolej: T3 `start-stop`
@@ -356,7 +356,7 @@ Uwaga: zwykle bilet kupuje się w pojeździe, chyba że to bilet długoterminowy
   2. Po wejściu do pojazdu aktywuj bilet w aplikacji.
   3. Bilet jest ważny od chwili aktywacji.
 
-**`time-single` × `payment-card-select-then-confirm`** (zatwierdzone)
+**`time-single` × `payment-card-select-double-tap`** (zatwierdzone)
 - `action`: Zbliż kartę lub telefon do kasownika
 - `when`: Po wejściu do pojazdu
 - `steps`:
@@ -422,7 +422,7 @@ Bilety dzienne, 24/48/72h, weekendowe itd. kasuje się raz i działają przez ca
 kroki jak w T1 + ostatni krok (wersja b): „Jednorazowe skasowanie wystarczy: bilet działa przez cały okres ważności.”
 (jednoprzejazdowe zostają na kluczach bez `-timed`). Klucze: `paper-unvalidated-timed`, `vehicle-validated-timed`,
 `app-active-on-purchase-timed`, `app-scan-qr-timed`, `app-confirm-in-vehicle-timed`, `app-activate-in-vehicle-timed`,
-`payment-card-select-then-confirm-timed`, `city-card-tap-timed`, `city-card-validate-loaded-timed`.
+`payment-card-select-double-tap-timed`, `city-card-tap-timed`, `city-card-validate-loaded-timed`.
 Bilety imienne: bez nowego klucza papierowego imiennego; imienne są w aplikacji lub na karcie miejskiej i dostają
 „ważne od momentu aktywacji” (istniejące klucze `app-activate-in-vehicle`, `city-card-*`). 7-dniowe imienne na `cityCard` to T6.
 Uwaga: „skasowanie” w kluczach aplikacyjnych brzmi nieidealnie; do zmiany przy zadaniu 2, jeśli zajdzie potrzeba.

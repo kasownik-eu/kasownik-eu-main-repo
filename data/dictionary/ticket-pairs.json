@@ -282,7 +282,7 @@
     ]
   },
   {
-    "key": "payment-card-select-then-confirm",
+    "key": "payment-card-select-double-tap",
     "ticketType": "time-single",
     "medium": "paymentCard",
     "title": {
@@ -290,12 +290,12 @@
       "en": "Payment card, choose a ticket and confirm"
     },
     "useWhen": {
-      "pl": "Karta lub telefon: zbliżenie, wybór biletu na ekranie kasownika i ponowne zbliżenie.",
-      "en": "Card or phone: tap, choose the ticket on the validator screen, tap again."
+      "pl": "Karta lub telefon: zbliżenie, wybór biletu na ekranie kasownika i ponowne zbliżenie (dwa zbliżenia).",
+      "en": "Card or phone: tap, choose the ticket on the validator screen, tap again (two taps)."
     },
     "doNotUseWhen": {
-      "pl": "Wariant Start/Stop (wejście i wyjście) lub jedno zbliżenie.",
-      "en": "Start/Stop (tap in and out) or a single tap."
+      "pl": "Wariant Start/Stop (wejście i wyjście) lub jedno zbliżenie (użyj payment-card-select-single-tap).",
+      "en": "Start/Stop (tap in and out) or a single tap (use payment-card-select-single-tap)."
     },
     "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Two taps on the validator: the first starts the purchase, the second confirms it.",
     "action": {
@@ -588,7 +588,7 @@
     ]
   },
   {
-    "key": "payment-card-select-then-confirm-timed",
+    "key": "payment-card-select-double-tap-timed",
     "ticketType": "time-short",
     "medium": "paymentCard",
     "title": {
@@ -596,15 +596,88 @@
       "en": "Payment card, choose a ticket and confirm (time ticket)"
     },
     "useWhen": {
-      "pl": "Jak payment-card-select-then-confirm, ale dla biletu dziennego, 24h, weekendowego lub 7-dniowego (ważny przez cały okres od skasowania).",
-      "en": "Like payment-card-select-then-confirm, but for a day, 24h, weekend or 7-day ticket (valid for the whole period from validation)."
+      "pl": "Jak payment-card-select-double-tap, ale dla biletu dziennego, 24h, weekendowego lub 7-dniowego (ważny przez cały okres od skasowania).",
+      "en": "Like payment-card-select-double-tap, but for a day, 24h, weekend or 7-day ticket (valid for the whole period from validation)."
     },
     "doNotUseWhen": {
-      "pl": "Bilet jednorazowy lub jednoprzejazdowy (użyj payment-card-select-then-confirm).",
-      "en": "A single-ride ticket (use payment-card-select-then-confirm)."
+      "pl": "Bilet jednorazowy lub jednoprzejazdowy (użyj payment-card-select-double-tap).",
+      "en": "A single-ride ticket (use payment-card-select-double-tap)."
     },
-    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Inherits the texts of \"payment-card-select-then-confirm\" and appends one step.",
-    "basedOn": "payment-card-select-then-confirm",
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Inherits the texts of \"payment-card-select-double-tap\" and appends one step.",
+    "basedOn": "payment-card-select-double-tap",
+    "appendSteps": [
+      {
+        "text": {
+          "pl": "Jednorazowe skasowanie wystarczy: bilet działa przez cały okres ważności.",
+          "en": "Validating once is enough: the ticket works for its entire validity period."
+        }
+      }
+    ]
+  },
+  {
+    "key": "payment-card-select-single-tap",
+    "ticketType": "time-single",
+    "medium": "paymentCard",
+    "title": {
+      "pl": "Karta płatnicza, wybierz bilet i zbliż raz",
+      "en": "Payment card, choose a ticket and tap once"
+    },
+    "useWhen": {
+      "pl": "Karta lub telefon: wybór biletu na ekranie kasownika i jedno zbliżenie, które kończy zakup.",
+      "en": "Card or phone: choose the ticket on the validator screen and tap once to complete the purchase."
+    },
+    "doNotUseWhen": {
+      "pl": "Wariant Start/Stop albo dwa zbliżenia (użyj payment-card-select-double-tap).",
+      "en": "Start/Stop or two taps (use payment-card-select-double-tap)."
+    },
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. The ticket is chosen on the validator screen first; the single tap pays and completes the purchase.",
+    "action": {
+      "pl": "Wybierz bilet i zbliż kartę",
+      "en": "Choose a ticket and tap your card"
+    },
+    "when": {
+      "pl": "Po wejściu do pojazdu",
+      "en": "After boarding"
+    },
+    "steps": [
+      {
+        "text": {
+          "pl": "Po wejściu do pojazdu wybierz bilet na ekranie kasownika.",
+          "en": "After boarding, choose a ticket on the validator screen."
+        }
+      },
+      {
+        "text": {
+          "pl": "Zatwierdź zakup i zbliż kartę lub telefon do czytnika.",
+          "en": "Confirm the purchase and tap your card or phone on the reader."
+        }
+      },
+      {
+        "text": {
+          "pl": "Po akceptacji płatności bilet jest powiązany z kartą lub telefonem.",
+          "en": "Once the payment is accepted, the ticket is linked to your card or phone."
+        }
+      }
+    ]
+  },
+  {
+    "key": "payment-card-select-single-tap-timed",
+    "ticketType": "time-short",
+    "medium": "paymentCard",
+    "title": {
+      "pl": "Karta płatnicza, wybierz bilet i zbliż raz (bilet czasowy)",
+      "en": "Payment card, choose a ticket and tap once (time ticket)"
+    },
+    "useWhen": {
+      "pl": "Jak payment-card-select-single-tap, ale dla biletu dziennego, 24h, weekendowego lub 7-dniowego (ważny przez cały okres od skasowania).",
+      "en": "Like payment-card-select-single-tap, but for a day, 24h, weekend or 7-day ticket (valid for the whole period from validation)."
+    },
+    "doNotUseWhen": {
+      "pl": "Bilet jednorazowy lub jednoprzejazdowy (użyj payment-card-select-single-tap).",
+      "en": "A single-ride ticket (use payment-card-select-single-tap)."
+    },
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Inherits the texts of \"payment-card-select-single-tap\" and appends one step.",
+    "basedOn": "payment-card-select-single-tap",
     "appendSteps": [
       {
         "text": {
