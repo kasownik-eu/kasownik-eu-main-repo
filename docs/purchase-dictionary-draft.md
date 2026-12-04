@@ -387,6 +387,34 @@ Bilet grupowy kasuje się tak samo jak jednorazowy, a kroki i tak mówią o szuk
 wspólnych kluczy par T1, osobnego typu `group` w słowniku nie ma (jak okaziciel w T6). Różnice (np. GZM: grupowy nie w automatach,
 ważność od zakupu vs skasowania) zostają w danych operatora i kanałach.
 
+### Pary T3 `start-stop` (propozycja do weryfikacji)
+
+Wzór: GZM (wejście i wyjście: QR + zakończenie w aplikacji; karta płatnicza i Metrokarta: przyłożenie przy wejściu i przy wyjściu).
+Brak par `paper` i `vehicle` (bilet Start/Stop tam nie występuje).
+
+**`start-stop` × `app-start-stop`**
+- `action`: Zeskanuj kod QR i zakończ podróż w aplikacji
+- `when`: Po wejściu do pojazdu i przed wyjściem
+- `steps`:
+  1. Włącz aplikację.
+  2. Po wejściu do pojazdu zeskanuj w aplikacji kod QR.
+  3. Przy wysiadaniu zakończ podróż w aplikacji.
+
+**`start-stop` × `payment-card-start-stop`**
+- `action`: Zbliż kartę lub telefon przy wejściu i przy wyjściu
+- `when`: Po wejściu do pojazdu i przed wyjściem
+- `steps`:
+  1. Po wejściu do pojazdu zbliż kartę lub telefon do terminala kasownika.
+  2. Przed wyjściem zbliż tę samą kartę lub telefon ponownie.
+  3. Bilet zostanie dobrany automatycznie. Jeśli nie zbliżysz karty lub telefonu przy wyjściu, zostanie pobrana najwyższa opłata w danym kierunku.
+
+**`start-stop` × `city-card-start-stop`**
+- `action`: Zbliż kartę miejską przy wejściu i przy wyjściu
+- `when`: Po wejściu do pojazdu i przed wyjściem
+- `steps`:
+  1. Po wejściu do pojazdu zbliż kartę miejską do kasownika.
+  2. Przed wyjściem zbliż tę samą kartę ponownie.
+
 ## Otwarte
 
 - Biletomat w pojeździe, który drukuje bilet DO skasowania w kasowniku (Opole): osobny klucz? Zob. pytanie w rozmowie.
