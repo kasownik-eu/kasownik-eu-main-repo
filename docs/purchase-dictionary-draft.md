@@ -469,26 +469,33 @@ Okaziciel to opcja, nie osobny typ: na papierze to `paper-period-bearer` (bez po
   2. Wpisz lub zaznacz na bilecie datę, od której ma obowiązywać.
   3. Bilet jest ważny od tej daty.
 
-### Pary T4 `package` (propozycja do weryfikacji)
+### Pary T4 `package` (zatwierdzone)
 
-Dane: tylko GZM. Taryfa: pakiet 20/40/80 „jednorazowych przejazdów (bez możliwości przesiadki)”, ważny 180 dni od wybranej daty,
-„każdorazowa rejestracja przejazdu w kasowniku lub w aplikacji”. Wyjątek: rejestruje się każdy przejazd, także przy przesiadce.
+Dane: tylko GZM. Pakiet 20/40/80 „jednorazowych przejazdów (bez możliwości przesiadki)”, ważny 180 dni od wybranej daty,
+„każdorazowa rejestracja przejazdu w kasowniku lub w aplikacji”. Pakiet kupuje się tylko w aplikacji lub na karcie miejskiej
+(nie zwykłą kartą płatniczą). Krok 1 jest wspólny dla obu par.
 
 **`package` × `app-package-register`**
 - `action`: Zarejestruj przejazd w aplikacji
 - `when`: Przy każdym przejeździe, zaraz po wejściu
 - `steps`:
-  1. Kup pakiet i wybierz datę, od której ma obowiązywać.
+  1. Kup bilet pakietowy i wybierz datę, od której ma obowiązywać.
   2. Po wejściu do pojazdu zarejestruj przejazd w aplikacji.
-  3. Powtarzaj to przy każdym kolejnym przejeździe, także przy przesiadce.
+  3. Po przesiadce musisz na nowo zarejestrować przejazd.
 
-**`package` × `city-card-package-register`** (identyfikator użytkownika / karta miejska)
+**`package` × `city-card-package-register`**
 - `action`: Zbliż kartę do kasownika
 - `when`: Przy każdym przejeździe, zaraz po wejściu
 - `steps`:
-  1. Kup pakiet i powiąż go z kartą.
+  1. Kup bilet pakietowy i wybierz datę, od której ma obowiązywać.
   2. Po wejściu do pojazdu zbliż kartę do kasownika, by zarejestrować przejazd.
-  3. Powtarzaj to przy każdym kolejnym przejeździe, także przy przesiadce.
+  3. Po przesiadce musisz na nowo zarejestrować przejazd.
+
+## Nowe wymaganie: uwagi per przewoźnik
+
+Potrzebne dodatkowe miejsce na uwagi przewoźnika przy parze lub bilecie (pole `notes` w danych operatora, poza słownikiem kroków),
+np. GZM: pakiet można zwrócić, jeśli nie wykorzysta się go w terminie; zwrot pieniędzy za niewykorzystane przejazdy.
+Do ustalenia w zadaniu 2: poziom (operator / bilet / para) i czy to `{pl,en}` z opcjonalnym źródłem w `evidence.json`.
 
 ## Otwarte
 
