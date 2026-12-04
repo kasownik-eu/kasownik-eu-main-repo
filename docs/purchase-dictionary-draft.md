@@ -332,7 +332,7 @@ E-portmonetka (Wrocław URBANCARD EP, Opole Opolka) NIE jest kanałem w słownik
 
 Uwaga: zwykle bilet kupuje się w pojeździe, chyba że to bilet długoterminowy (wtedy inne kroki, w typie `period`).
 
-**`time-single` × `app-scan-qr`** (zatwierdzone, krok 2 w stylu B; kolejność kup/skanuj celowo neutralna, do zmiany po opiniach użytkowników)
+**`time-single` × `app-scan-qr`** (zmienione po pilocie GZM, patrz `data/dictionary/ticket-pairs.json`: skan QR w trakcie zakupu, nowy krok 3 o ograniczonym czasie na potwierdzenie; sam skan nie jest ograniczony czasowo)
 - `action`: Zeskanuj kod QR w pojeździe
 - `when`: Po wejściu do pojazdu
 - `steps`:

@@ -603,7 +603,7 @@
         "paymentCard"
       ],
       "pairs": [
-        "app-scan-qr-timed"
+        "app-period"
       ]
     },
     {
@@ -636,7 +636,7 @@
         "paper"
       ],
       "pairs": [
-        "app-scan-qr-timed"
+        "app-period"
       ]
     },
     {

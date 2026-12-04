@@ -146,14 +146,14 @@
       "en": "App, scanning a QR code on board"
     },
     "useWhen": {
-      "pl": "Aplikacja prosi o zeskanowanie kodu QR w pojeździe w ograniczonym czasie.",
-      "en": "The app asks to scan a QR code in the vehicle within a limited time."
+      "pl": "Podczas zakupu w aplikacji trzeba zeskanować kod QR umieszczony w pojeździe; po skanie jest ograniczony czas na potwierdzenie zakupu.",
+      "en": "During a purchase in the app you have to scan a QR code placed in the vehicle; after scanning there is a limited time to confirm the purchase."
     },
     "doNotUseWhen": {
       "pl": "Potwierdzenie przez numer pojazdu lub aktywacja.",
       "en": "Confirmation by vehicle number, or activation."
     },
-    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. The order of buying and scanning is deliberately neutral.",
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. The QR code is scanned during the purchase (the scan itself has no time limit; the time limit applies to confirming the purchase afterwards).",
     "action": {
       "pl": "Zeskanuj kod QR w pojeździe",
       "en": "Scan the QR code on board"
@@ -171,14 +171,20 @@
       },
       {
         "text": {
-          "pl": "Po wejściu do pojazdu kup bilet. Aplikacja poprosi o zeskanowanie kodu QR w pojeździe. Zrób to w ograniczonym czasie.",
-          "en": "After boarding, buy the ticket. The app will ask you to scan the QR code in the vehicle. Do it within the time limit."
+          "pl": "Po wejściu do pojazdu kup bilet. W trakcie zakupu zeskanuj kod QR umieszczony w pojeździe.",
+          "en": "After boarding, buy the ticket. During the purchase, scan the QR code placed in the vehicle."
         }
       },
       {
         "text": {
-          "pl": "Potwierdź zakup w aplikacji.",
-          "en": "Confirm the purchase in the app."
+          "pl": "Po zeskanowaniu kodu masz ograniczony czas na potwierdzenie zakupu.",
+          "en": "After you scan the code, you have a limited time to confirm the purchase."
+        }
+      },
+      {
+        "text": {
+          "pl": "Bilet jest aktywny po zakończeniu zakupu.",
+          "en": "The ticket is active once the purchase is complete."
         }
       }
     ]

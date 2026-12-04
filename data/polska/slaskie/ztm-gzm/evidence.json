@@ -869,13 +869,6 @@
       "xpath": "//p[normalize-space(.)='§ 3']/following-sibling::*[following-sibling::p[normalize-space(.)='§ 5']]",
       "path": "tickets[16].pairs[1]",
       "value": "city-card-package-register"
-    },
-    {
-      "file": "tickets",
-      "url": "https://transportgzm.pl/help/bilety/zakup-biletu",
-      "quote": "Dostępne są one po zeskanowaniu w pojeździe specjalnego kodu QR.",
-      "path": "tickets[19].pairs[0]",
-      "value": "app-scan-qr-timed"
     }
   ]
 }

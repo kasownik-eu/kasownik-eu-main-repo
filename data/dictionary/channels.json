@@ -604,12 +604,12 @@
     "key": "app-operator-scan-qr",
     "channel": "app-operator",
     "title": {
-      "pl": "Aplikacja operatora: potwierdzenie kodem QR w pojeździe",
-      "en": "Operator's app: confirmation by QR code in the vehicle"
+      "pl": "Aplikacja operatora: skan kodu QR w pojeździe",
+      "en": "Operator's app: scanning a QR code in the vehicle"
     },
     "useWhen": {
-      "pl": "Aplikacja operatora prosi o zeskanowanie kodu QR w pojeździe w ograniczonym czasie po zakupie.",
-      "en": "The operator's app asks to scan a QR code in the vehicle within a limited time after purchase."
+      "pl": "Podczas zakupu w aplikacji operatora trzeba zeskanować kod QR umieszczony w pojeździe; po skanie jest ograniczony czas na potwierdzenie zakupu.",
+      "en": "During a purchase in the operator's app you have to scan a QR code placed in the vehicle; after scanning there is a limited time to confirm the purchase."
     },
     "doNotUseWhen": {
       "pl": "Inny sposób potwierdzenia (numer pojazdu, aktywacja).",
@@ -654,8 +654,8 @@
       {
         "kind": "validate",
         "text": {
-          "pl": "Niektóre bilety trzeba potwierdzić w pojeździe. Po zakupie masz ograniczony czas, aby zeskanować kod QR w pojeździe i udowodnić, że jesteś na pokładzie. Dodatkowe informacje znajdziesz w liście biletów poniżej.",
-          "en": "Some tickets have to be confirmed in the vehicle. After purchase you have a limited time to scan the QR code in the vehicle and prove that you are on board. You will find more information in the ticket list below."
+          "pl": "W trakcie zakupu zeskanuj kod QR umieszczony w pojeździe, aby potwierdzić, że jesteś na pokładzie. Po zeskanowaniu masz ograniczony czas na potwierdzenie zakupu. Dodatkowe informacje znajdziesz w liście biletów poniżej.",
+          "en": "During the purchase, scan the QR code placed in the vehicle to confirm that you are on board. After scanning, you have a limited time to confirm the purchase. You will find more information in the ticket list below."
         }
       }
     ]
