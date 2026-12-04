@@ -260,7 +260,7 @@ Dwa poziomy: (1) opis typu biletu (raz na typ: co to jest, jak długo ważny, od
 | T2 | ~~`group`~~ | Grupowy | wchłonięty przez T1 (te same klucze par) |
 | T3 | `start-stop` | Podróż Start/Stop | opłata po przejeździe; wymaga tap-out lub zakończenia w aplikacji |
 | T4 | `package` | Pakiet 20/40/80 | pula przejazdów; każdy trzeba zarejestrować; WYJĄTEK |
-| T5 | `time-short` | Dzienny, 24h, Sieć 7 | stały czas od skasowania lub aktywacji |
+| T5 | `time-short` | Dzienny, 24h, Sieć 7 | klucze `-timed` (krok „skasowanie raz wystarczy”) |
 | T6 | `period` | Miasto 30/90, Sieć 180, Okaziciel | ważny od daty początku; okaziciel to opcja, nie osobny typ |
 
 Kolejność prac: T1 → T2 → T3 → T5 → T6 → T4 (pakiet na końcu).
@@ -416,12 +416,16 @@ Brak par `paper` i `vehicle` (bilet Start/Stop tam nie występuje). Start/Stop t
   2. Przed wyjściem zbliż tę samą kartę ponownie.
   3. Bilet zostanie dobrany automatycznie. Jeśli nie zbliżysz karty przy wyjściu, zostanie pobrana najwyższa opłata w danym kierunku.
 
-### T5 `time-short` (propozycja do weryfikacji: wchłonąć przez T1)
+### T5 `time-short` (zatwierdzone: opcja B, klucze `-timed`)
 
-Dane: bilety dzienne, 24/48/72h, weekendowe, 7-dniowe występują na tych samych nośnikach i kasują się tak samo jak T1
-(papier, aplikacja, karta płatnicza, karta miejska). Różni je tylko czas ważności, a ten jest w danych biletu.
-Propozycja: wspólne klucze par T1 (jak T2); `time-single` zmienia sens na „ważny określony czas od skasowania lub aktywacji".
-Bilety 7-dniowe imienne na `cityCard` (Wrocław, Jaworzno) to semantyka T6 (`period`), nie T5.
+Bilety dzienne, 24/48/72h, weekendowe itd. kasuje się raz i działają przez cały okres. Osobne klucze `-timed` dla każdej pary T1,
+kroki jak w T1 + ostatni krok (wersja b): „Jednorazowe skasowanie wystarczy: bilet działa przez cały okres ważności.”
+(jednoprzejazdowe zostają na kluczach bez `-timed`). Klucze: `paper-unvalidated-timed`, `vehicle-validated-timed`,
+`app-active-on-purchase-timed`, `app-scan-qr-timed`, `app-confirm-in-vehicle-timed`, `app-activate-in-vehicle-timed`,
+`payment-card-select-then-confirm-timed`, `city-card-tap-timed`, `city-card-validate-loaded-timed`.
+Bilety imienne: bez nowego klucza papierowego imiennego; imienne są w aplikacji lub na karcie miejskiej i dostają
+„ważne od momentu aktywacji” (istniejące klucze `app-activate-in-vehicle`, `city-card-*`). 7-dniowe imienne na `cityCard` to T6.
+Uwaga: „skasowanie” w kluczach aplikacyjnych brzmi nieidealnie; do zmiany przy zadaniu 2, jeśli zajdzie potrzeba.
 
 ## Otwarte
 
