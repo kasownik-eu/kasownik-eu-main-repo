@@ -390,7 +390,7 @@ ważność od zakupu vs skasowania) zostają w danych operatora i kanałach.
 ### Pary T3 `start-stop` (propozycja do weryfikacji)
 
 Wzór: GZM (wejście i wyjście: QR + zakończenie w aplikacji; karta płatnicza i Metrokarta: przyłożenie przy wejściu i przy wyjściu).
-Brak par `paper` i `vehicle` (bilet Start/Stop tam nie występuje).
+Brak par `paper` i `vehicle` (bilet Start/Stop tam nie występuje). Start/Stop tylko w aplikacji operatora (nie w aplikacjach trzecich, wg użytkownika). Najwyższa opłata za brak zakończenia podróży (wg użytkownika, GZM i Londyn) powtarza się w każdej parze.
 
 **`start-stop` × `app-start-stop`**
 - `action`: Zeskanuj kod QR i zakończ podróż w aplikacji
@@ -398,7 +398,7 @@ Brak par `paper` i `vehicle` (bilet Start/Stop tam nie występuje).
 - `steps`:
   1. Włącz aplikację.
   2. Po wejściu do pojazdu zeskanuj w aplikacji kod QR.
-  3. Przy wysiadaniu zakończ podróż w aplikacji.
+  3. Przy wysiadaniu zakończ podróż w aplikacji. Bilet zostanie dobrany automatycznie. Jeśli nie zakończysz podróży, zostanie pobrana najwyższa opłata w danym kierunku.
 
 **`start-stop` × `payment-card-start-stop`**
 - `action`: Zbliż kartę lub telefon przy wejściu i przy wyjściu
@@ -414,6 +414,7 @@ Brak par `paper` i `vehicle` (bilet Start/Stop tam nie występuje).
 - `steps`:
   1. Po wejściu do pojazdu zbliż kartę miejską do kasownika.
   2. Przed wyjściem zbliż tę samą kartę ponownie.
+  3. Bilet zostanie dobrany automatycznie. Jeśli nie zbliżysz karty przy wyjściu, zostanie pobrana najwyższa opłata w danym kierunku.
 
 ## Otwarte
 
