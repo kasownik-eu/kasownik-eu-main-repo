@@ -261,84 +261,6 @@
       "quote": "Bilet wakacyjny szkolny imienny pozamiejski uprawnia jedną, wskazaną z imienia i nazwiska osobę – ucznia szkoły podstawowej lub ponadpodstawowej nie dłużej niż do ukończenia 24 lat, do dowolnej liczby przejazdów środkami miejskiego transportu zbiorowego w okresie od 1 lipca do 31 sierpnia danego roku na wszystkich liniach dziennych. | | 122,00"
     },
     {
-      "file": "tickets",
-      "path": "media[0].action.pl",
-      "value": "Skasuj w kasowniku",
-      "url": "https://pop.mzkopole.pl/kontrola-biletowa/",
-      "quote": "Skasowania/zakupu biletu należy dokonać niezwłocznie po wejściu do autobusu lub niezwłocznie po jego zakupie w biletomacie w autobusie."
-    },
-    {
-      "file": "tickets",
-      "path": "media[0].when.pl",
-      "value": "Zaraz po wejściu do autobusu",
-      "url": "https://pop.mzkopole.pl/kontrola-biletowa/",
-      "quote": "Skasowania/zakupu biletu należy dokonać niezwłocznie po wejściu do autobusu lub niezwłocznie po jego zakupie w biletomacie w autobusie."
-    },
-    {
-      "file": "tickets",
-      "path": "media[0].steps[0].pl",
-      "value": "Skasuj bilet w kasowniku zaraz po wejściu.",
-      "url": "https://pop.mzkopole.pl/kontrola-biletowa/",
-      "quote": "Skasowania/zakupu biletu należy dokonać niezwłocznie po wejściu do autobusu lub niezwłocznie po jego zakupie w biletomacie w autobusie."
-    },
-    {
-      "file": "tickets",
-      "path": "media[0].steps[1].pl",
-      "value": "Sprawdź, czy kasownik nadrukował bilet.",
-      "url": "https://pop.mzkopole.pl/kontrola-biletowa/",
-      "quote": "obowiązkiem pasażera jest sprawdzenie uzyskania nadruku z kasownika"
-    },
-    {
-      "file": "tickets",
-      "path": "media[0].steps[2].pl",
-      "value": "Bilet z biletomatu w autobusie skasuj od razu po zakupie.",
-      "url": "https://pop.mzkopole.pl/gdzie-kupisz-bilet/",
-      "xpath": "//main",
-      "quote": "zakupu biletu jednorazowego (wymagane skasowanie po zakupie);"
-    },
-    {
-      "file": "tickets",
-      "path": "media[0].steps[3].pl",
-      "value": "Okaż skasowany bilet kontrolerowi na żądanie.",
-      "url": "https://pop.mzkopole.pl/kontrola-biletowa/",
-      "quote": "pasażer zobowiązany jest na każde wezwanie osób upoważnionych do kontroli biletowej okazać ważny dokument przewozu"
-    },
-    {
-      "file": "tickets",
-      "path": "media[1].action.pl",
-      "value": "Zbliż kartę do kasownika",
-      "url": "https://pop.mzkopole.pl/opolska-karta-autobusowa/",
-      "quote": "należy wybrać żądany bilet za pomocą menu widocznego na wyświetlaczu kasownika, a następnie zbliżyć kartę Opolka do czytnika kasownika."
-    },
-    {
-      "file": "tickets",
-      "path": "media[1].when.pl",
-      "value": "Zaraz po wejściu do autobusu",
-      "url": "https://pop.mzkopole.pl/kontrola-biletowa/",
-      "quote": "Skasowania/zakupu biletu należy dokonać niezwłocznie po wejściu do autobusu lub niezwłocznie po jego zakupie w biletomacie w autobusie."
-    },
-    {
-      "file": "tickets",
-      "path": "media[1].steps[0].pl",
-      "value": "Wybierz bilet na wyświetlaczu kasownika.",
-      "url": "https://pop.mzkopole.pl/opolska-karta-autobusowa/",
-      "quote": "należy wybrać żądany bilet za pomocą menu widocznego na wyświetlaczu kasownika, a następnie zbliżyć kartę Opolka do czytnika kasownika."
-    },
-    {
-      "file": "tickets",
-      "path": "media[1].steps[1].pl",
-      "value": "Zbliż kartę Opolka do czytnika kasownika.",
-      "url": "https://pop.mzkopole.pl/opolska-karta-autobusowa/",
-      "quote": "należy wybrać żądany bilet za pomocą menu widocznego na wyświetlaczu kasownika, a następnie zbliżyć kartę Opolka do czytnika kasownika."
-    },
-    {
-      "file": "tickets",
-      "path": "media[1].steps[2].pl",
-      "value": "Poczekaj na sygnał dźwiękowy i komunikat.",
-      "url": "https://pop.mzkopole.pl/opolska-karta-autobusowa/",
-      "quote": "kasownik potwierdzi operację za pomocą sygnału dźwiękowego oraz odpowiedniej informacji na wyświetlaczu"
-    },
-    {
       "file": "zones",
       "path": "items[0].name.pl",
       "value": "Strefa miejska",
@@ -353,6 +275,13 @@
       "quote": "Strefa pozamiejska obsługiwana jest przez linie komunikacyjne: 8, 15, 16, 80."
     },
     {
+      "file": "tickets",
+      "path": "luggage[1].note.pl",
+      "value": "Bez opłaty",
+      "url": "https://pop.mzkopole.pl/gdzie-kupisz-bilet/cennik-biletow/",
+      "quote": "Za przewóz roweru Pasażer nie wnosi opłaty."
+    },
+    {
       "file": "purchase",
       "path": "purchase[0].type",
       "value": "machine",
@@ -362,35 +291,19 @@
     },
     {
       "file": "purchase",
-      "path": "purchase[0].steps[0].text.pl",
-      "value": "Kup bilet w biletomacie stacjonarnym na przystanku.",
+      "path": "purchase[0].channels[0]",
+      "value": "machine-print-unvalidated-ticket",
       "url": "https://pop.mzkopole.pl/gdzie-kupisz-bilet/",
       "xpath": "//main",
       "quote": "Na terenie miasta Opola umieszczono biletomaty stacjonarne, w których istnieje możliwość:"
     },
     {
       "file": "purchase",
-      "path": "purchase[0].steps[1].text.pl",
-      "value": "W autobusie kup bilet w biletomacie mobilnym.",
+      "path": "purchase[0].channels[1]",
+      "value": "machine-vehicle-print-unvalidated-ticket",
       "url": "https://pop.mzkopole.pl/gdzie-kupisz-bilet/",
       "xpath": "//main",
-      "quote": "W każdym autobusie (w centralnej części) znajduje się biletomat mobilny, w którym dokonasz:"
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[0].steps[2].text.pl",
-      "value": "W autobusie zapłać kartą płatniczą, wybierając taryfę.",
-      "url": "https://pop.mzkopole.pl/gdzie-kupisz-bilet/",
-      "xpath": "//main",
-      "quote": "W każdym autobusie kupisz bilet płacąc kartą! Wystarczy wybrać odpowiednią taryfę"
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[0].steps[3].text.pl",
-      "value": "Skasuj papierowy bilet w kasowniku w autobusie.",
-      "url": "https://pop.mzkopole.pl/gdzie-kupisz-bilet/",
-      "xpath": "//main",
-      "quote": "papierowe, które wymagają kasowania w kasowniku"
+      "quote": "zakupu biletu jednorazowego (wymagane skasowanie po zakupie);"
     },
     {
       "file": "purchase",
@@ -402,31 +315,31 @@
     },
     {
       "file": "purchase",
-      "path": "purchase[1].steps[0].text.pl",
-      "value": "Kup bilet papierowy w kasie POK.",
+      "path": "purchase[1].channels[0]",
+      "value": "office",
       "url": "https://pop.mzkopole.pl/gdzie-kupisz-bilet/",
       "xpath": "//main",
       "quote": "zakupu biletu papierowego każdego rodzaju: jednorazowego, dobowego, weekendowego;"
     },
     {
       "file": "purchase",
-      "path": "purchase[1].steps[1].text.pl",
-      "value": "Bilety papierowe kupisz też w kioskach „Sprzedaż biletów MZK”.",
+      "path": "purchase[2].type",
+      "value": "office",
       "url": "https://pop.mzkopole.pl/gdzie-kupisz-bilet/",
       "xpath": "//main",
       "quote": "Dodatkowo bilety papierowe można zakupić w oznaczonych informacją „Sprzedaż biletów MZK” kioskach, salonikach i innych punktach prowadzonych przez podmioty zewnętrzne."
     },
     {
       "file": "purchase",
-      "path": "purchase[1].steps[2].text.pl",
-      "value": "Skasuj bilet z kiosku w kasowniku w autobusie.",
+      "path": "purchase[2].channels[0]",
+      "value": "partner-shop",
       "url": "https://pop.mzkopole.pl/gdzie-kupisz-bilet/",
       "xpath": "//main",
-      "quote": "Bilety te wymagają kasowania w kasowniku."
+      "quote": "Dodatkowo bilety papierowe można zakupić w oznaczonych informacją „Sprzedaż biletów MZK” kioskach, salonikach i innych punktach prowadzonych przez podmioty zewnętrzne."
     },
     {
       "file": "purchase",
-      "path": "purchase[2].type",
+      "path": "purchase[3].type",
       "value": "app",
       "url": "https://pop.mzkopole.pl/gdzie-kupisz-bilet/",
       "xpath": "//main",
@@ -434,7 +347,7 @@
     },
     {
       "file": "purchase",
-      "path": "purchase[2].steps[0].text.pl",
+      "path": "purchase[3].steps[0].text.pl",
       "value": "Kup bilet elektroniczny w aplikacji Opole+ lub Skycash.",
       "url": "https://pop.mzkopole.pl/gdzie-kupisz-bilet/",
       "xpath": "//main",
@@ -442,35 +355,42 @@
     },
     {
       "file": "purchase",
-      "path": "purchase[3].type",
+      "path": "purchase[4].type",
       "value": "metrokarta",
       "url": "https://pop.mzkopole.pl/opolska-karta-autobusowa/",
       "quote": "Opolska Karta Autobusowa (karta lub Opolka) jest to bezstykowa, elektroniczna karta będąca nośnikiem biletów elektronicznych"
     },
     {
       "file": "purchase",
-      "path": "purchase[3].steps[0].text.pl",
-      "value": "Wyrób kartę Opolka w kasie biletowej POK.",
+      "path": "purchase[4].channels[0]",
+      "value": "city-card-office-or-machine",
+      "url": "https://pop.mzkopole.pl/opolska-karta-autobusowa/",
+      "quote": "wymaga zakodowania na karcie w biletomacie stacjonarnym, kasowniku albo w Punkcie Obsługi Klienta."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].params.servicePoint.pl",
+      "value": "Punktu Obsługi Klienta",
       "url": "https://pop.mzkopole.pl/opolska-karta-autobusowa/",
       "quote": "Opolskie Karty Autobusowe wydawane są wyłącznie w Punktach Obsługi Klienta (POK)"
     },
     {
       "file": "purchase",
-      "path": "purchase[3].steps[1].text.pl",
-      "value": "Zakoduj na karcie bilet okresowy lub doładuj e-portmonetkę.",
+      "path": "purchase[4].params.infoUrl",
+      "value": "https://pop.mzkopole.pl/opolska-karta-autobusowa/",
       "url": "https://pop.mzkopole.pl/opolska-karta-autobusowa/",
-      "quote": "Aby korzystać z Opolskiej Karty Autobusowej należy uprzednio zakodować na niej elektroniczny bilet okresowy i/lub doładować środki na e-portmonetce."
+      "quote": "Opolskie Karty Autobusowe wydawane są wyłącznie w Punktach Obsługi Klienta (POK)"
     },
     {
       "file": "purchase",
-      "path": "purchase[3].steps[2].text.pl",
-      "value": "Bilet jednorazowy skasuj, zbliżając kartę do kasownika.",
+      "path": "purchase[4].params.cityCard.pl",
+      "value": "Opolkę",
       "url": "https://pop.mzkopole.pl/opolska-karta-autobusowa/",
-      "quote": "należy wybrać żądany bilet za pomocą menu widocznego na wyświetlaczu kasownika, a następnie zbliżyć kartę Opolka do czytnika kasownika."
+      "quote": "Opolska Karta Autobusowa (karta lub Opolka) jest to bezstykowa, elektroniczna karta będąca nośnikiem biletów elektronicznych"
     },
     {
       "file": "purchase",
-      "path": "purchase[4].type",
+      "path": "purchase[5].type",
       "value": "other",
       "url": "https://pop.mzkopole.pl/gdzie-kupisz-bilet/",
       "xpath": "//main",
@@ -478,28 +398,28 @@
     },
     {
       "file": "purchase",
-      "path": "purchase[4].steps[0].text.pl",
+      "path": "purchase[5].steps[0].text.pl",
       "value": "Zarejestruj się na opolka.mzkopole.pl numerem karty i PIN-em.",
       "url": "https://pop.mzkopole.pl/opolska-karta-autobusowa/",
       "quote": "zarejestrować się w serwisie internetowym (opolka.mzkopole.pl) przy wykorzystaniu numeru karty oraz kodu PIN"
     },
     {
       "file": "purchase",
-      "path": "purchase[4].steps[1].text.pl",
+      "path": "purchase[5].steps[1].text.pl",
       "value": "Dodaj bilet do koszyka i wskaż datę początku ważności.",
       "url": "https://pop.mzkopole.pl/opolska-karta-autobusowa/",
       "quote": "i dodać do koszyka, a następnie wskazać numer linii, jeżeli bilet jest liniowy oraz datę, od której ma obowiązywać."
     },
     {
       "file": "purchase",
-      "path": "purchase[4].steps[2].text.pl",
+      "path": "purchase[5].steps[2].text.pl",
       "value": "Kup bilet najpóźniej 24 godziny przed jego startem.",
       "url": "https://pop.mzkopole.pl/opolska-karta-autobusowa/",
       "quote": "Zakup biletu winien nastąpić najpóźniej 24 godziny przed datą rozpoczęcia jego obowiązywania."
     },
     {
       "file": "purchase",
-      "path": "purchase[4].steps[3].text.pl",
+      "path": "purchase[5].steps[3].text.pl",
       "value": "Zapłać szybkim przelewem lub BLIK-iem.",
       "url": "https://pop.mzkopole.pl/gdzie-kupisz-bilet/",
       "xpath": "//main",
@@ -507,17 +427,38 @@
     },
     {
       "file": "purchase",
-      "path": "purchase[4].steps[4].text.pl",
+      "path": "purchase[5].steps[4].text.pl",
       "value": "Zakoduj bilet na karcie w biletomacie, kasowniku lub kasie.",
       "url": "https://pop.mzkopole.pl/opolska-karta-autobusowa/",
       "quote": "wymaga zakodowania na karcie w biletomacie stacjonarnym, kasowniku albo w Punkcie Obsługi Klienta."
     },
     {
       "file": "tickets",
-      "path": "luggage[1].note.pl",
-      "value": "Bez opłaty",
-      "url": "https://pop.mzkopole.pl/gdzie-kupisz-bilet/cennik-biletow/",
-      "quote": "Za przewóz roweru Pasażer nie wnosi opłaty."
+      "path": "tickets[0].pairs[0]",
+      "value": "paper-unvalidated",
+      "url": "https://pop.mzkopole.pl/kontrola-biletowa/",
+      "quote": "Skasowania/zakupu biletu należy dokonać niezwłocznie po wejściu do autobusu lub niezwłocznie po jego zakupie w biletomacie w autobusie."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[1]",
+      "value": "city-card-tap",
+      "url": "https://pop.mzkopole.pl/opolska-karta-autobusowa/",
+      "quote": "należy wybrać żądany bilet za pomocą menu widocznego na wyświetlaczu kasownika, a następnie zbliżyć kartę Opolka do czytnika kasownika."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].pairs[0]",
+      "value": "paper-unvalidated-timed",
+      "url": "https://pop.mzkopole.pl/kontrola-biletowa/",
+      "quote": "Skasowania/zakupu biletu należy dokonać niezwłocznie po wejściu do autobusu lub niezwłocznie po jego zakupie w biletomacie w autobusie."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].pairs[1]",
+      "value": "city-card-tap-timed",
+      "url": "https://pop.mzkopole.pl/opolska-karta-autobusowa/",
+      "quote": "należy wybrać żądany bilet za pomocą menu widocznego na wyświetlaczu kasownika, a następnie zbliżyć kartę Opolka do czytnika kasownika."
     }
   ]
 }

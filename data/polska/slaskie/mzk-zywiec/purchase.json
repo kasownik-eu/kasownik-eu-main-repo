@@ -2,34 +2,27 @@
   {
     "type": "office",
     "subtitle": {
-      "pl": "Punkt Kontroli Ruchu przy ul. Kościuszki 4 i wybrane kioski",
-      "en": "Traffic Control Point at 4 Kościuszki St and selected kiosks"
+      "pl": "Punkt Kontroli Ruchu przy ul. Kościuszki 4",
+      "en": "Traffic Control Point at 4 Kościuszki St"
     },
     "validation": [
       "punch"
     ],
-    "steps": [
-      {
-        "kind": "buy",
-        "text": {
-          "pl": "Kup bilet w Punkcie Kontroli Ruchu przy ul. Kościuszki 4.",
-          "en": "Buy a ticket at the Traffic Control Point, 4 Kościuszki St."
-        }
-      },
-      {
-        "kind": "buy",
-        "text": {
-          "pl": "Bilet jednorazowy kupisz też w wybranych kioskach.",
-          "en": "A single ticket is also sold at selected kiosks."
-        }
-      },
-      {
-        "kind": "validate",
-        "text": {
-          "pl": "Skasuj papierowy bilet w kasowniku zaraz po wejściu.",
-          "en": "Validate the paper ticket in the validator right after boarding."
-        }
-      }
+    "channels": [
+      "office"
+    ]
+  },
+  {
+    "type": "office",
+    "subtitle": {
+      "pl": "wybrane kioski",
+      "en": "selected kiosks"
+    },
+    "validation": [
+      "punch"
+    ],
+    "channels": [
+      "partner-shop"
     ]
   },
   {
@@ -38,21 +31,8 @@
       "pl": "bilety jednorazowe w autobusie",
       "en": "single tickets on the bus"
     },
-    "steps": [
-      {
-        "kind": "buy",
-        "text": {
-          "pl": "Wsiądź przednimi drzwiami i zgłoś kierowcy chęć zakupu biletu.",
-          "en": "Board by the front door and tell the driver you want a ticket."
-        }
-      },
-      {
-        "kind": "buy",
-        "text": {
-          "pl": "Przygotuj odliczoną kwotę za bilet.",
-          "en": "Have the exact fare ready."
-        }
-      }
+    "channels": [
+      "driver-cash-check-validation-ticket"
     ]
   },
   {
@@ -61,28 +41,8 @@
       "pl": "aplikacja moBiLET i aplikacje banków",
       "en": "moBiLET app and bank apps"
     },
-    "steps": [
-      {
-        "kind": "buy",
-        "text": {
-          "pl": "Kup bilet w aplikacji moBiLET lub w aplikacji banku.",
-          "en": "Buy a ticket in the moBiLET app or in a bank app."
-        }
-      },
-      {
-        "kind": "validate",
-        "text": {
-          "pl": "Aktywuj bilet w aplikacji zaraz po wejściu do autobusu.",
-          "en": "Activate the ticket in the app right after boarding."
-        }
-      },
-      {
-        "kind": "validate",
-        "text": {
-          "pl": "Używaj biletu tylko na telefonie, na którym go kupiłeś.",
-          "en": "Use the ticket only on the phone you bought it on."
-        }
-      }
+    "channels": [
+      "app-third-party-activate-in-vehicle"
     ]
   },
   {

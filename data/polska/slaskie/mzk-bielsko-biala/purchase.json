@@ -8,61 +8,34 @@
     "validation": [
       "punch"
     ],
-    "steps": [
-      {
-        "kind": "buy",
-        "text": {
-          "pl": "Wybierz bilet w biletomacie na przystanku.",
-          "en": "Choose a ticket at a ticket machine at a stop."
-        }
-      },
-      {
-        "kind": "buy",
-        "text": {
-          "pl": "Zapłać gotówką; automat wydaje resztę.",
-          "en": "Pay in cash; the machine gives change."
-        }
-      },
-      {
-        "kind": "validate",
-        "text": {
-          "pl": "Skasuj papierowy bilet w kasowniku zaraz po wejściu.",
-          "en": "Validate the paper ticket in the validator right after boarding."
-        }
-      }
+    "channels": [
+      "machine-print-unvalidated-ticket"
     ]
   },
   {
     "type": "office",
     "subtitle": {
-      "pl": "Punkty Obsługi Pasażera, kioski, sklepy i poczty",
-      "en": "Passenger Service Points, kiosks, shops and post offices"
+      "pl": "Punkty Obsługi Pasażera",
+      "en": "Passenger Service Points"
     },
     "validation": [
       "punch"
     ],
-    "steps": [
-      {
-        "kind": "buy",
-        "text": {
-          "pl": "Kup bilet w Punkcie Obsługi Pasażera.",
-          "en": "Buy a ticket at a Passenger Service Point."
-        }
-      },
-      {
-        "kind": "buy",
-        "text": {
-          "pl": "Bilet jednorazowy kupisz też w kiosku, sklepie lub na poczcie.",
-          "en": "A single ticket is also sold at kiosks, shops and post offices."
-        }
-      },
-      {
-        "kind": "validate",
-        "text": {
-          "pl": "Skasuj papierowy bilet w kasowniku zaraz po wejściu.",
-          "en": "Validate the paper ticket in the validator right after boarding."
-        }
-      }
+    "channels": [
+      "office"
+    ]
+  },
+  {
+    "type": "office",
+    "subtitle": {
+      "pl": "kioski, sklepy i poczty",
+      "en": "kiosks, shops and post offices"
+    },
+    "validation": [
+      "punch"
+    ],
+    "channels": [
+      "partner-shop"
     ]
   },
   {
@@ -71,28 +44,8 @@
       "pl": "SkyCash, moBiLET i aplikacje banków",
       "en": "SkyCash, moBiLET and bank apps"
     },
-    "steps": [
-      {
-        "kind": "buy",
-        "text": {
-          "pl": "Kup bilet w aplikacji SkyCash, moBiLET albo w aplikacji banku.",
-          "en": "Buy a ticket in SkyCash, moBiLET or a bank app."
-        }
-      },
-      {
-        "kind": "buy",
-        "text": {
-          "pl": "Przy bilecie długookresowym podaj imię, nazwisko i datę urodzenia.",
-          "en": "For a long-term ticket enter your name and date of birth."
-        }
-      },
-      {
-        "kind": "validate",
-        "text": {
-          "pl": "Zakończ zakup zaraz po wejściu, przed zajęciem miejsca.",
-          "en": "Finish the purchase right after boarding, before taking a seat."
-        }
-      }
+    "channels": [
+      "app-third-party-active-on-purchase"
     ]
   },
   {
@@ -130,28 +83,8 @@
     "validation": [
       "punch"
     ],
-    "steps": [
-      {
-        "kind": "buy",
-        "text": {
-          "pl": "Kup u kierowcy bilet 70-minutowy lub 24-godzinny.",
-          "en": "Buy a 70-minute or 24-hour ticket from the driver."
-        }
-      },
-      {
-        "kind": "buy",
-        "text": {
-          "pl": "Płać odliczoną gotówką, gdy autobus stoi na przystanku.",
-          "en": "Pay in exact cash while the bus is at a stop."
-        }
-      },
-      {
-        "kind": "validate",
-        "text": {
-          "pl": "Skasuj papierowy bilet w kasowniku zaraz po wejściu.",
-          "en": "Validate the paper ticket in the validator right after boarding."
-        }
-      }
+    "channels": [
+      "driver-cash-unvalidated-ticket"
     ]
   },
   {

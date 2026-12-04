@@ -8,28 +8,8 @@
     "validation": [
       "none"
     ],
-    "steps": [
-      {
-        "kind": "buy",
-        "text": {
-          "pl": "Wybierz bilet na głównym ekranie biletomatu.",
-          "en": "Choose a ticket on the machine’s main screen."
-        }
-      },
-      {
-        "kind": "buy",
-        "text": {
-          "pl": "Zapłać monetami lub zbliżeniową kartą płatniczą.",
-          "en": "Pay with coins or a contactless card."
-        }
-      },
-      {
-        "kind": "validate",
-        "text": {
-          "pl": "Bilet z biletomatu jest już skasowany – nic więcej nie rób.",
-          "en": "A machine ticket is already validated – do nothing more."
-        }
-      }
+    "channels": [
+      "machine-vehicle-print-validated-ticket"
     ]
   },
   {
@@ -120,21 +100,8 @@
   },
   {
     "type": "driver",
-    "steps": [
-      {
-        "kind": "buy",
-        "text": {
-          "pl": "Zapłać od razu po wejściu do autobusu.",
-          "en": "Pay straight after boarding the bus."
-        }
-      },
-      {
-        "kind": "buy",
-        "text": {
-          "pl": "Kup bilet u kierowcy, płacąc gotówką lub kartą.",
-          "en": "Buy a ticket from the driver, paying cash or by card."
-        }
-      }
+    "channels": [
+      "driver-cash-card-check-validation-ticket"
     ]
   },
   {

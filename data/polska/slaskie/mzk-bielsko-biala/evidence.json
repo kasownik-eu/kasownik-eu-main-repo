@@ -304,22 +304,8 @@
     },
     {
       "file": "purchase",
-      "path": "purchase[0].steps[0].text.pl",
-      "value": "Wybierz bilet w biletomacie na przystanku.",
-      "url": "https://komunikacja.bielsko-biala.pl/index.php/biletomaty/",
-      "quote": "Biletomaty stacjonarne umożliwiają zakup biletów"
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[0].steps[1].text.pl",
-      "value": "Zapłać gotówką; automat wydaje resztę.",
-      "url": "https://komunikacja.bielsko-biala.pl/index.php/biletomaty/",
-      "quote": "W stacjonarnych automatach biletowych można dokonywać płatności wyłącznie gotówką (banknoty i monety). Automaty biletowe wydają resztę."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[0].steps[2].text.pl",
-      "value": "Skasuj papierowy bilet w kasowniku zaraz po wejściu.",
+      "path": "purchase[0].channels[0]",
+      "value": "machine-print-unvalidated-ticket",
       "url": "https://komunikacja.bielsko-biala.pl/index.php/regulaminu-przewozu-osob-w-publicznym-transporcie-zbiorowym/",
       "quote": "Skasowanie biletu papierowego powinno nastąpić bezpośrednio po wejściu do pojazdu Operatora (przed zajęciem miejsca siedzącego)."
     },
@@ -332,122 +318,122 @@
     },
     {
       "file": "purchase",
-      "path": "purchase[1].steps[0].text.pl",
-      "value": "Kup bilet w Punkcie Obsługi Pasażera.",
+      "path": "purchase[1].channels[0]",
+      "value": "office",
       "url": "https://komunikacja.bielsko-biala.pl/index.php/sprzedaz-biletow/",
       "quote": "Punkty Obsługi Pasażera — możliwość zakupu wszystkich rodzajów biletów (za wyjątkiem biletów miesięcznych)."
     },
     {
       "file": "purchase",
-      "path": "purchase[1].steps[1].text.pl",
-      "value": "Bilet jednorazowy kupisz też w kiosku, sklepie lub na poczcie.",
+      "path": "purchase[2].type",
+      "value": "office",
       "url": "https://komunikacja.bielsko-biala.pl/index.php/sprzedaz-biletow/",
       "quote": "Punkty handlowe (kioski, sklepy, placówki pocztowe) - możliwość zakupu biletów jednorazowych."
     },
     {
       "file": "purchase",
-      "path": "purchase[1].steps[2].text.pl",
-      "value": "Skasuj papierowy bilet w kasowniku zaraz po wejściu.",
-      "url": "https://komunikacja.bielsko-biala.pl/index.php/regulaminu-przewozu-osob-w-publicznym-transporcie-zbiorowym/",
-      "quote": "Skasowanie biletu papierowego powinno nastąpić bezpośrednio po wejściu do pojazdu Operatora (przed zajęciem miejsca siedzącego)."
+      "path": "purchase[2].channels[0]",
+      "value": "partner-shop",
+      "url": "https://komunikacja.bielsko-biala.pl/index.php/sprzedaz-biletow/",
+      "quote": "Punkty handlowe (kioski, sklepy, placówki pocztowe) - możliwość zakupu biletów jednorazowych."
     },
     {
       "file": "purchase",
-      "path": "purchase[2].type",
+      "path": "purchase[3].type",
       "value": "app",
       "url": "https://komunikacja.bielsko-biala.pl/index.php/bilet-mobilny/",
       "quote": "zakupu biletów z wykorzystaniem aplikacji mobilnych: SkyCash i moBiLET, a także poprzez platformy bankowe"
     },
     {
       "file": "purchase",
-      "path": "purchase[2].steps[0].text.pl",
-      "value": "Kup bilet w aplikacji SkyCash, moBiLET albo w aplikacji banku.",
-      "url": "https://komunikacja.bielsko-biala.pl/index.php/bilet-mobilny/",
-      "quote": "zakupu biletów z wykorzystaniem aplikacji mobilnych: SkyCash i moBiLET, a także poprzez platformy bankowe"
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[2].steps[1].text.pl",
-      "value": "Przy bilecie długookresowym podaj imię, nazwisko i datę urodzenia.",
-      "url": "https://komunikacja.bielsko-biala.pl/index.php/sprzedaz-biletow/",
-      "quote": "Zakup biletu długookresowego przez aplikacje mobilne wymaga podania imienia i nazwiska posiadacza oraz daty urodzenia."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[2].steps[2].text.pl",
-      "value": "Zakończ zakup zaraz po wejściu, przed zajęciem miejsca.",
+      "path": "purchase[3].channels[0]",
+      "value": "app-third-party-active-on-purchase",
       "url": "https://komunikacja.bielsko-biala.pl/index.php/regulaminu-przewozu-osob-w-publicznym-transporcie-zbiorowym/",
-      "quote": "ma obowiązek zakończyć proces jego zakupu najpóźniej bezpośrednio po wejściu do pojazdu Operatora (przed zajęciem miejsca siedzącego)"
+      "quote": "poprzez potwierdzenie zakupu i wyświetlenie aktywnego biletu na ekranie telefonu"
     },
     {
       "file": "purchase",
-      "path": "purchase[3].type",
+      "path": "purchase[4].type",
       "value": "contactless",
       "url": "https://komunikacja.bielsko-biala.pl/index.php/sprzedaz-biletow/",
       "quote": "Kasowniki mobilne — możliwość zakupu biletów jednorazowych, krótko- i średniookresowych za pomocą karty płatniczej w każdym autobusie MZK."
     },
     {
       "file": "purchase",
-      "path": "purchase[3].steps[0].text.pl",
+      "path": "purchase[4].steps[0].text.pl",
       "value": "W autobusie kup bilet w kasowniku mobilnym kartą płatniczą.",
       "url": "https://komunikacja.bielsko-biala.pl/index.php/sprzedaz-biletow/",
       "quote": "Kasowniki mobilne — możliwość zakupu biletów jednorazowych, krótko- i średniookresowych za pomocą karty płatniczej w każdym autobusie MZK."
     },
     {
       "file": "purchase",
-      "path": "purchase[3].steps[1].text.pl",
+      "path": "purchase[4].steps[1].text.pl",
       "value": "Bilet zostaje przypisany do karty płatniczej.",
       "url": "https://komunikacja.bielsko-biala.pl/index.php/regulaminu-przewozu-osob-w-publicznym-transporcie-zbiorowym/",
       "quote": "kasownika mobilnego poprzez prawidłowe przypisanie biletu do zbliżeniowej karty płatniczej"
     },
     {
       "file": "purchase",
-      "path": "purchase[4].type",
+      "path": "purchase[5].type",
       "value": "driver",
       "url": "https://komunikacja.bielsko-biala.pl/index.php/sprzedaz-biletow/",
       "quote": "Kierowcy autobusów MZK sprzedają wyłącznie bilety 70-minutowe (3 zł U, 6 zł N) oraz 24-godzinne (8,5 zł U, 17 zł N)."
     },
     {
       "file": "purchase",
-      "path": "purchase[4].steps[0].text.pl",
-      "value": "Kup u kierowcy bilet 70-minutowy lub 24-godzinny.",
-      "url": "https://komunikacja.bielsko-biala.pl/index.php/sprzedaz-biletow/",
-      "quote": "Kierowcy autobusów MZK sprzedają wyłącznie bilety 70-minutowe (3 zł U, 6 zł N) oraz 24-godzinne (8,5 zł U, 17 zł N)."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[4].steps[1].text.pl",
-      "value": "Płać odliczoną gotówką, gdy autobus stoi na przystanku.",
+      "path": "purchase[5].channels[0]",
+      "value": "driver-cash-unvalidated-ticket",
       "url": "https://komunikacja.bielsko-biala.pl/index.php/regulaminu-przewozu-osob-w-publicznym-transporcie-zbiorowym/",
       "quote": "wyłącznie podczas postoju na przystankach i za odliczoną gotówkę"
     },
     {
       "file": "purchase",
-      "path": "purchase[4].steps[2].text.pl",
-      "value": "Skasuj papierowy bilet w kasowniku zaraz po wejściu.",
-      "url": "https://komunikacja.bielsko-biala.pl/index.php/regulaminu-przewozu-osob-w-publicznym-transporcie-zbiorowym/",
-      "quote": "Skasowanie biletu papierowego powinno nastąpić bezpośrednio po wejściu do pojazdu Operatora (przed zajęciem miejsca siedzącego)."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[5].type",
+      "path": "purchase[6].type",
       "value": "other",
       "url": "https://komunikacja.bielsko-biala.pl/index.php/sprzedaz-biletow/",
       "quote": "możliwość zakupu biletów długookresowych: 7- , 30- i 90-dniowych (także BBbiletów)"
     },
     {
       "file": "purchase",
-      "path": "purchase[5].steps[0].text.pl",
+      "path": "purchase[6].steps[0].text.pl",
       "value": "Kup bilet długookresowy w e-sklepie MZK przez internet.",
       "url": "https://komunikacja.bielsko-biala.pl/index.php/sprzedaz-biletow/",
       "quote": "możliwość zakupu biletów długookresowych: 7- , 30- i 90-dniowych (także BBbiletów)"
     },
     {
       "file": "purchase",
-      "path": "purchase[5].steps[1].text.pl",
+      "path": "purchase[6].steps[1].text.pl",
       "value": "Bilet zostaje przypisany do Karty Pasażera, karty płatniczej lub kodu QR.",
       "url": "https://komunikacja.bielsko-biala.pl/index.php/regulaminu-przewozu-osob-w-publicznym-transporcie-zbiorowym/",
       "quote": "poprzez przypisanie biletu do Karty Pasażera KMBB, zbliżeniowej karty płatniczej lub wygenerowanie biletu w formie kodu QR"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[0]",
+      "value": "paper-unvalidated",
+      "url": "https://komunikacja.bielsko-biala.pl/index.php/regulaminu-przewozu-osob-w-publicznym-transporcie-zbiorowym/",
+      "quote": "Skasowanie biletu papierowego powinno nastąpić bezpośrednio po wejściu do pojazdu Operatora (przed zajęciem miejsca siedzącego)."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[1]",
+      "value": "app-active-on-purchase",
+      "url": "https://komunikacja.bielsko-biala.pl/index.php/regulaminu-przewozu-osob-w-publicznym-transporcie-zbiorowym/",
+      "quote": "poprzez potwierdzenie zakupu i wyświetlenie aktywnego biletu na ekranie telefonu"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].pairs[0]",
+      "value": "paper-unvalidated-timed",
+      "url": "https://komunikacja.bielsko-biala.pl/index.php/regulaminu-przewozu-osob-w-publicznym-transporcie-zbiorowym/",
+      "quote": "Skasowanie biletu papierowego powinno nastąpić bezpośrednio po wejściu do pojazdu Operatora (przed zajęciem miejsca siedzącego)."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].pairs[1]",
+      "value": "app-active-on-purchase-timed",
+      "url": "https://komunikacja.bielsko-biala.pl/index.php/regulaminu-przewozu-osob-w-publicznym-transporcie-zbiorowym/",
+      "quote": "poprzez potwierdzenie zakupu i wyświetlenie aktywnego biletu na ekranie telefonu"
     }
   ]
 }

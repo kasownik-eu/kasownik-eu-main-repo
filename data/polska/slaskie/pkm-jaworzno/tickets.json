@@ -24,9 +24,11 @@
         "en": "driver, on-board ticket machine, Open Payment System terminal, mPKM Jaworzno app"
       },
       "media": [
-        "paper",
         "paymentCard",
         "app"
+      ],
+      "pairs": [
+        "vehicle-validated"
       ]
     },
     {
@@ -53,9 +55,11 @@
         "en": "driver, on-board ticket machine, Open Payment System terminal, mPKM Jaworzno app"
       },
       "media": [
-        "paper",
         "paymentCard",
         "app"
+      ],
+      "pairs": [
+        "vehicle-validated"
       ]
     },
     {
@@ -82,9 +86,11 @@
         "en": "driver, on-board ticket machine, Open Payment System terminal, mPKM Jaworzno app"
       },
       "media": [
-        "paper",
         "paymentCard",
         "app"
+      ],
+      "pairs": [
+        "vehicle-validated"
       ]
     },
     {
@@ -111,9 +117,11 @@
         "en": "driver, on-board ticket machine, Open Payment System terminal, mPKM Jaworzno app"
       },
       "media": [
-        "paper",
         "paymentCard",
         "app"
+      ],
+      "pairs": [
+        "vehicle-validated-timed"
       ]
     },
     {
@@ -230,31 +238,6 @@
     }
   ],
   "media": [
-    {
-      "type": "paper",
-      "name": {
-        "pl": "Z biletomatu",
-        "en": "From the machine"
-      },
-      "action": {
-        "pl": "Nic nie kasujesz",
-        "en": "Nothing to validate"
-      },
-      "when": {
-        "pl": "Bilet z biletomatu jest już skasowany",
-        "en": "A machine ticket is already validated"
-      },
-      "steps": [
-        {
-          "pl": "Nie przykładaj biletu do kasownika.",
-          "en": "Do not put the ticket in a validator."
-        },
-        {
-          "pl": "Pokaż bilet kontrolerowi na jego żądanie.",
-          "en": "Show the ticket to an inspector on request."
-        }
-      ]
-    },
     {
       "type": "app",
       "action": {

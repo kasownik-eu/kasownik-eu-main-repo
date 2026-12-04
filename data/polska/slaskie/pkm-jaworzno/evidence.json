@@ -114,6 +114,90 @@
       "quote": "R – C | Bilet upoważnia do przejazdu wszystkimi liniami na terenie całej sieci PKM Sp. z o.o. przez okres roczny od daty oznaczonej na bilecie pod warunkiem okazania „J-ka Jaworznickiej Karty Mieszkańca”. | 300,00 zł | 150,00 zł"
     },
     {
+      "file": "tickets",
+      "path": "media[0].action.pl",
+      "value": "Pokaż bilet w aplikacji",
+      "url": "https://www.pkm.jaworzno.pl/www/bilety/aplikacja-mobilna-pkm/",
+      "quote": "wystarczy wyświetlić ważny bilet w aplikacji i okazać ekran swojego urządzenia mobilnego kontrolerowi"
+    },
+    {
+      "file": "tickets",
+      "path": "media[0].when.pl",
+      "value": "Przy kontroli biletów",
+      "url": "https://www.pkm.jaworzno.pl/www/bilety/aplikacja-mobilna-pkm/",
+      "quote": "Podczas kontroli biletowej wystarczy wyświetlić ważny bilet w aplikacji"
+    },
+    {
+      "file": "tickets",
+      "path": "media[0].steps[0].pl",
+      "value": "Pokaż kontrolerowi ważny bilet na ekranie telefonu.",
+      "url": "https://www.pkm.jaworzno.pl/www/bilety/aplikacja-mobilna-pkm/",
+      "quote": "Podczas kontroli biletowej wystarczy wyświetlić ważny bilet w aplikacji i okazać ekran swojego urządzenia mobilnego kontrolerowi."
+    },
+    {
+      "file": "tickets",
+      "path": "media[1].action.pl",
+      "value": "Zbliż kartę do terminala",
+      "url": "https://www.pkm.jaworzno.pl/www/bilety/open-payment-system/",
+      "quote": "opłaca przejazd poprzez zbliżenie karty płatniczej do ekranu"
+    },
+    {
+      "file": "tickets",
+      "path": "media[1].when.pl",
+      "value": "Na terminalu z przodu autobusu",
+      "url": "https://www.pkm.jaworzno.pl/www/bilety/open-payment-system/",
+      "quote": "na dotykowym terminalu (zamontowanym w przedniej części autobusu)"
+    },
+    {
+      "file": "tickets",
+      "path": "media[1].steps[0].pl",
+      "value": "Wybierz bilet na terminalu i zbliż kartę do ekranu.",
+      "url": "https://www.pkm.jaworzno.pl/www/bilety/open-payment-system/",
+      "quote": "wybiera potrzebny bilet, a następnie opłaca przejazd poprzez zbliżenie karty płatniczej do ekranu"
+    },
+    {
+      "file": "tickets",
+      "path": "media[1].steps[1].pl",
+      "value": "Przy kontroli zbliż tę samą kartę do sprawdzarki.",
+      "url": "https://www.pkm.jaworzno.pl/www/bilety/open-payment-system/",
+      "quote": "pasażer zbliża kartę płatniczą, którą opłacił przejazd (nie wypuszczając jej z ręki), do sprawdzarki kontrolera."
+    },
+    {
+      "file": "tickets",
+      "path": "media[1].steps[2].pl",
+      "value": "Nie dawaj karty nikomu do ręki.",
+      "url": "https://www.pkm.jaworzno.pl/www/bilety/open-payment-system/",
+      "quote": "zbliżeniowej karty bankowej nie wolno nikomu dawać do ręki"
+    },
+    {
+      "file": "tickets",
+      "path": "media[2].action.pl",
+      "value": "Zakoduj bilet w biletomacie",
+      "url": "https://www.pkm.jaworzno.pl/www/bilety/automaty-biletowe/",
+      "quote": "Mogą go Państwo zakodować samodzielnie, wsuwając kartę miejską w kieszeń znajdującą się na przednim panelu urządzenia"
+    },
+    {
+      "file": "tickets",
+      "path": "media[2].when.pl",
+      "value": "Dobrowolnie, nie wpływa na ważność",
+      "url": "https://www.pkm.jaworzno.pl/www/sklep-internetowy/",
+      "quote": "Kodowanie biletu na kartach nie ma znaczenia dla ich ważności. Jest to opcja dobrowolna."
+    },
+    {
+      "file": "tickets",
+      "path": "media[2].steps[0].pl",
+      "value": "Włóż kartę w kieszeń biletomatu i postępuj według poleceń.",
+      "url": "https://www.pkm.jaworzno.pl/www/bilety/automaty-biletowe/",
+      "quote": "wsuwając kartę miejską w kieszeń znajdującą się na przednim panelu urządzenia, a następnie stosując się do wyświetlonych na ekranie poleceń"
+    },
+    {
+      "file": "tickets",
+      "path": "media[2].steps[1].pl",
+      "value": "Kodowanie jest dobrowolne i nie wpływa na ważność biletu.",
+      "url": "https://www.pkm.jaworzno.pl/www/sklep-internetowy/",
+      "quote": "Kodowanie biletu na kartach nie ma znaczenia dla ich ważności. Jest to opcja dobrowolna."
+    },
+    {
       "file": "purchase",
       "path": "purchase[0].type",
       "value": "machine",
@@ -122,22 +206,8 @@
     },
     {
       "file": "purchase",
-      "path": "purchase[0].steps[0].text.pl",
-      "value": "Wybierz bilet na głównym ekranie biletomatu.",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/automaty-biletowe/",
-      "quote": "Każdy bilet na przejazd jednorazowy można wybrać – jednym dotknięciem – bezpośrednio z głównego ekranu urządzenia."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[0].steps[1].text.pl",
-      "value": "Zapłać monetami lub zbliżeniową kartą płatniczą.",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/automaty-biletowe/",
-      "quote": "Monety o nominale: 10 gr, 20 gr, 50 gr, 1 zł, 2 zł i 5 zł. Zbliżeniowe karty płatnicze."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[0].steps[2].text.pl",
-      "value": "Bilet z biletomatu jest już skasowany – nic więcej nie rób.",
+      "path": "purchase[0].channels[0]",
+      "value": "machine-vehicle-print-validated-ticket",
       "url": "https://www.pkm.jaworzno.pl/www/bilety/automaty-biletowe/",
       "quote": "Wydrukowany bilet jest skasowany i nie wymaga przykładania go do kasownika."
     },
@@ -227,15 +297,8 @@
     },
     {
       "file": "purchase",
-      "path": "purchase[4].steps[0].text.pl",
-      "value": "Zapłać od razu po wejściu do autobusu.",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/regulamin-przewozow/",
-      "quote": "Pasażerowie opłacający przejazd w pojeździe zobowiązani są to uczynić niezwłocznie po wejściu do środka."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[4].steps[1].text.pl",
-      "value": "Kup bilet u kierowcy, płacąc gotówką lub kartą.",
+      "path": "purchase[4].channels[0]",
+      "value": "driver-cash-card-check-validation-ticket",
       "url": "https://www.pkm.jaworzno.pl/www/bilety/sprzedaz-biletow-u-kierowcow/",
       "quote": "Aby ograniczyć obrót gotówki u kierowców akceptowana jest także płatność kartami płatniczymi."
     },
@@ -269,115 +332,17 @@
     },
     {
       "file": "tickets",
-      "path": "media[0].action.pl",
-      "value": "Nic nie kasujesz",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/automaty-biletowe/",
-      "quote": "Wydrukowany bilet jest skasowany i nie wymaga przykładania go do kasownika."
-    },
-    {
-      "file": "tickets",
-      "path": "media[0].when.pl",
-      "value": "Bilet z biletomatu jest już skasowany",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/automaty-biletowe/",
-      "quote": "Wydrukowany bilet jest skasowany i nie wymaga przykładania go do kasownika."
-    },
-    {
-      "file": "tickets",
-      "path": "media[0].steps[0].pl",
-      "value": "Nie przykładaj biletu do kasownika.",
+      "path": "tickets[0].pairs[0]",
+      "value": "vehicle-validated",
       "url": "https://www.pkm.jaworzno.pl/www/bilety/automaty-biletowe/",
       "quote": "nie wymaga przykładania go do kasownika"
     },
     {
       "file": "tickets",
-      "path": "media[0].steps[1].pl",
-      "value": "Pokaż bilet kontrolerowi na jego żądanie.",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/regulamin-przewozow/",
-      "quote": "niezwłocznego okazywania na każde żądanie kontrolującego"
-    },
-    {
-      "file": "tickets",
-      "path": "media[1].action.pl",
-      "value": "Pokaż bilet w aplikacji",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/aplikacja-mobilna-pkm/",
-      "quote": "wystarczy wyświetlić ważny bilet w aplikacji i okazać ekran swojego urządzenia mobilnego kontrolerowi"
-    },
-    {
-      "file": "tickets",
-      "path": "media[1].when.pl",
-      "value": "Przy kontroli biletów",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/aplikacja-mobilna-pkm/",
-      "quote": "Podczas kontroli biletowej wystarczy wyświetlić ważny bilet w aplikacji"
-    },
-    {
-      "file": "tickets",
-      "path": "media[1].steps[0].pl",
-      "value": "Pokaż kontrolerowi ważny bilet na ekranie telefonu.",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/aplikacja-mobilna-pkm/",
-      "quote": "Podczas kontroli biletowej wystarczy wyświetlić ważny bilet w aplikacji i okazać ekran swojego urządzenia mobilnego kontrolerowi."
-    },
-    {
-      "file": "tickets",
-      "path": "media[2].action.pl",
-      "value": "Zbliż kartę do terminala",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/open-payment-system/",
-      "quote": "opłaca przejazd poprzez zbliżenie karty płatniczej do ekranu"
-    },
-    {
-      "file": "tickets",
-      "path": "media[2].when.pl",
-      "value": "Na terminalu z przodu autobusu",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/open-payment-system/",
-      "quote": "na dotykowym terminalu (zamontowanym w przedniej części autobusu)"
-    },
-    {
-      "file": "tickets",
-      "path": "media[2].steps[0].pl",
-      "value": "Wybierz bilet na terminalu i zbliż kartę do ekranu.",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/open-payment-system/",
-      "quote": "wybiera potrzebny bilet, a następnie opłaca przejazd poprzez zbliżenie karty płatniczej do ekranu"
-    },
-    {
-      "file": "tickets",
-      "path": "media[2].steps[1].pl",
-      "value": "Przy kontroli zbliż tę samą kartę do sprawdzarki.",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/open-payment-system/",
-      "quote": "pasażer zbliża kartę płatniczą, którą opłacił przejazd (nie wypuszczając jej z ręki), do sprawdzarki kontrolera."
-    },
-    {
-      "file": "tickets",
-      "path": "media[2].steps[2].pl",
-      "value": "Nie dawaj karty nikomu do ręki.",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/open-payment-system/",
-      "quote": "zbliżeniowej karty bankowej nie wolno nikomu dawać do ręki"
-    },
-    {
-      "file": "tickets",
-      "path": "media[3].action.pl",
-      "value": "Zakoduj bilet w biletomacie",
+      "path": "tickets[3].pairs[0]",
+      "value": "vehicle-validated-timed",
       "url": "https://www.pkm.jaworzno.pl/www/bilety/automaty-biletowe/",
-      "quote": "Mogą go Państwo zakodować samodzielnie, wsuwając kartę miejską w kieszeń znajdującą się na przednim panelu urządzenia"
-    },
-    {
-      "file": "tickets",
-      "path": "media[3].when.pl",
-      "value": "Dobrowolnie, nie wpływa na ważność",
-      "url": "https://www.pkm.jaworzno.pl/www/sklep-internetowy/",
-      "quote": "Kodowanie biletu na kartach nie ma znaczenia dla ich ważności. Jest to opcja dobrowolna."
-    },
-    {
-      "file": "tickets",
-      "path": "media[3].steps[0].pl",
-      "value": "Włóż kartę w kieszeń biletomatu i postępuj według poleceń.",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/automaty-biletowe/",
-      "quote": "wsuwając kartę miejską w kieszeń znajdującą się na przednim panelu urządzenia, a następnie stosując się do wyświetlonych na ekranie poleceń"
-    },
-    {
-      "file": "tickets",
-      "path": "media[3].steps[1].pl",
-      "value": "Kodowanie jest dobrowolne i nie wpływa na ważność biletu.",
-      "url": "https://www.pkm.jaworzno.pl/www/sklep-internetowy/",
-      "quote": "Kodowanie biletu na kartach nie ma znaczenia dla ich ważności. Jest to opcja dobrowolna."
+      "quote": "nie wymaga przykładania go do kasownika"
     }
   ]
 }

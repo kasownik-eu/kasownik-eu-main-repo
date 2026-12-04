@@ -23,9 +23,9 @@
         "pl": "biletomat, punkt sprzedaży, e-portmonetka Opolki",
         "en": "ticket machine, point of sale, Opolka e-wallet"
       },
-      "media": [
-        "paper",
-        "cityCard"
+      "pairs": [
+        "paper-unvalidated",
+        "city-card-tap"
       ]
     },
     {
@@ -51,8 +51,8 @@
         "pl": "biletomat, punkt sprzedaży",
         "en": "ticket machine, point of sale"
       },
-      "media": [
-        "paper"
+      "pairs": [
+        "paper-unvalidated"
       ]
     },
     {
@@ -78,9 +78,9 @@
         "pl": "biletomat, punkt sprzedaży, e-portmonetka Opolki",
         "en": "ticket machine, point of sale, Opolka e-wallet"
       },
-      "media": [
-        "paper",
-        "cityCard"
+      "pairs": [
+        "paper-unvalidated-timed",
+        "city-card-tap-timed"
       ]
     },
     {
@@ -126,9 +126,9 @@
         "pl": "biletomat, punkt sprzedaży, e-portmonetka Opolki",
         "en": "ticket machine, point of sale, Opolka e-wallet"
       },
-      "media": [
-        "paper",
-        "cityCard"
+      "pairs": [
+        "paper-unvalidated-timed",
+        "city-card-tap-timed"
       ]
     },
     {
@@ -320,9 +320,9 @@
         "pl": "biletomat, punkt sprzedaży, e-portmonetka Opolki",
         "en": "ticket machine, point of sale, Opolka e-wallet"
       },
-      "media": [
-        "paper",
-        "cityCard"
+      "pairs": [
+        "paper-unvalidated",
+        "city-card-tap"
       ]
     },
     {
@@ -348,9 +348,9 @@
         "pl": "biletomat, punkt sprzedaży, e-portmonetka Opolki",
         "en": "ticket machine, point of sale, Opolka e-wallet"
       },
-      "media": [
-        "paper",
-        "cityCard"
+      "pairs": [
+        "paper-unvalidated",
+        "city-card-tap"
       ]
     },
     {
@@ -376,9 +376,9 @@
         "pl": "biletomat, punkt sprzedaży, e-portmonetka Opolki",
         "en": "ticket machine, point of sale, Opolka e-wallet"
       },
-      "media": [
-        "paper",
-        "cityCard"
+      "pairs": [
+        "paper-unvalidated-timed",
+        "city-card-tap-timed"
       ]
     },
     {
@@ -503,62 +503,11 @@
   ],
   "media": [
     {
-      "type": "paper",
-      "action": {
-        "pl": "Skasuj w kasowniku",
-        "en": "Validate in the validator"
-      },
-      "when": {
-        "pl": "Zaraz po wejściu do autobusu",
-        "en": "Right after boarding the bus"
-      },
-      "steps": [
-        {
-          "pl": "Skasuj bilet w kasowniku zaraz po wejściu.",
-          "en": "Validate the ticket right after boarding."
-        },
-        {
-          "pl": "Sprawdź, czy kasownik nadrukował bilet.",
-          "en": "Check that the validator printed on the ticket."
-        },
-        {
-          "pl": "Bilet z biletomatu w autobusie skasuj od razu po zakupie.",
-          "en": "Validate a ticket from the on-board machine right after buying."
-        },
-        {
-          "pl": "Okaż skasowany bilet kontrolerowi na żądanie.",
-          "en": "Show the validated ticket to an inspector on request."
-        }
-      ]
-    },
-    {
       "type": "cityCard",
       "name": {
         "pl": "Opolka",
         "en": "Opolka"
-      },
-      "action": {
-        "pl": "Zbliż kartę do kasownika",
-        "en": "Tap the card on the validator"
-      },
-      "when": {
-        "pl": "Zaraz po wejściu do autobusu",
-        "en": "Right after boarding the bus"
-      },
-      "steps": [
-        {
-          "pl": "Wybierz bilet na wyświetlaczu kasownika.",
-          "en": "Choose the ticket on the validator display."
-        },
-        {
-          "pl": "Zbliż kartę Opolka do czytnika kasownika.",
-          "en": "Tap your Opolka card on the validator reader."
-        },
-        {
-          "pl": "Poczekaj na sygnał dźwiękowy i komunikat.",
-          "en": "Wait for the beep and the message."
-        }
-      ]
+      }
     }
   ],
   "luggage": [

@@ -24,9 +24,11 @@
         "en": "ticket machine, passenger service point, retail point, mobile validator (payment card), app"
       },
       "media": [
-        "paper",
-        "app",
         "paymentCard"
+      ],
+      "pairs": [
+        "paper-unvalidated",
+        "app-active-on-purchase"
       ]
     },
     {
@@ -53,9 +55,11 @@
         "en": "ticket machine, passenger service point, driver, mobile validator (payment card), app"
       },
       "media": [
-        "paper",
-        "app",
         "paymentCard"
+      ],
+      "pairs": [
+        "paper-unvalidated",
+        "app-active-on-purchase"
       ]
     },
     {
@@ -82,9 +86,11 @@
         "en": "ticket machine, passenger service point, driver, mobile validator (payment card), app"
       },
       "media": [
-        "paper",
-        "app",
         "paymentCard"
+      ],
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-active-on-purchase-timed"
       ]
     },
     {
@@ -111,9 +117,11 @@
         "en": "ticket machine, passenger service point, mobile validator (payment card), app"
       },
       "media": [
-        "paper",
-        "app",
         "paymentCard"
+      ],
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-active-on-purchase-timed"
       ]
     },
     {
@@ -139,9 +147,11 @@
         "en": "ticket machine, passenger service point, mobile validator (payment card), app"
       },
       "media": [
-        "paper",
-        "app",
         "paymentCard"
+      ],
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-active-on-purchase-timed"
       ]
     },
     {
@@ -167,9 +177,11 @@
         "en": "ticket machine, passenger service point, mobile validator (payment card), app"
       },
       "media": [
-        "paper",
-        "app",
         "paymentCard"
+      ],
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-active-on-purchase-timed"
       ]
     },
     {
@@ -195,9 +207,9 @@
         "pl": "automat biletowy, punkt obsługi pasażera (z Kartą Pasażera KMBB), e-sklep, aplikacja",
         "en": "ticket machine, passenger service point (with KMBB card), e-shop, app"
       },
-      "media": [
-        "paper",
-        "app"
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-active-on-purchase-timed"
       ]
     },
     {

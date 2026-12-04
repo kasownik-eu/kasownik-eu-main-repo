@@ -24,9 +24,11 @@
         "en": "Traffic Control Point, kiosk, driver, moBiLET app, on-board validator (contactless card)"
       },
       "media": [
-        "paper",
-        "app",
         "paymentCard"
+      ],
+      "pairs": [
+        "paper-unvalidated",
+        "app-activate-in-vehicle"
       ]
     },
     {
@@ -53,9 +55,11 @@
         "en": "Traffic Control Point, kiosk, driver, moBiLET app, on-board validator (contactless card)"
       },
       "media": [
-        "paper",
-        "app",
         "paymentCard"
+      ],
+      "pairs": [
+        "paper-unvalidated",
+        "app-activate-in-vehicle"
       ]
     },
     {
@@ -82,9 +86,11 @@
         "en": "Traffic Control Point, kiosk, driver, moBiLET app, on-board validator (contactless card)"
       },
       "media": [
-        "paper",
-        "app",
         "paymentCard"
+      ],
+      "pairs": [
+        "paper-unvalidated",
+        "app-activate-in-vehicle"
       ]
     },
     {
@@ -209,56 +215,6 @@
     }
   ],
   "media": [
-    {
-      "type": "paper",
-      "action": {
-        "pl": "Skasuj w kasowniku",
-        "en": "Validate in the validator"
-      },
-      "when": {
-        "pl": "Zaraz po wejściu do pojazdu",
-        "en": "Right after boarding"
-      },
-      "steps": [
-        {
-          "pl": "Skasuj bilet w kasowniku niezwłocznie po wejściu.",
-          "en": "Validate the ticket in the validator right after boarding."
-        },
-        {
-          "pl": "Sprawdź, czy na bilecie jest czytelny ciąg znaków.",
-          "en": "Check that the ticket has a legible print."
-        },
-        {
-          "pl": "Bez znaków skasuj bilet w innym kasowniku.",
-          "en": "If there is no print, validate it in another validator."
-        }
-      ]
-    },
-    {
-      "type": "app",
-      "action": {
-        "pl": "Aktywuj bilet w aplikacji",
-        "en": "Activate the ticket in the app"
-      },
-      "when": {
-        "pl": "Zaraz po wejściu do autobusu",
-        "en": "Right after boarding"
-      },
-      "steps": [
-        {
-          "pl": "Kup i aktywuj bilet zgodnie z zasadami aplikacji.",
-          "en": "Buy and activate the ticket following the app's rules."
-        },
-        {
-          "pl": "Pokaż kontrolerowi ważny bilet w aplikacji.",
-          "en": "Show the inspector the valid ticket in the app."
-        },
-        {
-          "pl": "Używaj biletu tylko na telefonie, na którym go kupiłeś.",
-          "en": "Use the ticket only on the phone you bought it on."
-        }
-      ]
-    },
     {
       "type": "paymentCard",
       "action": {
