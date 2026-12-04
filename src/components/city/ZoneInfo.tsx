@@ -42,7 +42,7 @@ export async function ZoneInfo({ zones }: Props) {
   const { map } = zones
   // The operator's own map image wins; otherwise a schematic: rings sit where the map would, a line strip is wide
   const diagram = map ? null : resolveDiagram(zones)
-  const wide = diagram?.type === 'line'
+  const wide = diagram?.type === 'line' || diagram?.type === 'cluster'
   const hasLeft = !wide
 
   return (

@@ -15,6 +15,13 @@ describe('zones.json diagram', () => {
     expect(zonesFile.safeParse({ enabled: true, items, diagram: line([0, 1]) }).success).toBe(true)
   })
 
+  it('accepts a cluster and rejects a place in a missing zone or a missing items list', () => {
+    const cluster = (zone: number) => ({ type: 'cluster', places: [{ name: { pl: 'Rynek' }, zone }] })
+    expect(zonesFile.safeParse({ enabled: true, items, diagram: cluster(1) }).success).toBe(true)
+    expect(zonesFile.safeParse({ enabled: true, items, diagram: cluster(2) }).success).toBe(false)
+    expect(zonesFile.safeParse({ enabled: true, diagram: cluster(0) }).success).toBe(false)
+  })
+
   it('needs no diagram at all', () => {
     expect(zonesFile.safeParse({ enabled: true, items }).success).toBe(true)
   })

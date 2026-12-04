@@ -250,13 +250,17 @@ const diagramStop = z.strictObject({
   name: localizedText,
   zone: z.union([zoneRef, z.tuple([zoneRef, zoneRef])]),
 })
+// A place in exactly one zone (cluster tiles have no borders to straddle)
+const diagramPlace = z.strictObject({ name: localizedText, zone: zoneRef })
 
 // Schematic picture of the zones (not to scale). `rings`: concentric zones, drawn from `items` alone (also the
 // default when an operator lists 2+ zones). `line`: places along one or more routes out of a hub, for operators
-// whose zones follow lines (rail, suburban). `none`: draw nothing.
+// whose zones follow lines (rail, suburban). `cluster`: one tile per zone listing its places, for patchwork systems
+// where each city or municipality is its own zone (no centre, no route). `none`: draw nothing.
 export const zoneDiagram = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('rings') }),
   z.strictObject({ type: z.literal('none') }),
+  z.strictObject({ type: z.literal('cluster'), places: z.array(diagramPlace).min(1) }),
   z.strictObject({
     type: z.literal('line'),
     hub: optionalText,
@@ -277,23 +281,29 @@ export const zonesFile = z
   })
   .superRefine((zones, ctx) => {
     const count = zones.items?.length ?? 0
-    if (zones.diagram?.type === 'line' && count === 0) {
-      ctx.addIssue({ code: 'custom', path: ['diagram'], message: 'A line diagram needs the zones listed in "items"' })
+    const diagram = zones.diagram
+    if ((diagram?.type === 'line' || diagram?.type === 'cluster') && count === 0) {
+      ctx.addIssue({ code: 'custom', path: ['diagram'], message: `A ${diagram.type} diagram needs the zones listed in "items"` })
     }
-    if (zones.diagram?.type !== 'line') return
-    zones.diagram.lines.forEach((line, l) =>
-      line.stops.forEach((stop, s) =>
-        [stop.zone].flat().forEach((zone) => {
-          if (zone >= count) {
-            ctx.addIssue({
-              code: 'custom',
-              path: ['diagram', 'lines', l, 'stops', s, 'zone'],
-              message: `Zone ${zone} does not exist: "items" has ${count} (0 = the first)`,
-            })
-          }
-        }),
-      ),
-    )
+    const check = (zone: number, path: (string | number)[]) => {
+      if (zone >= count) {
+        ctx.addIssue({
+          code: 'custom',
+          path,
+          message: `Zone ${zone} does not exist: "items" has ${count} (0 = the first)`,
+        })
+      }
+    }
+    if (diagram?.type === 'line') {
+      diagram.lines.forEach((line, l) =>
+        line.stops.forEach((stop, s) =>
+          [stop.zone].flat().forEach((zone) => check(zone, ['diagram', 'lines', l, 'stops', s, 'zone'])),
+        ),
+      )
+    }
+    if (diagram?.type === 'cluster') {
+      diagram.places.forEach((place, p) => check(place.zone, ['diagram', 'places', p, 'zone']))
+    }
   })
 
 export type LocalizedText = z.infer<typeof localizedText>

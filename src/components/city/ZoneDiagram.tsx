@@ -83,6 +83,46 @@ function Rings({ items, alt }: { items: Item[]; alt: string }) {
   )
 }
 
+// One tile per zone with the places that belong to it. The tiles do not touch or point anywhere: a patchwork
+// system (each city its own zone) has no centre and no route, so there is nothing honest to draw but the grouping
+function Cluster({
+  diagram,
+  items,
+  zoneLabel,
+}: {
+  diagram: Extract<Diagram, { type: 'cluster' }>
+  items: Item[]
+  zoneLabel: string
+}) {
+  return (
+    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((item, index) => {
+        const places = diagram.places.filter((place) => place.zone === index)
+        return (
+          <li key={index} className="rounded-lg border bg-background p-3">
+            <div className="flex items-center gap-2">
+              <span
+                aria-hidden="true"
+                className={`grid size-6 shrink-0 place-items-center rounded-full border text-xs font-semibold ${onZone(index, items.length)}`}
+                style={{ background: zoneColor(index, items.length) }}
+              >
+                {index + 1}
+              </span>
+              <span className="text-sm font-semibold">
+                <span className="sr-only">{zoneLabel} </span>
+                {item.name}
+              </span>
+            </div>
+            {places.length > 0 && (
+              <p className="mt-2 text-sm text-muted-foreground">{places.map((place) => place.name).join(', ')}</p>
+            )}
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
 type Stop = { name: string; zone: number | number[] }
 
 // Places along routes out of a hub: a dot per place, the rail takes the colour of the zone it runs in. A place on the
@@ -163,10 +203,12 @@ export async function ZoneDiagram({ zones }: { zones: ZonesView }) {
     <figure className="rounded-xl border bg-card p-4">
       {diagram.type === 'rings' ? (
         <Rings items={items} alt={t('diagramAlt')} />
+      ) : diagram.type === 'cluster' ? (
+        <Cluster diagram={diagram} items={items} zoneLabel={t('zone')} />
       ) : (
         <Lines diagram={diagram} items={items} hub={t('hub')} zoneLabel={t('zone')} />
       )}
-      <Legend items={items} zoneLabel={t('zone')} />
+      {diagram.type !== 'cluster' && <Legend items={items} zoneLabel={t('zone')} />}
       <figcaption className="mt-3 text-sm text-muted-foreground">{t('diagramCaption')}</figcaption>
     </figure>
   )
