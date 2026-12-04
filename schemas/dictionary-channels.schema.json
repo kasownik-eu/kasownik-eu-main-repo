@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "key": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "channel": {
+        "type": "string",
+        "enum": [
+          "machine",
+          "machine-vehicle",
+          "office",
+          "partner-shop",
+          "driver",
+          "app-operator",
+          "app-third-party",
+          "contactless",
+          "city-card"
+        ]
+      },
+      "title": {
+        "type": "object",
+        "properties": {
+          "pl": {
+            "type": "string",
+            "minLength": 1
+          },
+          "en": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "pl",
+          "en"
+        ],
+        "additionalProperties": false
+      },
+      "useWhen": {
+        "type": "object",
+        "properties": {
+          "pl": {
+            "type": "string",
+            "minLength": 1
+          },
+          "en": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "pl",
+          "en"
+        ],
+        "additionalProperties": false
+      },
+      "doNotUseWhen": {
+        "type": "object",
+        "properties": {
+          "pl": {
+            "type": "string",
+            "minLength": 1
+          },
+          "en": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "pl",
+          "en"
+        ],
+        "additionalProperties": false
+      },
+      "context": {
+        "type": "string",
+        "minLength": 1
+      },
+      "params": {
+        "anyOf": [
+          {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "webShopUrl",
+                "servicePoint",
+                "infoUrl",
+                "cityCard",
+                "accessPlace"
+              ]
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "steps": {
+        "minItems": 1,
+        "maxItems": 6,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "buy",
+                "validate"
+              ]
+            },
+            "text": {
+              "type": "object",
+              "properties": {
+                "pl": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "en": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "pl",
+                "en"
+              ],
+              "additionalProperties": false
+            },
+            "variants": {
+              "anyOf": [
+                {
+                  "maxItems": 2,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "only": {
+                        "type": "string",
+                        "enum": [
+                          "app",
+                          "web"
+                        ]
+                      },
+                      "text": {
+                        "type": "object",
+                        "properties": {
+                          "pl": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "en": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "pl",
+                          "en"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "only",
+                      "text"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "context": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "text"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "key",
+      "channel",
+      "title",
+      "useWhen",
+      "doNotUseWhen",
+      "context",
+      "steps"
+    ],
+    "additionalProperties": false
+  }
+}

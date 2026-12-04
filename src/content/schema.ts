@@ -1,6 +1,9 @@
 import { z } from 'zod'
 
 import {
+  channelKinds,
+  dictionaryParams,
+  accessKinds,
   evidenceFiles,
   operatorRelations,
   stepKinds,
@@ -8,6 +11,7 @@ import {
   validationKinds,
   ticketCategories,
   ticketMediaTypes,
+  ticketTypes,
   logoBackgrounds,
   luggageTypes,
   ticketValidities,
@@ -15,7 +19,7 @@ import {
 } from './enums'
 import { operatorBlockSchema } from '@/blocks/schema'
 
-import { localizedText, optionalText, slug } from './primitives'
+import { dictionaryText, localizedText, optionalText, slug } from './primitives'
 
 export { localizedText } from './primitives'
 
@@ -118,25 +122,47 @@ export const citiesFile = z.array(
 
 export const purchaseFile = z
   .array(
-    z.strictObject({
-      type: z.enum(purchaseMethodTypes),
-      // Overrides the label of the type (messages "PurchaseMethods.type")
-      title: optionalText,
-      subtitle: optionalText,
-      validation: z.array(z.enum(validationKinds)).max(3).nullish(),
-      // One ordered flow: buying the ticket, then starting the ride with it
-      steps: z
-        .array(z.strictObject({ kind: z.enum(stepKinds), text: localizedText }))
-        .max(10)
-        .nullish(),
-      noValidationText: optionalText,
-      photos: z
-        .array(z.strictObject({ image, caption: localizedText, alt: optionalText }))
-        .max(6)
-        .nullish(),
-    }),
+    z
+      .strictObject({
+        type: z.enum(purchaseMethodTypes),
+        // Overrides the label of the type (messages "PurchaseMethods.type")
+        title: optionalText,
+        subtitle: optionalText,
+        validation: z.array(z.enum(validationKinds)).max(3).nullish(),
+        // The way to buy: keys of the shared dictionary (data/dictionary/channels.json). The steps come from there;
+        // one method may use several keys (e.g. a machine at the stop and a machine on board). Not together with `steps`
+        channels: z.array(slug).min(1).max(4).nullish(),
+        // Operator values the chosen channels fill into their texts (`<placeholders>`)
+        params: z
+          .strictObject({
+            // Which ways in the operator offers for `app-operator-*`: the app, a website, or both
+            access: z.enum(accessKinds).optional(),
+            webShopUrl: url,
+            // In the genitive after "do", e.g. "Punktu Obsługi Pasażera"
+            servicePoint: optionalText,
+            infoUrl: url,
+            // In the accusative, e.g. "Metrokartę"
+            cityCard: optionalText,
+            // Appended to the payment step of `driver-*` channels
+            commission: optionalText,
+          })
+          .nullish(),
+        // Own ordered flow, for a way to buy the dictionary has no channel for (deprecated: use `channels`)
+        steps: z
+          .array(z.strictObject({ kind: z.enum(stepKinds), text: localizedText }))
+          .max(10)
+          .nullish(),
+        noValidationText: optionalText,
+        photos: z
+          .array(z.strictObject({ image, caption: localizedText, alt: optionalText }))
+          .max(6)
+          .nullish(),
+      })
+      .refine((method) => !(method.channels?.length && method.steps?.length), {
+        message: 'Use either channels (dictionary keys) or steps, not both',
+      }),
   )
-  .max(6)
+  .max(8)
 
 // What the operator-research skill found out and where: every fact it is sure about, with a verbatim quote from an
 // official page. The checker (`npm run check:operators`) re-reads the pages and reports facts whose quote is gone.
@@ -170,7 +196,13 @@ export const ticketsFile = z.strictObject({
       whereToBuy: optionalText,
       // The forms this ticket comes in (each one described in `media` below), most common first: the first is shown
       // by default under the ticket's "How to validate?"
-      media: z.array(z.enum(ticketMediaTypes)).max(4).nullish(),
+      media: z.array(z.enum(ticketMediaTypes)).max(5).nullish(),
+      // Keys of the shared dictionary (data/dictionary/ticket-pairs.json): how this ticket is started on each form it
+      // comes in, one pair per medium. A form without a dictionary pair stays in `media` (never the same form in both);
+      // the ticket card lists the pairs first, then those forms
+      pairs: z.array(slug).max(5).nullish(),
+      // The operator's own remarks on this ticket that no step covers, e.g. "An unused package can be refunded"
+      notes: optionalText,
     }),
   ),
   // How a ride is started with a ticket of each form, the same for every ticket of that form
@@ -180,8 +212,9 @@ export const ticketsFile = z.strictObject({
         type: z.enum(ticketMediaTypes),
         // The operator's name for it, e.g. the app ("Transport GZM") or the city card ("Metrokarta")
         name: optionalText,
-        // The action in 2–5 words, e.g. "Skasuj w kasowniku"
-        action: localizedText,
+        // The action in 2–5 words, e.g. "Skasuj w kasowniku". Left out when the tickets use dictionary `pairs`: then
+        // this entry only gives the operator's name for the form and a photo
+        action: optionalText,
         // When to do it, e.g. "Zaraz po wejściu do pojazdu"
         when: optionalText,
         steps: z.array(localizedText).max(6).nullish(),
@@ -229,3 +262,132 @@ export type EvidenceFile = z.infer<typeof evidenceFile>
 export type PurchaseFile = z.infer<typeof purchaseFile>
 export type TicketsFile = z.infer<typeof ticketsFile>
 export type ZonesFile = z.infer<typeof zonesFile>
+
+// The shared dictionary (data/dictionary/): the wording every operator uses for buying a ticket and starting a ride, so
+// instructions do not drift between operators. Operators point at keys; texts are written once, here.
+
+// A `<name>` in a text is replaced with the operator's value; `params` must list exactly the names the texts use
+const placeholders = (text: string) => [...text.matchAll(/<([^<>]*)>/g)].map((match) => match[1])
+const sameSet = (a: string[], b: string[]) =>
+  a.length === b.length && [...new Set(a)].sort().join() === [...new Set(b)].sort().join()
+
+// A step of a channel: `kind` says whether it is buying the ticket or starting the ride (shown as [zakup] / [kasowanie]).
+// `variants` replace the text when the operator offers only that way in (`only`), e.g. only the app, or only the website
+const dictionaryStep = z.strictObject({
+  kind: z.enum(stepKinds),
+  text: dictionaryText,
+  variants: z
+    .array(z.strictObject({ only: z.enum(['app', 'web']), text: dictionaryText }))
+    .max(2)
+    .nullish(),
+  // What the translator needs to know to keep the meaning (who acts, what the device is, why the wording is neutral)
+  context: z.string().min(1).nullish(),
+})
+
+// A step of a ticket pair (the step list of the ticket card)
+const pairStep = z.strictObject({ text: dictionaryText, context: z.string().min(1).nullish() })
+
+// Why the entry exists and when it applies; read by the operator-research skill to pick or propose a key
+const dictionaryGuard = {
+  title: dictionaryText,
+  useWhen: dictionaryText,
+  doNotUseWhen: dictionaryText,
+  // Briefing for the translator of the entry (all its texts)
+  context: z.string().min(1),
+}
+
+// Purchase channels ("How to buy a ticket and start a ride"): one flat key per variant that behaves differently.
+// Step kinds are not forced into buy-then-validate order: some flows interleave them on purpose (Start/Stop: tap in = buy,
+// tap out = validate), and the entry's `context` says so
+export const dictionaryChannelsFile = z.array(
+  z
+    .strictObject({
+      key: slug,
+      channel: z.enum(channelKinds),
+      ...dictionaryGuard,
+      params: z.array(z.enum(dictionaryParams)).nullish(),
+      steps: z.array(dictionaryStep).min(1).max(6),
+    })
+    .superRefine((entry, ctx) => {
+      for (const [index, step] of entry.steps.entries()) {
+        for (const text of [step.text, ...(step.variants ?? []).map((variant) => variant.text)]) {
+          if (!sameSet(placeholders(text.pl), placeholders(text.en)))
+            ctx.addIssue({
+              code: 'custom',
+              path: ['steps', index],
+              message: 'The Polish and English texts must use the same <placeholders>',
+            })
+        }
+        const only = (step.variants ?? []).map((variant) => variant.only)
+        if (new Set(only).size !== only.length)
+          ctx.addIssue({
+            code: 'custom',
+            path: ['steps', index],
+            message: 'Each variant "only" value can appear once',
+          })
+      }
+      const used = new Set(
+        entry.steps.flatMap((step) =>
+          [step.text, ...(step.variants ?? []).map((variant) => variant.text)].flatMap((text) => [
+            ...placeholders(text.pl),
+            ...placeholders(text.en),
+          ]),
+        ),
+      )
+      const declared = new Set<string>(entry.params ?? [])
+      for (const name of used)
+        if (!declared.has(name))
+          ctx.addIssue({
+            code: 'custom',
+            message: `"<${name}>" is used in a text but not in params`,
+          })
+      for (const name of declared)
+        if (!used.has(name))
+          ctx.addIssue({ code: 'custom', message: `params lists "${name}" but no text uses it` })
+    }),
+)
+
+// Ticket pairs (ticket type x medium): the content of the ticket card — `action` and `when` (summary) and the steps.
+// A pair may be `basedOn` another pair of the same medium: it inherits its texts and appends `appendSteps`
+export const dictionaryPairsFile = z.array(
+  z
+    .strictObject({
+      key: slug,
+      ticketType: z.enum(ticketTypes),
+      medium: z.enum(ticketMediaTypes),
+      ...dictionaryGuard,
+      basedOn: slug.nullish(),
+      action: dictionaryText.nullish(),
+      when: dictionaryText.nullish(),
+      steps: z.array(pairStep).max(6).nullish(),
+      appendSteps: z.array(pairStep).max(2).nullish(),
+    })
+    .superRefine((entry, ctx) => {
+      for (const step of [...(entry.steps ?? []), ...(entry.appendSteps ?? [])])
+        if (placeholders(step.text.pl).length || placeholders(step.text.en).length)
+          ctx.addIssue({ code: 'custom', message: 'Ticket pairs take no <placeholders>' })
+      if (entry.basedOn) {
+        if (entry.steps || entry.action || entry.when)
+          ctx.addIssue({
+            code: 'custom',
+            message: 'A pair with basedOn inherits action, when and steps; give only appendSteps',
+          })
+        if (!entry.appendSteps?.length)
+          ctx.addIssue({ code: 'custom', message: 'A pair with basedOn needs appendSteps' })
+      } else {
+        if (!entry.action || !entry.steps?.length)
+          ctx.addIssue({ code: 'custom', message: 'A pair needs action and steps (or basedOn)' })
+        if (entry.appendSteps)
+          ctx.addIssue({ code: 'custom', message: 'appendSteps only with basedOn' })
+      }
+    }),
+)
+
+// Terms that must be translated the same way everywhere (translator glossary)
+export const dictionaryGlossaryFile = z.array(
+  z.strictObject({ term: dictionaryText, context: z.string().min(1) }),
+)
+
+export type DictionaryChannelsFile = z.infer<typeof dictionaryChannelsFile>
+export type DictionaryPairsFile = z.infer<typeof dictionaryPairsFile>
+export type DictionaryGlossaryFile = z.infer<typeof dictionaryGlossaryFile>

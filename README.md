@@ -54,6 +54,13 @@ data/
   `src/content/schema.ts`, run `npm run generate:schemas`.
 - `images/` are copied to `public/media/<operator>/` before `dev` and `build`; restart `npm run dev` after adding images.
 
+### Purchase dictionary: known gaps
+
+Shared wording for buying and starting a ride lives in `data/dictionary/` (see `CLAUDE.md`). Decisions on what it does not cover yet:
+- **City card top-up.** Every city card needs its balance topped up before a ticket can be bought on board (e.g. URBANCARD EP "Elektroniczna Portmonetka" in Wrocław). The dictionary ignores this for now. When it is needed, the city-card keys must also cover the variant with a top-up step (new key or variant, added after the user confirms).
+- **Ticket inspection** is out of scope: no inspection steps and no `[kontrola]` label. Do not describe showing the ticket or card to an inspector.
+- **Double vs single tap.** Contactless keys are named `*-double-tap` (tap, choose a ticket, tap again; e.g. Brno) and `*-single-tap` (choose a ticket, one tap pays; e.g. Wrocław).
+
 ## Templates
 
 Pages are assembled from reusable blocks. Each page kind has templates in `templates/<page>/<name>.json`

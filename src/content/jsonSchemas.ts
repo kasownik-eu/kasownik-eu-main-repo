@@ -5,6 +5,9 @@ import { templateFile } from '@/blocks/schema'
 import {
   citiesFile,
   countryFile,
+  dictionaryChannelsFile,
+  dictionaryGlossaryFile,
+  dictionaryPairsFile,
   evidenceFile,
   operatorFile,
   purchaseFile,
@@ -26,6 +29,9 @@ export const jsonSchemas = () =>
       tickets: ticketsFile,
       zones: zonesFile,
       evidence: evidenceFile,
+      'dictionary-channels': dictionaryChannelsFile,
+      'dictionary-pairs': dictionaryPairsFile,
+      'dictionary-glossary': dictionaryGlossaryFile,
       template: templateFile,
     }).map(([name, schema]) => [name, z.toJSONSchema(schema, { io: 'input' })]),
   )

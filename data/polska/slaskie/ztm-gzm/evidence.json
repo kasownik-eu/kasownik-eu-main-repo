@@ -523,22 +523,6 @@
     },
     {
       "file": "purchase",
-      "path": "purchase[0].steps[0].text.pl",
-      "value": "Kup papierowy bilet w automacie biletowym.",
-      "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
-      "xpath": "//p[normalize-space(.)='§ 3']/following-sibling::*[following-sibling::p[normalize-space(.)='§ 5']]",
-      "quote": "1) jednorazowych/krótkookresowych, z wyjątkiem „Grupowego”, odbywa się w punktach sprzedaży, w POP oraz w automatach biletowych,"
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[0].steps[1].text.pl",
-      "value": "Po wejściu skasuj bilet w kasowniku i zachowaj go do końca podróży.",
-      "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
-      "xpath": "//p[normalize-space(.)='§ 3']/following-sibling::*[following-sibling::p[normalize-space(.)='§ 5']]",
-      "quote": "a) zakupu lub skasowania biletu w kasowniku (z wyjątkiem biletów z nadaną podczas zakupu datą i godziną rozpoczęcia biletu) i zachowania go przez cały czas trwania podróży,"
-    },
-    {
-      "file": "purchase",
       "path": "purchase[1].type",
       "value": "app",
       "url": "https://transportgzm.pl/documents/kup-bilet-przez-telefon",
@@ -547,71 +531,20 @@
     {
       "file": "purchase",
       "path": "purchase[1].subtitle.pl",
-      "value": "Transport GZM, SkyCash, moBiLET, zBiletem, jakdojade",
+      "value": "Transport GZM",
       "url": "https://transportgzm.pl/documents/kup-bilet-przez-telefon",
       "quote": "aplikacja Transport GZM oraz aplikacje zewnętrzne: SkyCash, moBiLET, zBiletem, jakdojade."
     },
     {
       "file": "purchase",
-      "path": "purchase[1].steps[0].text.pl",
-      "value": "Zaloguj się w aplikacji i wybierz Bilety, a potem Kup bilet.",
-      "url": "https://transportgzm.pl/help/bilety/zakup-biletu",
-      "quote": "Zaloguj się do Indywidualnego Konta Użytkownika i wybierz zakładkę ,,Bilety'' oraz „Kup bilet”."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[1].steps[1].text.pl",
-      "value": "Wybierz bilet z listy i ustaw jego parametry.",
-      "url": "https://transportgzm.pl/help/bilety/zakup-biletu",
-      "quote": "Wybierz pozycję biletu z listy i ustaw jego parametry."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[1].steps[2].text.pl",
-      "value": "Przejdź do koszyka, kliknij Przejdź do płatności i zapłać.",
-      "url": "https://transportgzm.pl/help/bilety/zakup-biletu",
-      "quote": "Aby zakończyć zakup biletu, należy przejść do „koszyka” i kliknąć „Przejdź do płatności”."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[1].steps[3].text.pl",
-      "value": "Bilet jednorazowy kupisz po zeskanowaniu kodu QR w pojeździe.",
-      "url": "https://transportgzm.pl/help/bilety/zakup-biletu",
-      "quote": "Aplikacja mobilna umożliwia również zakup biletów jednorazowych (krótkookresowych). Dostępne są one po zeskanowaniu w pojeździe specjalnego kodu QR."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[1].steps[4].text.pl",
-      "value": "Podczas kontroli pokaż kontrolerowi aktywny bilet z kodem QR.",
-      "url": "https://transportgzm.pl/help/bilety/zakup-biletu",
-      "quote": "W przypadku kontroli biletów, kliknij w aktywny bilet. Wyświetlony kod QR wystarczy pokazać kontrolerowi."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[2].type",
+      "path": "purchase[3].type",
       "value": "office",
       "url": "https://transportgzm.pl/pages/punkty-obsugi-pasazera",
       "quote": "W Punktach Obsługi Pasażera można kupić bilety, uzyskać informacje dotyczące komunikacji miejskiej Transport GZM, złożyć reklamację, skargę, wniosek."
     },
     {
       "file": "purchase",
-      "path": "purchase[2].steps[0].text.pl",
-      "value": "Kup bilet w Punkcie Obsługi Pasażera lub w punkcie sprzedaży.",
-      "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
-      "xpath": "//p[normalize-space(.)='§ 3']/following-sibling::*[following-sibling::p[normalize-space(.)='§ 5']]",
-      "quote": "1) jednorazowych/krótkookresowych, z wyjątkiem „Grupowego”, odbywa się w punktach sprzedaży, w POP oraz w automatach biletowych,"
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[2].steps[1].text.pl",
-      "value": "Po wejściu skasuj papierowy bilet w kasowniku.",
-      "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
-      "xpath": "//p[normalize-space(.)='§ 3']/following-sibling::*[following-sibling::p[normalize-space(.)='§ 5']]",
-      "quote": "a) zakupu lub skasowania biletu w kasowniku (z wyjątkiem biletów z nadaną podczas zakupu datą i godziną rozpoczęcia biletu) i zachowania go przez cały czas trwania podróży,"
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[3].type",
+      "path": "purchase[4].type",
       "value": "contactless",
       "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
       "xpath": "//p[normalize-space(.)='§ 3']/following-sibling::*[following-sibling::p[normalize-space(.)='§ 5']]",
@@ -619,40 +552,10 @@
     },
     {
       "file": "purchase",
-      "path": "purchase[3].steps[0].text.pl",
-      "value": "Po wejściu przyłóż kartę płatniczą lub telefon do kasownika.",
-      "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
-      "xpath": "//p[normalize-space(.)='§ 3']/following-sibling::*[following-sibling::p[normalize-space(.)='§ 5']]",
-      "quote": "Rejestracja wejścia następuje poprzez przyłożenie identyfikatora użytkownika albo karty płatniczej do odpowiedniego kasownika"
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[3].steps[1].text.pl",
-      "value": "Przy wysiadaniu przyłóż tę samą kartę do kasownika.",
-      "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
-      "xpath": "//p[normalize-space(.)='§ 3']/following-sibling::*[following-sibling::p[normalize-space(.)='§ 5']]",
-      "quote": "Rejestracja wyjścia odbywa się poprzez przyłożenie tego samego identyfikatora użytkownika lub tej samej karty płatniczej do odpowiedniego kasownika"
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[4].type",
+      "path": "purchase[5].type",
       "value": "metrokarta",
       "url": "https://transportgzm.pl/pages/punkty-obsugi-pasazera",
       "quote": "Dodatkowo w POP-ach można także odebrać Metrokartę."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[4].steps[0].text.pl",
-      "value": "Odbierz Metrokartę w Punkcie Obsługi Pasażera.",
-      "url": "https://transportgzm.pl/pages/punkty-obsugi-pasazera",
-      "quote": "Dodatkowo w POP-ach można także odebrać Metrokartę."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[4].steps[1].text.pl",
-      "value": "Przyłóż Metrokartę do czytnika zaraz po wejściu i przed wyjściem.",
-      "url": "https://transportgzm.pl/help/bilety/podroz-startstop",
-      "quote": "W przypadku Metrokarty wystarczy ją przyłożyć do czytnika zaraz po wejściu oraz bezpośrednio przed opuszczeniem pojazdu."
     },
     {
       "file": "operator",
@@ -826,6 +729,146 @@
       "value": "Przyłóż ją jeszcze raz przed opuszczeniem pojazdu.",
       "url": "https://transportgzm.pl/help/bilety/podroz-startstop",
       "quote": "W przypadku Metrokarty wystarczy ją przyłożyć do czytnika zaraz po wejściu oraz bezpośrednio przed opuszczeniem pojazdu."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].channels[0]",
+      "value": "machine-print-unvalidated-ticket",
+      "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
+      "xpath": "//p[normalize-space(.)='§ 3']/following-sibling::*[following-sibling::p[normalize-space(.)='§ 5']]",
+      "quote": "1) jednorazowych/krótkookresowych, z wyjątkiem „Grupowego”, odbywa się w punktach sprzedaży, w POP oraz w automatach biletowych,"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].channels[0]",
+      "value": "app-operator-scan-qr",
+      "url": "https://transportgzm.pl/documents/kup-bilet-przez-telefon",
+      "quote": "aplikacja Transport GZM oraz aplikacje zewnętrzne: SkyCash, moBiLET, zBiletem, jakdojade."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].channels[0]",
+      "value": "office",
+      "url": "https://transportgzm.pl/pages/punkty-obsugi-pasazera",
+      "quote": "W Punktach Obsługi Pasażera można kupić bilety, uzyskać informacje dotyczące komunikacji miejskiej Transport GZM, złożyć reklamację, skargę, wniosek."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].channels[0]",
+      "value": "contactless-start-stop",
+      "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
+      "xpath": "//p[normalize-space(.)='§ 3']/following-sibling::*[following-sibling::p[normalize-space(.)='§ 5']]",
+      "quote": "Rejestracja wejścia następuje poprzez przyłożenie identyfikatora użytkownika albo karty płatniczej do odpowiedniego kasownika"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[5].channels[0]",
+      "value": "city-card-office",
+      "url": "https://transportgzm.pl/pages/punkty-obsugi-pasazera",
+      "quote": "Dodatkowo w POP-ach można także odebrać Metrokartę."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[5].params.servicePoint.pl",
+      "value": "Punktu Obsługi Pasażera",
+      "url": "https://transportgzm.pl/pages/punkty-obsugi-pasazera",
+      "quote": "Dodatkowo w POP-ach można także odebrać Metrokartę."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[5].params.infoUrl",
+      "value": "https://transportgzm.pl/pages/punkty-obsugi-pasazera",
+      "url": "https://transportgzm.pl/pages/punkty-obsugi-pasazera",
+      "quote": "Dodatkowo w POP-ach można także odebrać Metrokartę."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[5].params.cityCard.pl",
+      "value": "Metrokartę",
+      "url": "https://transportgzm.pl/pages/punkty-obsugi-pasazera",
+      "quote": "Dodatkowo w POP-ach można także odebrać Metrokartę."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[0]",
+      "value": "paper-unvalidated",
+      "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
+      "xpath": "//p[contains(normalize-space(.), 'V. Cennik')]/following-sibling::*[following-sibling::p[contains(normalize-space(.), 'VI. Postanowienia końcowe')]]",
+      "quote": "20 minut | ważny przez 20 minut od momentu skasowania (z możliwością przesiadek) | 4,60 zł | 2,30 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].pairs[0]",
+      "value": "app-scan-qr",
+      "url": "https://transportgzm.pl/help/bilety/zakup-biletu",
+      "quote": "Dostępne są one po zeskanowaniu w pojeździe specjalnego kodu QR."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].pairs[0]",
+      "value": "app-start-stop",
+      "url": "https://transportgzm.pl/help/bilety/podroz-startstop",
+      "quote": "Rozpoczęcie podróży Start/Stop odbywa się poprzez zeskanowanie w pojeździe kodu QR."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].pairs[1]",
+      "value": "payment-card-start-stop",
+      "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
+      "xpath": "//p[normalize-space(.)='§ 3']/following-sibling::*[following-sibling::p[normalize-space(.)='§ 5']]",
+      "quote": "Rejestracja wyjścia odbywa się poprzez przyłożenie tego samego identyfikatora użytkownika lub tej samej karty płatniczej do odpowiedniego kasownika"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].pairs[2]",
+      "value": "city-card-start-stop",
+      "url": "https://transportgzm.pl/help/bilety/podroz-startstop",
+      "quote": "W przypadku Metrokarty wystarczy ją przyłożyć do czytnika zaraz po wejściu oraz bezpośrednio przed opuszczeniem pojazdu."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[16].pairs[0]",
+      "value": "app-package-register",
+      "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
+      "xpath": "//p[normalize-space(.)='§ 3']/following-sibling::*[following-sibling::p[normalize-space(.)='§ 5']]",
+      "quote": "każdorazowej rejestracji przejazdu w kasowniku lub w aplikacji Transport GZM"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[21].pairs[0]",
+      "value": "app-period",
+      "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
+      "xpath": "//p[normalize-space(.)='§ 3']/following-sibling::*[following-sibling::p[normalize-space(.)='§ 5']]",
+      "quote": "okres ważności biletów długookresowych rozpoczyna się od daty wybranej podczas zakupu"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].type",
+      "value": "app",
+      "url": "https://transportgzm.pl/documents/kup-bilet-przez-telefon",
+      "quote": "aplikacja Transport GZM oraz aplikacje zewnętrzne: SkyCash, moBiLET, zBiletem, jakdojade."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].subtitle.pl",
+      "value": "SkyCash, moBiLET, zBiletem, jakdojade",
+      "url": "https://transportgzm.pl/documents/kup-bilet-przez-telefon",
+      "quote": "aplikacja Transport GZM oraz aplikacje zewnętrzne: SkyCash, moBiLET, zBiletem, jakdojade."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].channels[0]",
+      "value": "app-third-party-scan-qr",
+      "url": "https://transportgzm.pl/help/bilety/zakup-biletu",
+      "quote": "Dostępne są one po zeskanowaniu w pojeździe specjalnego kodu QR."
+    },
+    {
+      "file": "tickets",
+      "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
+      "quote": "każdorazowej rejestracji przejazdu w kasowniku lub w aplikacji Transport GZM",
+      "xpath": "//p[normalize-space(.)='§ 3']/following-sibling::*[following-sibling::p[normalize-space(.)='§ 5']]",
+      "path": "tickets[16].pairs[1]",
+      "value": "city-card-package-register"
     }
   ]
 }

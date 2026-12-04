@@ -167,7 +167,8 @@
       "paper": "Papierowy",
       "app": "Aplikacja",
       "paymentCard": "Karta płatnicza",
-      "cityCard": "Karta miejska"
+      "cityCard": "Karta miejska",
+      "vehicle": "Kupiony w pojeździe"
     },
     "empty": "Brak biletów w tej kategorii.",
     "rules": "Ulgi i zasady",

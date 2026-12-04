@@ -1,0 +1,1180 @@
+[
+  {
+    "key": "paper-unvalidated",
+    "ticketType": "time-single",
+    "medium": "paper",
+    "title": {
+      "pl": "Papierowy, do skasowania",
+      "en": "Paper, to validate"
+    },
+    "useWhen": {
+      "pl": "Papierowy bilet czasowy lub jednorazowy kasowany w kasowniku.",
+      "en": "A paper time or single ticket validated in a validator."
+    },
+    "doNotUseWhen": {
+      "pl": "Bilet jest już skasowany po zakupie.",
+      "en": "The ticket is already validated after purchase."
+    },
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. The validator prints the date and time on the paper ticket.",
+    "action": {
+      "pl": "Skasuj w kasowniku",
+      "en": "Validate in the validator"
+    },
+    "when": {
+      "pl": "Zaraz po wejściu do pojazdu",
+      "en": "Right after boarding"
+    },
+    "steps": [
+      {
+        "text": {
+          "pl": "Po wejściu do pojazdu znajdź kasownik.",
+          "en": "After boarding, find a validator."
+        }
+      },
+      {
+        "text": {
+          "pl": "Włóż bilet do kasownika.",
+          "en": "Insert the ticket into the validator."
+        }
+      },
+      {
+        "text": {
+          "pl": "Sprawdź, czy kasownik nadrukował datę i godzinę na bilecie. Jeśli nie, spróbuj w innym kasowniku.",
+          "en": "Check that the validator printed the date and time on the ticket. If not, try another validator."
+        }
+      },
+      {
+        "text": {
+          "pl": "Zachowaj bilet do końca podróży.",
+          "en": "Keep the ticket until the end of your journey."
+        }
+      }
+    ]
+  },
+  {
+    "key": "vehicle-validated",
+    "ticketType": "time-single",
+    "medium": "vehicle",
+    "title": {
+      "pl": "Kupiony w pojeździe, skasowany od razu",
+      "en": "Bought on board, validated at purchase"
+    },
+    "useWhen": {
+      "pl": "Bilet z automatu lub od kierowcy jest skasowany w chwili zakupu.",
+      "en": "A ticket from a machine or the driver is validated at the moment of purchase."
+    },
+    "doNotUseWhen": {
+      "pl": "Bilet z pojazdu trzeba jeszcze skasować.",
+      "en": "The ticket from the vehicle still has to be validated."
+    },
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. A ticket bought from a machine or the driver on board; it is validated at purchase.",
+    "action": {
+      "pl": "Kup bilet w pojeździe",
+      "en": "Buy a ticket on board"
+    },
+    "when": {
+      "pl": "Bilet jest już skasowany",
+      "en": "The ticket is already validated"
+    },
+    "steps": [
+      {
+        "text": {
+          "pl": "Po wejściu do pojazdu od razu kup bilet.",
+          "en": "After boarding, buy a ticket right away."
+        }
+      },
+      {
+        "text": {
+          "pl": "Bilet po zakupie jest już skasowany.",
+          "en": "After purchase the ticket is already validated."
+        }
+      }
+    ]
+  },
+  {
+    "key": "app-active-on-purchase",
+    "ticketType": "time-single",
+    "medium": "app",
+    "title": {
+      "pl": "Aplikacja, aktywny od zakupu",
+      "en": "App, active from purchase"
+    },
+    "useWhen": {
+      "pl": "Bilet w aplikacji jest aktywny zaraz po zakupie (zwykle kupowany w pojeździe).",
+      "en": "An app ticket is active right after purchase (usually bought on board)."
+    },
+    "doNotUseWhen": {
+      "pl": "Bilet wymaga potwierdzenia lub aktywacji w pojeździe.",
+      "en": "The ticket needs confirmation or activation in the vehicle."
+    },
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list.",
+    "action": {
+      "pl": "Kup bilet w aplikacji",
+      "en": "Buy a ticket in the app"
+    },
+    "when": {
+      "pl": "Bilet jest aktywny zaraz po zakupie",
+      "en": "The ticket is active right after purchase"
+    },
+    "steps": [
+      {
+        "text": {
+          "pl": "Włącz aplikację i przygotuj bilet, który chcesz kupić.",
+          "en": "Open the app and choose the ticket you want to buy."
+        }
+      },
+      {
+        "text": {
+          "pl": "Po wejściu do pojazdu kup bilet.",
+          "en": "After boarding, buy the ticket."
+        }
+      },
+      {
+        "text": {
+          "pl": "Bilet jest aktywny zaraz po zakupie.",
+          "en": "The ticket is active right after purchase."
+        }
+      }
+    ]
+  },
+  {
+    "key": "app-scan-qr",
+    "ticketType": "time-single",
+    "medium": "app",
+    "title": {
+      "pl": "Aplikacja, skan kodu QR w pojeździe",
+      "en": "App, scanning a QR code on board"
+    },
+    "useWhen": {
+      "pl": "Podczas zakupu w aplikacji trzeba zeskanować kod QR umieszczony w pojeździe; po skanie jest ograniczony czas na potwierdzenie zakupu.",
+      "en": "During a purchase in the app you have to scan a QR code placed in the vehicle; after scanning there is a limited time to confirm the purchase."
+    },
+    "doNotUseWhen": {
+      "pl": "Potwierdzenie przez numer pojazdu lub aktywacja.",
+      "en": "Confirmation by vehicle number, or activation."
+    },
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. The QR code is scanned during the purchase (the scan itself has no time limit; the time limit applies to confirming the purchase afterwards).",
+    "action": {
+      "pl": "Zeskanuj kod QR w pojeździe",
+      "en": "Scan the QR code on board"
+    },
+    "when": {
+      "pl": "Po wejściu do pojazdu",
+      "en": "After boarding"
+    },
+    "steps": [
+      {
+        "text": {
+          "pl": "Włącz aplikację i przygotuj bilet, który chcesz kupić.",
+          "en": "Open the app and choose the ticket you want to buy."
+        }
+      },
+      {
+        "text": {
+          "pl": "Po wejściu do pojazdu kup bilet. W trakcie zakupu zeskanuj kod QR umieszczony w pojeździe.",
+          "en": "After boarding, buy the ticket. During the purchase, scan the QR code placed in the vehicle."
+        }
+      },
+      {
+        "text": {
+          "pl": "Po zeskanowaniu kodu masz ograniczony czas na potwierdzenie zakupu.",
+          "en": "After you scan the code, you have a limited time to confirm the purchase."
+        }
+      },
+      {
+        "text": {
+          "pl": "Bilet jest aktywny po zakończeniu zakupu.",
+          "en": "The ticket is active once the purchase is complete."
+        }
+      }
+    ]
+  },
+  {
+    "key": "app-confirm-in-vehicle",
+    "ticketType": "time-single",
+    "medium": "app",
+    "title": {
+      "pl": "Aplikacja, potwierdzenie w pojeździe",
+      "en": "App, confirmation on board"
+    },
+    "useWhen": {
+      "pl": "Aplikacja prosi o potwierdzenie obecności w pojeździe, np. wpisanie numeru pojazdu.",
+      "en": "The app asks to confirm presence in the vehicle, e.g. by entering the vehicle number."
+    },
+    "doNotUseWhen": {
+      "pl": "Potwierdzenie wyłącznie kodem QR.",
+      "en": "Confirmation by QR code only."
+    },
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. \"Jego numeru\" = the number of the vehicle.",
+    "action": {
+      "pl": "Potwierdź bilet w pojeździe",
+      "en": "Confirm the ticket on board"
+    },
+    "when": {
+      "pl": "Po wejściu do pojazdu",
+      "en": "After boarding"
+    },
+    "steps": [
+      {
+        "text": {
+          "pl": "Włącz aplikację i przygotuj bilet, który chcesz kupić.",
+          "en": "Open the app and choose the ticket you want to buy."
+        }
+      },
+      {
+        "text": {
+          "pl": "Po wejściu do pojazdu kup bilet. Aplikacja poprosi o potwierdzenie, że jesteś w pojeździe, np. wpisanie jego numeru. Zrób to w ograniczonym czasie.",
+          "en": "After boarding, buy the ticket. The app will ask you to confirm that you are in the vehicle, e.g. by entering its number. Do it within the time limit."
+        }
+      },
+      {
+        "text": {
+          "pl": "Potwierdź zakup w aplikacji.",
+          "en": "Confirm the purchase in the app."
+        }
+      }
+    ]
+  },
+  {
+    "key": "app-activate-in-vehicle",
+    "ticketType": "time-single",
+    "medium": "app",
+    "title": {
+      "pl": "Aplikacja, aktywacja po wejściu",
+      "en": "App, activation after boarding"
+    },
+    "useWhen": {
+      "pl": "Bilet kupuje się z wyprzedzeniem, a aktywuje po wejściu do pojazdu.",
+      "en": "The ticket is bought in advance and activated after boarding."
+    },
+    "doNotUseWhen": {
+      "pl": "Bilet jest aktywny od zakupu.",
+      "en": "The ticket is active from purchase."
+    },
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. The ticket is bought in advance and activated after boarding.",
+    "action": {
+      "pl": "Aktywuj bilet w pojeździe",
+      "en": "Activate the ticket on board"
+    },
+    "when": {
+      "pl": "Po wejściu do pojazdu",
+      "en": "After boarding"
+    },
+    "steps": [
+      {
+        "text": {
+          "pl": "Włącz aplikację i kup bilet, który chcesz wykorzystać.",
+          "en": "Open the app and buy the ticket you want to use."
+        }
+      },
+      {
+        "text": {
+          "pl": "Po wejściu do pojazdu aktywuj bilet w aplikacji.",
+          "en": "After boarding, activate the ticket in the app."
+        }
+      },
+      {
+        "text": {
+          "pl": "Bilet jest ważny od chwili aktywacji.",
+          "en": "The ticket is valid from the moment of activation."
+        }
+      }
+    ]
+  },
+  {
+    "key": "payment-card-select-double-tap",
+    "ticketType": "time-single",
+    "medium": "paymentCard",
+    "title": {
+      "pl": "Karta płatnicza, wybierz bilet i potwierdź",
+      "en": "Payment card, choose a ticket and confirm"
+    },
+    "useWhen": {
+      "pl": "Karta lub telefon: zbliżenie, wybór biletu na ekranie kasownika i ponowne zbliżenie (dwa zbliżenia).",
+      "en": "Card or phone: tap, choose the ticket on the validator screen, tap again (two taps)."
+    },
+    "doNotUseWhen": {
+      "pl": "Wariant Start/Stop (wejście i wyjście) lub jedno zbliżenie (użyj payment-card-select-single-tap).",
+      "en": "Start/Stop (tap in and out) or a single tap (use payment-card-select-single-tap)."
+    },
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Two taps on the validator: the first starts the purchase, the second confirms it.",
+    "action": {
+      "pl": "Zbliż kartę lub telefon do kasownika",
+      "en": "Tap your card or phone on the validator"
+    },
+    "when": {
+      "pl": "Po wejściu do pojazdu",
+      "en": "After boarding"
+    },
+    "steps": [
+      {
+        "text": {
+          "pl": "Po wejściu do pojazdu zbliż kartę lub telefon do terminala kasownika.",
+          "en": "After boarding, tap your card or phone on the validator terminal."
+        }
+      },
+      {
+        "text": {
+          "pl": "Wybierz bilet na ekranie kasownika.",
+          "en": "Choose a ticket on the validator screen."
+        }
+      },
+      {
+        "text": {
+          "pl": "Zbliż kartę lub telefon ponownie, by potwierdzić zakup.",
+          "en": "Tap your card or phone again to confirm the purchase."
+        }
+      },
+      {
+        "text": {
+          "pl": "Bilet jest powiązany z kartą lub telefonem.",
+          "en": "The ticket is linked to your card or phone."
+        }
+      }
+    ]
+  },
+  {
+    "key": "city-card-tap",
+    "ticketType": "time-single",
+    "medium": "cityCard",
+    "title": {
+      "pl": "Karta miejska, e-portfel",
+      "en": "City card, e-wallet"
+    },
+    "useWhen": {
+      "pl": "Bilet kupuje się w kasowniku z konta (e-portfela) na karcie miejskiej.",
+      "en": "The ticket is bought at the validator from the e-wallet balance on the city card."
+    },
+    "doNotUseWhen": {
+      "pl": "Bilet jest już zakodowany na karcie.",
+      "en": "The ticket is already written on the card."
+    },
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. E-wallet = prepaid balance on the city card, used to buy a ticket at the validator.",
+    "action": {
+      "pl": "Zbliż kartę miejską do kasownika",
+      "en": "Tap your city card on the validator"
+    },
+    "when": {
+      "pl": "Po wejściu do pojazdu",
+      "en": "After boarding"
+    },
+    "steps": [
+      {
+        "text": {
+          "pl": "Przed wejściem do pojazdu doładuj konto na karcie miejskiej.",
+          "en": "Before boarding, top up the account on your city card."
+        }
+      },
+      {
+        "text": {
+          "pl": "Po wejściu do pojazdu wybierz bilet w kasowniku i zbliż kartę.",
+          "en": "After boarding, choose a ticket on the validator and tap your card."
+        }
+      },
+      {
+        "text": {
+          "pl": "Bilet jest powiązany z kartą.",
+          "en": "The ticket is linked to your card."
+        }
+      }
+    ]
+  },
+  {
+    "key": "city-card-validate-loaded",
+    "ticketType": "time-single",
+    "medium": "cityCard",
+    "title": {
+      "pl": "Karta miejska, bilet zakodowany",
+      "en": "City card, ticket already written"
+    },
+    "useWhen": {
+      "pl": "Bilet jednorazowy jest zakodowany na karcie i wystarczy go skasować.",
+      "en": "A single ticket is written on the card and only needs validating."
+    },
+    "doNotUseWhen": {
+      "pl": "Bilet kupuje się z e-portfela w kasowniku.",
+      "en": "The ticket is bought from the e-wallet at the validator."
+    },
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. The ticket is written on the card beforehand; the tap only validates it.",
+    "action": {
+      "pl": "Zbliż kartę miejską do kasownika",
+      "en": "Tap your city card on the validator"
+    },
+    "when": {
+      "pl": "Po wejściu do pojazdu",
+      "en": "After boarding"
+    },
+    "steps": [
+      {
+        "text": {
+          "pl": "Przed wejściem do pojazdu zakoduj bilet na karcie miejskiej.",
+          "en": "Before boarding, write the ticket onto your city card."
+        }
+      },
+      {
+        "text": {
+          "pl": "Po wejściu do pojazdu zbliż kartę do kasownika.",
+          "en": "After boarding, tap your card on the validator."
+        }
+      },
+      {
+        "text": {
+          "pl": "Skasowany bilet jest powiązany z kartą.",
+          "en": "The validated ticket is linked to your card."
+        }
+      }
+    ]
+  },
+  {
+    "key": "paper-unvalidated-timed",
+    "ticketType": "time-short",
+    "medium": "paper",
+    "title": {
+      "pl": "Papierowy, do skasowania (bilet czasowy)",
+      "en": "Paper, to validate (time ticket)"
+    },
+    "useWhen": {
+      "pl": "Jak paper-unvalidated, ale dla biletu dziennego, 24h, weekendowego lub 7-dniowego (ważny przez cały okres od skasowania).",
+      "en": "Like paper-unvalidated, but for a day, 24h, weekend or 7-day ticket (valid for the whole period from validation)."
+    },
+    "doNotUseWhen": {
+      "pl": "Bilet jednorazowy lub jednoprzejazdowy (użyj paper-unvalidated).",
+      "en": "A single-ride ticket (use paper-unvalidated)."
+    },
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Inherits the texts of \"paper-unvalidated\" and appends one step.",
+    "basedOn": "paper-unvalidated",
+    "appendSteps": [
+      {
+        "text": {
+          "pl": "Jednorazowe skasowanie wystarczy: bilet działa przez cały okres ważności.",
+          "en": "Validating once is enough: the ticket works for its entire validity period."
+        }
+      }
+    ]
+  },
+  {
+    "key": "vehicle-validated-timed",
+    "ticketType": "time-short",
+    "medium": "vehicle",
+    "title": {
+      "pl": "Kupiony w pojeździe, skasowany od razu (bilet czasowy)",
+      "en": "Bought on board, validated at purchase (time ticket)"
+    },
+    "useWhen": {
+      "pl": "Jak vehicle-validated, ale dla biletu dziennego, 24h, weekendowego lub 7-dniowego (ważny przez cały okres od skasowania).",
+      "en": "Like vehicle-validated, but for a day, 24h, weekend or 7-day ticket (valid for the whole period from validation)."
+    },
+    "doNotUseWhen": {
+      "pl": "Bilet jednorazowy lub jednoprzejazdowy (użyj vehicle-validated).",
+      "en": "A single-ride ticket (use vehicle-validated)."
+    },
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Inherits the texts of \"vehicle-validated\" and appends one step.",
+    "basedOn": "vehicle-validated",
+    "appendSteps": [
+      {
+        "text": {
+          "pl": "Bilet działa przez cały okres ważności.",
+          "en": "The ticket works for its entire validity period."
+        }
+      }
+    ]
+  },
+  {
+    "key": "app-active-on-purchase-timed",
+    "ticketType": "time-short",
+    "medium": "app",
+    "title": {
+      "pl": "Aplikacja, aktywny od zakupu (bilet czasowy)",
+      "en": "App, active from purchase (time ticket)"
+    },
+    "useWhen": {
+      "pl": "Jak app-active-on-purchase, ale dla biletu dziennego, 24h, weekendowego lub 7-dniowego (ważny przez cały okres od skasowania).",
+      "en": "Like app-active-on-purchase, but for a day, 24h, weekend or 7-day ticket (valid for the whole period from validation)."
+    },
+    "doNotUseWhen": {
+      "pl": "Bilet jednorazowy lub jednoprzejazdowy (użyj app-active-on-purchase).",
+      "en": "A single-ride ticket (use app-active-on-purchase)."
+    },
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Inherits the texts of \"app-active-on-purchase\" and appends one step.",
+    "basedOn": "app-active-on-purchase",
+    "appendSteps": [
+      {
+        "text": {
+          "pl": "Bilet działa przez cały okres ważności.",
+          "en": "The ticket works for its entire validity period."
+        }
+      }
+    ]
+  },
+  {
+    "key": "app-scan-qr-timed",
+    "ticketType": "time-short",
+    "medium": "app",
+    "title": {
+      "pl": "Aplikacja, skan kodu QR w pojeździe (bilet czasowy)",
+      "en": "App, scanning a QR code on board (time ticket)"
+    },
+    "useWhen": {
+      "pl": "Jak app-scan-qr, ale dla biletu dziennego, 24h, weekendowego lub 7-dniowego (ważny przez cały okres od skasowania).",
+      "en": "Like app-scan-qr, but for a day, 24h, weekend or 7-day ticket (valid for the whole period from validation)."
+    },
+    "doNotUseWhen": {
+      "pl": "Bilet jednorazowy lub jednoprzejazdowy (użyj app-scan-qr).",
+      "en": "A single-ride ticket (use app-scan-qr)."
+    },
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Inherits the texts of \"app-scan-qr\" and appends one step.",
+    "basedOn": "app-scan-qr",
+    "appendSteps": [
+      {
+        "text": {
+          "pl": "Bilet działa przez cały okres ważności.",
+          "en": "The ticket works for its entire validity period."
+        }
+      }
+    ]
+  },
+  {
+    "key": "app-confirm-in-vehicle-timed",
+    "ticketType": "time-short",
+    "medium": "app",
+    "title": {
+      "pl": "Aplikacja, potwierdzenie w pojeździe (bilet czasowy)",
+      "en": "App, confirmation on board (time ticket)"
+    },
+    "useWhen": {
+      "pl": "Jak app-confirm-in-vehicle, ale dla biletu dziennego, 24h, weekendowego lub 7-dniowego (ważny przez cały okres od skasowania).",
+      "en": "Like app-confirm-in-vehicle, but for a day, 24h, weekend or 7-day ticket (valid for the whole period from validation)."
+    },
+    "doNotUseWhen": {
+      "pl": "Bilet jednorazowy lub jednoprzejazdowy (użyj app-confirm-in-vehicle).",
+      "en": "A single-ride ticket (use app-confirm-in-vehicle)."
+    },
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Inherits the texts of \"app-confirm-in-vehicle\" and appends one step.",
+    "basedOn": "app-confirm-in-vehicle",
+    "appendSteps": [
+      {
+        "text": {
+          "pl": "Bilet działa przez cały okres ważności.",
+          "en": "The ticket works for its entire validity period."
+        }
+      }
+    ]
+  },
+  {
+    "key": "app-activate-in-vehicle-timed",
+    "ticketType": "time-short",
+    "medium": "app",
+    "title": {
+      "pl": "Aplikacja, aktywacja po wejściu (bilet czasowy)",
+      "en": "App, activation after boarding (time ticket)"
+    },
+    "useWhen": {
+      "pl": "Jak app-activate-in-vehicle, ale dla biletu dziennego, 24h, weekendowego lub 7-dniowego (ważny przez cały okres od skasowania).",
+      "en": "Like app-activate-in-vehicle, but for a day, 24h, weekend or 7-day ticket (valid for the whole period from validation)."
+    },
+    "doNotUseWhen": {
+      "pl": "Bilet jednorazowy lub jednoprzejazdowy (użyj app-activate-in-vehicle).",
+      "en": "A single-ride ticket (use app-activate-in-vehicle)."
+    },
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Inherits the texts of \"app-activate-in-vehicle\" and appends one step.",
+    "basedOn": "app-activate-in-vehicle",
+    "appendSteps": [
+      {
+        "text": {
+          "pl": "Bilet działa przez cały okres ważności.",
+          "en": "The ticket works for its entire validity period."
+        }
+      }
+    ]
+  },
+  {
+    "key": "payment-card-select-double-tap-timed",
+    "ticketType": "time-short",
+    "medium": "paymentCard",
+    "title": {
+      "pl": "Karta płatnicza, wybierz bilet i potwierdź (bilet czasowy)",
+      "en": "Payment card, choose a ticket and confirm (time ticket)"
+    },
+    "useWhen": {
+      "pl": "Jak payment-card-select-double-tap, ale dla biletu dziennego, 24h, weekendowego lub 7-dniowego (ważny przez cały okres od skasowania).",
+      "en": "Like payment-card-select-double-tap, but for a day, 24h, weekend or 7-day ticket (valid for the whole period from validation)."
+    },
+    "doNotUseWhen": {
+      "pl": "Bilet jednorazowy lub jednoprzejazdowy (użyj payment-card-select-double-tap).",
+      "en": "A single-ride ticket (use payment-card-select-double-tap)."
+    },
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Inherits the texts of \"payment-card-select-double-tap\" and appends one step.",
+    "basedOn": "payment-card-select-double-tap",
+    "appendSteps": [
+      {
+        "text": {
+          "pl": "Jednorazowe skasowanie wystarczy: bilet działa przez cały okres ważności.",
+          "en": "Validating once is enough: the ticket works for its entire validity period."
+        }
+      }
+    ]
+  },
+  {
+    "key": "payment-card-select-single-tap",
+    "ticketType": "time-single",
+    "medium": "paymentCard",
+    "title": {
+      "pl": "Karta płatnicza, wybierz bilet i zbliż raz",
+      "en": "Payment card, choose a ticket and tap once"
+    },
+    "useWhen": {
+      "pl": "Karta lub telefon: wybór biletu na ekranie kasownika i jedno zbliżenie, które kończy zakup.",
+      "en": "Card or phone: choose the ticket on the validator screen and tap once to complete the purchase."
+    },
+    "doNotUseWhen": {
+      "pl": "Wariant Start/Stop albo dwa zbliżenia (użyj payment-card-select-double-tap).",
+      "en": "Start/Stop or two taps (use payment-card-select-double-tap)."
+    },
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. The ticket is chosen on the validator screen first; the single tap pays and completes the purchase.",
+    "action": {
+      "pl": "Wybierz bilet i zbliż kartę",
+      "en": "Choose a ticket and tap your card"
+    },
+    "when": {
+      "pl": "Po wejściu do pojazdu",
+      "en": "After boarding"
+    },
+    "steps": [
+      {
+        "text": {
+          "pl": "Po wejściu do pojazdu wybierz bilet na ekranie kasownika.",
+          "en": "After boarding, choose a ticket on the validator screen."
+        }
+      },
+      {
+        "text": {
+          "pl": "Zatwierdź zakup i zbliż kartę lub telefon do czytnika.",
+          "en": "Confirm the purchase and tap your card or phone on the reader."
+        }
+      },
+      {
+        "text": {
+          "pl": "Po akceptacji płatności bilet jest powiązany z kartą lub telefonem.",
+          "en": "Once the payment is accepted, the ticket is linked to your card or phone."
+        }
+      }
+    ]
+  },
+  {
+    "key": "payment-card-select-single-tap-timed",
+    "ticketType": "time-short",
+    "medium": "paymentCard",
+    "title": {
+      "pl": "Karta płatnicza, wybierz bilet i zbliż raz (bilet czasowy)",
+      "en": "Payment card, choose a ticket and tap once (time ticket)"
+    },
+    "useWhen": {
+      "pl": "Jak payment-card-select-single-tap, ale dla biletu dziennego, 24h, weekendowego lub 7-dniowego (ważny przez cały okres od skasowania).",
+      "en": "Like payment-card-select-single-tap, but for a day, 24h, weekend or 7-day ticket (valid for the whole period from validation)."
+    },
+    "doNotUseWhen": {
+      "pl": "Bilet jednorazowy lub jednoprzejazdowy (użyj payment-card-select-single-tap).",
+      "en": "A single-ride ticket (use payment-card-select-single-tap)."
+    },
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Inherits the texts of \"payment-card-select-single-tap\" and appends one step.",
+    "basedOn": "payment-card-select-single-tap",
+    "appendSteps": [
+      {
+        "text": {
+          "pl": "Jednorazowe skasowanie wystarczy: bilet działa przez cały okres ważności.",
+          "en": "Validating once is enough: the ticket works for its entire validity period."
+        }
+      }
+    ]
+  },
+  {
+    "key": "city-card-tap-timed",
+    "ticketType": "time-short",
+    "medium": "cityCard",
+    "title": {
+      "pl": "Karta miejska, e-portfel (bilet czasowy)",
+      "en": "City card, e-wallet (time ticket)"
+    },
+    "useWhen": {
+      "pl": "Jak city-card-tap, ale dla biletu dziennego, 24h, weekendowego lub 7-dniowego (ważny przez cały okres od skasowania).",
+      "en": "Like city-card-tap, but for a day, 24h, weekend or 7-day ticket (valid for the whole period from validation)."
+    },
+    "doNotUseWhen": {
+      "pl": "Bilet jednorazowy lub jednoprzejazdowy (użyj city-card-tap).",
+      "en": "A single-ride ticket (use city-card-tap)."
+    },
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Inherits the texts of \"city-card-tap\" and appends one step.",
+    "basedOn": "city-card-tap",
+    "appendSteps": [
+      {
+        "text": {
+          "pl": "Jednorazowe skasowanie wystarczy: bilet działa przez cały okres ważności.",
+          "en": "Validating once is enough: the ticket works for its entire validity period."
+        }
+      }
+    ]
+  },
+  {
+    "key": "city-card-validate-loaded-timed",
+    "ticketType": "time-short",
+    "medium": "cityCard",
+    "title": {
+      "pl": "Karta miejska, bilet zakodowany (bilet czasowy)",
+      "en": "City card, ticket already written (time ticket)"
+    },
+    "useWhen": {
+      "pl": "Jak city-card-validate-loaded, ale dla biletu dziennego, 24h, weekendowego lub 7-dniowego (ważny przez cały okres od skasowania).",
+      "en": "Like city-card-validate-loaded, but for a day, 24h, weekend or 7-day ticket (valid for the whole period from validation)."
+    },
+    "doNotUseWhen": {
+      "pl": "Bilet jednorazowy lub jednoprzejazdowy (użyj city-card-validate-loaded).",
+      "en": "A single-ride ticket (use city-card-validate-loaded)."
+    },
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Inherits the texts of \"city-card-validate-loaded\" and appends one step.",
+    "basedOn": "city-card-validate-loaded",
+    "appendSteps": [
+      {
+        "text": {
+          "pl": "Jednorazowe skasowanie wystarczy: bilet działa przez cały okres ważności.",
+          "en": "Validating once is enough: the ticket works for its entire validity period."
+        }
+      }
+    ]
+  },
+  {
+    "key": "app-start-stop",
+    "ticketType": "start-stop",
+    "medium": "app",
+    "title": {
+      "pl": "Aplikacja operatora, Start/Stop",
+      "en": "Operator's app, Start/Stop"
+    },
+    "useWhen": {
+      "pl": "Podróż Start/Stop w aplikacji operatora: skan kodu QR na początku i zakończenie podróży w aplikacji.",
+      "en": "A Start/Stop trip in the operator's app: scan a QR code at the start and end the trip in the app."
+    },
+    "doNotUseWhen": {
+      "pl": "Aplikacja zewnętrzna (Start/Stop jest tylko w aplikacji operatora) lub zwykły bilet.",
+      "en": "A third-party app (Start/Stop exists only in the operator app) or a regular ticket."
+    },
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Highest fare = the most expensive fare for that direction.",
+    "action": {
+      "pl": "Zeskanuj kod QR i zakończ podróż w aplikacji",
+      "en": "Scan the QR code and end the trip in the app"
+    },
+    "when": {
+      "pl": "Po wejściu do pojazdu i przed wyjściem",
+      "en": "After boarding and before leaving"
+    },
+    "steps": [
+      {
+        "text": {
+          "pl": "Włącz aplikację.",
+          "en": "Open the app."
+        }
+      },
+      {
+        "text": {
+          "pl": "Po wejściu do pojazdu zeskanuj w aplikacji kod QR.",
+          "en": "After boarding, scan the QR code in the app."
+        }
+      },
+      {
+        "text": {
+          "pl": "Przy wysiadaniu zakończ podróż w aplikacji. Bilet zostanie dobrany automatycznie. Jeśli nie zakończysz podróży, zostanie pobrana najwyższa opłata w danym kierunku.",
+          "en": "When getting off, end the trip in the app. The ticket will be chosen automatically. If you do not end the trip, the highest fare for that direction will be charged."
+        }
+      }
+    ]
+  },
+  {
+    "key": "payment-card-start-stop",
+    "ticketType": "start-stop",
+    "medium": "paymentCard",
+    "title": {
+      "pl": "Karta płatnicza, Start/Stop",
+      "en": "Payment card, Start/Stop"
+    },
+    "useWhen": {
+      "pl": "Karta lub telefon zbliżane przy wejściu i przy wyjściu; bilet dobiera się automatycznie.",
+      "en": "Card or phone tapped when boarding and when leaving; the ticket is chosen automatically."
+    },
+    "doNotUseWhen": {
+      "pl": "Pasażer sam wybiera bilet.",
+      "en": "The passenger chooses the ticket."
+    },
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Highest fare = the most expensive fare for that direction.",
+    "action": {
+      "pl": "Zbliż kartę lub telefon przy wejściu i przy wyjściu",
+      "en": "Tap your card or phone when boarding and when leaving"
+    },
+    "when": {
+      "pl": "Po wejściu do pojazdu i przed wyjściem",
+      "en": "After boarding and before leaving"
+    },
+    "steps": [
+      {
+        "text": {
+          "pl": "Po wejściu do pojazdu zbliż kartę lub telefon do terminala kasownika.",
+          "en": "After boarding, tap your card or phone on the validator terminal."
+        }
+      },
+      {
+        "text": {
+          "pl": "Przed wyjściem zbliż tę samą kartę lub telefon ponownie.",
+          "en": "Before leaving, tap the same card or phone again."
+        }
+      },
+      {
+        "text": {
+          "pl": "Bilet zostanie dobrany automatycznie. Jeśli nie zbliżysz karty lub telefonu przy wyjściu, zostanie pobrana najwyższa opłata w danym kierunku.",
+          "en": "The ticket will be chosen automatically. If you do not tap your card or phone when leaving, the highest fare for that direction will be charged."
+        }
+      }
+    ]
+  },
+  {
+    "key": "city-card-start-stop",
+    "ticketType": "start-stop",
+    "medium": "cityCard",
+    "title": {
+      "pl": "Karta miejska, Start/Stop",
+      "en": "City card, Start/Stop"
+    },
+    "useWhen": {
+      "pl": "Karta miejska zbliżana przy wejściu i przy wyjściu; bilet dobiera się automatycznie.",
+      "en": "City card tapped when boarding and when leaving; the ticket is chosen automatically."
+    },
+    "doNotUseWhen": {
+      "pl": "Pasażer sam wybiera bilet.",
+      "en": "The passenger chooses the ticket."
+    },
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Highest fare = the most expensive fare for that direction.",
+    "action": {
+      "pl": "Zbliż kartę miejską przy wejściu i przy wyjściu",
+      "en": "Tap your city card when boarding and when leaving"
+    },
+    "when": {
+      "pl": "Po wejściu do pojazdu i przed wyjściem",
+      "en": "After boarding and before leaving"
+    },
+    "steps": [
+      {
+        "text": {
+          "pl": "Po wejściu do pojazdu zbliż kartę miejską do kasownika.",
+          "en": "After boarding, tap your city card on the validator."
+        }
+      },
+      {
+        "text": {
+          "pl": "Przed wyjściem zbliż tę samą kartę ponownie.",
+          "en": "Before leaving, tap the same card again."
+        }
+      },
+      {
+        "text": {
+          "pl": "Bilet zostanie dobrany automatycznie. Jeśli nie zbliżysz karty przy wyjściu, zostanie pobrana najwyższa opłata w danym kierunku.",
+          "en": "The ticket will be chosen automatically. If you do not tap your card when leaving, the highest fare for that direction will be charged."
+        }
+      }
+    ]
+  },
+  {
+    "key": "app-period",
+    "ticketType": "period",
+    "medium": "app",
+    "title": {
+      "pl": "Aplikacja, bilet długookresowy",
+      "en": "App, long-term ticket"
+    },
+    "useWhen": {
+      "pl": "Bilet długookresowy w aplikacji, ważny od daty wybranej przy zakupie.",
+      "en": "A long-term app ticket, valid from the date chosen at purchase."
+    },
+    "doNotUseWhen": {
+      "pl": "Bilet krótkookresowy lub jednorazowy.",
+      "en": "A short-term or single ticket."
+    },
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Period ticket = long-term ticket (monthly, 90-day, yearly); nothing is validated in the vehicle.",
+    "action": {
+      "pl": "Kup bilet i jedź",
+      "en": "Buy a ticket and ride"
+    },
+    "when": {
+      "pl": "Bilet jest ważny od wybranej daty",
+      "en": "The ticket is valid from the chosen date"
+    },
+    "steps": [
+      {
+        "text": {
+          "pl": "Podczas zakupu w aplikacji wybierz datę, od której bilet ma obowiązywać.",
+          "en": "When buying in the app, choose the date from which the ticket is to be valid."
+        }
+      },
+      {
+        "text": {
+          "pl": "Bilet jest ważny od wybranej daty.",
+          "en": "The ticket is valid from the chosen date."
+        }
+      }
+    ]
+  },
+  {
+    "key": "city-card-period",
+    "ticketType": "period",
+    "medium": "cityCard",
+    "title": {
+      "pl": "Karta miejska, bilet długookresowy",
+      "en": "City card, long-term ticket"
+    },
+    "useWhen": {
+      "pl": "Bilet długookresowy zakodowany na karcie miejskiej (także imienny - to po prostu karta miejska).",
+      "en": "A long-term ticket written on the city card (a named ticket too - it is simply the city card)."
+    },
+    "doNotUseWhen": {
+      "pl": "Bilet jednorazowy lub czasowy na karcie.",
+      "en": "A single or time ticket on the card."
+    },
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. A named ticket on a card is simply the city card.",
+    "action": {
+      "pl": "Kup bilet i jedź",
+      "en": "Buy a ticket and ride"
+    },
+    "when": {
+      "pl": "Bilet jest zapisany na karcie",
+      "en": "The ticket is stored on the card"
+    },
+    "steps": [
+      {
+        "text": {
+          "pl": "Zakoduj bilet na karcie miejskiej przed pierwszym przejazdem.",
+          "en": "Write the ticket onto your city card before your first ride."
+        }
+      },
+      {
+        "text": {
+          "pl": "Bilet jest ważny od daty początku.",
+          "en": "The ticket is valid from the start date."
+        }
+      }
+    ]
+  },
+  {
+    "key": "payment-card-period",
+    "ticketType": "period",
+    "medium": "paymentCard",
+    "title": {
+      "pl": "Karta płatnicza jako identyfikator biletu",
+      "en": "Payment card as ticket identifier"
+    },
+    "useWhen": {
+      "pl": "Zwykła karta płatnicza jest identyfikatorem biletu długookresowego (np. GZM); bilet kupuje się w aplikacji, na stronie lub w punkcie.",
+      "en": "A regular payment card identifies a long-term ticket (e.g. GZM); the ticket is bought in the app, on the website or at a point of sale."
+    },
+    "doNotUseWhen": {
+      "pl": "Karta miejska (użyj city-card-period) lub bilet jednorazowy.",
+      "en": "A city card (use city-card-period) or a single ticket."
+    },
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. The payment card only identifies the ticket; it is not tapped on a validator.",
+    "action": {
+      "pl": "Kup bilet i jedź",
+      "en": "Buy a ticket and ride"
+    },
+    "when": {
+      "pl": "Bilet jest powiązany z kartą",
+      "en": "The ticket is linked to the card"
+    },
+    "steps": [
+      {
+        "text": {
+          "pl": "Kup bilet i wskaż swoją kartę płatniczą jako identyfikator biletu.",
+          "en": "Buy the ticket and select your payment card as the ticket identifier."
+        }
+      },
+      {
+        "text": {
+          "pl": "Bilet jest ważny od wybranej daty i powiązany z kartą.",
+          "en": "The ticket is valid from the chosen date and linked to the card."
+        }
+      }
+    ]
+  },
+  {
+    "key": "paper-period-bearer",
+    "ticketType": "period",
+    "medium": "paper",
+    "title": {
+      "pl": "Papierowy długookresowy na okaziciela",
+      "en": "Paper long-term bearer ticket"
+    },
+    "useWhen": {
+      "pl": "Papierowy bilet długookresowy bez imienia i nazwiska (na okaziciela).",
+      "en": "A paper long-term ticket without a name (bearer)."
+    },
+    "doNotUseWhen": {
+      "pl": "Bilet imienny (użyj paper-period-named).",
+      "en": "A named ticket (use paper-period-named)."
+    },
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Bearer = a ticket not tied to a named person.",
+    "action": {
+      "pl": "Zaznacz datę na bilecie i jedź",
+      "en": "Note the date on the ticket and ride"
+    },
+    "when": {
+      "pl": "Przed pierwszym przejazdem",
+      "en": "Before your first ride"
+    },
+    "steps": [
+      {
+        "text": {
+          "pl": "Przed wejściem do pojazdu wpisz lub zaznacz na bilecie datę, od której ma obowiązywać.",
+          "en": "Before boarding, write or mark on the ticket the date from which it is to be valid."
+        }
+      },
+      {
+        "text": {
+          "pl": "Bilet jest ważny od tej daty.",
+          "en": "The ticket is valid from that date."
+        }
+      }
+    ]
+  },
+  {
+    "key": "paper-period-named",
+    "ticketType": "period",
+    "medium": "paper",
+    "title": {
+      "pl": "Papierowy długookresowy imienny",
+      "en": "Paper long-term named ticket"
+    },
+    "useWhen": {
+      "pl": "Papierowy bilet długookresowy imienny: pasażer wpisuje imię i nazwisko przed wejściem do pojazdu.",
+      "en": "A named paper long-term ticket: the passenger writes their name on it before boarding."
+    },
+    "doNotUseWhen": {
+      "pl": "Bilet na okaziciela (użyj paper-period-bearer).",
+      "en": "A bearer ticket (use paper-period-bearer)."
+    },
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. The passenger writes their own name on the ticket before the first ride.",
+    "action": {
+      "pl": "Podpisz bilet i jedź",
+      "en": "Sign the ticket and ride"
+    },
+    "when": {
+      "pl": "Przed pierwszym przejazdem",
+      "en": "Before your first ride"
+    },
+    "steps": [
+      {
+        "text": {
+          "pl": "Przed wejściem do pojazdu wpisz na bilecie swoje imię i nazwisko.",
+          "en": "Before boarding, write your first and last name on the ticket."
+        }
+      },
+      {
+        "text": {
+          "pl": "Wpisz lub zaznacz na bilecie datę, od której ma obowiązywać.",
+          "en": "Write or mark on the ticket the date from which it is to be valid."
+        }
+      },
+      {
+        "text": {
+          "pl": "Bilet jest ważny od tej daty.",
+          "en": "The ticket is valid from that date."
+        }
+      }
+    ]
+  },
+  {
+    "key": "app-package-register",
+    "ticketType": "package",
+    "medium": "app",
+    "title": {
+      "pl": "Pakiet przejazdów, rejestracja w aplikacji",
+      "en": "Ride package, registration in the app"
+    },
+    "useWhen": {
+      "pl": "Pakiet przejazdów kupiony w aplikacji; każdy przejazd rejestruje się w aplikacji.",
+      "en": "A ride package bought in the app; every ride is registered in the app."
+    },
+    "doNotUseWhen": {
+      "pl": "Pakiet kupiony zwykłą kartą płatniczą (taki wariant nie istnieje).",
+      "en": "A package bought with a plain payment card (not offered)."
+    },
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Package = a pool of single rides; every ride must be registered, also after a transfer.",
+    "action": {
+      "pl": "Zarejestruj przejazd w aplikacji",
+      "en": "Register the ride in the app"
+    },
+    "when": {
+      "pl": "Przy każdym przejeździe, zaraz po wejściu",
+      "en": "On every ride, right after boarding"
+    },
+    "steps": [
+      {
+        "text": {
+          "pl": "Kup bilet pakietowy i wybierz datę, od której ma obowiązywać.",
+          "en": "Buy the package ticket and choose the date from which it is to be valid."
+        }
+      },
+      {
+        "text": {
+          "pl": "Po wejściu do pojazdu zarejestruj przejazd w aplikacji.",
+          "en": "After boarding, register the ride in the app."
+        }
+      },
+      {
+        "text": {
+          "pl": "Po przesiadce musisz na nowo zarejestrować przejazd.",
+          "en": "After a transfer you must register the ride again."
+        }
+      }
+    ]
+  },
+  {
+    "key": "city-card-package-register",
+    "ticketType": "package",
+    "medium": "cityCard",
+    "title": {
+      "pl": "Pakiet przejazdów, rejestracja kartą",
+      "en": "Ride package, registration with the card"
+    },
+    "useWhen": {
+      "pl": "Pakiet przejazdów powiązany z kartą miejską; każdy przejazd rejestruje się kartą w kasowniku.",
+      "en": "A ride package linked to the city card; every ride is registered by tapping the card on the validator."
+    },
+    "doNotUseWhen": {
+      "pl": "Zwykła karta płatnicza (pakietu nie kupuje się nią).",
+      "en": "A plain payment card (a package cannot be bought with it)."
+    },
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Package = a pool of single rides; every ride must be registered, also after a transfer.",
+    "action": {
+      "pl": "Zbliż kartę do kasownika",
+      "en": "Tap your card on the validator"
+    },
+    "when": {
+      "pl": "Przy każdym przejeździe, zaraz po wejściu",
+      "en": "On every ride, right after boarding"
+    },
+    "steps": [
+      {
+        "text": {
+          "pl": "Kup bilet pakietowy i wybierz datę, od której ma obowiązywać.",
+          "en": "Buy the package ticket and choose the date from which it is to be valid."
+        }
+      },
+      {
+        "text": {
+          "pl": "Po wejściu do pojazdu zbliż kartę do kasownika, by zarejestrować przejazd.",
+          "en": "After boarding, tap your card on the validator to register the ride."
+        }
+      },
+      {
+        "text": {
+          "pl": "Po przesiadce musisz na nowo zarejestrować przejazd.",
+          "en": "After a transfer you must register the ride again."
+        }
+      }
+    ]
+  }
+]

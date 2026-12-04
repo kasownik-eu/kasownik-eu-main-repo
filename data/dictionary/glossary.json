@@ -1,0 +1,93 @@
+[
+  {
+    "term": {
+      "pl": "kasownik",
+      "en": "validator"
+    },
+    "context": "On-board device where a paper ticket is validated or a card is tapped. Never \"punch machine\" or \"composter\"."
+  },
+  {
+    "term": {
+      "pl": "skasować bilet",
+      "en": "validate a ticket"
+    },
+    "context": "To make a ticket valid for a ride (validator, scan, activation). \"Kasowanie\" = validation. Not \"cancel\"."
+  },
+  {
+    "term": {
+      "pl": "numer pojazdu",
+      "en": "vehicle number"
+    },
+    "context": "The number of the vehicle shown inside/outside it. Not \"tab number\" (numer taborowy)."
+  },
+  {
+    "term": {
+      "pl": "kup bilet",
+      "en": "buy a ticket"
+    },
+    "context": "Starts the purchase process; it does not always mean money is taken at that moment."
+  },
+  {
+    "term": {
+      "pl": "identyfikator biletu",
+      "en": "ticket identifier"
+    },
+    "context": "What links a ticket to its holder: a city card or a payment card (not a person’s name)."
+  },
+  {
+    "term": {
+      "pl": "automat biletowy",
+      "en": "ticket machine"
+    },
+    "context": "A machine that sells tickets. Always \"automat biletowy\", not \"biletomat\"; not \"vending machine\"."
+  },
+  {
+    "term": {
+      "pl": "punkt obsługi pasażera (POP)",
+      "en": "passenger service point"
+    },
+    "context": "The operator’s own customer service and ticket sales point."
+  },
+  {
+    "term": {
+      "pl": "karta miejska",
+      "en": "city card"
+    },
+    "context": "The operator’s contactless card holding tickets and an e-wallet (Metrokarta, Opolka, KKM...). Names are the operator’s."
+  },
+  {
+    "term": {
+      "pl": "bilet okresowy / długookresowy",
+      "en": "period / long-term ticket"
+    },
+    "context": "A monthly, 90-day or yearly ticket; no validation during the ride."
+  },
+  {
+    "term": {
+      "pl": "na okaziciela",
+      "en": "bearer"
+    },
+    "context": "A ticket not tied to a named person."
+  },
+  {
+    "term": {
+      "pl": "w aplikacji",
+      "en": "in the app"
+    },
+    "context": "Value of <accessPlace> when the operator offers only the app."
+  },
+  {
+    "term": {
+      "pl": "w aplikacji lub na stronie",
+      "en": "in the app or on the website"
+    },
+    "context": "Value of <accessPlace> when the operator offers both the app and a website."
+  },
+  {
+    "term": {
+      "pl": "na stronie",
+      "en": "on the website"
+    },
+    "context": "Value of <accessPlace> when the operator offers only a website."
+  }
+]

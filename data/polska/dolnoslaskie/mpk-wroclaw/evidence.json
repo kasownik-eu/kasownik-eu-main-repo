@@ -508,170 +508,51 @@
     {
       "file": "tickets",
       "path": "media[0].action.pl",
-      "value": "Skasuj w kasowniku",
-      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
-      "quote": "skasowanie tradycyjnych biletów papierowych (zakupionych w punktach sprzedaży lub stacjonarnych automatach biletowych)"
-    },
-    {
-      "file": "tickets",
-      "path": "media[0].steps[0].pl",
-      "value": "Włóż papierowy bilet do kasownika w pojeździe.",
-      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
-      "quote": "skasowanie tradycyjnych biletów papierowych (zakupionych w punktach sprzedaży lub stacjonarnych automatach biletowych)"
-    },
-    {
-      "file": "tickets",
-      "path": "media[1].action.pl",
       "value": "Pokaż kod QR",
       "url": "https://www.urbancard.pl/aplikacja-mobilna-urbancard",
       "quote": "W przypadku kontroli biletowej należy okazać ekran aplikacji z kodem QR."
     },
     {
       "file": "tickets",
-      "path": "media[1].when.pl",
+      "path": "media[0].when.pl",
       "value": "Bilet ważny od zakupu",
       "url": "https://www.urbancard.pl/aplikacja-mobilna-urbancard",
       "quote": "Bilety zakupione w aplikacji są ważne od momentu ich zakupu."
     },
     {
       "file": "tickets",
-      "path": "media[1].steps[0].pl",
+      "path": "media[0].steps[0].pl",
       "value": "Podczas kontroli pokaż ekran aplikacji z kodem QR.",
       "url": "https://www.urbancard.pl/aplikacja-mobilna-urbancard",
       "quote": "W przypadku kontroli biletowej należy okazać ekran aplikacji z kodem QR."
     },
     {
       "file": "tickets",
-      "path": "media[2].action.pl",
-      "value": "Zbliż kartę do kasownika",
-      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
-      "quote": "przyłóż kartę URBANCARD EP lub kartę płatniczą do czytnika kart"
-    },
-    {
-      "file": "tickets",
-      "path": "media[2].when.pl",
-      "value": "Kasownik w pojeździe",
-      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
-      "quote": "Bilet w kasowniku w pojeździe można kupić za pomocą karty URBANCARD EP"
-    },
-    {
-      "file": "tickets",
-      "path": "media[2].steps[0].pl",
-      "value": "Wybierz bilet na ekranie kasownika.",
-      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
-      "quote": "Wybierz na ekranie dotykowym kasownika bilet (lub bilety) który chcesz kupić"
-    },
-    {
-      "file": "tickets",
-      "path": "media[2].steps[1].pl",
-      "value": "Przyłóż kartę do czytnika i poczekaj na akceptację.",
-      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
-      "quote": "Po zakupie biletu (lub biletów) kasownik wyświetla informację o akceptacji płatności."
-    },
-    {
-      "file": "tickets",
-      "path": "media[3].action.pl",
+      "path": "media[1].action.pl",
       "value": "Miej kartę przy sobie",
       "url": "https://www.wroclaw.pl/komunikacja/urbancard",
       "quote": "należy mieć przy sobie w czasie korzystania z przejazdów wrocławską komunikacją zbiorową i okazywać do kontroli osobom uprawnionym"
     },
     {
       "file": "tickets",
-      "path": "media[3].when.pl",
+      "path": "media[1].when.pl",
       "value": "Podczas kontroli biletów",
       "url": "https://www.wroclaw.pl/komunikacja/urbancard",
       "quote": "okazywać do kontroli osobom uprawnionym"
     },
     {
       "file": "tickets",
-      "path": "media[3].steps[0].pl",
+      "path": "media[1].steps[0].pl",
       "value": "Zabierz kartę URBANCARD w podróż.",
       "url": "https://www.wroclaw.pl/komunikacja/urbancard",
       "quote": "Kartę URBANCARD lub URBANCARD EP, do której przypisany został zakupiony bilet należy mieć przy sobie"
     },
     {
       "file": "tickets",
-      "path": "media[3].steps[1].pl",
+      "path": "media[1].steps[1].pl",
       "value": "Okaż kartę kontrolerowi.",
       "url": "https://www.wroclaw.pl/komunikacja/urbancard",
       "quote": "okazywać do kontroli osobom uprawnionym"
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[0].type",
-      "value": "machine",
-      "url": "https://www.wroclaw.pl/rodzaje-i-ceny-biletow",
-      "quote": "Bilety MPK Wrocław można zakupić w automatach stojących na wielu przystankach tramwajowych i autobusowych."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[0].steps[0].text.pl",
-      "value": "Kup bilet w automacie na przystanku.",
-      "url": "https://www.wroclaw.pl/rodzaje-i-ceny-biletow",
-      "quote": "Bilety MPK Wrocław można zakupić w automatach stojących na wielu przystankach tramwajowych i autobusowych."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[0].steps[1].text.pl",
-      "value": "Zapłać kartą płatniczą lub gotówką.",
-      "url": "https://www.wroclaw.pl/rodzaje-i-ceny-biletow",
-      "quote": "Za bilety możesz zapłacić kartą płatniczą lub gotówką."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[0].steps[2].text.pl",
-      "value": "Skasuj papierowy bilet w kasowniku w pojeździe.",
-      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
-      "quote": "skasowanie tradycyjnych biletów papierowych (zakupionych w punktach sprzedaży lub stacjonarnych automatach biletowych)"
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[1].type",
-      "value": "office",
-      "url": "https://www.wroclaw.pl/rodzaje-i-ceny-biletow",
-      "quote": "Istnieje również możliwość zakupienia ich w wybranych kioskach."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[1].steps[0].text.pl",
-      "value": "Kup bilet w wybranym kiosku lub punkcie sprzedaży.",
-      "url": "https://www.wroclaw.pl/rodzaje-i-ceny-biletow",
-      "quote": "Istnieje również możliwość zakupienia ich w wybranych kioskach."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[1].steps[1].text.pl",
-      "value": "Skasuj papierowy bilet w kasowniku w pojeździe.",
-      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
-      "quote": "skasowanie tradycyjnych biletów papierowych (zakupionych w punktach sprzedaży lub stacjonarnych automatach biletowych)"
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[2].type",
-      "value": "app",
-      "url": "https://www.urbancard.pl/aplikacja-mobilna-urbancard",
-      "quote": "W aplikacji mobilnej Urbancard można szybko i wygodnie kupić bilet jednorazowy, czasowy jak również okresowy."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[2].steps[0].text.pl",
-      "value": "Wybierz bilet w aplikacji Urbancard i zapłać.",
-      "url": "https://www.urbancard.pl/aplikacja-mobilna-urbancard",
-      "quote": "W aplikacji mobilnej Urbancard można szybko i wygodnie kupić bilet jednorazowy, czasowy jak również okresowy."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[2].steps[1].text.pl",
-      "value": "Bilet jest ważny od momentu zakupu.",
-      "url": "https://www.urbancard.pl/aplikacja-mobilna-urbancard",
-      "quote": "Bilety zakupione w aplikacji są ważne od momentu ich zakupu."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[2].steps[2].text.pl",
-      "value": "Podczas kontroli pokaż ekran aplikacji z kodem QR.",
-      "url": "https://www.urbancard.pl/aplikacja-mobilna-urbancard",
-      "quote": "W przypadku kontroli biletowej należy okazać ekran aplikacji z kodem QR."
     },
     {
       "file": "purchase",
@@ -679,27 +560,6 @@
       "value": "contactless",
       "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
       "quote": "Wybierz na ekranie dotykowym kasownika bilet (lub bilety) który chcesz kupić"
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[3].steps[0].text.pl",
-      "value": "Wybierz bilet na ekranie kasownika w pojeździe.",
-      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
-      "quote": "Wybierz na ekranie dotykowym kasownika bilet (lub bilety) który chcesz kupić"
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[3].steps[1].text.pl",
-      "value": "Naciśnij „KUPUJĘ I PŁACĘ” i przyłóż kartę do czytnika.",
-      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
-      "quote": "naciśnij przycisk „KUPUJĘ I PŁACĘ” i przyłóż kartę URBANCARD EP lub kartę płatniczą do czytnika kart"
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[3].steps[2].text.pl",
-      "value": "Poczekaj na informację o akceptacji płatności.",
-      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
-      "quote": "Po zakupie biletu (lub biletów) kasownik wyświetla informację o akceptacji płatności."
     },
     {
       "file": "purchase",
@@ -728,6 +588,76 @@
       "value": "Poczekaj na informację o akceptacji płatności.",
       "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
       "quote": "Po zakupie biletu (lub biletów) kasownik wyświetla informację o akceptacji płatności."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].channels[0]",
+      "value": "machine-print-unvalidated-ticket",
+      "url": "https://www.wroclaw.pl/rodzaje-i-ceny-biletow",
+      "quote": "Bilety MPK Wrocław można zakupić w automatach stojących na wielu przystankach tramwajowych i autobusowych."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].channels[0]",
+      "value": "partner-shop",
+      "url": "https://www.wroclaw.pl/rodzaje-i-ceny-biletow",
+      "quote": "Istnieje również możliwość zakupienia ich w wybranych kioskach."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].channels[0]",
+      "value": "app-operator-active-on-purchase",
+      "url": "https://www.urbancard.pl/aplikacja-mobilna-urbancard",
+      "quote": "Bilety zakupione w aplikacji są ważne od momentu ich zakupu."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[0]",
+      "value": "paper-unvalidated",
+      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
+      "quote": "skasowanie tradycyjnych biletów papierowych (zakupionych w punktach sprzedaży lub stacjonarnych automatach biletowych)"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[1]",
+      "value": "app-active-on-purchase",
+      "url": "https://www.urbancard.pl/aplikacja-mobilna-urbancard",
+      "quote": "Bilety zakupione w aplikacji są ważne od momentu ich zakupu."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].pairs[0]",
+      "value": "paper-unvalidated-timed",
+      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
+      "quote": "skasowanie tradycyjnych biletów papierowych (zakupionych w punktach sprzedaży lub stacjonarnych automatach biletowych)"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].pairs[1]",
+      "value": "app-active-on-purchase-timed",
+      "url": "https://www.urbancard.pl/aplikacja-mobilna-urbancard",
+      "quote": "Bilety zakupione w aplikacji są ważne od momentu ich zakupu."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].channels[0]",
+      "value": "contactless-select-single-tap",
+      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
+      "quote": "naciśnij przycisk „KUPUJĘ I PŁACĘ” i przyłóż kartę URBANCARD EP lub kartę płatniczą do czytnika kart"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[2]",
+      "value": "payment-card-select-single-tap",
+      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
+      "quote": "naciśnij przycisk „KUPUJĘ I PŁACĘ” i przyłóż kartę URBANCARD EP lub kartę płatniczą do czytnika kart"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].pairs[2]",
+      "value": "payment-card-select-single-tap-timed",
+      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
+      "quote": "naciśnij przycisk „KUPUJĘ I PŁACĘ” i przyłóż kartę URBANCARD EP lub kartę płatniczą do czytnika kart"
     }
   ]
 }

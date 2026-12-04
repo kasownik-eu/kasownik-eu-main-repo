@@ -24,10 +24,10 @@
         "pl": "automat biletowy, punkt sprzedaży (papierowy), aplikacja Urbancard, karta płatnicza w kasowniku, URBANCARD EP",
         "en": "ticket machine, point of sale (paper), Urbancard app, payment card at the validator, URBANCARD EP"
       },
-      "media": [
-        "paper",
-        "app",
-        "paymentCard"
+      "pairs": [
+        "paper-unvalidated",
+        "app-active-on-purchase",
+        "payment-card-select-single-tap"
       ]
     },
     {
@@ -54,10 +54,10 @@
         "pl": "automat biletowy, punkt sprzedaży (papierowy), aplikacja Urbancard, karta płatnicza w kasowniku, URBANCARD EP",
         "en": "ticket machine, point of sale (paper), Urbancard app, payment card at the validator, URBANCARD EP"
       },
-      "media": [
-        "paper",
-        "app",
-        "paymentCard"
+      "pairs": [
+        "paper-unvalidated",
+        "app-active-on-purchase",
+        "payment-card-select-single-tap"
       ]
     },
     {
@@ -84,10 +84,10 @@
         "pl": "automat biletowy, punkt sprzedaży (papierowy), aplikacja Urbancard, karta płatnicza w kasowniku, URBANCARD EP",
         "en": "ticket machine, point of sale (paper), Urbancard app, payment card at the validator, URBANCARD EP"
       },
-      "media": [
-        "paper",
-        "app",
-        "paymentCard"
+      "pairs": [
+        "paper-unvalidated",
+        "app-active-on-purchase",
+        "payment-card-select-single-tap"
       ]
     },
     {
@@ -114,10 +114,10 @@
         "pl": "automat biletowy, punkt sprzedaży (papierowy), aplikacja Urbancard, karta płatnicza w kasowniku, URBANCARD EP",
         "en": "ticket machine, point of sale (paper), Urbancard app, payment card at the validator, URBANCARD EP"
       },
-      "media": [
-        "paper",
-        "app",
-        "paymentCard"
+      "pairs": [
+        "paper-unvalidated",
+        "app-active-on-purchase",
+        "payment-card-select-single-tap"
       ]
     },
     {
@@ -144,10 +144,10 @@
         "pl": "automat biletowy, punkt sprzedaży (papierowy), aplikacja Urbancard, karta płatnicza w kasowniku, URBANCARD EP",
         "en": "ticket machine, point of sale (paper), Urbancard app, payment card at the validator, URBANCARD EP"
       },
-      "media": [
-        "paper",
-        "app",
-        "paymentCard"
+      "pairs": [
+        "paper-unvalidated",
+        "app-active-on-purchase",
+        "payment-card-select-single-tap"
       ]
     },
     {
@@ -174,10 +174,10 @@
         "pl": "automat biletowy, punkt sprzedaży (papierowy), aplikacja Urbancard, karta płatnicza w kasowniku, URBANCARD EP",
         "en": "ticket machine, point of sale (paper), Urbancard app, payment card at the validator, URBANCARD EP"
       },
-      "media": [
-        "paper",
-        "app",
-        "paymentCard"
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-active-on-purchase-timed",
+        "payment-card-select-single-tap-timed"
       ]
     },
     {
@@ -204,10 +204,10 @@
         "pl": "automat biletowy, punkt sprzedaży (papierowy), aplikacja Urbancard, karta płatnicza w kasowniku, URBANCARD EP",
         "en": "ticket machine, point of sale (paper), Urbancard app, payment card at the validator, URBANCARD EP"
       },
-      "media": [
-        "paper",
-        "app",
-        "paymentCard"
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-active-on-purchase-timed",
+        "payment-card-select-single-tap-timed"
       ]
     },
     {
@@ -234,10 +234,10 @@
         "pl": "automat biletowy, punkt sprzedaży (papierowy), aplikacja Urbancard, karta płatnicza w kasowniku, URBANCARD EP",
         "en": "ticket machine, point of sale (paper), Urbancard app, payment card at the validator, URBANCARD EP"
       },
-      "media": [
-        "paper",
-        "app",
-        "paymentCard"
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-active-on-purchase-timed",
+        "payment-card-select-single-tap-timed"
       ]
     },
     {
@@ -264,10 +264,10 @@
         "pl": "automat biletowy, punkt sprzedaży (papierowy), aplikacja Urbancard, karta płatnicza w kasowniku, URBANCARD EP",
         "en": "ticket machine, point of sale (paper), Urbancard app, payment card at the validator, URBANCARD EP"
       },
-      "media": [
-        "paper",
-        "app",
-        "paymentCard"
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-active-on-purchase-timed",
+        "payment-card-select-single-tap-timed"
       ]
     },
     {
@@ -294,10 +294,10 @@
         "pl": "automat biletowy, punkt sprzedaży (papierowy), aplikacja Urbancard, karta płatnicza w kasowniku, URBANCARD EP",
         "en": "ticket machine, point of sale (paper), Urbancard app, payment card at the validator, URBANCARD EP"
       },
-      "media": [
-        "paper",
-        "app",
-        "paymentCard"
+      "pairs": [
+        "paper-unvalidated",
+        "app-active-on-purchase",
+        "payment-card-select-single-tap"
       ]
     },
     {
@@ -325,8 +325,10 @@
         "en": "ticket machine, point of sale, Urbancard app"
       },
       "media": [
-        "cityCard",
-        "app"
+        "cityCard"
+      ],
+      "pairs": [
+        "app-active-on-purchase-timed"
       ]
     },
     {
@@ -673,8 +675,10 @@
         "en": "ticket machine, point of sale, Urbancard app"
       },
       "media": [
-        "cityCard",
-        "app"
+        "cityCard"
+      ],
+      "pairs": [
+        "app-active-on-purchase-timed"
       ]
     },
     {
@@ -1057,19 +1061,6 @@
   ],
   "media": [
     {
-      "type": "paper",
-      "action": {
-        "pl": "Skasuj w kasowniku",
-        "en": "Validate in the validator"
-      },
-      "steps": [
-        {
-          "pl": "Włóż papierowy bilet do kasownika w pojeździe.",
-          "en": "Put the paper ticket into the validator on board."
-        }
-      ]
-    },
-    {
       "type": "app",
       "action": {
         "pl": "Pokaż kod QR",
@@ -1083,27 +1074,6 @@
         {
           "pl": "Podczas kontroli pokaż ekran aplikacji z kodem QR.",
           "en": "Show the app screen with the QR code during a check."
-        }
-      ]
-    },
-    {
-      "type": "paymentCard",
-      "action": {
-        "pl": "Zbliż kartę do kasownika",
-        "en": "Tap your card on the validator"
-      },
-      "when": {
-        "pl": "Kasownik w pojeździe",
-        "en": "Validator on board"
-      },
-      "steps": [
-        {
-          "pl": "Wybierz bilet na ekranie kasownika.",
-          "en": "Choose a ticket on the validator screen."
-        },
-        {
-          "pl": "Przyłóż kartę do czytnika i poczekaj na akceptację.",
-          "en": "Tap the card on the reader and wait for approval."
         }
       ]
     },
