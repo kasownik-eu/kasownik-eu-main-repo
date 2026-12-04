@@ -387,7 +387,7 @@ Bilet grupowy kasuje się tak samo jak jednorazowy, a kroki i tak mówią o szuk
 wspólnych kluczy par T1, osobnego typu `group` w słowniku nie ma (jak okaziciel w T6). Różnice (np. GZM: grupowy nie w automatach,
 ważność od zakupu vs skasowania) zostają w danych operatora i kanałach.
 
-### Pary T3 `start-stop` (propozycja do weryfikacji)
+### Pary T3 `start-stop` (zatwierdzone)
 
 Wzór: GZM (wejście i wyjście: QR + zakończenie w aplikacji; karta płatnicza i Metrokarta: przyłożenie przy wejściu i przy wyjściu).
 Brak par `paper` i `vehicle` (bilet Start/Stop tam nie występuje). Start/Stop tylko w aplikacji operatora (nie w aplikacjach trzecich, wg użytkownika). Najwyższa opłata za brak zakończenia podróży (wg użytkownika, GZM i Londyn) powtarza się w każdej parze.
@@ -415,6 +415,13 @@ Brak par `paper` i `vehicle` (bilet Start/Stop tam nie występuje). Start/Stop t
   1. Po wejściu do pojazdu zbliż kartę miejską do kasownika.
   2. Przed wyjściem zbliż tę samą kartę ponownie.
   3. Bilet zostanie dobrany automatycznie. Jeśli nie zbliżysz karty przy wyjściu, zostanie pobrana najwyższa opłata w danym kierunku.
+
+### T5 `time-short` (propozycja do weryfikacji: wchłonąć przez T1)
+
+Dane: bilety dzienne, 24/48/72h, weekendowe, 7-dniowe występują na tych samych nośnikach i kasują się tak samo jak T1
+(papier, aplikacja, karta płatnicza, karta miejska). Różni je tylko czas ważności, a ten jest w danych biletu.
+Propozycja: wspólne klucze par T1 (jak T2); `time-single` zmienia sens na „ważny określony czas od skasowania lub aktywacji".
+Bilety 7-dniowe imienne na `cityCard` (Wrocław, Jaworzno) to semantyka T6 (`period`), nie T5.
 
 ## Otwarte
 
