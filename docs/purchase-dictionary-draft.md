@@ -427,11 +427,11 @@ Bilety imienne: bez nowego klucza papierowego imiennego; imienne są w aplikacji
 „ważne od momentu aktywacji” (istniejące klucze `app-activate-in-vehicle`, `city-card-*`). 7-dniowe imienne na `cityCard` to T6.
 Uwaga: „skasowanie” w kluczach aplikacyjnych brzmi nieidealnie; do zmiany przy zadaniu 2, jeśli zajdzie potrzeba.
 
-### Pary T6 `period` (propozycja do weryfikacji, wersja 2)
+### Pary T6 `period` (zatwierdzone)
 
 Dane: GZM (app: „ważny od daty wybranej przy zakupie”; zwykła karta płatnicza jako identyfikator biletu miesięcznego, zakup w aplikacji/na stronie/w POP),
 karta miejska z zakodowanym biletem, papier (data początku wpisana lub zaznaczona na bilecie; imienny podpisany przed wejściem do pojazdu).
-Okaziciel to opcja, nie osobny typ. Kasowania biletów długoterminowych nie ma. Akcja w stylu „kupujesz i masz”, bez zaprzeczeń.
+Okaziciel to opcja, nie osobny typ: na papierze to `paper-period-bearer` (bez podpisu), w aplikacji i na karcie zwykłe klucze. Bilet imienny na karcie = po prostu karta miejska (bez osobnego klucza). Kasowania biletów długoterminowych nie ma. Akcja w stylu „kupujesz i masz”, bez zaprzeczeń.
 
 **`period` × `app-period`**
 - `action`: Kup bilet i jedź
@@ -454,7 +454,7 @@ Okaziciel to opcja, nie osobny typ. Kasowania biletów długoterminowych nie ma.
   1. Kup bilet i wskaż swoją kartę płatniczą jako identyfikator biletu.
   2. Bilet jest ważny od wybranej daty i powiązany z kartą.
 
-**`period` × `paper-period`**
+**`period` × `paper-period-bearer`** (okaziciel: bilet bez podpisu)
 - `action`: Zaznacz datę na bilecie i jedź
 - `when`: Przed pierwszym przejazdem
 - `steps`:
