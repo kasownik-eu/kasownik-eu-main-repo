@@ -427,26 +427,47 @@ Bilety imienne: bez nowego klucza papierowego imiennego; imienne są w aplikacji
 „ważne od momentu aktywacji” (istniejące klucze `app-activate-in-vehicle`, `city-card-*`). 7-dniowe imienne na `cityCard` to T6.
 Uwaga: „skasowanie” w kluczach aplikacyjnych brzmi nieidealnie; do zmiany przy zadaniu 2, jeśli zajdzie potrzeba.
 
-### Pary T6 `period` (propozycja do weryfikacji)
+### Pary T6 `period` (propozycja do weryfikacji, wersja 2)
 
-Dane: GZM (app: „ważny od daty wybranej przy zakupie”), Jaworzno/Wrocław/Opole/Bielsko (karta miejska z zakodowanym biletem, bez przykładania),
-Bielsko (papier „Miesięczny”). Okaziciel to opcja, nie osobny typ (zatwierdzone wcześniej). Kasowania w pojeździe brak.
+Dane: GZM (app: „ważny od daty wybranej przy zakupie”; zwykła karta płatnicza jako identyfikator biletu miesięcznego, zakup w aplikacji/na stronie/w POP),
+karta miejska z zakodowanym biletem, papier (data początku wpisana lub zaznaczona na bilecie; imienny podpisany przed wejściem do pojazdu).
+Okaziciel to opcja, nie osobny typ. Kasowania biletów długoterminowych nie ma. Akcja w stylu „kupujesz i masz”, bez zaprzeczeń.
 
 **`period` × `app-period`**
-- `action`: Nic nie kasujesz
+- `action`: Kup bilet i jedź
 - `when`: Bilet jest ważny od wybranej daty
 - `steps`:
   1. Podczas zakupu w aplikacji wybierz datę, od której bilet ma obowiązywać.
-  2. Bilet jest ważny od wybranej daty. Nie musisz go kasować.
+  2. Bilet jest ważny od wybranej daty.
 
 **`period` × `city-card-period`**
-- `action`: Nic nie kasujesz
+- `action`: Kup bilet i jedź
 - `when`: Bilet jest zapisany na karcie
 - `steps`:
-  1. Zakoduj bilet na karcie miejskiej (przed pierwszym przejazdem).
-  2. Bilet jest ważny od daty początku. Nie musisz zbliżać karty do kasownika.
+  1. Zakoduj bilet na karcie miejskiej przed pierwszym przejazdem.
+  2. Bilet jest ważny od daty początku.
 
-**`period` × `paper-period`** (do rozstrzygnięcia: Bielsko „Miesięczny”, papier)
+**`period` × `payment-card-period`** (GZM: karta płatnicza jako identyfikator)
+- `action`: Kup bilet i jedź
+- `when`: Bilet jest powiązany z kartą
+- `steps`:
+  1. Kup bilet i wskaż swoją kartę płatniczą jako identyfikator biletu.
+  2. Bilet jest ważny od wybranej daty i powiązany z kartą.
+
+**`period` × `paper-period`**
+- `action`: Zaznacz datę na bilecie i jedź
+- `when`: Przed pierwszym przejazdem
+- `steps`:
+  1. Przed wejściem do pojazdu wpisz lub zaznacz na bilecie datę, od której ma obowiązywać.
+  2. Bilet jest ważny od tej daty.
+
+**`period` × `paper-period-named`** (bilet imienny)
+- `action`: Podpisz bilet i jedź
+- `when`: Przed pierwszym przejazdem
+- `steps`:
+  1. Przed wejściem do pojazdu wpisz na bilecie swoje imię i nazwisko.
+  2. Wpisz lub zaznacz na bilecie datę, od której ma obowiązywać.
+  3. Bilet jest ważny od tej daty.
 
 ## Otwarte
 
