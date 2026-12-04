@@ -84,9 +84,9 @@ export function CitiesBrowser({ groups, reportUrl = REPORT_URL }: Props) {
       ) : (
         <div className="mt-6 gap-6 md:columns-2 lg:columns-3">
           {visible.map((group) => (
-            <section key={group.id} aria-labelledby={group.id} className="mb-6 break-inside-avoid">
-              <Card className="gap-0 py-0 shadow-xs">
-                <CardHeader className="flex items-center justify-between gap-3 border-b-2 bg-highlight px-5 py-3.5 [.border-b]:pb-3.5">
+            <section key={group.id} aria-labelledby={group.id} className="mb-6">
+              <Card className="block gap-0 overflow-visible py-0 shadow-xs box-decoration-clone">
+                <CardHeader className="flex items-center justify-between gap-3 break-after-avoid rounded-t-xl border-b-2 bg-highlight px-5 py-3.5 [.border-b]:pb-3.5">
                   <CardTitle className="text-lg font-semibold">
                     <h2 id={group.id}>{group.name}</h2>
                   </CardTitle>
@@ -96,10 +96,10 @@ export function CitiesBrowser({ groups, reportUrl = REPORT_URL }: Props) {
                 </CardHeader>
                 <ul>
                   {group.cities.map((city) => (
-                    <li key={city.slug} className="border-b last:border-b-0">
+                    <li key={city.slug} className="group/li break-inside-avoid border-b last:border-b-0">
                       <Link
                         href={{ pathname: '/city/[slug]', params: { slug: city.slug } }}
-                        className="group flex min-h-14 items-center justify-between gap-3 px-5 py-2 text-lg font-medium hover:bg-highlight"
+                        className="group flex min-h-14 group-last/li:rounded-b-xl items-center justify-between gap-3 px-5 py-2 text-lg font-medium hover:bg-highlight"
                       >
                         <span className="flex items-center gap-3">
                           <StopDot />
