@@ -427,6 +427,27 @@ Bilety imienne: bez nowego klucza papierowego imiennego; imienne są w aplikacji
 „ważne od momentu aktywacji” (istniejące klucze `app-activate-in-vehicle`, `city-card-*`). 7-dniowe imienne na `cityCard` to T6.
 Uwaga: „skasowanie” w kluczach aplikacyjnych brzmi nieidealnie; do zmiany przy zadaniu 2, jeśli zajdzie potrzeba.
 
+### Pary T6 `period` (propozycja do weryfikacji)
+
+Dane: GZM (app: „ważny od daty wybranej przy zakupie”), Jaworzno/Wrocław/Opole/Bielsko (karta miejska z zakodowanym biletem, bez przykładania),
+Bielsko (papier „Miesięczny”). Okaziciel to opcja, nie osobny typ (zatwierdzone wcześniej). Kasowania w pojeździe brak.
+
+**`period` × `app-period`**
+- `action`: Nic nie kasujesz
+- `when`: Bilet jest ważny od wybranej daty
+- `steps`:
+  1. Podczas zakupu w aplikacji wybierz datę, od której bilet ma obowiązywać.
+  2. Bilet jest ważny od wybranej daty. Nie musisz go kasować.
+
+**`period` × `city-card-period`**
+- `action`: Nic nie kasujesz
+- `when`: Bilet jest zapisany na karcie
+- `steps`:
+  1. Zakoduj bilet na karcie miejskiej (przed pierwszym przejazdem).
+  2. Bilet jest ważny od daty początku. Nie musisz zbliżać karty do kasownika.
+
+**`period` × `paper-period`** (do rozstrzygnięcia: Bielsko „Miesięczny”, papier)
+
 ## Otwarte
 
 - Biletomat w pojeździe, który drukuje bilet DO skasowania w kasowniku (Opole): osobny klucz? Zob. pytanie w rozmowie.
