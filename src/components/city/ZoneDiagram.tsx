@@ -132,31 +132,22 @@ function Rings({ diagram, items, paint, alt }: { diagram: Extract<Diagram, { typ
   )
 }
 
-// Patchwork systems (each city its own zone): a section per zone, a hexagon per city in the zone's colour. The hexes
-// only group places, they say nothing about where the cities lie. Rows alternate 3 and 2 hexes and are anchored left
-// (not centred), so a short last row still sits in the honeycomb (margin, not padding: percent widths must stay relative to the whole row). Phones get plain chips: hexes with real names do
-// not fit at that width, and the table below repeats everything anyway
-const HEX = 'polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%)'
-
-function Honeycomb({ diagram, items, paint, zoneLabel }: { diagram: Extract<Diagram, { type: 'cluster' }>; items: Item[]; paint: Paint; zoneLabel: string }) {
+// Patchwork systems (each city its own zone): a section per zone (badge + name) with its places as chips in the
+// zone's colour. The chips only group places, they say nothing about where the cities lie. Sections flow into two
+// balanced columns from `md`
+function Chips({ diagram, items, paint, zoneLabel }: { diagram: Extract<Diagram, { type: 'cluster' }>; items: Item[]; paint: Paint; zoneLabel: string }) {
   return (
     <ol className="md:columns-2 md:gap-x-8">
       {items.map((item, zone) => {
         const places = diagram.places.filter((place) => place.zone === zone)
-        const rows: string[][] = []
-        for (let next = 0, wide = true; next < places.length; wide = !wide) {
-          const row = places.slice(next, next + (wide ? 3 : 2)).map((place) => place.name)
-          rows.push(row)
-          next += row.length
-        }
         return (
-          <li key={zone} className="mb-8 min-w-0 break-inside-avoid">
+          <li key={zone} className="mb-6 min-w-0 break-inside-avoid">
             <div className="flex items-center gap-2 text-sm font-semibold">
               <Badge zone={zone} paint={paint} />
               <span className="sr-only">{zoneLabel} </span>
               {item.name}
             </div>
-            <ul className="mt-3 flex flex-wrap gap-1.5 md:hidden">
+            <ul className="mt-3 flex flex-wrap gap-1.5">
               {places.map((place, k) => (
                 <li
                   key={k}
@@ -164,31 +155,6 @@ function Honeycomb({ diagram, items, paint, zoneLabel }: { diagram: Extract<Diag
                   style={{ background: paint.background(zone) }}
                 >
                   {place.name}
-                </li>
-              ))}
-            </ul>
-            <ul className="mt-3 hidden md:block">
-              {rows.map((row, r) => (
-                <li key={r} className={`flex ${r > 0 ? '-mt-[8.66%]' : ''}`}>
-                  <ul className="contents">
-                    {row.map((name, k) => (
-                      <li
-                        key={k}
-                        className={`relative aspect-[866/1000] w-[30%] ${k === 0 ? (r % 2 === 0 ? 'ml-[5%]' : 'ml-[20%]') : ''}`}
-                      >
-                        <div
-                          aria-hidden="true"
-                          className="absolute inset-[2px]"
-                          style={{ clipPath: HEX, background: paint.background(zone) }}
-                        />
-                        <span
-                          className={`absolute inset-0 grid place-items-center px-[17%] text-center text-xs leading-tight font-medium [overflow-wrap:anywhere] ${paint.text(zone)}`}
-                        >
-                          {name}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
                 </li>
               ))}
             </ul>
@@ -264,7 +230,7 @@ export async function ZoneDiagram({ zones }: { zones: ZonesView }) {
       {diagram.type === 'rings' ? (
         <Rings diagram={diagram} items={items} paint={paint} alt={t('diagramAlt')} />
       ) : diagram.type === 'cluster' ? (
-        <Honeycomb diagram={diagram} items={items} paint={paint} zoneLabel={t('zone')} />
+        <Chips diagram={diagram} items={items} paint={paint} zoneLabel={t('zone')} />
       ) : (
         <Bands diagram={diagram} items={items} paint={paint} hub={t('hub')} zoneLabel={t('zone')} />
       )}
