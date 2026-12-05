@@ -119,6 +119,22 @@
                 "type": {
                   "type": "string",
                   "const": "rings"
+                },
+                "satellites": {
+                  "anyOf": [
+                    {
+                      "maxItems": 4,
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      }
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
                 }
               },
               "required": [

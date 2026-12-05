@@ -22,6 +22,15 @@ describe('zones.json diagram', () => {
     expect(zonesFile.safeParse({ enabled: true, diagram: cluster(0) }).success).toBe(false)
   })
 
+  it('validates rings satellites (an airport zone outside the rings)', () => {
+    const three = [...items, { name: { pl: 'Lotnisko' } }]
+    const rings = (satellites: number[]) => ({ enabled: true, items: three, diagram: { type: 'rings', satellites } })
+    expect(zonesFile.safeParse(rings([2])).success).toBe(true)
+    expect(zonesFile.safeParse(rings([3])).success).toBe(false) // no such zone
+    expect(zonesFile.safeParse(rings([2, 2])).success).toBe(false) // twice
+    expect(zonesFile.safeParse({ enabled: true, items, diagram: { type: 'rings', satellites: [0, 1] } }).success).toBe(false) // nothing left in the rings
+  })
+
   it('needs no diagram at all', () => {
     expect(zonesFile.safeParse({ enabled: true, items }).success).toBe(true)
   })

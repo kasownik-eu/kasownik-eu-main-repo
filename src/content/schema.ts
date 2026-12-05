@@ -258,7 +258,8 @@ const diagramPlace = z.strictObject({ name: localizedText, zone: zoneRef })
 // whose zones follow lines (rail, suburban). `cluster`: one tile per zone listing its places, for patchwork systems
 // where each city or municipality is its own zone (no centre, no route). `none`: draw nothing.
 export const zoneDiagram = z.discriminatedUnion('type', [
-  z.strictObject({ type: z.literal('rings') }),
+  // `satellites`: zones outside the concentric order (an airport zone), drawn as small circles beside the rings
+  z.strictObject({ type: z.literal('rings'), satellites: z.array(zoneRef).max(4).nullish() }),
   z.strictObject({ type: z.literal('none') }),
   z.strictObject({ type: z.literal('cluster'), places: z.array(diagramPlace).min(1) }),
   z.strictObject({
@@ -292,6 +293,16 @@ export const zonesFile = z
           path,
           message: `Zone ${zone} does not exist: "items" has ${count} (0 = the first)`,
         })
+      }
+    }
+    if (diagram?.type === 'rings' && diagram.satellites?.length) {
+      const sats = diagram.satellites
+      sats.forEach((zone, i) => check(zone, ['diagram', 'satellites', i]))
+      if (new Set(sats).size !== sats.length) {
+        ctx.addIssue({ code: 'custom', path: ['diagram', 'satellites'], message: 'A zone is listed twice' })
+      }
+      if (sats.length >= count) {
+        ctx.addIssue({ code: 'custom', path: ['diagram', 'satellites'], message: 'At least one zone must stay in the rings' })
       }
     }
     if (diagram?.type === 'line') {
