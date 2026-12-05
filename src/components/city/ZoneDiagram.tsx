@@ -17,11 +17,10 @@ type Paint = {
   text: (zone: number) => string
 }
 
-// `satellites`: zones outside the ramp (airport), neutral and dashed. `uniform`: no zone is "more" than another
-// (patchwork systems), so all share one colour
-const makePaint = (count: number, satellites: number[] = [], uniform = false): Paint => {
+// `satellites`: zones outside the ramp (airport), neutral and dashed
+const makePaint = (count: number, satellites: number[] = []): Paint => {
   const rings = Array.from({ length: count }, (_, zone) => zone).filter((zone) => !satellites.includes(zone))
-  const percent = (zone: number) => (uniform ? 60 : shade(rings.indexOf(zone), rings.length))
+  const percent = (zone: number) => shade(rings.indexOf(zone), rings.length)
   return {
     isSatellite: (zone) => satellites.includes(zone),
     background: (zone) => (satellites.includes(zone) ? 'var(--muted)' : mix(percent(zone))),
@@ -133,47 +132,69 @@ function Rings({ diagram, items, paint, alt }: { diagram: Extract<Diagram, { typ
   )
 }
 
-// A honeycomb: one hexagon per zone with its name and places inside. Hexes do not touch by meaning (a patchwork
-// system has no centre and no route): they only group places. Rows alternate 3 and 2 so the cells nest
+// Patchwork systems (each city its own zone): a section per zone, a hexagon per city in the zone's colour. The hexes
+// only group places, they say nothing about where the cities lie. Rows alternate 3 and 2 hexes and are anchored left
+// (not centred), so a short last row still sits in the honeycomb (margin, not padding: percent widths must stay relative to the whole row). Phones get plain chips: hexes with real names do
+// not fit at that width, and the table below repeats everything anyway
 const HEX = 'polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%)'
 
 function Honeycomb({ diagram, items, paint, zoneLabel }: { diagram: Extract<Diagram, { type: 'cluster' }>; items: Item[]; paint: Paint; zoneLabel: string }) {
-  const rows: number[][] = []
-  for (let next = 0, wide = true; next < items.length; wide = !wide) {
-    const row = Array.from({ length: wide ? 3 : 2 }, (_, k) => next + k).filter((zone) => zone < items.length)
-    rows.push(row)
-    next += row.length
-  }
-
   return (
-    <ol className="mx-auto max-w-2xl">
-      {rows.map((row, r) => (
-        <li key={r} className={`flex justify-center ${r > 0 ? '-mt-[8.66%]' : ''}`}>
-          <ol className="contents">
-            {row.map((zone) => {
-              const places = diagram.places.filter((place) => place.zone === zone)
-              return (
-                <li key={zone} className="relative aspect-[866/1000] w-[30%]">
-                  <div aria-hidden="true" className="absolute inset-0 bg-primary" style={{ clipPath: HEX }} />
-                  <div aria-hidden="true" className="absolute inset-[3px] bg-card" style={{ clipPath: HEX }} />
-                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 px-[16%] text-center">
-                    <Badge zone={zone} paint={paint} />
-                    <span className="text-xs leading-tight font-semibold sm:text-sm">
-                      <span className="sr-only">{zoneLabel} </span>
-                      {items[zone].name}
-                    </span>
-                    {places.length > 0 && (
-                      <span className="hidden line-clamp-3 text-[11px] leading-tight text-muted-foreground sm:block">
-                        {places.map((place) => place.name).join(', ')}
-                      </span>
-                    )}
-                  </div>
+    <ol className="md:columns-2 md:gap-x-8">
+      {items.map((item, zone) => {
+        const places = diagram.places.filter((place) => place.zone === zone)
+        const rows: string[][] = []
+        for (let next = 0, wide = true; next < places.length; wide = !wide) {
+          const row = places.slice(next, next + (wide ? 3 : 2)).map((place) => place.name)
+          rows.push(row)
+          next += row.length
+        }
+        return (
+          <li key={zone} className="mb-8 min-w-0 break-inside-avoid">
+            <div className="flex items-center gap-2 text-sm font-semibold">
+              <Badge zone={zone} paint={paint} />
+              <span className="sr-only">{zoneLabel} </span>
+              {item.name}
+            </div>
+            <ul className="mt-3 flex flex-wrap gap-1.5 md:hidden">
+              {places.map((place, k) => (
+                <li
+                  key={k}
+                  className={`rounded-full border px-2.5 py-0.5 text-xs ${paint.text(zone)}`}
+                  style={{ background: paint.background(zone) }}
+                >
+                  {place.name}
                 </li>
-              )
-            })}
-          </ol>
-        </li>
-      ))}
+              ))}
+            </ul>
+            <ul className="mt-3 hidden md:block">
+              {rows.map((row, r) => (
+                <li key={r} className={`flex ${r > 0 ? '-mt-[8.66%]' : ''}`}>
+                  <ul className="contents">
+                    {row.map((name, k) => (
+                      <li
+                        key={k}
+                        className={`relative aspect-[866/1000] w-[30%] ${k === 0 ? (r % 2 === 0 ? 'ml-[5%]' : 'ml-[20%]') : ''}`}
+                      >
+                        <div
+                          aria-hidden="true"
+                          className="absolute inset-[2px]"
+                          style={{ clipPath: HEX, background: paint.background(zone) }}
+                        />
+                        <span
+                          className={`absolute inset-0 grid place-items-center px-[17%] text-center text-xs leading-tight font-medium [overflow-wrap:anywhere] ${paint.text(zone)}`}
+                        >
+                          {name}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </li>
+        )
+      })}
     </ol>
   )
 }
@@ -236,7 +257,7 @@ export async function ZoneDiagram({ zones }: { zones: ZonesView }) {
   if (!diagram || diagram.type === 'none' || items.length === 0) return null
 
   const t = await getTranslations('ZoneInfo')
-  const paint = makePaint(items.length, diagram.type === 'rings' ? (diagram.satellites ?? []) : [], diagram.type === 'cluster')
+  const paint = makePaint(items.length, diagram.type === 'rings' ? (diagram.satellites ?? []) : [])
 
   return (
     <figure className="rounded-xl border bg-card p-4">
