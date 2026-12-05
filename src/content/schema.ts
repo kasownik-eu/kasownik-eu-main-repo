@@ -265,6 +265,9 @@ export const zoneDiagram = z.discriminatedUnion('type', [
   z.strictObject({
     type: z.literal('line'),
     hub: optionalText,
+    // zones outside the route order (an airport): neutral and dashed, at the end of a line that stops there, or in
+    // a separate row when no line does
+    satellites: z.array(zoneRef).max(4).nullish(),
     lines: z
       .array(z.strictObject({ name: localizedText, stops: z.array(diagramStop).min(1) }))
       .min(1),
@@ -295,11 +298,14 @@ export const zonesFile = z
         })
       }
     }
-    if (diagram?.type === 'rings' && diagram.satellites?.length) {
+    if ((diagram?.type === 'rings' || diagram?.type === 'line') && diagram.satellites?.length) {
       const sats = diagram.satellites
       sats.forEach((zone, i) => check(zone, ['diagram', 'satellites', i]))
       if (new Set(sats).size !== sats.length) {
         ctx.addIssue({ code: 'custom', path: ['diagram', 'satellites'], message: 'A zone is listed twice' })
+      }
+      if (diagram.type === 'line' && sats.includes(0)) {
+        ctx.addIssue({ code: 'custom', path: ['diagram', 'satellites'], message: 'Zone 0 holds the hub and cannot be a satellite' })
       }
       if (sats.length >= count) {
         ctx.addIssue({ code: 'custom', path: ['diagram', 'satellites'], message: 'At least one zone must stay in the rings' })

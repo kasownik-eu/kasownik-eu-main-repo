@@ -31,6 +31,19 @@ describe('zones.json diagram', () => {
     expect(zonesFile.safeParse({ enabled: true, items, diagram: { type: 'rings', satellites: [0, 1] } }).success).toBe(false) // nothing left in the rings
   })
 
+  it('validates line satellites: not the hub zone, existing, and one zone stays on the routes', () => {
+    const three = [...items, { name: { pl: 'Lotnisko' } }]
+    const withSats = (satellites: number[]) => ({
+      enabled: true,
+      items: three,
+      diagram: { ...line(1), satellites },
+    })
+    expect(zonesFile.safeParse(withSats([2])).success).toBe(true)
+    expect(zonesFile.safeParse(withSats([0])).success).toBe(false) // zone 0 is the hub
+    expect(zonesFile.safeParse(withSats([3])).success).toBe(false) // no such zone
+    expect(zonesFile.safeParse(withSats([2, 2])).success).toBe(false) // twice
+  })
+
   it('needs no diagram at all', () => {
     expect(zonesFile.safeParse({ enabled: true, items }).success).toBe(true)
   })

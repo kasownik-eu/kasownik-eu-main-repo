@@ -185,6 +185,7 @@
     "diagramAlt": "Diagram of the zones",
     "diagramCaption": "Schematic, not to scale.",
     "hub": "Centre",
+    "outsideRoutes": "Outside the routes",
     "none": "No zones defined",
     "noneText": "We have no zone description for this operator yet."
   },
