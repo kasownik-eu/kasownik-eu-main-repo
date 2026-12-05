@@ -5,7 +5,7 @@ test.describe('Frontend', () => {
   test('the root opens the Polish home page and its search finds a city', async ({ page }) => {
     await page.goto('http://localhost:3000/')
     await expect(page).toHaveURL(/\/pl\/$/)
-    await expect(page.locator('h1').first()).toHaveText('Sprawdź, jak kupić i skasować bilet')
+    await expect(page.locator('h1').first()).toHaveText('Bilety krok po kroku')
 
     await page.getByRole('combobox', { name: 'Wpisz miasto lub przewoźnika' }).first().fill('katowic')
     await page.getByRole('option', { name: /Katowice/ }).click()
