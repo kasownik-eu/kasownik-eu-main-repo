@@ -14,19 +14,20 @@ import {
 import type { ZonesView } from '@/content'
 
 import { Section } from './Section'
+import { ZoneDiagram } from './ZoneDiagram'
 
 type Props = {
   zones: ZonesView | null
 }
 
 // Skipped for single-fare cities (`enabled: false`). Without any zone data a placeholder says so.
-// Map first, then the same info as a table
+// The schematic first (rings share the row with the table, bands and chips are wide), then the zones as a table
 export async function ZoneInfo({ zones }: Props) {
   if (zones && !zones.enabled) return null
 
   const t = await getTranslations('ZoneInfo')
 
-  if (!zones || (!zones.map && !zones.items?.length)) {
+  if (!zones) {
     return (
       <Section id="zones" title={t('title')} lead={t('lead')}>
         <Alert role="note" className="px-4 py-3">
@@ -38,51 +39,33 @@ export async function ZoneInfo({ zones }: Props) {
     )
   }
 
-  const { map } = zones
+  const beside = zones.diagram.type === 'rings'
 
   return (
     <Section id="zones" title={t('title')} lead={t('lead')}>
-      <div className="grid gap-6 md:grid-cols-[1.3fr_1fr]">
-        {map ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            className="aspect-4/3 w-full rounded-xl border bg-muted object-contain"
-            loading="lazy"
-            decoding="async"
-            src={map.url}
-            alt={map.alt || t('mapAlt')}
-          />
-        ) : (
-          <div className="grid min-h-64 place-items-center rounded-xl border bg-muted text-muted-foreground">
-            <span className="flex items-center gap-2">
-              <MapIcon aria-hidden="true" className="size-5" />
-              {t('map')}
-            </span>
-          </div>
-        )}
+      <div className={beside ? 'grid gap-6 md:grid-cols-[1.3fr_1fr]' : 'grid gap-6'}>
+        <ZoneDiagram zones={zones} />
 
-        {zones.items && zones.items.length > 0 && (
-          <div className="self-start overflow-hidden rounded-lg border">
-            <Table className="text-base">
-              <TableHeader className="bg-muted">
-                <TableRow className="hover:bg-transparent">
-                  <TableHead className="h-11 px-3 text-muted-foreground">{t('zone')}</TableHead>
-                  <TableHead className="h-11 px-3 text-muted-foreground">{t('covers')}</TableHead>
+        <div className="self-start overflow-hidden rounded-lg border">
+          <Table className="text-base">
+            <TableHeader className="bg-muted">
+              <TableRow className="hover:bg-transparent">
+                <TableHead className="h-11 px-3 text-muted-foreground">{t('zone')}</TableHead>
+                <TableHead className="h-11 px-3 text-muted-foreground">{t('covers')}</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {zones.items.map((zone, index) => (
+                <TableRow key={index}>
+                  <TableHead scope="row" className="px-3 py-3 font-semibold whitespace-normal">
+                    {zone.name}
+                  </TableHead>
+                  <TableCell className="px-3 py-3 whitespace-normal">{zone.covers}</TableCell>
                 </TableRow>
-              </TableHeader>
-              <TableBody>
-                {zones.items.map((zone, index) => (
-                  <TableRow key={index}>
-                    <TableHead scope="row" className="px-3 py-3 font-semibold whitespace-normal">
-                      {zone.name}
-                    </TableHead>
-                    <TableCell className="px-3 py-3 whitespace-normal">{zone.covers}</TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </div>
-        )}
+              ))}
+            </TableBody>
+          </Table>
+        </div>
       </div>
 
       {zones.note && (

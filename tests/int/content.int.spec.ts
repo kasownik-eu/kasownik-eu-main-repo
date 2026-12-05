@@ -42,8 +42,11 @@ describe('content views', () => {
   it('resolves an operator for one locale', () => {
     const operator = getOperator('testowy', 'en')!
     expect(operator.logo).toEqual({ url: '/media/testowy/map.svg', alt: null, background: 'light' })
-    expect(operator.zones?.map).toEqual({ url: '/media/testowy/map.svg', alt: 'Mapa stref' })
-    expect(operator.zones?.items).toEqual([{ name: 'Zone A' }])
+    expect(operator.zones).toEqual({
+      enabled: true,
+      items: [{ name: 'Zone A' }, { name: 'Zone B' }],
+      diagram: { type: 'rings' },
+    })
     expect(operator.tickets[0]).toMatchObject({ name: 'Bilet jednorazowy', priceNormal: 4 })
     expect(operator.sources?.items?.[0].label).toBe('Website')
     expect(operator.related[0].operator).toMatchObject({ slug: 'inny', name: 'Inny Przewoźnik' })

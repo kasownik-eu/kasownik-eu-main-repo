@@ -71,8 +71,10 @@ Work **in this order**, because later steps depend on earlier ones (tickets need
    (must be SVG/PNG/WebP/JPEG, not an HTML error page). Name it `logo.<ext>`. Prefer SVG, then the largest PNG/WebP.
    If none is found, leave `logo` unset and report it.
 2. **Cities list**: `cities.json` (reuse existing slugs and names exactly, `primary` rules; see reference.md).
-3. **Zones in detail, if the operator has any**: `zones.json` with every zone, what it covers and the zone rules. No
-   fare zones (one fare area, time-based or flat fares) means `{ "enabled": false }`; say so in the report.
+3. **Zones in detail, if the operator has any**: `zones.json` with every zone, what it covers, the zone rules and the
+   `diagram` design that fits (`rings`, `line` or `cluster`, see reference.md). No fare zones (one fare area,
+   time-based or flat fares) means `{ "enabled": false }`; say so in the report. Zones the page cannot support with a
+   design: no `zones.json`, and say so in the report.
 4. **Purchase methods**: `purchase.json`. Each method names the dictionary `channels` (keys from
    `data/dictionary/channels.json`, picked with `useWhen` / `doNotUseWhen`) and the `params` the chosen keys need. The
    step texts come from the dictionary, never write your own `steps` for a way the dictionary covers. These decide
@@ -128,9 +130,10 @@ For testing approaches: the existing data is treated as wrong and is **not** the
   discover mode.
 - Overwrite the researched files with the new result: `operator.json` header and source lists, `cities.json`,
   `tickets.json`, `zones.json`, `purchase.json` and `evidence.json`. A file with nothing found gets its empty form
-  (`tickets.json` `{ "tickets": [] }`, `zones.json` `{ "enabled": false }`, `purchase.json` `[]`), never the old content.
+  (`tickets.json` `{ "tickets": [] }`, `zones.json` `{ "enabled": false }` only for an operator with no fare zones,
+  `purchase.json` `[]`), never the old content.
 - Keep only what is not research and cannot be rebuilt: `sampleData`, `related`, `templates`, `blocks`, `zoneCount`,
-  `zones.json` `map`, the logo file and `images/`, and the hand-added `photos` and `noValidationText` of a method (re-attach
+  the logo file and `images/`, and the hand-added `photos` and `noValidationText` of a method (re-attach
   them to the new method of the same `type`; list any that no longer match in the report).
 - Do not delete files or folders. In discover mode, `--fresh` changes nothing.
 - The report says "fresh" and lists what the old data had that the new research did not find (counts per file), so the

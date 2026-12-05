@@ -177,11 +177,13 @@
   "ZoneInfo": {
     "title": "Strefy",
     "lead": "Cena biletu zależy od stref, przez które jedziesz.",
-    "map": "Mapa stref",
-    "mapAlt": "Mapa stref",
     "noteTitle": "Ważne",
     "zone": "Strefa",
     "covers": "Obejmuje",
+    "diagramAlt": "Schemat stref",
+    "diagramCaption": "Schemat poglądowy, nie w skali.",
+    "hub": "Centrum",
+    "outsideRoutes": "Poza trasami",
     "none": "Nie zdefiniowano stref",
     "noneText": "Dla tego przewoźnika nie mamy jeszcze opisu stref."
   },

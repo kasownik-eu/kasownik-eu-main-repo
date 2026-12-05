@@ -158,9 +158,8 @@ const createReader = (root: string, problems: string[], label = '') => {
   return { read, rel }
 }
 
-const imagesOf = (op: Pick<RawOperator, 'info' | 'purchase' | 'zones' | 'tickets'>): ImageRef[] => [
+const imagesOf = (op: Pick<RawOperator, 'info' | 'purchase' | 'tickets'>): ImageRef[] => [
   ...(op.info.logo ? [op.info.logo] : []),
-  ...(op.zones?.map ? [op.zones.map] : []),
   ...op.purchase.flatMap((method) => (method.photos ?? []).map((photo) => photo.image)),
   ...(op.tickets?.media ?? []).flatMap((item) => (item.photo ? [item.photo.image] : [])),
 ]

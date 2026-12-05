@@ -39,8 +39,8 @@ data/
         cities.json             # cities it serves: [{ slug, name, primary? }]
         purchase.json           # how to buy a ticket and start the ride (one flow of steps)
         tickets.json            # tickets, luggage, rules
-        zones.json              # zone definitions and zone map
-        images/                 # logo, zone map, validator photos ({ "file": "logo.svg" } in the JSON)
+        zones.json              # fare zones and the diagram drawn from them
+        images/                 # logo, validator photos ({ "file": "logo.svg" } in the JSON)
 ```
 
 - Texts shown to users are `{ "pl": "…", "en": "…" }`; `en` is optional and falls back to Polish.

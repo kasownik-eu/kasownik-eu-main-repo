@@ -32,6 +32,9 @@
       }
     }
   ],
+  "diagram": {
+    "type": "rings"
+  },
   "noteTitle": {
     "pl": "Podstawa prawna",
     "en": "Legal basis"

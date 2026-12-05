@@ -177,11 +177,13 @@
   "ZoneInfo": {
     "title": "Zones",
     "lead": "The ticket price depends on the zones you travel through.",
-    "map": "Zone map",
-    "mapAlt": "Zone map",
     "noteTitle": "Good to know",
     "zone": "Zone",
     "covers": "Covers",
+    "diagramAlt": "Diagram of the zones",
+    "diagramCaption": "Schematic, not to scale.",
+    "hub": "Centre",
+    "outsideRoutes": "Outside the routes",
     "none": "No zones defined",
     "noneText": "We have no zone description for this operator yet."
   },

@@ -1,5 +1,5 @@
 {
   "enabled": true,
-  "map": { "file": "map.svg", "alt": { "pl": "Mapa stref" } },
-  "items": [{ "name": { "pl": "Strefa A", "en": "Zone A" } }]
+  "items": [{ "name": { "pl": "Strefa A", "en": "Zone A" } }, { "name": { "pl": "Strefa B", "en": "Zone B" } }],
+  "diagram": { "type": "rings" }
 }

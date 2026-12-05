@@ -21,5 +21,39 @@
         "en": "Lines 8, 15, 16 and 80 beyond the administrative border of Opole"
       }
     }
-  ]
+  ],
+  "diagram": {
+    "type": "line",
+    "hub": {
+      "pl": "Centrum Opola",
+      "en": "Opole centre"
+    },
+    "lines": [
+      {
+        "name": {
+          "pl": "Linie 8, 15, 16 i 80",
+          "en": "Lines 8, 15, 16 and 80"
+        },
+        "stops": [
+          {
+            "name": {
+              "pl": "Przystanek graniczny miasta",
+              "en": "City border stop"
+            },
+            "zone": [
+              0,
+              1
+            ]
+          },
+          {
+            "name": {
+              "pl": "Poza granicami miasta",
+              "en": "Beyond the city border"
+            },
+            "zone": 1
+          }
+        ]
+      }
+    ]
+  }
 }
