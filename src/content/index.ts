@@ -95,7 +95,8 @@ export type TicketMediaView = Omit<
   photo: { image: MediaView; caption: string; alt: string | null } | null
 }
 export type LuggageView = Localized<NonNullable<TicketsFile['luggage']>[number]>
-export type ZonesView = Omit<Localized<ZonesFile>, 'map'> & { map: MediaView | null }
+export type ZonesView = Localized<ZonesFile>
+export type ZonesEnabledView = Extract<ZonesView, { enabled: true }>
 export type RelatedView = Omit<
   Localized<NonNullable<OperatorFile['related']>[number]>,
   'operator'
@@ -253,12 +254,7 @@ const view = (operator: RawOperator, locale: Locale): OperatorView => {
     luggage: localize(tickets?.luggage ?? [], locale),
     rulesNote: text(tickets?.rulesNote, locale),
     rulesUrl: tickets?.rulesUrl ?? null,
-    zones: zones
-      ? {
-          ...localize({ ...zones, map: undefined }, locale),
-          map: media(operator, zones.map, locale),
-        }
-      : null,
+    zones: zones ? localize(zones, locale) : null,
     related: (info.related ?? []).map((row) => ({
       ...localize(row, locale),
       operator: summary(operators.get(row.operator)!, locale),

@@ -132,8 +132,17 @@ work and add new ones.
 
 ## zones.json
 
-`enabled: false` (and no `items`) when the operator has no fare zones (one fare area, or time-based / flat fares only): then every ticket has the scope `Cała sieć` / `Whole network`. Otherwise `items`: `name` and `covers` (what the zone
-covers, short). `map` is an image added by hand; keep it. `noteTitle` / `note` only for a rule the page states.
+`{ "enabled": false }` (nothing else) when the operator has no fare zones (one fare area, or time-based / flat fares only): then every ticket has the scope `Cała sieć` / `Whole network`.
+
+Otherwise `enabled: true`, `items` (2-12 zones in order: `name` and `covers`, what the zone covers, short) and a **required** `diagram`, the schematic drawn next to the table. Pick the design from what the operator's page says (there is no default, no `none`, no operator picture; `noteTitle` / `note` only for a rule the page states):
+
+| `diagram.type` | When the page describes the zones as | What to write |
+|---|---|---|
+| `rings` | a city and areas around it (zone 1 = the city, zone 2 = the surroundings ...) | nothing more. An airport (or similar) zone that sits outside that order: `satellites: [<index>]` |
+| `line` | zones along routes or lines, with the stops or towns named on the page | `hub` (the centre, zone 0), `lines[]` with `stops[]`, each stop `{ name, zone }`, `zone` = index in `items`, `[a, b]` for a stop on the border of two neighbouring zones. Stops go outwards from the hub. Every zone is on at least one line; a satellite zone that no line stops in needs `covers` |
+| `cluster` | every city or municipality its own zone (a patchwork), the places named on the page | `places[]`, each `{ name, zone }` with one `zone`; every zone has at least one place and a place is listed once |
+
+Never invent a stop or place to fill a design: list only names the page gives. When the page names too little for the design the zones really have, and `rings` would be wrong, write **no** `zones.json` and say so in the report (the site then says "no zone description yet"); never write `{ "enabled": false }` for an operator that has zones. The schema checks the rest (zone indexes, satellites, order, empty zones).
 
 ## purchase.json
 
@@ -190,7 +199,7 @@ for a way the dictionary has no key for, until the user has confirmed a new key;
   (`Bilet 20-minutowy | 3,40 | 1,70`), so it shows both the ticket and the number; for a number the quote must contain it
   (`3,40` or `3.4`). For a step, the one sentence it is based on.
 - Cover: every `priceNormal` / `priceReduced`, every luggage `fee`, every purchase method (`type`), channel key and
-  param, every distinct pair key, every own ticket form's `action`, `when` and step (`file: tickets`, `media[…]`), every zone name, and `servicePoint` when it is on a source page. `hotline` and `servicePoint` from the official contact page need no
+  param, every distinct pair key, every own ticket form's `action`, `when` and step (`file: tickets`, `media[…]`), every zone name, every stop or place name of the diagram (`zones` → `diagram.lines[0].stops[1].name.pl`, `diagram.places[3].name.pl`), and `servicePoint` when it is on a source page. `hotline` and `servicePoint` from the official contact page need no
   evidence. Skip values that come from no page. `scope`, `whereToBuy` and a ticket's `media` list follow from rules (not quotes) and need none.
 - Quote the part that changes when the fact changes; avoid long paragraphs (they break on a typo fix) and bare numbers
   (they match anywhere).

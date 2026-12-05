@@ -23,7 +23,7 @@ export async function OperatorHeader({ operator, label = operator.label }: Props
   const format = await getFormatter()
   const { logo } = operator
   // Without an explicit count, count the listed zones; nothing listed means we have no zone info
-  const zoneCount = operator.zoneCount ?? (operator.zones?.items?.length || null)
+  const zoneCount = operator.zoneCount ?? (operator.zones?.enabled ? operator.zones.items.length : null)
 
   const links = [
     { href: operator.websiteUrl, label: t('officialWebsite'), variant: 'default' as const },

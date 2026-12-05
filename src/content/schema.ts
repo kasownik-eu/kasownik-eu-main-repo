@@ -244,82 +244,117 @@ export const ticketsFile = z.strictObject({
   rulesUrl: url,
 })
 
-// A zone is referenced by its index in `items` (0 = first). A stop on the border of two zones lists both.
+// Zones (zones.json). Either `{ "enabled": false }`, one fare area (time-based or flat fares: a fact about the
+// operator, not a zone definition), or `enabled: true` with the zones in `items` (the table; a zone is referenced by
+// its index, 0 = the first) and a `diagram`, the schematic drawn next to the table ("not to scale"). There is no
+// default diagram and no operator picture: every operator with zones picks one of the three designs.
 const zoneRef = z.number().int().nonnegative()
+const zoneItem = z.strictObject({ name: localizedText, covers: optionalText })
+
+// A place on a line. A border stop `[a, b]` belongs to two neighbouring zones, listed in both
 const diagramStop = z.strictObject({
   name: localizedText,
   zone: z.union([zoneRef, z.tuple([zoneRef, zoneRef])]),
 })
-// A place in exactly one zone (cluster tiles have no borders to straddle)
+// A place in exactly one zone (cluster chips have no borders to straddle)
 const diagramPlace = z.strictObject({ name: localizedText, zone: zoneRef })
 
-// Schematic picture of the zones (not to scale). `rings`: concentric zones, drawn from `items` alone (also the
-// default when an operator lists 2+ zones). `line`: places along one or more routes out of a hub, for operators
-// whose zones follow lines (rail, suburban). `cluster`: one tile per zone listing its places, for patchwork systems
-// where each city or municipality is its own zone (no centre, no route). `none`: draw nothing.
+// `rings`: concentric zones, the first in the middle, drawn from `items` alone. `satellites`: zones outside the
+// concentric order (an airport), small dashed circles beside the rings.
+// `line`: zone bands for operators whose zones follow routes out of a `hub` (zone 0). `satellites`: a zone with a stop
+// on a line closes that line as a neutral dashed block; one no line stops in gets its own row (and needs `covers`).
+// `cluster`: patchwork systems where each city is its own zone, places as chips grouped by zone.
 export const zoneDiagram = z.discriminatedUnion('type', [
-  // `satellites`: zones outside the concentric order (an airport zone), drawn as small circles beside the rings
   z.strictObject({ type: z.literal('rings'), satellites: z.array(zoneRef).max(4).nullish() }),
-  z.strictObject({ type: z.literal('none') }),
-  z.strictObject({ type: z.literal('cluster'), places: z.array(diagramPlace).min(1) }),
   z.strictObject({
     type: z.literal('line'),
     hub: optionalText,
-    // zones outside the route order (an airport): neutral and dashed, at the end of a line that stops there, or in
-    // a separate row when no line does
     satellites: z.array(zoneRef).max(4).nullish(),
     lines: z
-      .array(z.strictObject({ name: localizedText, stops: z.array(diagramStop).min(1) }))
-      .min(1),
+      .array(z.strictObject({ name: localizedText, stops: z.array(diagramStop).min(1).max(12) }))
+      .min(1)
+      .max(6),
   }),
+  z.strictObject({ type: z.literal('cluster'), places: z.array(diagramPlace).min(1).max(60) }),
 ])
 
+export const MAX_ZONES = 12
+
+const zonesEnabled = z.strictObject({
+  enabled: z.literal(true),
+  items: z.array(zoneItem).min(2).max(MAX_ZONES),
+  diagram: zoneDiagram,
+  noteTitle: optionalText,
+  note: optionalText,
+})
+
 export const zonesFile = z
-  .strictObject({
-    enabled: z.boolean(),
-    map: image.nullish(),
-    items: z.array(z.strictObject({ name: localizedText, covers: optionalText })).nullish(),
-    diagram: zoneDiagram.nullish(),
-    noteTitle: optionalText,
-    note: optionalText,
-  })
+  .discriminatedUnion('enabled', [z.strictObject({ enabled: z.literal(false) }), zonesEnabled])
   .superRefine((zones, ctx) => {
-    const count = zones.items?.length ?? 0
-    const diagram = zones.diagram
-    if ((diagram?.type === 'line' || diagram?.type === 'cluster') && count === 0) {
-      ctx.addIssue({ code: 'custom', path: ['diagram'], message: `A ${diagram.type} diagram needs the zones listed in "items"` })
+    if (!zones.enabled) return
+    const { items, diagram } = zones
+    const count = items.length
+    const fail = (path: (string | number)[], message: string) => ctx.addIssue({ code: 'custom', path, message })
+    const unique = (names: string[]) => new Set(names.map((name) => name.trim().toLowerCase())).size === names.length
+
+    if (!unique(items.map((item) => item.name.pl))) fail(['items'], 'Two zones have the same name')
+
+    const exists = (zone: number, path: (string | number)[]) => {
+      if (zone < count) return true
+      fail(path, `Zone ${zone} does not exist: "items" has ${count} (0 = the first)`)
+      return false
     }
-    const check = (zone: number, path: (string | number)[]) => {
-      if (zone >= count) {
-        ctx.addIssue({
-          code: 'custom',
-          path,
-          message: `Zone ${zone} does not exist: "items" has ${count} (0 = the first)`,
+
+    // `satellites` (rings, line): existing, listed once, never the hub zone, and something stays in the diagram
+    const satellites = diagram.type === 'cluster' ? [] : (diagram.satellites ?? [])
+    satellites.forEach((zone, i) => exists(zone, ['diagram', 'satellites', i]))
+    if (new Set(satellites).size !== satellites.length) fail(['diagram', 'satellites'], 'A zone is listed twice')
+    if (satellites.length >= count) fail(['diagram', 'satellites'], 'At least one zone must stay outside the satellites')
+    if (diagram.type === 'line' && satellites.includes(0)) {
+      fail(['diagram', 'satellites'], 'Zone 0 holds the hub and cannot be a satellite')
+    }
+
+    if (diagram.type === 'line') {
+      const reached = new Set<number>([0]) // the hub sits in zone 0
+      diagram.lines.forEach((line, l) => {
+        let outward = 0 // a rider meets the zones in growing order: stops never go back towards the hub
+        line.stops.forEach((stop, s) => {
+          const path = ['diagram', 'lines', l, 'stops', s, 'zone']
+          const zones = [stop.zone].flat()
+          if (!zones.map((zone, k) => exists(zone, [...path, k])).every(Boolean)) return
+          zones.forEach((zone) => reached.add(zone))
+          if (Array.isArray(stop.zone)) {
+            const [a, b] = stop.zone
+            if (Math.abs(a - b) !== 1 || satellites.includes(a) || satellites.includes(b)) {
+              fail(path, `A border stop joins two neighbouring zones outside the satellites, got [${a}, ${b}]`)
+            }
+          }
+          zones
+            .filter((zone) => !satellites.includes(zone))
+            .forEach((zone) => {
+              if (zone < outward) fail(path, `Zone ${zone} comes after zone ${outward}: stops must go outwards`)
+              outward = Math.max(outward, zone)
+            })
         })
-      }
+      })
+      items.forEach((item, zone) => {
+        if (reached.has(zone)) return
+        if (!satellites.includes(zone)) fail(['items', zone], `Zone ${zone} is on no line: it would be in the table only`)
+        else if (!item.covers) fail(['items', zone, 'covers'], `Satellite zone ${zone} is on no line: it needs "covers"`)
+      })
     }
-    if ((diagram?.type === 'rings' || diagram?.type === 'line') && diagram.satellites?.length) {
-      const sats = diagram.satellites
-      sats.forEach((zone, i) => check(zone, ['diagram', 'satellites', i]))
-      if (new Set(sats).size !== sats.length) {
-        ctx.addIssue({ code: 'custom', path: ['diagram', 'satellites'], message: 'A zone is listed twice' })
+
+    if (diagram.type === 'cluster') {
+      const used = new Set<number>()
+      diagram.places.forEach((place, p) => {
+        if (exists(place.zone, ['diagram', 'places', p, 'zone'])) used.add(place.zone)
+      })
+      items.forEach((_, zone) => {
+        if (!used.has(zone)) fail(['items', zone], `Zone ${zone} has no place in the diagram`)
+      })
+      if (!unique(diagram.places.map((place) => place.name.pl))) {
+        fail(['diagram', 'places'], 'A place is listed twice (a place belongs to one zone)')
       }
-      if (diagram.type === 'line' && sats.includes(0)) {
-        ctx.addIssue({ code: 'custom', path: ['diagram', 'satellites'], message: 'Zone 0 holds the hub and cannot be a satellite' })
-      }
-      if (sats.length >= count) {
-        ctx.addIssue({ code: 'custom', path: ['diagram', 'satellites'], message: 'At least one zone must stay in the rings' })
-      }
-    }
-    if (diagram?.type === 'line') {
-      diagram.lines.forEach((line, l) =>
-        line.stops.forEach((stop, s) =>
-          [stop.zone].flat().forEach((zone) => check(zone, ['diagram', 'lines', l, 'stops', s, 'zone'])),
-        ),
-      )
-    }
-    if (diagram?.type === 'cluster') {
-      diagram.places.forEach((place, p) => check(place.zone, ['diagram', 'places', p, 'zone']))
     }
   })
 

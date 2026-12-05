@@ -1,10 +1,10 @@
 import { getTranslations } from 'next-intl/server'
 import React from 'react'
 
-import type { ZonesView } from '@/content'
+import type { ZonesEnabledView } from '@/content'
 
-type Diagram = NonNullable<ZonesView['diagram']>
-type Item = NonNullable<ZonesView['items']>[number]
+type Diagram = ZonesEnabledView['diagram']
+type Item = ZonesEnabledView['items'][number]
 
 // Zones are a ramp of the brand colour, darkest = innermost. Meaning never rests on colour alone: every zone also
 // carries its number, and the table next to the diagram says the same in words.
@@ -26,12 +26,6 @@ const makePaint = (count: number, satellites: number[] = []): Paint => {
     background: (zone) => (satellites.includes(zone) ? 'var(--muted)' : mix(percent(zone))),
     text: (zone) => (!satellites.includes(zone) && percent(zone) >= 55 ? 'text-primary-foreground' : 'text-foreground'),
   }
-}
-
-// What to draw when the operator did not say: 2+ zones are drawn as rings, nothing else is known about them
-export const resolveDiagram = (zones: ZonesView): Diagram | null => {
-  if (zones.diagram) return zones.diagram.type === 'none' ? null : zones.diagram
-  return (zones.items?.length ?? 0) >= 2 ? { type: 'rings' } : null
 }
 
 const Badge = ({ zone, paint, className = 'size-6 text-xs' }: { zone: number; paint: Paint; className?: string }) => (
@@ -265,14 +259,11 @@ function Bands({
   )
 }
 
-// Schematic of the zones with a legend and a "not to scale" line. Renders nothing when there is nothing to draw
-export async function ZoneDiagram({ zones }: { zones: ZonesView }) {
-  const diagram = resolveDiagram(zones)
-  const items = zones.items ?? []
-  if (!diagram || diagram.type === 'none' || items.length === 0) return null
-
+// Schematic of the zones with a legend and a "not to scale" line
+export async function ZoneDiagram({ zones }: { zones: ZonesEnabledView }) {
+  const { diagram, items } = zones
   const t = await getTranslations('ZoneInfo')
-  const paint = makePaint(items.length, diagram.type === 'rings' || diagram.type === 'line' ? (diagram.satellites ?? []) : [])
+  const paint = makePaint(items.length, diagram.type === 'cluster' ? [] : (diagram.satellites ?? []))
 
   return (
     <figure className="rounded-xl border bg-card p-4">

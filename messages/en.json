@@ -177,8 +177,6 @@
   "ZoneInfo": {
     "title": "Zones",
     "lead": "The ticket price depends on the zones you travel through.",
-    "map": "Zone map",
-    "mapAlt": "Zone map",
     "noteTitle": "Good to know",
     "zone": "Zone",
     "covers": "Covers",
