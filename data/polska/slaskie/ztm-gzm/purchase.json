@@ -1,18 +1,9 @@
 [
   {
-    "type": "machine",
-    "validation": [
-      "punch"
-    ],
-    "channels": [
-      "machine-print-unvalidated-ticket"
-    ]
-  },
-  {
     "type": "app",
     "subtitle": {
-      "pl": "Transport GZM",
-      "en": "Transport GZM"
+      "pl": "Transport GZM (aplikacja i portal transportgzm.pl)",
+      "en": "Transport GZM (app and the transportgzm.pl portal)"
     },
     "validation": [
       "qr"
@@ -21,7 +12,8 @@
       "app-operator-scan-qr"
     ],
     "params": {
-      "access": "app"
+      "access": "both",
+      "webShopUrl": "https://transportgzm.pl/"
     }
   },
   {
@@ -30,38 +22,58 @@
       "pl": "SkyCash, moBiLET, zBiletem, jakdojade",
       "en": "SkyCash, moBiLET, zBiletem, jakdojade"
     },
+    "channels": [
+      "app-third-party-active-on-purchase"
+    ]
+  },
+  {
+    "type": "contactless",
+    "subtitle": {
+      "pl": "kasownik w każdym pojeździe: karta, telefon lub zegarek",
+      "en": "validator in every vehicle: card, phone or watch"
+    },
     "validation": [
-      "qr"
+      "tap"
     ],
     "channels": [
-      "app-third-party-scan-qr"
+      "contactless-select-single-tap",
+      "contactless-start-stop"
+    ]
+  },
+  {
+    "type": "machine",
+    "subtitle": {
+      "pl": "biletomaty na przystankach",
+      "en": "ticket machines at stops"
+    },
+    "validation": [
+      "punch"
+    ],
+    "channels": [
+      "machine-print-unvalidated-ticket"
     ]
   },
   {
     "type": "office",
-    "validation": [
-      "punch"
-    ],
+    "subtitle": {
+      "pl": "Punkty Obsługi Pasażera i punkty sprzedaży (kioski, sklepy)",
+      "en": "Passenger Service Points and points of sale (kiosks, shops)"
+    },
     "channels": [
       "office"
     ]
   },
   {
-    "type": "contactless",
-    "validation": [
-      "tap"
-    ],
-    "channels": [
-      "contactless-start-stop"
-    ]
-  },
-  {
     "type": "metrokarta",
+    "subtitle": {
+      "pl": "Metrokarta, identyfikator konta Transport GZM",
+      "en": "Metrokarta, the Transport GZM account card"
+    },
     "validation": [
       "tap"
     ],
     "channels": [
-      "city-card-office"
+      "city-card-office-or-machine"
     ],
     "params": {
       "servicePoint": {

@@ -17,7 +17,7 @@ import {
 } from './enums'
 import type { Block, PageKind, Template } from '@/blocks/schema'
 
-import { resolveChannel, resolvePair } from './dictionary'
+import { type ChannelStep, resolveChannel, resolvePair } from './dictionary'
 import { DEFAULT_TEMPLATE, getCatalog, type RawCity, type RawOperator } from './load'
 import type {
   ImageRef,
@@ -75,7 +75,9 @@ export type OperatorSummary = {
   cities: CityRef[]
 }
 
-export type PurchaseMethodView = Omit<Localized<PurchaseFile[number]>, 'photos'> & {
+export type PurchaseMethodView = Omit<Localized<PurchaseFile[number]>, 'photos' | 'steps'> & {
+  // Own steps or the dictionary channels' steps (these may carry `links`)
+  steps?: ChannelStep[] | null
   photos: { image: MediaView; caption: string; alt: string | null }[]
 }
 // How a ride is started with a ticket on one form of it, from the dictionary pair the ticket names

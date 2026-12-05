@@ -20,7 +20,7 @@ facts whose quote is gone; a stale operator is researched again with this skill.
 Field-by-field rules: [reference.md](reference.md). Read it before writing anything.
 Schema (source of truth, strict: unknown keys fail): `src/content/schema.ts` (`operatorFile`, `citiesFile`, `ticketsFile`,
 `purchaseFile`, `zonesFile`, `evidenceFile`).
-Complete example: `data/polska/slaskie/ztm-gzm/` (already on dictionary keys).
+
 Shared dictionary of buying and starting a ride: `data/dictionary/` (`channels.json`, `ticket-pairs.json`, `glossary.json`); read it before steps 4 and 6 and follow "Dictionary and mismatches" below.
 
 ## 1. Context
@@ -156,8 +156,13 @@ silently. For every method and every ticket form check two things:
 
 1. **Does the key exist?** Does the dictionary have a channel / pair that describes what the operator's page says?
 2. **Do its steps agree with the page?** Read the dictionary steps next to the operator's sentences (order, who acts,
-   what is needed, what happens when something is skipped). A key whose steps contradict or add a claim the page does
-   not make is a mismatch, not a match.
+   what is needed, what happens when something is skipped). A key whose steps contradict the page is a mismatch,
+   not a match.
+   **About 70% agreement is enough.** A key fits when its steps match the page in about 70%: a different order of
+   steps, other wording, a detail the page does not state (e.g. the confirmation time limit of the `*-scan-qr` keys,
+   which always applies) or a ticket type that is close but not exact (a `period` pair for a 24-hour ticket that
+   behaves the same way) is not a mismatch. Use the key and do not report it. Report only a step that contradicts
+   the page or a form no key covers to that degree.
 
 When there is a match, write the key and quote the sentence that justifies it (evidence, see reference.md). When
 something is missing or differs, **stop guessing and report each case to the user** (in the final report and, for

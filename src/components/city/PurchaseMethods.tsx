@@ -46,6 +46,28 @@ const icons: Record<(typeof purchaseMethodTypes)[number], LucideIcon> = {
 
 // One flow of buying and starting the ride, drawn as stops on a line: ringed numbers joined by a black segment down to
 // the next stop; the steps that start the ride (validate) are yellow
+// A step text with the URLs filled in from the operator's data (`links`) rendered as links
+function StepText({ text, links }: { text: string; links?: string[] }) {
+  if (!links?.length) return text
+  const escaped = links.map((link) => link.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+  const parts = text.split(new RegExp(`(${escaped.join('|')})`))
+  return parts.map((part, index) =>
+    links.includes(part) ? (
+      <a
+        key={index}
+        href={part}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="break-all underline underline-offset-3"
+      >
+        {part}
+      </a>
+    ) : (
+      <React.Fragment key={index}>{part}</React.Fragment>
+    ),
+  )
+}
+
 function StepList({ steps }: { steps: Steps }) {
   return (
     <ol className="grid gap-4">
@@ -65,7 +87,9 @@ function StepList({ steps }: { steps: Steps }) {
           >
             {index + 1}
           </span>
-          <span>{step.text}</span>
+          <span>
+            <StepText text={step.text} links={step.links} />
+          </span>
         </li>
       ))}
     </ol>

@@ -252,6 +252,20 @@
     "primary": true
   },
   {
+    "slug": "toszek",
+    "name": {
+      "pl": "Toszek"
+    },
+    "primary": true
+  },
+  {
+    "slug": "tworog",
+    "name": {
+      "pl": "Tworóg"
+    },
+    "primary": true
+  },
+  {
     "slug": "tychy",
     "name": {
       "pl": "Tychy"
@@ -285,5 +299,11 @@
       "pl": "Zbrosławice"
     },
     "primary": true
+  },
+  {
+    "slug": "zory",
+    "name": {
+      "pl": "Żory"
+    }
   }
 ]

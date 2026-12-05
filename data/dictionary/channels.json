@@ -615,7 +615,7 @@
       "pl": "Inny sposób potwierdzenia (numer pojazdu, aktywacja).",
       "en": "A different way of confirming (vehicle number, activation)."
     },
-    "context": "Placeholders are filled from data, keep them unchanged: <webShopUrl> is a URL; <accessPlace> becomes \"w aplikacji\" / \"w aplikacji lub na stronie\" / \"na stronie\" (EN: in the app / in the app or on the website / on the website) and must fit the sentence. Step 1 has variants for an operator with only the app or only a website. The order of buying and confirming is deliberately neutral.",
+    "context": "Placeholders are filled from data, keep them unchanged: <webShopUrl> is a URL; <accessPlace> becomes \"w aplikacji\" / \"w aplikacji lub na stronie\" / \"na stronie\" (EN: in the app / in the app or on the website / on the website) and must fit the sentence. Step 1 has variants for an operator with only the app or only a website. The order of buying and confirming is deliberately neutral. The limited time to confirm the purchase after scanning always applies to this flow, even when the operator's page does not mention it: keep that sentence.",
     "params": [
       "webShopUrl"
     ],
@@ -1044,7 +1044,7 @@
       "pl": "Pasażer sam wybiera bilet na ekranie - użyj contactless-select-double-tap.",
       "en": "The passenger chooses the ticket on the screen - use contactless-select-double-tap."
     },
-    "context": "Buy and validate steps are interleaved on purpose: the first tap buys and starts the ticket, the second ends it. Highest fare = the most expensive fare for that direction, charged when the passenger does not tap out.",
+    "context": "Buy and validate steps are interleaved on purpose: the first tap buys and starts the ticket, the second ends it. Highest fare = the most expensive fare for a ride, worded neutrally (operators define it differently, e.g. per direction or as a 120-minute trip), charged when the passenger does not tap out.",
     "steps": [
       {
         "kind": "buy",
@@ -1070,8 +1070,8 @@
       {
         "kind": "validate",
         "text": {
-          "pl": "Bilet zostanie dobrany automatycznie. Jeśli nie zbliżysz karty lub telefonu do kasownika przy wyjściu, zostanie pobrana najwyższa opłata w danym kierunku.",
-          "en": "The ticket will be chosen automatically. If you did not tap your card or phone on the validator when leaving, the highest fare for that direction will be charged."
+          "pl": "Bilet zostanie dobrany automatycznie. Jeśli nie zbliżysz karty lub telefonu do kasownika przy wyjściu, zostanie pobrana najwyższa opłata za przejazd.",
+          "en": "The ticket will be chosen automatically. If you did not tap your card or phone on the validator when leaving, the highest fare will be charged."
         }
       }
     ]

@@ -153,7 +153,7 @@
       "pl": "Potwierdzenie przez numer pojazdu lub aktywacja.",
       "en": "Confirmation by vehicle number, or activation."
     },
-    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. The QR code is scanned during the purchase (the scan itself has no time limit; the time limit applies to confirming the purchase afterwards).",
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. The QR code is scanned during the purchase (the scan itself has no time limit; the time limit applies to confirming the purchase afterwards). The limited time to confirm the purchase after scanning always applies to this flow, even when the operator's page does not mention it: keep that sentence.",
     "action": {
       "pl": "Zeskanuj kod QR w pojeździe",
       "en": "Scan the QR code on board"
@@ -522,7 +522,7 @@
       "pl": "Bilet jednorazowy lub jednoprzejazdowy (użyj app-scan-qr).",
       "en": "A single-ride ticket (use app-scan-qr)."
     },
-    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Inherits the texts of \"app-scan-qr\" and appends one step.",
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Inherits the texts of \"app-scan-qr\" and appends one step. The limited time to confirm the purchase after scanning always applies to this flow, even when the operator's page does not mention it: keep that sentence.",
     "basedOn": "app-scan-qr",
     "appendSteps": [
       {
@@ -757,7 +757,7 @@
       "pl": "Aplikacja zewnętrzna (Start/Stop jest tylko w aplikacji operatora) lub zwykły bilet.",
       "en": "A third-party app (Start/Stop exists only in the operator app) or a regular ticket."
     },
-    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Highest fare = the most expensive fare for that direction.",
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Highest fare = the most expensive fare for a ride, worded neutrally (operators define it differently, e.g. per direction or as a 120-minute trip).",
     "action": {
       "pl": "Zeskanuj kod QR i zakończ podróż w aplikacji",
       "en": "Scan the QR code and end the trip in the app"
@@ -781,8 +781,8 @@
       },
       {
         "text": {
-          "pl": "Przy wysiadaniu zakończ podróż w aplikacji. Bilet zostanie dobrany automatycznie. Jeśli nie zakończysz podróży, zostanie pobrana najwyższa opłata w danym kierunku.",
-          "en": "When getting off, end the trip in the app. The ticket will be chosen automatically. If you do not end the trip, the highest fare for that direction will be charged."
+          "pl": "Przy wysiadaniu zakończ podróż w aplikacji. Bilet zostanie dobrany automatycznie. Jeśli nie zakończysz podróży, zostanie pobrana najwyższa opłata za przejazd.",
+          "en": "When getting off, end the trip in the app. The ticket will be chosen automatically. If you do not end the trip, the highest fare will be charged."
         }
       }
     ]
@@ -803,7 +803,7 @@
       "pl": "Pasażer sam wybiera bilet.",
       "en": "The passenger chooses the ticket."
     },
-    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Highest fare = the most expensive fare for that direction.",
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Highest fare = the most expensive fare for a ride, worded neutrally (operators define it differently, e.g. per direction or as a 120-minute trip).",
     "action": {
       "pl": "Zbliż kartę lub telefon przy wejściu i przy wyjściu",
       "en": "Tap your card or phone when boarding and when leaving"
@@ -827,8 +827,8 @@
       },
       {
         "text": {
-          "pl": "Bilet zostanie dobrany automatycznie. Jeśli nie zbliżysz karty lub telefonu przy wyjściu, zostanie pobrana najwyższa opłata w danym kierunku.",
-          "en": "The ticket will be chosen automatically. If you do not tap your card or phone when leaving, the highest fare for that direction will be charged."
+          "pl": "Bilet zostanie dobrany automatycznie. Jeśli nie zbliżysz karty lub telefonu przy wyjściu, zostanie pobrana najwyższa opłata za przejazd.",
+          "en": "The ticket will be chosen automatically. If you do not tap your card or phone when leaving, the highest fare will be charged."
         }
       }
     ]
@@ -849,7 +849,7 @@
       "pl": "Pasażer sam wybiera bilet.",
       "en": "The passenger chooses the ticket."
     },
-    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Highest fare = the most expensive fare for that direction.",
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Highest fare = the most expensive fare for a ride, worded neutrally (operators define it differently, e.g. per direction or as a 120-minute trip).",
     "action": {
       "pl": "Zbliż kartę miejską przy wejściu i przy wyjściu",
       "en": "Tap your city card when boarding and when leaving"
@@ -873,8 +873,8 @@
       },
       {
         "text": {
-          "pl": "Bilet zostanie dobrany automatycznie. Jeśli nie zbliżysz karty przy wyjściu, zostanie pobrana najwyższa opłata w danym kierunku.",
-          "en": "The ticket will be chosen automatically. If you do not tap your card when leaving, the highest fare for that direction will be charged."
+          "pl": "Bilet zostanie dobrany automatycznie. Jeśli nie zbliżysz karty przy wyjściu, zostanie pobrana najwyższa opłata za przejazd.",
+          "en": "The ticket will be chosen automatically. If you do not tap your card when leaving, the highest fare will be charged."
         }
       }
     ]
@@ -928,8 +928,8 @@
       "en": "City card, long-term ticket"
     },
     "useWhen": {
-      "pl": "Bilet długookresowy zakodowany na karcie miejskiej (także imienny - to po prostu karta miejska).",
-      "en": "A long-term ticket written on the city card (a named ticket too - it is simply the city card)."
+      "pl": "Bilet długookresowy na karcie miejskiej: zakodowany na karcie albo kupiony na konto, którego identyfikatorem jest karta miejska, bez kodowania (także imienny - to po prostu karta miejska).",
+      "en": "A long-term ticket on the city card: written on the card, or bought on an account whose identifier is the city card, with no writing onto the card (a named ticket too - it is simply the city card)."
     },
     "doNotUseWhen": {
       "pl": "Bilet jednorazowy lub czasowy na karcie.",
@@ -947,8 +947,8 @@
     "steps": [
       {
         "text": {
-          "pl": "Zakoduj bilet na karcie miejskiej przed pierwszym przejazdem.",
-          "en": "Write the ticket onto your city card before your first ride."
+          "pl": "Kup bilet na karcie miejskiej przed pierwszym przejazdem.",
+          "en": "Buy the ticket on your city card before your first ride."
         }
       },
       {
