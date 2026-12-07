@@ -1,0 +1,28 @@
+{
+  "enabled": true,
+  "items": [
+    {
+      "name": {
+        "pl": "Strefa miejska",
+        "en": "City zone"
+      },
+      "covers": {
+        "pl": "Opole w granicach administracyjnych miasta",
+        "en": "Opole within the city limits"
+      }
+    },
+    {
+      "name": {
+        "pl": "Strefa pozamiejska",
+        "en": "Suburban zone"
+      },
+      "covers": {
+        "pl": "linie 8, 15, 16 i 80 poza Opolem: gminy Komprachcice, Prószków i Dąbrowa",
+        "en": "lines 8, 15, 16 and 80 outside Opole: the municipalities of Komprachcice, Prószków and Dąbrowa"
+      }
+    }
+  ],
+  "diagram": {
+    "type": "rings"
+  }
+}

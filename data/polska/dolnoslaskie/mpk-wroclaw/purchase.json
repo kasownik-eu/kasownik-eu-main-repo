@@ -1,0 +1,100 @@
+[
+  {
+    "type": "machine",
+    "subtitle": {
+      "pl": "automaty stacjonarne na przystankach (gotówka lub karta płatnicza), drukują bilety papierowe",
+      "en": "machines at stops (cash or payment card) that print paper tickets"
+    },
+    "validation": [
+      "punch"
+    ],
+    "channels": [
+      "machine-print-unvalidated-ticket"
+    ]
+  },
+  {
+    "type": "contactless",
+    "subtitle": {
+      "pl": "kasowniki i automaty w tramwajach i autobusach: bilet zapisany na karcie płatniczej, bez wydruku, tylko karta",
+      "en": "validators and machines in trams and buses: the ticket is stored on the payment card, nothing is printed, card only"
+    },
+    "validation": [
+      "tap"
+    ],
+    "channels": [
+      "contactless-select-single-tap"
+    ]
+  },
+  {
+    "type": "app",
+    "title": {
+      "pl": "Aplikacja URBANCARD",
+      "en": "URBANCARD app"
+    },
+    "subtitle": {
+      "pl": "bilety jednorazowe, czasowe i okresowe; bilet ważny od zakupu",
+      "en": "single, time and period tickets; valid from purchase"
+    },
+    "validation": [
+      "none"
+    ],
+    "channels": [
+      "app-operator-active-on-purchase"
+    ],
+    "params": {
+      "access": "app"
+    }
+  },
+  {
+    "type": "app",
+    "subtitle": {
+      "pl": "JakDojadę, SkyCash, mPay i Mobil SolidSolution",
+      "en": "JakDojadę, SkyCash, mPay and Mobil SolidSolution"
+    },
+    "validation": [
+      "none"
+    ],
+    "channels": [
+      "app-third-party-active-on-purchase"
+    ]
+  },
+  {
+    "type": "office",
+    "subtitle": {
+      "pl": "kioski (np. Kolporter), sklepy, placówki Poczty Polskiej i Biura Obsługi Klienta URBANCARD",
+      "en": "kiosks (e.g. Kolporter), shops, Poczta Polska post offices and URBANCARD Customer Service Offices"
+    },
+    "validation": [
+      "punch"
+    ],
+    "channels": [
+      "partner-shop",
+      "office"
+    ]
+  },
+  {
+    "type": "metrokarta",
+    "title": {
+      "pl": "URBANCARD",
+      "en": "URBANCARD"
+    },
+    "subtitle": {
+      "pl": "Wrocławska Karta Miejska: bilety okresowe i Elektroniczna Portmonetka",
+      "en": "Wrocław City Card: period tickets and the Electronic Purse"
+    },
+    "channels": [
+      "city-card-office-or-machine"
+    ],
+    "params": {
+      "servicePoint": {
+        "pl": "Biura Obsługi Klienta URBANCARD",
+        "en": "a URBANCARD Customer Service Office"
+      },
+      "infoUrl": "https://www.wroclaw.pl/komunikacja/urbancard",
+      "cityCard": {
+        "pl": "kartę URBANCARD",
+        "en": "a URBANCARD"
+      }
+    }
+  }
+]

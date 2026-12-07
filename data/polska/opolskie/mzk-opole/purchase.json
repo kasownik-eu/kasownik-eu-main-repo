@@ -1,0 +1,82 @@
+[
+  {
+    "type": "machine",
+    "subtitle": {
+      "pl": "biletomaty stacjonarne na przystankach (gotówka, karta, BLIK) i biletomaty mobilne w każdym autobusie (karta płatnicza)",
+      "en": "ticket machines at stops (cash, card, BLIK) and on-board machines in every bus (payment card)"
+    },
+    "validation": [
+      "punch"
+    ],
+    "channels": [
+      "machine-print-unvalidated-ticket",
+      "machine-vehicle-print-unvalidated-ticket"
+    ]
+  },
+  {
+    "type": "office",
+    "subtitle": {
+      "pl": "kasy MZK (Punkty Obsługi Klienta) oraz kioski i sklepy z oznaczeniem „Sprzedaż biletów MZK”",
+      "en": "MZK ticket offices (Customer Service Points) and kiosks and shops marked “Sprzedaż biletów MZK”"
+    },
+    "validation": [
+      "punch"
+    ],
+    "channels": [
+      "office",
+      "partner-shop"
+    ]
+  },
+  {
+    "type": "metrokarta",
+    "title": {
+      "pl": "Opolska Karta Autobusowa (Opolka!)",
+      "en": "Opole Bus Card (Opolka!)"
+    },
+    "subtitle": {
+      "pl": "bilety okresowe i e-portmonetka; karta wydawana w Punktach Obsługi Klienta",
+      "en": "period tickets and e-purse; the card is issued at the Customer Service Points"
+    },
+    "validation": [
+      "tap"
+    ],
+    "channels": [
+      "city-card-office-or-machine"
+    ],
+    "params": {
+      "servicePoint": {
+        "pl": "Punktu Obsługi Klienta MZK",
+        "en": "an MZK Customer Service Point"
+      },
+      "infoUrl": "https://pop.mzkopole.pl/opolska-karta-autobusowa/",
+      "cityCard": {
+        "pl": "Opolską Kartę Autobusową",
+        "en": "an Opole Bus Card"
+      }
+    }
+  },
+  {
+    "type": "app",
+    "subtitle": {
+      "pl": "Opole+ (aplikacja i opoleplus.pl): bilety jednorazowe i okresowe",
+      "en": "Opole+ (app and opoleplus.pl): single and period tickets"
+    },
+    "channels": [
+      "app-operator-active-on-purchase"
+    ],
+    "params": {
+      "access": "both",
+      "webShopUrl": "https://opoleplus.pl"
+    }
+  },
+  {
+    "type": "app",
+    "subtitle": {
+      "pl": "SkyCash, zBiletem, moBilet",
+      "en": "SkyCash, zBiletem, moBilet"
+    },
+    "channels": [
+      "app-third-party-active-on-purchase"
+    ]
+  }
+]

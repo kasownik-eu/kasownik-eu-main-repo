@@ -1,0 +1,315 @@
+{
+  "tickets": [
+    {
+      "category": "single",
+      "name": {
+        "pl": "Jednorazowy – jedno miasto",
+        "en": "Single – one city"
+      },
+      "validity": {
+        "pl": "1 przejazd",
+        "en": "1 ride"
+      },
+      "scope": {
+        "pl": "Teren jednego miasta (gminy)",
+        "en": "One city (municipality)"
+      },
+      "priceNormal": 4,
+      "priceReduced": 2,
+      "whereToBuy": {
+        "pl": "u kierowcy, biletomat w wybranych autobusach, terminal Open Payment System, aplikacja mPKM Jaworzno",
+        "en": "from the driver, ticket machine on selected buses, Open Payment System terminal, mPKM Jaworzno app"
+      },
+      "pairs": [
+        "vehicle-check-validation",
+        "payment-card-select-single-tap",
+        "app-active-on-purchase"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Jednorazowy – dwa miasta",
+        "en": "Single – two cities"
+      },
+      "validity": {
+        "pl": "1 przejazd",
+        "en": "1 ride"
+      },
+      "scope": {
+        "pl": "Teren dwóch sąsiadujących miast (gmin)",
+        "en": "Two neighbouring cities (municipalities)"
+      },
+      "priceNormal": 4.6,
+      "priceReduced": 2.3,
+      "whereToBuy": {
+        "pl": "u kierowcy, biletomat w wybranych autobusach, terminal Open Payment System, aplikacja mPKM Jaworzno",
+        "en": "from the driver, ticket machine on selected buses, Open Payment System terminal, mPKM Jaworzno app"
+      },
+      "pairs": [
+        "vehicle-check-validation",
+        "payment-card-select-single-tap",
+        "app-active-on-purchase"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Jednorazowy – trzy i więcej miast",
+        "en": "Single – three or more cities"
+      },
+      "validity": {
+        "pl": "1 przejazd",
+        "en": "1 ride"
+      },
+      "scope": {
+        "pl": "Teren trzech i więcej miast (gmin)",
+        "en": "Three or more cities (municipalities)"
+      },
+      "priceNormal": 5,
+      "priceReduced": 2.5,
+      "whereToBuy": {
+        "pl": "u kierowcy, biletomat w wybranych autobusach, terminal Open Payment System, aplikacja mPKM Jaworzno",
+        "en": "from the driver, ticket machine on selected buses, Open Payment System terminal, mPKM Jaworzno app"
+      },
+      "pairs": [
+        "vehicle-check-validation",
+        "payment-card-select-single-tap",
+        "app-active-on-purchase"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "Dzienny",
+        "en": "Day ticket"
+      },
+      "validity": {
+        "pl": "do 24:00 dnia zakupu",
+        "en": "until midnight on the day of purchase"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 7,
+      "priceReduced": 3.5,
+      "whereToBuy": {
+        "pl": "u kierowcy, biletomat w wybranych autobusach, terminal Open Payment System, aplikacja mPKM Jaworzno",
+        "en": "from the driver, ticket machine on selected buses, Open Payment System terminal, mPKM Jaworzno app"
+      },
+      "pairs": [
+        "vehicle-check-validation-timed",
+        "payment-card-select-single-tap-timed",
+        "app-active-on-purchase-timed"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "Imienny 7-dniowy (T – C)",
+        "en": "Named 7-day (T – C)"
+      },
+      "validity": {
+        "pl": "7 dni",
+        "en": "7 days"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 38,
+      "priceReduced": 19,
+      "whereToBuy": {
+        "pl": "aplikacja mPKM Jaworzno, sklep internetowy bilety.pkmjaworzno.pl (na Jaworznicką Kartę Miejską), stacjonarne punkty sprzedaży",
+        "en": "mPKM Jaworzno app, bilety.pkmjaworzno.pl web shop (on the Jaworzno City Card), sales points"
+      },
+      "pairs": [
+        "app-period",
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Imienny 30-dniowy (M – C)",
+        "en": "Named 30-day (M – C)"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 100,
+      "priceReduced": 50,
+      "whereToBuy": {
+        "pl": "aplikacja mPKM Jaworzno, sklep internetowy bilety.pkmjaworzno.pl (na Jaworznicką Kartę Miejską), stacjonarne punkty sprzedaży",
+        "en": "mPKM Jaworzno app, bilety.pkmjaworzno.pl web shop (on the Jaworzno City Card), sales points"
+      },
+      "pairs": [
+        "app-period",
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Imienny 90-dniowy (K – C)",
+        "en": "Named 90-day (K – C)"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 200,
+      "priceReduced": 100,
+      "whereToBuy": {
+        "pl": "aplikacja mPKM Jaworzno, sklep internetowy bilety.pkmjaworzno.pl (na Jaworznicką Kartę Miejską), stacjonarne punkty sprzedaży",
+        "en": "mPKM Jaworzno app, bilety.pkmjaworzno.pl web shop (on the Jaworzno City Card), sales points"
+      },
+      "pairs": [
+        "app-period",
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Imienny roczny (R – C)",
+        "en": "Named annual (R – C)"
+      },
+      "validity": {
+        "pl": "1 rok",
+        "en": "1 year"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 300,
+      "priceReduced": 150,
+      "whereToBuy": {
+        "pl": "aplikacja mPKM Jaworzno, sklep internetowy bilety.pkmjaworzno.pl (na Jaworznicką Kartę Miejską), stacjonarne punkty sprzedaży",
+        "en": "mPKM Jaworzno app, bilety.pkmjaworzno.pl web shop (on the Jaworzno City Card), sales points"
+      },
+      "pairs": [
+        "app-period",
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Tylko dla osób z Jaworznicką Kartą Mieszkańca J-ka, którą trzeba okazać podczas kontroli razem z biletem.",
+        "en": "Only for holders of the Jaworzno Resident Card J-ka, which you must show together with the ticket at an inspection."
+      }
+    }
+  ],
+  "media": [
+    {
+      "type": "cityCard",
+      "name": {
+        "pl": "Jaworznicka Karta Miejska",
+        "en": "Jaworzno City Card"
+      }
+    }
+  ],
+  "luggage": [
+    {
+      "type": "luggage",
+      "item": {
+        "pl": "Bagaż podręczny",
+        "en": "Hand luggage"
+      },
+      "note": {
+        "pl": "tak, by nie utrudniał przejścia",
+        "en": "placed so it does not block the aisle"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
+      },
+      "conditions": {
+        "pl": "Nie wolno przewozić przedmiotów, które nie są bagażem podręcznym (np. telewizorów, lodówek, pralek).",
+        "en": "Items that are not hand luggage (e.g. TVs, fridges, washing machines) are not allowed."
+      }
+    },
+    {
+      "type": "stroller",
+      "item": {
+        "pl": "Wózek dziecięcy lub inwalidzki",
+        "en": "Pushchair or wheelchair"
+      },
+      "note": {
+        "pl": "tak, by nie utrudniał przejścia",
+        "en": "placed so it does not block the aisle"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
+      },
+      "conditions": {
+        "pl": "Dziecko w wózku musi być zabezpieczone przed wypadnięciem.",
+        "en": "A child in a pushchair must be secured against falling out."
+      }
+    },
+    {
+      "type": "pet",
+      "item": {
+        "pl": "Małe zwierzę",
+        "en": "Small animal"
+      },
+      "note": {
+        "pl": "trzymane na ręku",
+        "en": "held in your arms"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
+      }
+    },
+    {
+      "type": "pet",
+      "item": {
+        "pl": "Pies",
+        "en": "Dog"
+      },
+      "note": {
+        "pl": "w kagańcu i na smyczy",
+        "en": "muzzled and on a leash"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
+      },
+      "conditions": {
+        "pl": "Pies nie może zachowywać się agresywnie. Miej przy sobie zaświadczenie o szczepieniu psa przeciwko wściekliźnie.",
+        "en": "The dog must not behave aggressively. Carry a certificate of its rabies vaccination."
+      }
+    },
+    {
+      "type": "bike",
+      "item": {
+        "pl": "Rower",
+        "en": "Bike"
+      },
+      "note": {
+        "pl": "zakaz przewozu",
+        "en": "not allowed"
+      },
+      "conditions": {
+        "pl": "Regulamin wymienia rowery wśród rzeczy, których nie wolno przewozić w autobusach.",
+        "en": "The conditions of carriage list bikes among the items you may not take on the buses."
+      }
+    }
+  ],
+  "rulesNote": {
+    "pl": "Bilet w autobusie kup zaraz po wejściu. Opłata za przejazd obejmuje przewóz bagażu, wózka i zwierzęcia.",
+    "en": "Buy a ticket on the bus right after boarding. The fare covers luggage, a pushchair and an animal."
+  },
+  "rulesUrl": "https://www.pkm.jaworzno.pl/www/bilety/regulamin-przewozow/"
+}

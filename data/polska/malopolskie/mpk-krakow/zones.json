@@ -1,0 +1,46 @@
+{
+  "enabled": true,
+  "items": [
+    {
+      "name": {
+        "pl": "Strefa I",
+        "en": "Zone I"
+      },
+      "covers": {
+        "pl": "Kraków",
+        "en": "Kraków"
+      }
+    },
+    {
+      "name": {
+        "pl": "Strefa II",
+        "en": "Zone II"
+      },
+      "covers": {
+        "pl": "gminy: Biskupice, Czernichów, Iwanowice, Kocmyrzów-Luborzyca, Liszki, Michałowice, Mogilany, Niepołomice, Skawina, Świątniki Górne, Wieliczka, Wielka Wieś, Zabierzów, Zielonki",
+        "en": "municipalities: Biskupice, Czernichów, Iwanowice, Kocmyrzów-Luborzyca, Liszki, Michałowice, Mogilany, Niepołomice, Skawina, Świątniki Górne, Wieliczka, Wielka Wieś, Zabierzów, Zielonki"
+      }
+    },
+    {
+      "name": {
+        "pl": "Strefa III",
+        "en": "Zone III"
+      },
+      "covers": {
+        "pl": "gminy: Brzeźnica, Jerzmanowice-Przeginia, Krzeszowice, Skała, Słomniki i pozostały obszar sieci KMK",
+        "en": "municipalities: Brzeźnica, Jerzmanowice-Przeginia, Krzeszowice, Skała, Słomniki and the rest of the KMK network"
+      }
+    }
+  ],
+  "diagram": {
+    "type": "rings"
+  },
+  "noteTitle": {
+    "pl": "Przystanek na granicy stref",
+    "en": "A stop on a zone border"
+  },
+  "note": {
+    "pl": "Na odcinku między przystankami, który leży w dwóch strefach, potrzebujesz biletu ważnego w obu tych strefach.",
+    "en": "Between two stops that lie in two zones you need a ticket valid in both of them."
+  }
+}

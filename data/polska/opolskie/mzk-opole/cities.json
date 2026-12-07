@@ -1,0 +1,27 @@
+[
+  {
+    "slug": "opole",
+    "name": {
+      "pl": "Opole"
+    },
+    "primary": true
+  },
+  {
+    "slug": "dabrowa",
+    "name": {
+      "pl": "Dąbrowa"
+    }
+  },
+  {
+    "slug": "komprachcice",
+    "name": {
+      "pl": "Komprachcice"
+    }
+  },
+  {
+    "slug": "proszkow",
+    "name": {
+      "pl": "Prószków"
+    }
+  }
+]

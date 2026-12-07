@@ -1,0 +1,805 @@
+{
+  "verifiedAt": "2026-12-05",
+  "facts": [
+    {
+      "file": "tickets",
+      "path": "tickets[0].priceNormal",
+      "value": 4.4,
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1077",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "up to 20 min. | 4,40 | 2,20"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].priceReduced",
+      "value": 2.2,
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1077",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "up to 20 min. | 4,40 | 2,20"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].priceNormal",
+      "value": 5.6,
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1077",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "up to 40 min. | 5,60 | 2,80"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].priceReduced",
+      "value": 2.8,
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1077",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "up to 40 min. | 5,60 | 2,80"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].priceNormal",
+      "value": 6.8,
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1077",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "up to 80 min. | 6,80 | 3,40"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].priceReduced",
+      "value": 3.4,
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1077",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "up to 80 min. | 6,80 | 3,40"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[0]",
+      "value": "paper-unvalidated",
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1280",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "Uiszczenie opłaty może nastąpić m.in. poprzez skasowanie w odpowiednim urządzeniu (kasowniku) znajdującym się w pojeździe biletu papierowego (biletów papierowych) jednorazowego"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[1]",
+      "value": "app-activate-in-vehicle",
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1322",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "Taki bilet trzeba skasować po wejściu do pojazdu poprzez zeskanowanie kodu QR, który w formie naklejki formatu A5 znajduje się naprzeciwko każdych drzwi wejściowych."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[2]",
+      "value": "vehicle-validated",
+      "url": "https://www.mpk.lodz.pl/showarticle.action?article=7271",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "Ponadto biletomaty umożliwiają zakup biletów jednorazowych bez wydruku przypisanych do karty płatniczej. Bilety te obowiązują od momentu zakupu, upoważniają do przesiadania się a można sprawdzić ich ważność we wszystkich biletomatach tego typu."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].priceNormal",
+      "value": 18,
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1077",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "up to 24 hours | 18,- | 9,-"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].priceReduced",
+      "value": 9,
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1077",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "up to 24 hours | 18,- | 9,-"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].pairs[0]",
+      "value": "paper-unvalidated-timed",
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1267",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "Bilet 24-godzinny jest ważny od momentu skasowania przez pełne 24 godziny, czyli jego ważność skończy się w następnym dniu."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].pairs[1]",
+      "value": "app-activate-in-vehicle-timed",
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1267",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "W przypadku biletów kupowanych w aplikacjach należy kupić je przed rozpoczęciem podróży, a następnie skasować za pomocą QR kodu od razu po wejściu do pojazdu."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].pairs[2]",
+      "value": "vehicle-validated-timed",
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1267",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "Wyjątkiem są bilety elektroniczne zakupione w biletomacie, przypisane do karty płatniczej. Ich ważność rozpoczyna się w chwili zakupu."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].pairs[0]",
+      "value": "app-start-stop",
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1654",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "W momencie opuszczenia pojazdu pasażer wybiera w aplikacji opcję „zakończ podróż”, co powoduje naliczenie ostatecznej opłaty."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].notes.pl",
+      "value": "Opłata normalna: 1 zł za pierwszy przystanek i 0,50 zł za każdy kolejny do 19. przystanku, dalsze przystanki bezpłatnie. Bez zakończenia podróży w aplikacji opłata rośnie do końca trasy, najwyżej 10 zł (ulgowy 5 zł). Każda przesiadka to nowy przejazd.",
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1654",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "od 2 do 19 przystanku – 0,50 zł za każdy przystanek"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].priceNormal",
+      "value": 168,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Na wszystkie linie imienny | 168,00 zł140,00 zł | 84,00 zł70,00 zł | 114,00 zł94,00 zł | 57,00 zł47,00 zł | 202,00 zł168,00 zł | 101,00 zł84,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].priceReduced",
+      "value": 84,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Na wszystkie linie imienny | 168,00 zł140,00 zł | 84,00 zł70,00 zł | 114,00 zł94,00 zł | 57,00 zł47,00 zł | 202,00 zł168,00 zł | 101,00 zł84,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].pairs[0]",
+      "value": "city-card-period",
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1077",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "With a valid ticket on the card, You don’t have to touch it to any device. You only present it to ticket inspection."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].pairs[1]",
+      "value": "app-period",
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1655",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "profil rozszerzony – pozwala na zakup biletów okresowych oraz przeniesienie biletów z fizycznej karty MIGAWKA do aplikacji."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[6].priceNormal",
+      "value": 140,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Na wszystkie linie imienny | 168,00 zł140,00 zł | 84,00 zł70,00 zł | 114,00 zł94,00 zł | 57,00 zł47,00 zł | 202,00 zł168,00 zł | 101,00 zł84,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[6].priceReduced",
+      "value": 70,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Na wszystkie linie imienny | 168,00 zł140,00 zł | 84,00 zł70,00 zł | 114,00 zł94,00 zł | 57,00 zł47,00 zł | 202,00 zł168,00 zł | 101,00 zł84,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[7].priceNormal",
+      "value": 114,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Na wszystkie linie imienny | 168,00 zł140,00 zł | 84,00 zł70,00 zł | 114,00 zł94,00 zł | 57,00 zł47,00 zł | 202,00 zł168,00 zł | 101,00 zł84,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[7].priceReduced",
+      "value": 57,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Na wszystkie linie imienny | 168,00 zł140,00 zł | 84,00 zł70,00 zł | 114,00 zł94,00 zł | 57,00 zł47,00 zł | 202,00 zł168,00 zł | 101,00 zł84,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].priceNormal",
+      "value": 94,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Na wszystkie linie imienny | 168,00 zł140,00 zł | 84,00 zł70,00 zł | 114,00 zł94,00 zł | 57,00 zł47,00 zł | 202,00 zł168,00 zł | 101,00 zł84,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].priceReduced",
+      "value": 47,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Na wszystkie linie imienny | 168,00 zł140,00 zł | 84,00 zł70,00 zł | 114,00 zł94,00 zł | 57,00 zł47,00 zł | 202,00 zł168,00 zł | 101,00 zł84,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[9].priceNormal",
+      "value": 202,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Na wszystkie linie imienny | 168,00 zł140,00 zł | 84,00 zł70,00 zł | 114,00 zł94,00 zł | 57,00 zł47,00 zł | 202,00 zł168,00 zł | 101,00 zł84,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[9].priceReduced",
+      "value": 101,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Na wszystkie linie imienny | 168,00 zł140,00 zł | 84,00 zł70,00 zł | 114,00 zł94,00 zł | 57,00 zł47,00 zł | 202,00 zł168,00 zł | 101,00 zł84,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[10].priceNormal",
+      "value": 168,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Na wszystkie linie imienny | 168,00 zł140,00 zł | 84,00 zł70,00 zł | 114,00 zł94,00 zł | 57,00 zł47,00 zł | 202,00 zł168,00 zł | 101,00 zł84,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[10].priceReduced",
+      "value": 84,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Na wszystkie linie imienny | 168,00 zł140,00 zł | 84,00 zł70,00 zł | 114,00 zł94,00 zł | 57,00 zł47,00 zł | 202,00 zł168,00 zł | 101,00 zł84,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[11].priceNormal",
+      "value": 252,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Na wszystkie linie na okaziciela | 252,00 zł | 126,00 zł | - | - | 300,00 zł | 150,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[11].priceReduced",
+      "value": 126,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Na wszystkie linie na okaziciela | 252,00 zł | 126,00 zł | - | - | 300,00 zł | 150,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[12].priceNormal",
+      "value": 300,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Na wszystkie linie na okaziciela | 252,00 zł | 126,00 zł | - | - | 300,00 zł | 150,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[12].priceReduced",
+      "value": 150,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Na wszystkie linie na okaziciela | 252,00 zł | 126,00 zł | - | - | 300,00 zł | 150,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[13].priceNormal",
+      "value": 15,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Bilet juniora na wszystkie linie imienny | 15,00 zł | - | 22,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[13].notes.pl",
+      "value": "Dla dziecka od 4 lat do rozpoczęcia nauki i ucznia szkoły podstawowej z ważną Kartą Łodzianina.",
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1267",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "Bilet Juniora ważny jest dla dziecka od 4 lat i starszego - uczęszczającego do szkoły podstawowej, posiadającego w czasie podróży legitymację szkolną lub zaświadczenie ze szkoły. Dziecko musi mieć ważną Kartę Łodzianina."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[14].priceNormal",
+      "value": 22,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Bilet juniora na wszystkie linie imienny | 15,00 zł | - | 22,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[15].priceNormal",
+      "value": 38,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Bilet seniora na wszystkie linie imienny | 38,00 zł | - | 51,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[15].notes.pl",
+      "value": "Dla osoby, która ukończyła 65 lat i ma ważną Kartę Łodzianina.",
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1267",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "Dla osób, które ukończyły 65. rok życia oraz posiadają ważną Kartę Łodzianina."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[16].priceNormal",
+      "value": 51,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Bilet seniora na wszystkie linie imienny | 38,00 zł | - | 51,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[17].priceNormal",
+      "value": 414,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Na wszystkie linie imienny | 414,00 zł344,00 zł | 207,00 zł172,00 zł | - | - | 496,00 zł414,00 zł | 248,00 zł207,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[17].priceReduced",
+      "value": 207,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Na wszystkie linie imienny | 414,00 zł344,00 zł | 207,00 zł172,00 zł | - | - | 496,00 zł414,00 zł | 248,00 zł207,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[18].priceNormal",
+      "value": 344,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Na wszystkie linie imienny | 414,00 zł344,00 zł | 207,00 zł172,00 zł | - | - | 496,00 zł414,00 zł | 248,00 zł207,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[18].priceReduced",
+      "value": 172,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Na wszystkie linie imienny | 414,00 zł344,00 zł | 207,00 zł172,00 zł | - | - | 496,00 zł414,00 zł | 248,00 zł207,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[19].priceNormal",
+      "value": 496,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Na wszystkie linie imienny | 414,00 zł344,00 zł | 207,00 zł172,00 zł | - | - | 496,00 zł414,00 zł | 248,00 zł207,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[19].priceReduced",
+      "value": 248,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Na wszystkie linie imienny | 414,00 zł344,00 zł | 207,00 zł172,00 zł | - | - | 496,00 zł414,00 zł | 248,00 zł207,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[20].priceNormal",
+      "value": 414,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Na wszystkie linie imienny | 414,00 zł344,00 zł | 207,00 zł172,00 zł | - | - | 496,00 zł414,00 zł | 248,00 zł207,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[20].priceReduced",
+      "value": 207,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Na wszystkie linie imienny | 414,00 zł344,00 zł | 207,00 zł172,00 zł | - | - | 496,00 zł414,00 zł | 248,00 zł207,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[21].priceNormal",
+      "value": 620,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Na wszystkie linie na okaziciela | 620,00 zł | 310,00 zł | - | - | 744,00 zł | 372,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[21].priceReduced",
+      "value": 310,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Na wszystkie linie na okaziciela | 620,00 zł | 310,00 zł | - | - | 744,00 zł | 372,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[22].priceNormal",
+      "value": 744,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Na wszystkie linie na okaziciela | 620,00 zł | 310,00 zł | - | - | 744,00 zł | 372,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[22].priceReduced",
+      "value": 372,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Na wszystkie linie na okaziciela | 620,00 zł | 310,00 zł | - | - | 744,00 zł | 372,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[23].priceNormal",
+      "value": 1490,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Na wszystkie linie imienny | 1490.00 zł1110,00 zł | 745,00 zł555,00 zł | - | - | 1786.00 zł1332,00 zł | 893.00 zł666,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[23].priceReduced",
+      "value": 745,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Na wszystkie linie imienny | 1490.00 zł1110,00 zł | 745,00 zł555,00 zł | - | - | 1786.00 zł1332,00 zł | 893.00 zł666,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[24].priceNormal",
+      "value": 1110,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Na wszystkie linie imienny | 1490.00 zł1110,00 zł | 745,00 zł555,00 zł | - | - | 1786.00 zł1332,00 zł | 893.00 zł666,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[24].priceReduced",
+      "value": 555,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Na wszystkie linie imienny | 1490.00 zł1110,00 zł | 745,00 zł555,00 zł | - | - | 1786.00 zł1332,00 zł | 893.00 zł666,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[25].priceNormal",
+      "value": 1786,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Na wszystkie linie imienny | 1490.00 zł1110,00 zł | 745,00 zł555,00 zł | - | - | 1786.00 zł1332,00 zł | 893.00 zł666,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[25].priceReduced",
+      "value": 893,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Na wszystkie linie imienny | 1490.00 zł1110,00 zł | 745,00 zł555,00 zł | - | - | 1786.00 zł1332,00 zł | 893.00 zł666,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[26].priceNormal",
+      "value": 1332,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Na wszystkie linie imienny | 1490.00 zł1110,00 zł | 745,00 zł555,00 zł | - | - | 1786.00 zł1332,00 zł | 893.00 zł666,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[26].priceReduced",
+      "value": 666,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Na wszystkie linie imienny | 1490.00 zł1110,00 zł | 745,00 zł555,00 zł | - | - | 1786.00 zł1332,00 zł | 893.00 zł666,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[27].priceNormal",
+      "value": 144,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Bilet juniora na wszystkie linie imienny | 144,00 zł | - | 216,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[28].priceNormal",
+      "value": 216,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Bilet juniora na wszystkie linie imienny | 144,00 zł | - | 216,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[29].priceNormal",
+      "value": 360,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Bilet seniora na wszystkie linie imienny | 360,00 zł | - | 502,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[30].priceNormal",
+      "value": 502,
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']",
+      "quote": "Bilet seniora na wszystkie linie imienny | 360,00 zł | - | 502,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[31].priceNormal",
+      "value": 216,
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1279",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "30-dniowy normalny 216,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[31].priceReduced",
+      "value": 108,
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1279",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "30-dniowy ulgowy 108,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[32].priceNormal",
+      "value": 568,
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1279",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "90-dniowy normalny 568,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[32].priceReduced",
+      "value": 284.5,
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1279",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "90-dniowy ulgowy 284,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[33].priceNormal",
+      "value": 247,
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1279",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "30-dniowy normalny 247,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[33].priceReduced",
+      "value": 123.5,
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1279",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "30-dniowy ulgowy 123,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[34].priceNormal",
+      "value": 609,
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1279",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "90-dniowy normalny 609,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[34].priceReduced",
+      "value": 304.5,
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1279",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "90-dniowy ulgowy 304,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[35].priceNormal",
+      "value": 206,
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1279",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "30-dniowy normalny 206,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[35].priceReduced",
+      "value": 103,
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1279",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "30-dniowy ulgowy 103,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[36].priceNormal",
+      "value": 540,
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1279",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "90-dniowy normalny 540,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[36].priceReduced",
+      "value": 270,
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1279",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "90-dniowy ulgowy 270,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[37].priceNormal",
+      "value": 230,
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1279",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "30-dniowy normalny 230,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[37].priceReduced",
+      "value": 115,
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1279",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "30-dniowy ulgowy 115,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[38].priceNormal",
+      "value": 599.2,
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1279",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "90-dniowy normalny 599,20 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[38].priceReduced",
+      "value": 299.6,
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1279",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "90-dniowy ulgowy 299,60 zł"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].type",
+      "value": "machine",
+      "url": "https://www.mpk.lodz.pl/showarticle.action?article=7239",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "Lokalizacje biletomatów stacjonarnych"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].channels[0]",
+      "value": "machine-print-unvalidated-ticket",
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1267",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "Każdy bilet wymaga skasowania w kasowniku, również ten zakupiony w biletomacie."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].channels[1]",
+      "value": "machine-vehicle-print-unvalidated-ticket",
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1267",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "Pierwszą czynnością po wejściu do pojazdu powinno być skasowanie biletu, lub jego zakup w biletomacie i skasowanie."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].channels[2]",
+      "value": "machine-vehicle-print-validated-ticket",
+      "url": "https://www.mpk.lodz.pl/showarticle.action?article=7271",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "Ponadto biletomaty umożliwiają zakup biletów jednorazowych bez wydruku przypisanych do karty płatniczej. Bilety te obowiązują od momentu zakupu, upoważniają do przesiadania się a można sprawdzić ich ważność we wszystkich biletomatach tego typu."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].type",
+      "value": "app",
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1655",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "Aplikacja dostępna jest na urządzenia z systemem Android oraz iOS."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].channels[0]",
+      "value": "app-operator-activate-in-vehicle",
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1655",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "aktywację biletów poprzez skanowanie kodu QR w pojeździe,"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].params.access",
+      "value": "app",
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1655",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "Aplikacja dostępna jest na urządzenia z systemem Android oraz iOS."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].type",
+      "value": "app",
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1322",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "Porównaj oferty operatorów i wybierz najlepszą opcję dla siebie!"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].channels[0]",
+      "value": "app-third-party-activate-in-vehicle",
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1322",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "Nie są one automatycznie aktywowane (skasowane) w momencie zakupu."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].type",
+      "value": "office",
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1280",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "- Punktach Sprzedaży Biletów MPK-Łódź;"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].channels[0]",
+      "value": "office",
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1280",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "- Punktach Sprzedaży Biletów MPK-Łódź;"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].channels[1]",
+      "value": "partner-shop",
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1280",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "- W prywatnych kioskach, salonikach prasowych, sklepach;"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].type",
+      "value": "metrokarta",
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1279",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "MIGAWKA to elektroniczna karta zbliżeniowa (o wyglądzie podobnym do karty płatniczej), na której kodowane (tzn. zapisywane) są bilety okresowe"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].channels[0]",
+      "value": "city-card-office-or-machine",
+      "url": "https://www.mpk.lodz.pl/showarticle.action?article=7271",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "Aby zakupić bilet okresowy należy posiadać przy sobie MIGAWKĘ, gdyż w momencie zakupu następuje kodowanie na niej biletu okresowego."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].params.servicePoint.pl",
+      "value": "Punktu Sprzedaży Biletów MPK-Łódź",
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1280",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "- Punktach Sprzedaży Biletów MPK-Łódź;"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].params.infoUrl",
+      "value": "https://www.migawka.lodz.pl/",
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1279",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "Odwiedź koniecznie stronę www.migawka.lodz.pl - Zapraszamy!"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].params.cityCard.pl",
+      "value": "MIGAWKĘ",
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1279",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "Aby stać się posiadaczem MIGAWKI wystarczy złożyć wniosek (osobiście lub za pośrednictwem Internetu), a podczas zakupu kolejnego biletu okresowego - odebrać gotową Kartę."
+    },
+    {
+      "file": "zones",
+      "path": "items[0].name.pl",
+      "value": "Strefa 1",
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1267",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "• strefa 1 – w granicach miasta Łodzi"
+    },
+    {
+      "file": "zones",
+      "path": "items[1].name.pl",
+      "value": "Strefa 2",
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1267",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "• strefa 2 – poza Łodzią."
+    },
+    {
+      "file": "operator",
+      "path": "servicePoint.pl",
+      "value": "Punkt Sprzedaży Biletów MPK-Łódź, ul. Tramwajowa 6, pon.–pt. 7:00–18:00",
+      "url": "https://www.mpk.lodz.pl/showarticle.action?article=23096",
+      "xpath": "//div[@id='dAContent']",
+      "quote": "ul. Tramwajowa 6nieopodal ul. Narutowicza, główny budynek MPK-Łódźsprzedaż również biletów MUK w Zgierzu | poniedziałek - piątek w godz. 7:00 - 18:00,sobota, niedziela, święta nieczynny | pełna oferta biletów"
+    }
+  ]
+}

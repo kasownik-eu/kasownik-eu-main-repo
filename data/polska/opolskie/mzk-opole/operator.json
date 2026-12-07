@@ -1,0 +1,183 @@
+{
+  "name": "Miejski Zakład Komunikacyjny Sp. z o.o. w Opolu",
+  "displayName": {
+    "pl": "MZK Opole"
+  },
+  "shortName": "MZK",
+  "label": {
+    "pl": "Przewoźnik miejski · Opole",
+    "en": "City carrier · Opole"
+  },
+  "logo": {
+    "file": "logo.svg",
+    "alt": {
+      "pl": "Logo MZK Opole",
+      "en": "MZK Opole logo"
+    },
+    "background": "light"
+  },
+  "description": {
+    "pl": "Miejski Zakład Komunikacyjny Sp. z o.o. w Opolu to miejska spółka, która obsługuje autobusową komunikację miejską w Opolu, z liniami pozamiejskimi do gmin Komprachcice, Prószków i Dąbrowa. Sprzedaje bilety w biletomatach na przystankach i w autobusach, w kasach biletowych, w aplikacjach mobilnych i na Opolską Kartę Autobusową (Opolka!). Organizatorem transportu jest Miasto Opole.",
+    "en": "Miejski Zakład Komunikacyjny Sp. z o.o. in Opole is the municipal company that runs the city buses of Opole, with suburban lines to the municipalities of Komprachcice, Prószków and Dąbrowa. It sells tickets at ticket machines at stops and on buses, at ticket offices, in mobile apps and on the Opole Bus Card (Opolka!). Public transport is organised by the City of Opole."
+  },
+  "pageDescription": {
+    "pl": "MZK Opole: ceny biletów, zakup w biletomacie, kasie, kiosku, aplikacji i na kartę Opolka oraz skasowanie biletu krok po kroku. Strefy, bagaż, rower i kontakt.",
+    "en": "MZK Opole: ticket prices, buying at machines, ticket offices, kiosks, in apps or on the Opolka card, and validating each ticket step by step. Zones, luggage, bikes and contact."
+  },
+  "websiteUrl": "https://www.mzkopole.pl/",
+  "timetableUrl": "https://rozklady.mzkopole.pl/",
+  "transportModes": [
+    "bus"
+  ],
+  "currency": "PLN",
+  "paymentInfo": {
+    "pl": "gotówka, karta płatnicza i BLIK w biletomatach stacjonarnych i kasach; karta płatnicza w biletomatach w autobusach; szybki przelew i BLIK w e-sklepie Opolki; płatność w aplikacjach",
+    "en": "cash, payment card and BLIK at stop machines and ticket offices; payment card at the machines on buses; fast transfer and BLIK in the Opolka web shop; in-app payment"
+  },
+  "hotline": "+48 77 40 23 100",
+  "servicePoint": {
+    "pl": "Punkty Obsługi Klienta: ul. Pużaka 58, pon.–pt. 7:00–19:00; ul. 1 Maja 4, pon.–pt. 6:15–20:00",
+    "en": "Customer Service Points: 58 Pużaka St, Mon–Fri 7:00–19:00; 4 1 Maja St, Mon–Fri 6:15–20:00"
+  },
+  "verifiedAt": "2026-12-05",
+  "sources": {
+    "items": [
+      {
+        "label": {
+          "pl": "Oficjalna strona",
+          "en": "Official website"
+        },
+        "url": "https://www.mzkopole.pl/"
+      },
+      {
+        "label": {
+          "pl": "Cennik biletów",
+          "en": "Price list"
+        },
+        "url": "https://pop.mzkopole.pl/gdzie-kupisz-bilet/cennik-biletow/"
+      },
+      {
+        "label": {
+          "pl": "Strefy biletowe",
+          "en": "Fare zones"
+        },
+        "url": "https://pop.mzkopole.pl/gdzie-kupisz-bilet/strefowy-biletowe/"
+      },
+      {
+        "label": {
+          "pl": "Gdzie kupisz bilet?",
+          "en": "Where to buy a ticket"
+        },
+        "url": "https://pop.mzkopole.pl/gdzie-kupisz-bilet/"
+      },
+      {
+        "label": {
+          "pl": "Opolska Karta Autobusowa",
+          "en": "Opole Bus Card"
+        },
+        "url": "https://pop.mzkopole.pl/opolska-karta-autobusowa/"
+      },
+      {
+        "label": {
+          "pl": "Opolka – o to pytacie",
+          "en": "Opolka FAQ"
+        },
+        "url": "https://pop.mzkopole.pl/opolska-karta-autobusowa/o-to-pytacie/"
+      },
+      {
+        "label": {
+          "pl": "Kontrola biletowa",
+          "en": "Ticket inspection"
+        },
+        "url": "https://pop.mzkopole.pl/kontrola-biletowa/"
+      },
+      {
+        "label": {
+          "pl": "Kontakt",
+          "en": "Contact"
+        },
+        "url": "https://pop.mzkopole.pl/kontakt/"
+      },
+      {
+        "label": {
+          "pl": "Regulamin przewozu od 01.10.2026 (PDF)",
+          "en": "Conditions of carriage from 1 October 2026 (PDF)"
+        },
+        "url": "https://pop.mzkopole.pl/wp-content/uploads/Regulamin-Przewozu-obowiazujacy-od-01.10.2026.pdf"
+      },
+      {
+        "label": {
+          "pl": "Uchwała taryfowa nr LXIV/1157/22 (PDF)",
+          "en": "Tariff resolution LXIV/1157/22 (PDF)"
+        },
+        "url": "https://pop.mzkopole.pl/wp-content/uploads/Uchwala_nr_LXIV-1157-22_Rady_Miasta_Opola.pdf"
+      },
+      {
+        "label": {
+          "pl": "Uchwała zmieniająca taryfę od 01.03.2026 (PDF)",
+          "en": "Tariff amendment from 1 March 2026 (PDF)"
+        },
+        "url": "https://pop.mzkopole.pl/wp-content/uploads/uchwala-taryfowa-duwo-2026.pdf"
+      },
+      {
+        "label": {
+          "pl": "Regulamin Opole+ (PDF)",
+          "en": "Opole+ terms (PDF)"
+        },
+        "url": "https://pop.mzkopole.pl/wp-content/uploads/REGULAMIN-OpolePlus.pdf"
+      },
+      {
+        "label": {
+          "pl": "Rozkłady jazdy",
+          "en": "Timetables"
+        },
+        "url": "https://rozklady.mzkopole.pl/"
+      }
+    ],
+    "aiAssisted": true
+  },
+  "tariffSources": [
+    {
+      "url": "https://pop.mzkopole.pl/gdzie-kupisz-bilet/cennik-biletow/"
+    },
+    {
+      "url": "https://pop.mzkopole.pl/wp-content/uploads/Uchwala_nr_LXIV-1157-22_Rady_Miasta_Opola.pdf"
+    },
+    {
+      "url": "https://pop.mzkopole.pl/wp-content/uploads/uchwala-taryfowa-duwo-2026.pdf"
+    }
+  ],
+  "luggageSources": [
+    {
+      "url": "https://pop.mzkopole.pl/gdzie-kupisz-bilet/cennik-biletow/"
+    },
+    {
+      "url": "https://pop.mzkopole.pl/wp-content/uploads/Regulamin-Przewozu-obowiazujacy-od-01.10.2026.pdf"
+    }
+  ],
+  "purchaseSources": [
+    {
+      "url": "https://pop.mzkopole.pl/gdzie-kupisz-bilet/"
+    },
+    {
+      "url": "https://pop.mzkopole.pl/opolska-karta-autobusowa/"
+    },
+    {
+      "url": "https://pop.mzkopole.pl/opolska-karta-autobusowa/o-to-pytacie/"
+    },
+    {
+      "url": "https://pop.mzkopole.pl/kontrola-biletowa/"
+    },
+    {
+      "url": "https://pop.mzkopole.pl/wp-content/uploads/REGULAMIN-OpolePlus.pdf"
+    }
+  ],
+  "zoneSources": [
+    {
+      "url": "https://pop.mzkopole.pl/gdzie-kupisz-bilet/strefowy-biletowe/"
+    },
+    {
+      "url": "https://rozklady.mzkopole.pl/"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "type": "machine",
+    "subtitle": {
+      "pl": "biletomaty w wybranych autobusach (monety lub karta zbliżeniowa)",
+      "en": "ticket machines on selected buses (coins or contactless card)"
+    },
+    "validation": [
+      "none"
+    ],
+    "channels": [
+      "machine-vehicle-print-validated-ticket"
+    ]
+  },
+  {
+    "type": "contactless",
+    "title": {
+      "pl": "Open Payment System"
+    },
+    "subtitle": {
+      "pl": "dotykowe terminale biletowe we wszystkich autobusach",
+      "en": "touch-screen ticket terminals on all buses"
+    },
+    "validation": [
+      "tap"
+    ],
+    "channels": [
+      "contactless-select-single-tap"
+    ]
+  },
+  {
+    "type": "driver",
+    "subtitle": {
+      "pl": "bilety jednorazowe i dzienne, gotówka lub karta płatnicza",
+      "en": "single and day tickets, cash or payment card"
+    },
+    "channels": [
+      "driver-cash-card-check-validation-ticket"
+    ]
+  },
+  {
+    "type": "app",
+    "subtitle": {
+      "pl": "mPKM Jaworzno (Android, iOS): wszystkie rodzaje biletów",
+      "en": "mPKM Jaworzno (Android, iOS): all ticket types"
+    },
+    "channels": [
+      "app-operator-active-on-purchase"
+    ],
+    "params": {
+      "access": "app"
+    }
+  },
+  {
+    "type": "metrokarta",
+    "title": {
+      "pl": "Jaworznicka Karta Miejska",
+      "en": "Jaworzno City Card"
+    },
+    "subtitle": {
+      "pl": "imienne bilety okresowe w sklepie internetowym bilety.pkmjaworzno.pl; kodowanie w automacie w autobusie",
+      "en": "named period tickets in the bilety.pkmjaworzno.pl web shop; encoding at the machine on the bus"
+    },
+    "channels": [
+      "city-card-office-or-machine"
+    ],
+    "params": {
+      "servicePoint": {
+        "pl": "Centrum Obsługi Klienta PKM",
+        "en": "the PKM Customer Service Centre"
+      },
+      "infoUrl": "https://www.pkm.jaworzno.pl/www/inne/jaworznicka-karta-miejska/",
+      "cityCard": {
+        "pl": "Jaworznicką Kartę Miejską",
+        "en": "a Jaworzno City Card"
+      }
+    }
+  },
+  {
+    "type": "office",
+    "subtitle": {
+      "pl": "stacjonarne punkty sprzedaży (sklepy, kioski) i Centrum Obsługi Klienta PKM: imienne bilety okresowe",
+      "en": "sales points (shops, kiosks) and the PKM Customer Service Centre: named period tickets"
+    },
+    "channels": [
+      "partner-shop",
+      "office"
+    ]
+  }
+]

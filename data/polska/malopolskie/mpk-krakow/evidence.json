@@ -1,0 +1,635 @@
+{
+  "verifiedAt": "2026-12-05",
+  "facts": [
+    {
+      "file": "operator",
+      "path": "servicePoint.pl",
+      "value": "Punkt Obsługi Pasażerów KMK, ul. Wielopole 1 (wejście od ul. Starowiślnej), pon.–pt. 8:00–15:30",
+      "url": "https://ztp.krakow.pl/kmk/punkty-obslugi-pasazerow-kmk",
+      "quote": "1. ul. Wielopole 1 (wejście od ul. Starowiślnej) poniedziałek – piątek w godz. od 8.00 do 15:30"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].type",
+      "value": "machine",
+      "url": "https://mpk.krakow.pl/bilety",
+      "quote": "Bilety do kasowania można kupić we wszystkich automatach stacjonarnych KKM i automatach mobilnych zamontowanych w pojazdach KMK."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].channels[0]",
+      "value": "machine-print-unvalidated-ticket",
+      "url": "https://mpk.krakow.pl/bilety",
+      "quote": "Bilety do kasowania można kupić we wszystkich automatach stacjonarnych KKM i automatach mobilnych zamontowanych w pojazdach KMK."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].channels[1]",
+      "value": "machine-vehicle-print-unvalidated-ticket",
+      "url": "https://mpk.krakow.pl/bilety",
+      "quote": "Bilety do kasowania można kupić we wszystkich automatach stacjonarnych KKM i automatach mobilnych zamontowanych w pojazdach KMK."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].type",
+      "value": "app",
+      "url": "https://ztp.krakow.pl/kmk/kup-bilet-kmk",
+      "quote": "w aplikacjach mobilnych: iMKA, moBiLET, SkyCash, jakdojade lub zbiletem.pl (bilety wspólne 70-minutowe w aplikacjach: iMKA),"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].channels[0]",
+      "value": "app-third-party-confirm-in-vehicle",
+      "url": "https://ztp.krakow.pl/kmk/kup-bilet-kmk",
+      "quote": "W celu nabycia biletu do kasowania w aplikacji niezbędne jest podanie numeru taborowego pojazdu (wpisanie 2 liter oraz 3 cyfr lub zeskanowanie kodu QR), który widoczny jest wewnątrz pojazdu."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].type",
+      "value": "app",
+      "url": "https://mpk.krakow.pl/bilety",
+      "quote": "W Krakowie najlepszym sposobem zakupu biletów okresowych w Krakowie są aplikacje mobilne mKKM i mKK/mKraków oraz portal Elektroniczne Konto Pasażera."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].channels[0]",
+      "value": "app-operator-period",
+      "url": "https://mpk.krakow.pl/bilety",
+      "quote": "W Krakowie najlepszym sposobem zakupu biletów okresowych w Krakowie są aplikacje mobilne mKKM i mKK/mKraków oraz portal Elektroniczne Konto Pasażera."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].params.access",
+      "value": "both",
+      "url": "https://mpk.krakow.pl/bilety",
+      "quote": "W Krakowie najlepszym sposobem zakupu biletów okresowych w Krakowie są aplikacje mobilne mKKM i mKK/mKraków oraz portal Elektroniczne Konto Pasażera."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].params.webShopUrl",
+      "value": "https://ekp.mpk.krakow.pl",
+      "url": "https://mpk.krakow.pl/elektroniczne-konto-pasazera-ekp",
+      "quote": "Elektroniczne Konto Pasażera jest dostępne pod adresem: https://ekp.mpk.krakow.pl."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].type",
+      "value": "office",
+      "url": "https://mpk.krakow.pl/bilety-do-kasowania",
+      "quote": "w niektórych punktach handlowych (np. w sklepach, w kioskach z prasą),"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].channels[0]",
+      "value": "partner-shop",
+      "url": "https://mpk.krakow.pl/bilety-do-kasowania",
+      "quote": "w niektórych punktach handlowych (np. w sklepach, w kioskach z prasą),"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].channels[1]",
+      "value": "office",
+      "url": "https://mpk.krakow.pl/bilety-do-kasowania",
+      "quote": "w Punkcie Obsługi Pasażerów KMK (POP) przy ul. Wielopole 1 – od 50 szt. lub o wartości min. 500 zł,"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].type",
+      "value": "metrokarta",
+      "url": "https://mpk.krakow.pl/bilety",
+      "quote": "Osoby posiadające karty plastikowe mogą kupić bilet okresowy we wszystkich automatach stacjonarnych KKM oraz w Punktach Obsługi Pasażera."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].channels[0]",
+      "value": "city-card-office-or-machine",
+      "url": "https://mpk.krakow.pl/karty-plastikowe",
+      "quote": "w stacjonarnych automatach biletowych KKM (w systemie Krakowskiej Karty Miejskiej) lub MKA (w systemie Małopolskiej Karty Aglomeracyjnej), w formie zapisu na nośniku biletowym (m. in. KK, KKM, MKA),"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].params.servicePoint.pl",
+      "value": "Punktu Obsługi Pasażerów KMK",
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "należy odwiedzić jeden z Punktów Obsługi Pasażerów KMK i tam:"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].params.infoUrl",
+      "value": "https://mpk.krakow.pl/bilety-kmk",
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "Jak otrzymać Krakowską Kartę Miejską (KKM)?"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].params.cityCard.pl",
+      "value": "Krakowską Kartę Miejską (KKM)",
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "Krakowska Karta Miejska jest imiennym elektronicznym nośnikiem biletu okresowego."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].priceNormal",
+      "value": 4,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "15-minutowy | I+II+III | 4,00 | 2,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].priceReduced",
+      "value": 2,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "15-minutowy | I+II+III | 4,00 | 2,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].priceNormal",
+      "value": 6,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "30-minutowy lub 1-przejazdowy | I+II+III | 6,00 | 3,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].priceReduced",
+      "value": 3,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "30-minutowy lub 1-przejazdowy | I+II+III | 6,00 | 3,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].priceNormal",
+      "value": 8,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "60-minutowy | I+II+III | 8,00 | 4,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].priceReduced",
+      "value": 4,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "60-minutowy | I+II+III | 8,00 | 4,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].priceNormal",
+      "value": 9,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "90-minutowy | I+II+III | 9,00 | 4,50"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].priceReduced",
+      "value": 4.5,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "90-minutowy | I+II+III | 9,00 | 4,50"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].priceNormal",
+      "value": 20,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "24-godzinny | I | 20,00 | 10,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].priceReduced",
+      "value": 10,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "24-godzinny | I | 20,00 | 10,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].priceNormal",
+      "value": 25,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "24-godzinny | I | 20,00 | 10,00 I+II+III | 25,00 | 12,50"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].priceReduced",
+      "value": 12.5,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "24-godzinny | I | 20,00 | 10,00 I+II+III | 25,00 | 12,50"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[6].priceNormal",
+      "value": 40,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "48-godzinny | I+II+III | 40,00 | 20,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[6].priceReduced",
+      "value": 20,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "48-godzinny | I+II+III | 40,00 | 20,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[7].priceNormal",
+      "value": 55,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "72-godzinny | I+II+III | 55,00 | 27,50"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[7].priceReduced",
+      "value": 27.5,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "72-godzinny | I+II+III | 55,00 | 27,50"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].priceNormal",
+      "value": 65,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "7-dniowy | I | 65,00 | 32,50"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].priceReduced",
+      "value": 32.5,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "7-dniowy | I | 65,00 | 32,50"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[9].priceNormal",
+      "value": 80,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "7-dniowy | I | 65,00 | 32,50 I+II+III | 80,00 | 40,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[9].priceReduced",
+      "value": 40,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "7-dniowy | I | 65,00 | 32,50 I+II+III | 80,00 | 40,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[10].priceNormal",
+      "value": 25,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "weekendowy rodzinny2 | I+II+III | 25,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[11].priceNormal",
+      "value": 50,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "jednoprzejazdowy dla grupy – do 20 osób | I | 50,00 | 25,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[11].priceReduced",
+      "value": 25,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "jednoprzejazdowy dla grupy – do 20 osób | I | 50,00 | 25,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[12].priceNormal",
+      "value": 60,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "jednoprzejazdowy dla grupy – do 20 osób | I | 50,00 | 25,00 I+II+III | 60,00 | 30,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[12].priceReduced",
+      "value": 30,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "jednoprzejazdowy dla grupy – do 20 osób | I | 50,00 | 25,00 I+II+III | 60,00 | 30,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[13].priceNormal",
+      "value": 10,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "70-minutowy KMK+KMŁ2 | I+II+III | 10,00 | 5,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[13].priceReduced",
+      "value": 5,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "70-minutowy KMK+KMŁ2 | I+II+III | 10,00 | 5,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[14].priceNormal",
+      "value": 72,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "miesięczny imienny Mieszkańca – na 1 linię | I | 72,00 | 36,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[14].priceReduced",
+      "value": 36,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "miesięczny imienny Mieszkańca – na 1 linię | I | 72,00 | 36,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[15].priceNormal",
+      "value": 99,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "miesięczny imienny Mieszkańca – sieciowy | I | 99,00 | 49,50"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[15].priceReduced",
+      "value": 49.5,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "miesięczny imienny Mieszkańca – sieciowy | I | 99,00 | 49,50"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[16].priceNormal",
+      "value": 515,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "półroczny imienny Mieszkańca – sieciowy | I | 515,00 | 257,50"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[16].priceReduced",
+      "value": 257.5,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "półroczny imienny Mieszkańca – sieciowy | I | 515,00 | 257,50"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[17].priceNormal",
+      "value": 515,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "półroczny 5+1 imienny Mieszkańca – sieciowy | I | 515,00 | 257,50"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[17].priceReduced",
+      "value": 257.5,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "półroczny 5+1 imienny Mieszkańca – sieciowy | I | 515,00 | 257,50"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[18].priceReduced",
+      "value": 365,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "Studencki Roczny | I | – | 365,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[19].priceNormal",
+      "value": 193,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "Bilet metropolitalny – sieciowy | I | 193,00 | 96,50"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[19].priceReduced",
+      "value": 96.5,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "Bilet metropolitalny – sieciowy | I | 193,00 | 96,50"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[20].priceNormal",
+      "value": 132,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "Bilet metropolitalny – sieciowy | I | 193,00 | 96,50 II | 132,00 | 66,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[20].priceReduced",
+      "value": 66,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "Bilet metropolitalny – sieciowy | I | 193,00 | 96,50 II | 132,00 | 66,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[21].priceNormal",
+      "value": 132,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "96,50 II | 132,00 | 66,00 III | 132,00 | 66,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[21].priceReduced",
+      "value": 66,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "96,50 II | 132,00 | 66,00 III | 132,00 | 66,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[22].priceNormal",
+      "value": 204,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "I+II | 204,00 | 102,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[22].priceReduced",
+      "value": 102,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "I+II | 204,00 | 102,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[23].priceNormal",
+      "value": 204,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "II+III | 204,00 | 102,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[23].priceReduced",
+      "value": 102,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "II+III | 204,00 | 102,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[24].priceNormal",
+      "value": 241,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "I+II+III | 241,00 | 120,50"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[24].priceReduced",
+      "value": 120.5,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "I+II+III | 241,00 | 120,50"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[25].priceNormal",
+      "value": 30,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "socjalny imienny na 1 miesiąc – sieciowy, na linie dzienne | I | 30,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[26].priceNormal",
+      "value": 50,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "socjalny imienny na 1 miesiąc – sieciowy, na linie dzienne | I | 30,00 I+II | 50,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[27].priceNormal",
+      "value": 70,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "socjalny imienny na 1 miesiąc – sieciowy, na linie dzienne | I | 30,00 I+II | 50,00 I+II+III | 70,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[28].priceNormal",
+      "value": 50,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "aktywizujący dla osób bezrobotnych imienny na 1 miesiąc – sieciowy, na linie dzienne | I | 50,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[29].priceNormal",
+      "value": 100,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "aktywizujący dla osób bezrobotnych imienny na 1 miesiąc – sieciowy, na linie dzienne | I | 50,00 I+II | 100,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[30].priceNormal",
+      "value": 140,
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "aktywizujący dla osób bezrobotnych imienny na 1 miesiąc – sieciowy, na linie dzienne | I | 50,00 I+II | 100,00 I+II+III | 140,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[0]",
+      "value": "paper-unvalidated",
+      "url": "https://mpk.krakow.pl/bilety",
+      "quote": "Bilety do kasowania można kupić we wszystkich automatach stacjonarnych KKM i automatach mobilnych zamontowanych w pojazdach KMK."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[1]",
+      "value": "app-confirm-in-vehicle",
+      "url": "https://ztp.krakow.pl/kmk/kup-bilet-kmk",
+      "quote": "W celu nabycia biletu do kasowania w aplikacji niezbędne jest podanie numeru taborowego pojazdu (wpisanie 2 liter oraz 3 cyfr lub zeskanowanie kodu QR), który widoczny jest wewnątrz pojazdu."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].pairs[0]",
+      "value": "paper-unvalidated-timed",
+      "url": "https://mpk.krakow.pl/bilety",
+      "quote": "Bilety do kasowania można kupić we wszystkich automatach stacjonarnych KKM i automatach mobilnych zamontowanych w pojazdach KMK."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].pairs[1]",
+      "value": "app-confirm-in-vehicle-timed",
+      "url": "https://ztp.krakow.pl/kmk/kup-bilet-kmk",
+      "quote": "W celu nabycia biletu do kasowania w aplikacji niezbędne jest podanie numeru taborowego pojazdu (wpisanie 2 liter oraz 3 cyfr lub zeskanowanie kodu QR), który widoczny jest wewnątrz pojazdu."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[14].pairs[0]",
+      "value": "app-period",
+      "url": "https://mpk.krakow.pl/bilety",
+      "quote": "W Krakowie najlepszym sposobem zakupu biletów okresowych w Krakowie są aplikacje mobilne mKKM i mKK/mKraków oraz portal Elektroniczne Konto Pasażera."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[14].pairs[1]",
+      "value": "city-card-period",
+      "url": "https://mpk.krakow.pl/bilety",
+      "quote": "Osoby posiadające karty plastikowe mogą kupić bilet okresowy we wszystkich automatach stacjonarnych KKM oraz w Punktach Obsługi Pasażera."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[10].notes.pl",
+      "value": "Dla grupy od 2 do 7 osób: 1 lub 2 rodziców lub opiekunów i dzieci do lat 16.",
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "Bilet weekendowy rodzinny ważny w sobotę i niedzielę, obowiązuje dla grupy od 2 (1 rodzic/opiekun i 1 dziecko do lat 16) do maksymalnie 7 osób"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[14].notes.pl",
+      "value": "Tylko dla osób ze statusem Karty Krakowskiej.",
+      "url": "https://mpk.krakow.pl/bilety",
+      "quote": "Osoby posiadające aktualny status Karty Krakowskiej mają prawo do zakupu biletu ze zniżką mieszkańca."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[15].notes.pl",
+      "value": "Tylko dla osób ze statusem Karty Krakowskiej.",
+      "url": "https://mpk.krakow.pl/bilety",
+      "quote": "Osoby posiadające aktualny status Karty Krakowskiej mają prawo do zakupu biletu ze zniżką mieszkańca."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[16].notes.pl",
+      "value": "Tylko dla osób ze statusem Karty Krakowskiej.",
+      "url": "https://mpk.krakow.pl/bilety",
+      "quote": "Osoby posiadające aktualny status Karty Krakowskiej mają prawo do zakupu biletu ze zniżką mieszkańca."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[17].notes.pl",
+      "value": "Płacisz co miesiąc z karty płatniczej: 5 razy cenę biletu miesięcznego sieciowego, a za szósty miesiąc 20 zł (ulgowy 10 zł), jeśli między biletami nie ma przerw.",
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "przez pięć miesięcy będzie to 99,00 zł, a za szósty miesiąc 20,00 zł lub w przypadku biletu ulgowego – 49,50 zł przez pięć miesięcy i 10,00 zł za szósty miesiąc. Warunkiem skorzystania z tańszego biletu w szóstym miesiącu jest brak przerw pomiędzy ważnością poszczególnych biletów."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[18].notes.pl",
+      "value": "Tylko ulgowy, dla osób z ważną legitymacją studencką; okres 12 kolejnych miesięcy wybierasz sam.",
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "bilet studencki roczny (ulgowy) nabywany na okres dowolnie wybranych kolejnych 12 miesięcy"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[19].notes.pl",
+      "value": "Ważny też w pociągach Kolei Małopolskich, POLREGIO i Kolei Śląskich oraz w części komunikacji gminnych w swoich strefach.",
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "pociągami POLREGIO (z wyłączeniem pociągów komercyjnych), pociągami Kolei Śląskich (z wyłączeniem pociągów komercyjnych),"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[20].notes.pl",
+      "value": "Ważny też w pociągach Kolei Małopolskich, POLREGIO i Kolei Śląskich oraz w części komunikacji gminnych w swoich strefach.",
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "pociągami POLREGIO (z wyłączeniem pociągów komercyjnych), pociągami Kolei Śląskich (z wyłączeniem pociągów komercyjnych),"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[21].notes.pl",
+      "value": "Ważny też w pociągach Kolei Małopolskich, POLREGIO i Kolei Śląskich oraz w części komunikacji gminnych w swoich strefach.",
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "pociągami POLREGIO (z wyłączeniem pociągów komercyjnych), pociągami Kolei Śląskich (z wyłączeniem pociągów komercyjnych),"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[22].notes.pl",
+      "value": "Ważny też w pociągach Kolei Małopolskich, POLREGIO i Kolei Śląskich oraz w części komunikacji gminnych w swoich strefach.",
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "pociągami POLREGIO (z wyłączeniem pociągów komercyjnych), pociągami Kolei Śląskich (z wyłączeniem pociągów komercyjnych),"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[23].notes.pl",
+      "value": "Ważny też w pociągach Kolei Małopolskich, POLREGIO i Kolei Śląskich oraz w części komunikacji gminnych w swoich strefach.",
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "pociągami POLREGIO (z wyłączeniem pociągów komercyjnych), pociągami Kolei Śląskich (z wyłączeniem pociągów komercyjnych),"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[24].notes.pl",
+      "value": "Ważny też w pociągach Kolei Małopolskich, POLREGIO i Kolei Śląskich oraz w części komunikacji gminnych w swoich strefach.",
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "pociągami POLREGIO (z wyłączeniem pociągów komercyjnych), pociągami Kolei Śląskich (z wyłączeniem pociągów komercyjnych),"
+    }
+  ]
+}

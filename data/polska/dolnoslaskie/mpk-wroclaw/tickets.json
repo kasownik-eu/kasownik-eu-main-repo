@@ -1,0 +1,1059 @@
+{
+  "tickets": [
+    {
+      "category": "single",
+      "name": {
+        "pl": "Jednorazowy",
+        "en": "Single-ride"
+      },
+      "validity": {
+        "pl": "1 przejazd",
+        "en": "1 ride"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 4.6,
+      "priceReduced": 2.3,
+      "whereToBuy": {
+        "pl": "kasownik w pojeździe (karta płatnicza lub URBANCARD EP), automat biletowy na przystanku, punkt sprzedaży, aplikacje mobilne",
+        "en": "validator on board (payment card or URBANCARD EP), ticket machine at the stop, point of sale, mobile apps"
+      },
+      "pairs": [
+        "payment-card-select-single-tap",
+        "paper-unvalidated",
+        "app-active-on-purchase",
+        "city-card-tap"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "15-minutowy",
+        "en": "15-minute"
+      },
+      "validity": {
+        "pl": "15 minut",
+        "en": "15 minutes"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 3.2,
+      "priceReduced": 1.6,
+      "whereToBuy": {
+        "pl": "kasownik w pojeździe (karta płatnicza lub URBANCARD EP), automat biletowy na przystanku, punkt sprzedaży, aplikacje mobilne",
+        "en": "validator on board (payment card or URBANCARD EP), ticket machine at the stop, point of sale, mobile apps"
+      },
+      "pairs": [
+        "payment-card-select-single-tap",
+        "paper-unvalidated",
+        "app-active-on-purchase",
+        "city-card-tap"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "30-minutowy",
+        "en": "30-minute"
+      },
+      "validity": {
+        "pl": "30 minut",
+        "en": "30 minutes"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 4,
+      "priceReduced": 2,
+      "whereToBuy": {
+        "pl": "kasownik w pojeździe (karta płatnicza lub URBANCARD EP), automat biletowy na przystanku, punkt sprzedaży, aplikacje mobilne",
+        "en": "validator on board (payment card or URBANCARD EP), ticket machine at the stop, point of sale, mobile apps"
+      },
+      "pairs": [
+        "payment-card-select-single-tap",
+        "paper-unvalidated",
+        "app-active-on-purchase",
+        "city-card-tap"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "60-minutowy",
+        "en": "60-minute"
+      },
+      "validity": {
+        "pl": "60 minut",
+        "en": "60 minutes"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 5.2,
+      "priceReduced": 2.6,
+      "whereToBuy": {
+        "pl": "kasownik w pojeździe (karta płatnicza lub URBANCARD EP), automat biletowy na przystanku, punkt sprzedaży, aplikacje mobilne",
+        "en": "validator on board (payment card or URBANCARD EP), ticket machine at the stop, point of sale, mobile apps"
+      },
+      "pairs": [
+        "payment-card-select-single-tap",
+        "paper-unvalidated",
+        "app-active-on-purchase",
+        "city-card-tap"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "90-minutowy",
+        "en": "90-minute"
+      },
+      "validity": {
+        "pl": "90 minut",
+        "en": "90 minutes"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 7,
+      "priceReduced": 3.5,
+      "whereToBuy": {
+        "pl": "kasownik w pojeździe (karta płatnicza lub URBANCARD EP), automat biletowy na przystanku, punkt sprzedaży, aplikacje mobilne",
+        "en": "validator on board (payment card or URBANCARD EP), ticket machine at the stop, point of sale, mobile apps"
+      },
+      "pairs": [
+        "payment-card-select-single-tap",
+        "paper-unvalidated",
+        "app-active-on-purchase",
+        "city-card-tap"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "24-godzinny",
+        "en": "24-hour"
+      },
+      "validity": {
+        "pl": "24 godziny",
+        "en": "24 hours"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 15,
+      "priceReduced": 7.5,
+      "whereToBuy": {
+        "pl": "kasownik w pojeździe (karta płatnicza lub URBANCARD EP), automat biletowy na przystanku, punkt sprzedaży, aplikacje mobilne",
+        "en": "validator on board (payment card or URBANCARD EP), ticket machine at the stop, point of sale, mobile apps"
+      },
+      "pairs": [
+        "payment-card-select-single-tap-timed",
+        "paper-unvalidated-timed",
+        "app-active-on-purchase-timed",
+        "city-card-tap-timed"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "48-godzinny",
+        "en": "48-hour"
+      },
+      "validity": {
+        "pl": "48 godzin",
+        "en": "48 hours"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 26,
+      "priceReduced": 13,
+      "whereToBuy": {
+        "pl": "kasownik w pojeździe (karta płatnicza lub URBANCARD EP), automat biletowy na przystanku, punkt sprzedaży, aplikacje mobilne",
+        "en": "validator on board (payment card or URBANCARD EP), ticket machine at the stop, point of sale, mobile apps"
+      },
+      "pairs": [
+        "payment-card-select-single-tap-timed",
+        "paper-unvalidated-timed",
+        "app-active-on-purchase-timed",
+        "city-card-tap-timed"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "72-godzinny",
+        "en": "72-hour"
+      },
+      "validity": {
+        "pl": "72 godziny",
+        "en": "72 hours"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 32,
+      "priceReduced": 16,
+      "whereToBuy": {
+        "pl": "kasownik w pojeździe (karta płatnicza lub URBANCARD EP), automat biletowy na przystanku, punkt sprzedaży, aplikacje mobilne",
+        "en": "validator on board (payment card or URBANCARD EP), ticket machine at the stop, point of sale, mobile apps"
+      },
+      "pairs": [
+        "payment-card-select-single-tap-timed",
+        "paper-unvalidated-timed",
+        "app-active-on-purchase-timed",
+        "city-card-tap-timed"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "168-godzinny (7-dobowy)",
+        "en": "168-hour (7-day)"
+      },
+      "validity": {
+        "pl": "168 godzin",
+        "en": "168 hours"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 54,
+      "priceReduced": 27,
+      "whereToBuy": {
+        "pl": "kasownik w pojeździe (karta płatnicza lub URBANCARD EP), automat biletowy na przystanku, punkt sprzedaży, aplikacje mobilne",
+        "en": "validator on board (payment card or URBANCARD EP), ticket machine at the stop, point of sale, mobile apps"
+      },
+      "pairs": [
+        "payment-card-select-single-tap-timed",
+        "paper-unvalidated-timed",
+        "app-active-on-purchase-timed",
+        "city-card-tap-timed"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Grupowy (do 15 osób)",
+        "en": "Group (up to 15 people)"
+      },
+      "validity": {
+        "pl": "30 minut lub 1 przejazd",
+        "en": "30 minutes or 1 ride"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 44,
+      "priceReduced": 22,
+      "whereToBuy": {
+        "pl": "kasownik w pojeździe (karta płatnicza lub URBANCARD EP), automat biletowy na przystanku, punkt sprzedaży",
+        "en": "validator on board (payment card or URBANCARD EP), ticket machine at the stop, point of sale"
+      },
+      "pairs": [
+        "payment-card-select-single-tap",
+        "paper-unvalidated",
+        "city-card-tap"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "7-dniowy imienny",
+        "en": "7-day personal"
+      },
+      "validity": {
+        "pl": "7 dni",
+        "en": "7 days"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 38,
+      "priceReduced": 19,
+      "whereToBuy": {
+        "pl": "na kartę URBANCARD: automat biletowy, punkt sprzedaży, Biuro Obsługi Klienta URBANCARD, urbancard.pl, aplikacja URBANCARD",
+        "en": "on a URBANCARD: ticket machine, point of sale, URBANCARD Customer Service Office, urbancard.pl, URBANCARD app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "30-dniowy imienny",
+        "en": "30-day personal"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 110,
+      "priceReduced": 55,
+      "whereToBuy": {
+        "pl": "na kartę URBANCARD: automat biletowy, punkt sprzedaży, Biuro Obsługi Klienta URBANCARD, urbancard.pl, aplikacja URBANCARD",
+        "en": "on a URBANCARD: ticket machine, point of sale, URBANCARD Customer Service Office, urbancard.pl, URBANCARD app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "30-dniowy na dwie linie imienny",
+        "en": "30-day, two lines personal"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Dwie wybrane linie",
+        "en": "Two chosen lines"
+      },
+      "priceNormal": 74,
+      "priceReduced": 37,
+      "whereToBuy": {
+        "pl": "na kartę URBANCARD: automat biletowy, punkt sprzedaży, Biuro Obsługi Klienta URBANCARD, urbancard.pl, aplikacja URBANCARD",
+        "en": "on a URBANCARD: ticket machine, point of sale, URBANCARD Customer Service Office, urbancard.pl, URBANCARD app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "60-dniowy imienny",
+        "en": "60-day personal"
+      },
+      "validity": {
+        "pl": "60 dni",
+        "en": "60 days"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 208,
+      "priceReduced": 104,
+      "whereToBuy": {
+        "pl": "na kartę URBANCARD: automat biletowy, punkt sprzedaży, Biuro Obsługi Klienta URBANCARD, urbancard.pl, aplikacja URBANCARD",
+        "en": "on a URBANCARD: ticket machine, point of sale, URBANCARD Customer Service Office, urbancard.pl, URBANCARD app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "90-dniowy imienny",
+        "en": "90-day personal"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 302,
+      "priceReduced": 151,
+      "whereToBuy": {
+        "pl": "na kartę URBANCARD: automat biletowy, punkt sprzedaży, Biuro Obsługi Klienta URBANCARD, urbancard.pl, aplikacja URBANCARD",
+        "en": "on a URBANCARD: ticket machine, point of sale, URBANCARD Customer Service Office, urbancard.pl, URBANCARD app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "180-dniowy imienny",
+        "en": "180-day personal"
+      },
+      "validity": {
+        "pl": "180 dni",
+        "en": "180 days"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 560,
+      "priceReduced": 280,
+      "whereToBuy": {
+        "pl": "na kartę URBANCARD: automat biletowy, punkt sprzedaży, Biuro Obsługi Klienta URBANCARD, urbancard.pl, aplikacja URBANCARD",
+        "en": "on a URBANCARD: ticket machine, point of sale, URBANCARD Customer Service Office, urbancard.pl, URBANCARD app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "365-dniowy imienny",
+        "en": "365-day personal"
+      },
+      "validity": {
+        "pl": "365 dni",
+        "en": "365 days"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 1050,
+      "priceReduced": 525,
+      "whereToBuy": {
+        "pl": "na kartę URBANCARD: automat biletowy, punkt sprzedaży, Biuro Obsługi Klienta URBANCARD, urbancard.pl, aplikacja URBANCARD",
+        "en": "on a URBANCARD: ticket machine, point of sale, URBANCARD Customer Service Office, urbancard.pl, URBANCARD app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny 4-miesięczny na dwie linie imienny",
+        "en": "4-month semester, two lines personal"
+      },
+      "validity": {
+        "pl": "4 miesiące",
+        "en": "4 months"
+      },
+      "scope": {
+        "pl": "Dwie wybrane linie",
+        "en": "Two chosen lines"
+      },
+      "priceNormal": 260,
+      "priceReduced": 130,
+      "whereToBuy": {
+        "pl": "na kartę URBANCARD: automat biletowy, punkt sprzedaży, Biuro Obsługi Klienta URBANCARD, urbancard.pl, aplikacja URBANCARD",
+        "en": "on a URBANCARD: ticket machine, point of sale, URBANCARD Customer Service Office, urbancard.pl, URBANCARD app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny 4-miesięczny imienny",
+        "en": "4-month semester personal"
+      },
+      "validity": {
+        "pl": "4 miesiące",
+        "en": "4 months"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 400,
+      "priceReduced": 200,
+      "whereToBuy": {
+        "pl": "na kartę URBANCARD: automat biletowy, punkt sprzedaży, Biuro Obsługi Klienta URBANCARD, urbancard.pl, aplikacja URBANCARD",
+        "en": "on a URBANCARD: ticket machine, point of sale, URBANCARD Customer Service Office, urbancard.pl, URBANCARD app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny 5-miesięczny na dwie linie imienny",
+        "en": "5-month semester, two lines personal"
+      },
+      "validity": {
+        "pl": "5 miesięcy",
+        "en": "5 months"
+      },
+      "scope": {
+        "pl": "Dwie wybrane linie",
+        "en": "Two chosen lines"
+      },
+      "priceNormal": 304,
+      "priceReduced": 152,
+      "whereToBuy": {
+        "pl": "na kartę URBANCARD: automat biletowy, punkt sprzedaży, Biuro Obsługi Klienta URBANCARD, urbancard.pl, aplikacja URBANCARD",
+        "en": "on a URBANCARD: ticket machine, point of sale, URBANCARD Customer Service Office, urbancard.pl, URBANCARD app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny 5-miesięczny imienny",
+        "en": "5-month semester personal"
+      },
+      "validity": {
+        "pl": "5 miesięcy",
+        "en": "5 months"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 490,
+      "priceReduced": 245,
+      "whereToBuy": {
+        "pl": "na kartę URBANCARD: automat biletowy, punkt sprzedaży, Biuro Obsługi Klienta URBANCARD, urbancard.pl, aplikacja URBANCARD",
+        "en": "on a URBANCARD: ticket machine, point of sale, URBANCARD Customer Service Office, urbancard.pl, URBANCARD app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny „Nasz Wrocław Kolej”",
+        "en": "Monthly “Nasz Wrocław Kolej”"
+      },
+      "validity": {
+        "pl": "1 miesiąc",
+        "en": "1 month"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 1,
+      "priceReduced": 0.5,
+      "whereToBuy": {
+        "pl": "na kartę URBANCARD: automat biletowy, punkt sprzedaży, Biuro Obsługi Klienta URBANCARD, urbancard.pl",
+        "en": "on a URBANCARD: ticket machine, point of sale, URBANCARD Customer Service Office, urbancard.pl"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Dla uczestników programu „Nasz Wrocław”, którzy mają miesięczny bilet kolejowy.",
+        "en": "For “Nasz Wrocław” programme members who have a monthly train ticket."
+      }
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "7-dniowy „Nasz Wrocław”",
+        "en": "7-day “Nasz Wrocław”"
+      },
+      "validity": {
+        "pl": "7 dni",
+        "en": "7 days"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 30,
+      "priceReduced": 15,
+      "whereToBuy": {
+        "pl": "na kartę URBANCARD: automat biletowy, punkt sprzedaży, Biuro Obsługi Klienta URBANCARD, urbancard.pl, aplikacja URBANCARD",
+        "en": "on a URBANCARD: ticket machine, point of sale, URBANCARD Customer Service Office, urbancard.pl, URBANCARD app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Tylko dla mieszkańców Wrocławia, którzy rozliczają podatek dochodowy we Wrocławiu i mają aktywny status w programie „Nasz Wrocław”.",
+        "en": "Only for Wrocław residents who pay their income tax in Wrocław and have an active status in the “Nasz Wrocław” programme."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "30-dniowy „Nasz Wrocław”",
+        "en": "30-day “Nasz Wrocław”"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 90,
+      "priceReduced": 45,
+      "whereToBuy": {
+        "pl": "na kartę URBANCARD: automat biletowy, punkt sprzedaży, Biuro Obsługi Klienta URBANCARD, urbancard.pl, aplikacja URBANCARD",
+        "en": "on a URBANCARD: ticket machine, point of sale, URBANCARD Customer Service Office, urbancard.pl, URBANCARD app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Tylko dla mieszkańców Wrocławia, którzy rozliczają podatek dochodowy we Wrocławiu i mają aktywny status w programie „Nasz Wrocław”.",
+        "en": "Only for Wrocław residents who pay their income tax in Wrocław and have an active status in the “Nasz Wrocław” programme."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "30-dniowy na dwie linie „Nasz Wrocław”",
+        "en": "30-day, two lines “Nasz Wrocław”"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Dwie wybrane linie",
+        "en": "Two chosen lines"
+      },
+      "priceNormal": 60,
+      "priceReduced": 30,
+      "whereToBuy": {
+        "pl": "na kartę URBANCARD: automat biletowy, punkt sprzedaży, Biuro Obsługi Klienta URBANCARD, urbancard.pl, aplikacja URBANCARD",
+        "en": "on a URBANCARD: ticket machine, point of sale, URBANCARD Customer Service Office, urbancard.pl, URBANCARD app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Tylko dla mieszkańców Wrocławia, którzy rozliczają podatek dochodowy we Wrocławiu i mają aktywny status w programie „Nasz Wrocław”.",
+        "en": "Only for Wrocław residents who pay their income tax in Wrocław and have an active status in the “Nasz Wrocław” programme."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "60-dniowy „Nasz Wrocław”",
+        "en": "60-day “Nasz Wrocław”"
+      },
+      "validity": {
+        "pl": "60 dni",
+        "en": "60 days"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 170,
+      "priceReduced": 85,
+      "whereToBuy": {
+        "pl": "na kartę URBANCARD: automat biletowy, punkt sprzedaży, Biuro Obsługi Klienta URBANCARD, urbancard.pl, aplikacja URBANCARD",
+        "en": "on a URBANCARD: ticket machine, point of sale, URBANCARD Customer Service Office, urbancard.pl, URBANCARD app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Tylko dla mieszkańców Wrocławia, którzy rozliczają podatek dochodowy we Wrocławiu i mają aktywny status w programie „Nasz Wrocław”.",
+        "en": "Only for Wrocław residents who pay their income tax in Wrocław and have an active status in the “Nasz Wrocław” programme."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "90-dniowy „Nasz Wrocław”",
+        "en": "90-day “Nasz Wrocław”"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 240,
+      "priceReduced": 120,
+      "whereToBuy": {
+        "pl": "na kartę URBANCARD: automat biletowy, punkt sprzedaży, Biuro Obsługi Klienta URBANCARD, urbancard.pl, aplikacja URBANCARD",
+        "en": "on a URBANCARD: ticket machine, point of sale, URBANCARD Customer Service Office, urbancard.pl, URBANCARD app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Tylko dla mieszkańców Wrocławia, którzy rozliczają podatek dochodowy we Wrocławiu i mają aktywny status w programie „Nasz Wrocław”.",
+        "en": "Only for Wrocław residents who pay their income tax in Wrocław and have an active status in the “Nasz Wrocław” programme."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "180-dniowy „Nasz Wrocław”",
+        "en": "180-day “Nasz Wrocław”"
+      },
+      "validity": {
+        "pl": "180 dni",
+        "en": "180 days"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 420,
+      "priceReduced": 210,
+      "whereToBuy": {
+        "pl": "na kartę URBANCARD: automat biletowy, punkt sprzedaży, Biuro Obsługi Klienta URBANCARD, urbancard.pl, aplikacja URBANCARD",
+        "en": "on a URBANCARD: ticket machine, point of sale, URBANCARD Customer Service Office, urbancard.pl, URBANCARD app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Tylko dla mieszkańców Wrocławia, którzy rozliczają podatek dochodowy we Wrocławiu i mają aktywny status w programie „Nasz Wrocław”.",
+        "en": "Only for Wrocław residents who pay their income tax in Wrocław and have an active status in the “Nasz Wrocław” programme."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "365-dniowy „Nasz Wrocław”",
+        "en": "365-day “Nasz Wrocław”"
+      },
+      "validity": {
+        "pl": "365 dni",
+        "en": "365 days"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 800,
+      "priceReduced": 400,
+      "whereToBuy": {
+        "pl": "na kartę URBANCARD: automat biletowy, punkt sprzedaży, Biuro Obsługi Klienta URBANCARD, urbancard.pl, aplikacja URBANCARD",
+        "en": "on a URBANCARD: ticket machine, point of sale, URBANCARD Customer Service Office, urbancard.pl, URBANCARD app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Tylko dla mieszkańców Wrocławia, którzy rozliczają podatek dochodowy we Wrocławiu i mają aktywny status w programie „Nasz Wrocław”.",
+        "en": "Only for Wrocław residents who pay their income tax in Wrocław and have an active status in the “Nasz Wrocław” programme."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny 4-miesięczny na dwie linie „Nasz Wrocław”",
+        "en": "4-month semester, two lines “Nasz Wrocław”"
+      },
+      "validity": {
+        "pl": "4 miesiące",
+        "en": "4 months"
+      },
+      "scope": {
+        "pl": "Dwie wybrane linie",
+        "en": "Two chosen lines"
+      },
+      "priceNormal": 194,
+      "priceReduced": 97,
+      "whereToBuy": {
+        "pl": "na kartę URBANCARD: automat biletowy, punkt sprzedaży, Biuro Obsługi Klienta URBANCARD, urbancard.pl, aplikacja URBANCARD",
+        "en": "on a URBANCARD: ticket machine, point of sale, URBANCARD Customer Service Office, urbancard.pl, URBANCARD app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Tylko dla mieszkańców Wrocławia, którzy rozliczają podatek dochodowy we Wrocławiu i mają aktywny status w programie „Nasz Wrocław”.",
+        "en": "Only for Wrocław residents who pay their income tax in Wrocław and have an active status in the “Nasz Wrocław” programme."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny 4-miesięczny „Nasz Wrocław”",
+        "en": "4-month semester “Nasz Wrocław”"
+      },
+      "validity": {
+        "pl": "4 miesiące",
+        "en": "4 months"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 300,
+      "priceReduced": 150,
+      "whereToBuy": {
+        "pl": "na kartę URBANCARD: automat biletowy, punkt sprzedaży, Biuro Obsługi Klienta URBANCARD, urbancard.pl, aplikacja URBANCARD",
+        "en": "on a URBANCARD: ticket machine, point of sale, URBANCARD Customer Service Office, urbancard.pl, URBANCARD app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Tylko dla mieszkańców Wrocławia, którzy rozliczają podatek dochodowy we Wrocławiu i mają aktywny status w programie „Nasz Wrocław”.",
+        "en": "Only for Wrocław residents who pay their income tax in Wrocław and have an active status in the “Nasz Wrocław” programme."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny 5-miesięczny na dwie linie „Nasz Wrocław”",
+        "en": "5-month semester, two lines “Nasz Wrocław”"
+      },
+      "validity": {
+        "pl": "5 miesięcy",
+        "en": "5 months"
+      },
+      "scope": {
+        "pl": "Dwie wybrane linie",
+        "en": "Two chosen lines"
+      },
+      "priceNormal": 230,
+      "priceReduced": 115,
+      "whereToBuy": {
+        "pl": "na kartę URBANCARD: automat biletowy, punkt sprzedaży, Biuro Obsługi Klienta URBANCARD, urbancard.pl, aplikacja URBANCARD",
+        "en": "on a URBANCARD: ticket machine, point of sale, URBANCARD Customer Service Office, urbancard.pl, URBANCARD app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Tylko dla mieszkańców Wrocławia, którzy rozliczają podatek dochodowy we Wrocławiu i mają aktywny status w programie „Nasz Wrocław”.",
+        "en": "Only for Wrocław residents who pay their income tax in Wrocław and have an active status in the “Nasz Wrocław” programme."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny 5-miesięczny „Nasz Wrocław”",
+        "en": "5-month semester “Nasz Wrocław”"
+      },
+      "validity": {
+        "pl": "5 miesięcy",
+        "en": "5 months"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 370,
+      "priceReduced": 185,
+      "whereToBuy": {
+        "pl": "na kartę URBANCARD: automat biletowy, punkt sprzedaży, Biuro Obsługi Klienta URBANCARD, urbancard.pl, aplikacja URBANCARD",
+        "en": "on a URBANCARD: ticket machine, point of sale, URBANCARD Customer Service Office, urbancard.pl, URBANCARD app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Tylko dla mieszkańców Wrocławia, którzy rozliczają podatek dochodowy we Wrocławiu i mają aktywny status w programie „Nasz Wrocław”.",
+        "en": "Only for Wrocław residents who pay their income tax in Wrocław and have an active status in the “Nasz Wrocław” programme."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "30-dniowy na okaziciela",
+        "en": "30-day bearer"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 170,
+      "priceReduced": 85,
+      "whereToBuy": {
+        "pl": "na kartę URBANCARD „na okaziciela”: automat biletowy, punkt sprzedaży, Biuro Obsługi Klienta URBANCARD, urbancard.pl",
+        "en": "on a bearer URBANCARD: ticket machine, point of sale, URBANCARD Customer Service Office, urbancard.pl"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "60-dniowy na okaziciela",
+        "en": "60-day bearer"
+      },
+      "validity": {
+        "pl": "60 dni",
+        "en": "60 days"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 310,
+      "priceReduced": 155,
+      "whereToBuy": {
+        "pl": "na kartę URBANCARD „na okaziciela”: automat biletowy, punkt sprzedaży, Biuro Obsługi Klienta URBANCARD, urbancard.pl",
+        "en": "on a bearer URBANCARD: ticket machine, point of sale, URBANCARD Customer Service Office, urbancard.pl"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "90-dniowy na okaziciela",
+        "en": "90-day bearer"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 430,
+      "priceReduced": 215,
+      "whereToBuy": {
+        "pl": "na kartę URBANCARD „na okaziciela”: automat biletowy, punkt sprzedaży, Biuro Obsługi Klienta URBANCARD, urbancard.pl",
+        "en": "on a bearer URBANCARD: ticket machine, point of sale, URBANCARD Customer Service Office, urbancard.pl"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    }
+  ],
+  "media": [
+    {
+      "type": "cityCard",
+      "name": {
+        "pl": "URBANCARD",
+        "en": "URBANCARD"
+      }
+    }
+  ],
+  "luggage": [
+    {
+      "type": "luggage",
+      "item": {
+        "pl": "Bagaż podręczny",
+        "en": "Hand luggage"
+      },
+      "note": {
+        "pl": "nie może utrudniać przejścia ani zajmować siedzeń",
+        "en": "must not block the aisle or take up seats"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
+      },
+      "conditions": {
+        "pl": "Bagaż nie może zagrażać bezpieczeństwu ani zasłaniać widoczności kierującemu. Zakazane są przedmioty brudzące, ostre, łatwopalne i o intensywnym zapachu.",
+        "en": "Luggage must not endanger safety or block the driver’s view. Dirty, sharp, flammable or strong-smelling items are not allowed."
+      }
+    },
+    {
+      "type": "bike",
+      "item": {
+        "pl": "Rower lub hulajnoga",
+        "en": "Bike or scooter"
+      },
+      "note": {
+        "pl": "w miejscu oznaczonym piktogramem; hulajnoga złożona",
+        "en": "in the place marked with a pictogram; scooter folded"
+      },
+      "feeText": {
+        "pl": "opłata nie podana w regulaminie",
+        "en": "fee not stated in the regulations"
+      },
+      "conditions": {
+        "pl": "Miejsce na wózek inwalidzki lub dziecięcy ustąp na żądanie i wysiądź z rowerem. Rowerów i hulajnóg elektrycznych nie wolno przewozić.",
+        "en": "Give up a wheelchair or pram space on request and leave with the bike. Electric bikes and scooters are not allowed."
+      }
+    },
+    {
+      "type": "pet",
+      "item": {
+        "pl": "Zwierzę",
+        "en": "Animal"
+      },
+      "note": {
+        "pl": "małe zwierzę w transporterze; najwyżej 1 pies na smyczy i w kagańcu",
+        "en": "small animal in a carrier; at most 1 dog on a leash and muzzled"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
+      },
+      "conditions": {
+        "pl": "Miej przy sobie aktualne świadectwo szczepienia psa. Pies asystujący nie musi mieć kagańca ani smyczy.",
+        "en": "Carry the dog’s current vaccination certificate. An assistance dog needs no muzzle or leash."
+      }
+    },
+    {
+      "type": "stroller",
+      "item": {
+        "pl": "Wózek dziecięcy",
+        "en": "Pram"
+      },
+      "feeText": {
+        "pl": "opłata nie podana w regulaminie",
+        "en": "fee not stated in the regulations"
+      },
+      "note": {
+        "pl": "na stanowisku oznaczonym piktogramem, tyłem do kierunku jazdy",
+        "en": "in the marked space, facing backwards"
+      },
+      "conditions": {
+        "pl": "Zabezpiecz dziecko przed wypadnięciem przy hamowaniu. Wózek inwalidzki ma pierwszeństwo do tego miejsca.",
+        "en": "Secure the child against falling out when braking. A wheelchair has priority for this space."
+      }
+    }
+  ],
+  "rulesNote": {
+    "pl": "Bilet papierowy skasuj w kasowniku od razu po wejściu do pojazdu; bilet kupiony w kasowniku, automacie w pojeździe lub w aplikacji jest ważny od zakupu. Bagaż i zwierzęta przewozisz bezpłatnie.",
+    "en": "Validate a paper ticket right after boarding; a ticket bought at the on-board validator or machine or in an app is valid from purchase. Luggage and animals travel free."
+  },
+  "rulesUrl": "https://bip.mpk.wroc.pl/regulamin-przewozu"
+}

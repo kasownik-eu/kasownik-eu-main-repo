@@ -1,0 +1,82 @@
+[
+  {
+    "type": "machine",
+    "subtitle": {
+      "pl": "automaty stacjonarne KKM i MKA oraz automaty w pojazdach (gotówka lub karta według piktogramu na drzwiach)",
+      "en": "KKM and MKA machines at stops and machines on board (cash or card as shown on the door pictogram)"
+    },
+    "validation": [
+      "punch"
+    ],
+    "channels": [
+      "machine-print-unvalidated-ticket",
+      "machine-vehicle-print-unvalidated-ticket"
+    ]
+  },
+  {
+    "type": "app",
+    "subtitle": {
+      "pl": "iMKA, moBiLET, SkyCash, jakdojade, zbiletem.pl i aplikacje banków",
+      "en": "iMKA, moBiLET, SkyCash, jakdojade, zbiletem.pl and banking apps"
+    },
+    "validation": [
+      "qr"
+    ],
+    "channels": [
+      "app-third-party-confirm-in-vehicle"
+    ]
+  },
+  {
+    "type": "app",
+    "subtitle": {
+      "pl": "mKKM, mKK/mKraków i Elektroniczne Konto Pasażera: bilety okresowe",
+      "en": "mKKM, mKK/mKraków and the Electronic Passenger Account: period tickets"
+    },
+    "channels": [
+      "app-operator-period"
+    ],
+    "params": {
+      "access": "both",
+      "webShopUrl": "https://ekp.mpk.krakow.pl"
+    }
+  },
+  {
+    "type": "office",
+    "subtitle": {
+      "pl": "kioski i sklepy; Punkt Obsługi Pasażerów KMK przy ul. Wielopole 1 sprzedaje bilety do kasowania od 50 sztuk",
+      "en": "kiosks and shops; the KMK Passenger Service Point at 1 Wielopole St sells tickets to validate from 50 pieces"
+    },
+    "validation": [
+      "punch"
+    ],
+    "channels": [
+      "partner-shop",
+      "office"
+    ]
+  },
+  {
+    "type": "metrokarta",
+    "title": {
+      "pl": "Krakowska Karta Miejska",
+      "en": "Kraków City Card"
+    },
+    "subtitle": {
+      "pl": "bilety okresowe na kartach KKM, KK i MKA",
+      "en": "period tickets on KKM, KK and MKA cards"
+    },
+    "channels": [
+      "city-card-office-or-machine"
+    ],
+    "params": {
+      "servicePoint": {
+        "pl": "Punktu Obsługi Pasażerów KMK",
+        "en": "a KMK Passenger Service Point"
+      },
+      "infoUrl": "https://mpk.krakow.pl/bilety-kmk",
+      "cityCard": {
+        "pl": "Krakowską Kartę Miejską (KKM)",
+        "en": "a Kraków City Card (KKM)"
+      }
+    }
+  }
+]

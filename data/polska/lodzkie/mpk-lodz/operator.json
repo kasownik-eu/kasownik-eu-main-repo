@@ -1,0 +1,233 @@
+{
+  "name": "Miejskie Przedsiębiorstwo Komunikacyjne - Łódź Spółka z o.o.",
+  "displayName": {
+    "pl": "MPK Łódź"
+  },
+  "shortName": "MPK",
+  "label": {
+    "pl": "Przewoźnik miejski · Łódź",
+    "en": "City carrier · Łódź"
+  },
+  "description": {
+    "pl": "MPK-Łódź to miejski przewoźnik, który obsługuje tramwaje i autobusy lokalnego transportu zbiorowego w Łodzi, także na liniach podmiejskich do gmin, z którymi Łódź ma porozumienia. Sprzedaje bilety w automatach, punktach sprzedaży i aplikacji MigAppka oraz prowadzi system kart MIGAWKA. Trasy i rozkłady ustala Zarząd Dróg i Transportu, a ceny biletów Rada Miejska w Łodzi.",
+    "en": "MPK-Łódź is the city carrier that runs the trams and buses of local public transport in Łódź, including suburban lines to municipalities that have agreements with the city. It sells tickets at machines, sales points and in the MigAppka app, and runs the MIGAWKA card system. Routes and timetables are set by the Roads and Transport Authority (ZDiT), and fares by the Łódź City Council."
+  },
+  "pageDescription": {
+    "pl": "MPK Łódź: ceny biletów czasowych i okresowych, zakup w automacie, punkcie sprzedaży, MigAppce i na MIGAWKĘ oraz skasowanie biletu krok po kroku. Strefy 1 i 2, bagaż i kontakt.",
+    "en": "MPK Łódź: time and period ticket prices, buying at machines, sales points, in MigAppka or on a MIGAWKA card, and how to validate step by step. Zones 1 and 2, luggage and contact."
+  },
+  "websiteUrl": "https://www.mpk.lodz.pl/",
+  "timetableUrl": "https://www.mpk.lodz.pl/rozklady/start.jsp",
+  "transportModes": [
+    "tram",
+    "bus"
+  ],
+  "currency": "PLN",
+  "paymentInfo": {
+    "pl": "karta płatnicza i BLIK w automatach (w automatach stacjonarnych także gotówka), punkty sprzedaży, płatność w aplikacjach (m.in. BLIK, przelew, karta)",
+    "en": "payment card and BLIK at machines (cash too at machines at stops), sales points, payment in apps (incl. BLIK, transfer, card)"
+  },
+  "hotline": "42 638 90 20",
+  "servicePoint": {
+    "pl": "Punkt Sprzedaży Biletów MPK-Łódź, ul. Tramwajowa 6, pon.–pt. 7:00–18:00",
+    "en": "MPK-Łódź ticket sales point, 6 Tramwajowa St, Mon–Fri 7:00–18:00"
+  },
+  "verifiedAt": "2026-12-05",
+  "sources": {
+    "items": [
+      {
+        "label": {
+          "pl": "Oficjalna strona",
+          "en": "Official website"
+        },
+        "url": "https://www.mpk.lodz.pl/"
+      },
+      {
+        "label": {
+          "pl": "Aktualna taryfa i najczęstsze pytania",
+          "en": "Current tariff and FAQ"
+        },
+        "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1267"
+      },
+      {
+        "label": {
+          "pl": "Bilety i opłaty (po angielsku)",
+          "en": "Tickets and fares (in English)"
+        },
+        "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1077"
+      },
+      {
+        "label": {
+          "pl": "Bilety jednorazowe",
+          "en": "Single tickets"
+        },
+        "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1280"
+      },
+      {
+        "label": {
+          "pl": "Bilety okresowe – MIGAWKA",
+          "en": "Period tickets – MIGAWKA"
+        },
+        "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1279"
+      },
+      {
+        "label": {
+          "pl": "Bilety przystankowe",
+          "en": "Pay-per-stop tickets"
+        },
+        "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1654"
+      },
+      {
+        "label": {
+          "pl": "Aplikacja MigAppka",
+          "en": "MigAppka app"
+        },
+        "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1655"
+      },
+      {
+        "label": {
+          "pl": "Aplikacje mobilne",
+          "en": "Mobile apps"
+        },
+        "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1322"
+      },
+      {
+        "label": {
+          "pl": "Automaty stacjonarne",
+          "en": "Ticket machines at stops"
+        },
+        "url": "https://www.mpk.lodz.pl/showarticle.action?article=7239"
+      },
+      {
+        "label": {
+          "pl": "Automaty w pojazdach",
+          "en": "Ticket machines on board"
+        },
+        "url": "https://www.mpk.lodz.pl/showarticle.action?article=7271"
+      },
+      {
+        "label": {
+          "pl": "Punkty sprzedaży biletów",
+          "en": "Ticket sales points"
+        },
+        "url": "https://www.mpk.lodz.pl/showarticle.action?article=23096"
+      },
+      {
+        "label": {
+          "pl": "Ceny biletów okresowych (MIGAWKA)",
+          "en": "Period ticket prices (MIGAWKA)"
+        },
+        "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz"
+      },
+      {
+        "label": {
+          "pl": "Strefy taryfowe (MIGAWKA)",
+          "en": "Fare zones (MIGAWKA)"
+        },
+        "url": "https://www.migawka.lodz.pl/article/strefy-taryfowe-lodz"
+      },
+      {
+        "label": {
+          "pl": "Przepisy taryfowe (PDF)",
+          "en": "Tariff rules (PDF)"
+        },
+        "url": "https://www.mpk.lodz.pl/files/ptaryfowe2026_zalacznik1.pdf"
+      },
+      {
+        "label": {
+          "pl": "Kontakt",
+          "en": "Contact"
+        },
+        "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1264"
+      }
+    ],
+    "aiAssisted": true
+  },
+  "tariffSources": [
+    {
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1077",
+      "xpath": "//div[@id='dAContent']"
+    },
+    {
+      "url": "https://www.migawka.lodz.pl/article/ceny-biletow-okresowych-lodz",
+      "xpath": "//div[@class='main']"
+    },
+    {
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1279",
+      "xpath": "//div[@id='dAContent']"
+    },
+    {
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1267",
+      "xpath": "//div[@id='dAContent']"
+    },
+    {
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1654",
+      "xpath": "//div[@id='dAContent']"
+    },
+    {
+      "url": "https://www.mpk.lodz.pl/files/ptaryfowe2026_zalacznik1.pdf"
+    }
+  ],
+  "luggageSources": [
+    {
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1267",
+      "xpath": "//div[@id='dAContent']"
+    },
+    {
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1077",
+      "xpath": "//div[@id='dAContent']"
+    }
+  ],
+  "purchaseSources": [
+    {
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1267",
+      "xpath": "//div[@id='dAContent']"
+    },
+    {
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1280",
+      "xpath": "//div[@id='dAContent']"
+    },
+    {
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1279",
+      "xpath": "//div[@id='dAContent']"
+    },
+    {
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1654",
+      "xpath": "//div[@id='dAContent']"
+    },
+    {
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1655",
+      "xpath": "//div[@id='dAContent']"
+    },
+    {
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1322",
+      "xpath": "//div[@id='dAContent']"
+    },
+    {
+      "url": "https://www.mpk.lodz.pl/showarticle.action?article=7239",
+      "xpath": "//div[@id='dAContent']"
+    },
+    {
+      "url": "https://www.mpk.lodz.pl/showarticle.action?article=7271",
+      "xpath": "//div[@id='dAContent']"
+    },
+    {
+      "url": "https://www.mpk.lodz.pl/showarticle.action?article=23096",
+      "xpath": "//div[@id='dAContent']"
+    },
+    {
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1077",
+      "xpath": "//div[@id='dAContent']"
+    }
+  ],
+  "zoneSources": [
+    {
+      "url": "https://www.mpk.lodz.pl/showarticleslist.action?category=1267",
+      "xpath": "//div[@id='dAContent']"
+    },
+    {
+      "url": "https://www.migawka.lodz.pl/article/strefy-taryfowe-lodz",
+      "xpath": "//div[@class='main']"
+    }
+  ]
+}

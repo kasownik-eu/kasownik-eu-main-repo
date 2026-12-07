@@ -1,0 +1,898 @@
+{
+  "tickets": [
+    {
+      "category": "single",
+      "name": {
+        "pl": "15-minutowy",
+        "en": "15-minute"
+      },
+      "validity": {
+        "pl": "15 minut",
+        "en": "15 minutes"
+      },
+      "scope": {
+        "pl": "Strefy I+II+III (cała sieć)",
+        "en": "Zones I+II+III (whole network)"
+      },
+      "priceNormal": 4,
+      "priceReduced": 2,
+      "whereToBuy": {
+        "pl": "automat biletowy (na przystanku i w pojeździe), kiosk lub sklep, aplikacje mobilne",
+        "en": "ticket machine (at the stop and on board), kiosk or shop, mobile apps"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "app-confirm-in-vehicle"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "30-minutowy lub jednoprzejazdowy",
+        "en": "30-minute or single-ride"
+      },
+      "validity": {
+        "pl": "30 minut lub 1 przejazd",
+        "en": "30 minutes or 1 ride"
+      },
+      "scope": {
+        "pl": "Strefy I+II+III (cała sieć)",
+        "en": "Zones I+II+III (whole network)"
+      },
+      "priceNormal": 6,
+      "priceReduced": 3,
+      "whereToBuy": {
+        "pl": "automat biletowy (na przystanku i w pojeździe), kiosk lub sklep, aplikacje mobilne",
+        "en": "ticket machine (at the stop and on board), kiosk or shop, mobile apps"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "app-confirm-in-vehicle"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "60-minutowy",
+        "en": "60-minute"
+      },
+      "validity": {
+        "pl": "60 minut",
+        "en": "60 minutes"
+      },
+      "scope": {
+        "pl": "Strefy I+II+III (cała sieć)",
+        "en": "Zones I+II+III (whole network)"
+      },
+      "priceNormal": 8,
+      "priceReduced": 4,
+      "whereToBuy": {
+        "pl": "automat biletowy (na przystanku i w pojeździe), kiosk lub sklep, aplikacje mobilne",
+        "en": "ticket machine (at the stop and on board), kiosk or shop, mobile apps"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "app-confirm-in-vehicle"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "90-minutowy",
+        "en": "90-minute"
+      },
+      "validity": {
+        "pl": "90 minut",
+        "en": "90 minutes"
+      },
+      "scope": {
+        "pl": "Strefy I+II+III (cała sieć)",
+        "en": "Zones I+II+III (whole network)"
+      },
+      "priceNormal": 9,
+      "priceReduced": 4.5,
+      "whereToBuy": {
+        "pl": "automat biletowy (na przystanku i w pojeździe), kiosk lub sklep, aplikacje mobilne",
+        "en": "ticket machine (at the stop and on board), kiosk or shop, mobile apps"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "app-confirm-in-vehicle"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "24-godzinny (strefa I)",
+        "en": "24-hour (zone I)"
+      },
+      "validity": {
+        "pl": "24 godziny",
+        "en": "24 hours"
+      },
+      "scope": {
+        "pl": "Strefa I (Kraków)",
+        "en": "Zone I (Kraków)"
+      },
+      "priceNormal": 20,
+      "priceReduced": 10,
+      "whereToBuy": {
+        "pl": "automat biletowy (na przystanku i w pojeździe), kiosk lub sklep, aplikacje mobilne",
+        "en": "ticket machine (at the stop and on board), kiosk or shop, mobile apps"
+      },
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-confirm-in-vehicle-timed"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "24-godzinny (strefy I+II+III)",
+        "en": "24-hour (zones I+II+III)"
+      },
+      "validity": {
+        "pl": "24 godziny",
+        "en": "24 hours"
+      },
+      "scope": {
+        "pl": "Strefy I+II+III (cała sieć)",
+        "en": "Zones I+II+III (whole network)"
+      },
+      "priceNormal": 25,
+      "priceReduced": 12.5,
+      "whereToBuy": {
+        "pl": "automat biletowy (na przystanku i w pojeździe), kiosk lub sklep, aplikacje mobilne",
+        "en": "ticket machine (at the stop and on board), kiosk or shop, mobile apps"
+      },
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-confirm-in-vehicle-timed"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "48-godzinny",
+        "en": "48-hour"
+      },
+      "validity": {
+        "pl": "48 godzin",
+        "en": "48 hours"
+      },
+      "scope": {
+        "pl": "Strefy I+II+III (cała sieć)",
+        "en": "Zones I+II+III (whole network)"
+      },
+      "priceNormal": 40,
+      "priceReduced": 20,
+      "whereToBuy": {
+        "pl": "automat biletowy (na przystanku i w pojeździe), kiosk lub sklep, aplikacje mobilne",
+        "en": "ticket machine (at the stop and on board), kiosk or shop, mobile apps"
+      },
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-confirm-in-vehicle-timed"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "72-godzinny",
+        "en": "72-hour"
+      },
+      "validity": {
+        "pl": "72 godziny",
+        "en": "72 hours"
+      },
+      "scope": {
+        "pl": "Strefy I+II+III (cała sieć)",
+        "en": "Zones I+II+III (whole network)"
+      },
+      "priceNormal": 55,
+      "priceReduced": 27.5,
+      "whereToBuy": {
+        "pl": "automat biletowy (na przystanku i w pojeździe), kiosk lub sklep, aplikacje mobilne",
+        "en": "ticket machine (at the stop and on board), kiosk or shop, mobile apps"
+      },
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-confirm-in-vehicle-timed"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "7-dniowy (strefa I)",
+        "en": "7-day (zone I)"
+      },
+      "validity": {
+        "pl": "7 dni",
+        "en": "7 days"
+      },
+      "scope": {
+        "pl": "Strefa I (Kraków)",
+        "en": "Zone I (Kraków)"
+      },
+      "priceNormal": 65,
+      "priceReduced": 32.5,
+      "whereToBuy": {
+        "pl": "automat biletowy (na przystanku i w pojeździe), kiosk lub sklep, aplikacje mobilne",
+        "en": "ticket machine (at the stop and on board), kiosk or shop, mobile apps"
+      },
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-confirm-in-vehicle-timed"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "7-dniowy (strefy I+II+III)",
+        "en": "7-day (zones I+II+III)"
+      },
+      "validity": {
+        "pl": "7 dni",
+        "en": "7 days"
+      },
+      "scope": {
+        "pl": "Strefy I+II+III (cała sieć)",
+        "en": "Zones I+II+III (whole network)"
+      },
+      "priceNormal": 80,
+      "priceReduced": 40,
+      "whereToBuy": {
+        "pl": "automat biletowy (na przystanku i w pojeździe), kiosk lub sklep, aplikacje mobilne",
+        "en": "ticket machine (at the stop and on board), kiosk or shop, mobile apps"
+      },
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-confirm-in-vehicle-timed"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "Weekendowy rodzinny",
+        "en": "Family weekend"
+      },
+      "validity": {
+        "pl": "sobota i niedziela, 2–7 osób",
+        "en": "Saturday and Sunday, 2–7 people"
+      },
+      "scope": {
+        "pl": "Strefy I+II+III (cała sieć)",
+        "en": "Zones I+II+III (whole network)"
+      },
+      "priceNormal": 25,
+      "whereToBuy": {
+        "pl": "automat biletowy (na przystanku i w pojeździe), kiosk lub sklep, aplikacje mobilne",
+        "en": "ticket machine (at the stop and on board), kiosk or shop, mobile apps"
+      },
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-confirm-in-vehicle-timed"
+      ],
+      "notes": {
+        "pl": "Dla grupy od 2 do 7 osób: 1 lub 2 rodziców lub opiekunów i dzieci do lat 16.",
+        "en": "For a group of 2 to 7 people: 1 or 2 parents or guardians and children under 16."
+      }
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Jednoprzejazdowy dla grupy do 20 osób (strefa I)",
+        "en": "Single-ride group ticket for up to 20 people (zone I)"
+      },
+      "validity": {
+        "pl": "1 przejazd, do 20 osób",
+        "en": "1 ride, up to 20 people"
+      },
+      "scope": {
+        "pl": "Strefa I (Kraków)",
+        "en": "Zone I (Kraków)"
+      },
+      "priceNormal": 50,
+      "priceReduced": 25,
+      "whereToBuy": {
+        "pl": "automat biletowy (na przystanku i w pojeździe), kiosk lub sklep, aplikacje mobilne",
+        "en": "ticket machine (at the stop and on board), kiosk or shop, mobile apps"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "app-confirm-in-vehicle"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Jednoprzejazdowy dla grupy do 20 osób (strefy I+II+III)",
+        "en": "Single-ride group ticket for up to 20 people (zones I+II+III)"
+      },
+      "validity": {
+        "pl": "1 przejazd, do 20 osób",
+        "en": "1 ride, up to 20 people"
+      },
+      "scope": {
+        "pl": "Strefy I+II+III (cała sieć)",
+        "en": "Zones I+II+III (whole network)"
+      },
+      "priceNormal": 60,
+      "priceReduced": 30,
+      "whereToBuy": {
+        "pl": "automat biletowy (na przystanku i w pojeździe), kiosk lub sklep, aplikacje mobilne",
+        "en": "ticket machine (at the stop and on board), kiosk or shop, mobile apps"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "app-confirm-in-vehicle"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "70-minutowy KMK+KMŁ",
+        "en": "70-minute KMK+KMŁ"
+      },
+      "validity": {
+        "pl": "70 minut",
+        "en": "70 minutes"
+      },
+      "scope": {
+        "pl": "Strefy I+II+III oraz pociągi Kolei Małopolskich na odcinkach z nazwą Kraków (bez Kraków Lotnisko) i Wieliczka Bogucice – Wieliczka Rynek Kopalnia",
+        "en": "Zones I+II+III and Koleje Małopolskie trains between stations named Kraków (except Kraków Airport) and Wieliczka Bogucice – Wieliczka Rynek Kopalnia"
+      },
+      "priceNormal": 10,
+      "priceReduced": 5,
+      "whereToBuy": {
+        "pl": "automat biletowy KKM lub MKA, kiosk lub sklep, aplikacja iMKA, automat i obsługa w pociągach Kolei Małopolskich",
+        "en": "KKM or MKA ticket machine, kiosk or shop, iMKA app, machine and staff on Koleje Małopolskie trains"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "app-confirm-in-vehicle"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny imienny Mieszkańca – na 1 linię",
+        "en": "Monthly named Resident ticket – 1 line"
+      },
+      "validity": {
+        "pl": "1 miesiąc",
+        "en": "1 month"
+      },
+      "scope": {
+        "pl": "Strefa I, jedna wybrana linia",
+        "en": "Zone I, one chosen line"
+      },
+      "priceNormal": 72,
+      "priceReduced": 36,
+      "whereToBuy": {
+        "pl": "aplikacje mKKM, mKK/mKraków i iMKA, Elektroniczne Konto Pasażera, automat biletowy KKM lub MKA, Punkt Obsługi Pasażerów KMK",
+        "en": "mKKM, mKK/mKraków and iMKA apps, Electronic Passenger Account, KKM or MKA ticket machine, KMK Passenger Service Point"
+      },
+      "pairs": [
+        "app-period",
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Tylko dla osób ze statusem Karty Krakowskiej.",
+        "en": "Only for holders of the Kraków Card status."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny imienny Mieszkańca – sieciowy",
+        "en": "Monthly named Resident ticket – network"
+      },
+      "validity": {
+        "pl": "1 miesiąc",
+        "en": "1 month"
+      },
+      "scope": {
+        "pl": "Strefa I (Kraków)",
+        "en": "Zone I (Kraków)"
+      },
+      "priceNormal": 99,
+      "priceReduced": 49.5,
+      "whereToBuy": {
+        "pl": "aplikacje mKKM, mKK/mKraków i iMKA, Elektroniczne Konto Pasażera, automat biletowy KKM lub MKA, Punkt Obsługi Pasażerów KMK",
+        "en": "mKKM, mKK/mKraków and iMKA apps, Electronic Passenger Account, KKM or MKA ticket machine, KMK Passenger Service Point"
+      },
+      "pairs": [
+        "app-period",
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Tylko dla osób ze statusem Karty Krakowskiej.",
+        "en": "Only for holders of the Kraków Card status."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Półroczny imienny Mieszkańca – sieciowy",
+        "en": "Six-month named Resident ticket – network"
+      },
+      "validity": {
+        "pl": "6 miesięcy",
+        "en": "6 months"
+      },
+      "scope": {
+        "pl": "Strefa I (Kraków)",
+        "en": "Zone I (Kraków)"
+      },
+      "priceNormal": 515,
+      "priceReduced": 257.5,
+      "whereToBuy": {
+        "pl": "aplikacje mKKM, mKK/mKraków i iMKA, Elektroniczne Konto Pasażera, automat biletowy KKM lub MKA, Punkt Obsługi Pasażerów KMK",
+        "en": "mKKM, mKK/mKraków and iMKA apps, Electronic Passenger Account, KKM or MKA ticket machine, KMK Passenger Service Point"
+      },
+      "pairs": [
+        "app-period",
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Tylko dla osób ze statusem Karty Krakowskiej.",
+        "en": "Only for holders of the Kraków Card status."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Półroczny 5+1 imienny Mieszkańca – sieciowy",
+        "en": "Six-month 5+1 named Resident ticket – network"
+      },
+      "validity": {
+        "pl": "6 miesięcy",
+        "en": "6 months"
+      },
+      "scope": {
+        "pl": "Strefa I (Kraków)",
+        "en": "Zone I (Kraków)"
+      },
+      "priceNormal": 515,
+      "priceReduced": 257.5,
+      "whereToBuy": {
+        "pl": "aplikacje mKKM i mKK/mKraków, Elektroniczne Konto Pasażera",
+        "en": "mKKM and mKK/mKraków apps, Electronic Passenger Account"
+      },
+      "pairs": [
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Płacisz co miesiąc z karty płatniczej: 5 razy cenę biletu miesięcznego sieciowego, a za szósty miesiąc 20 zł (ulgowy 10 zł), jeśli między biletami nie ma przerw.",
+        "en": "You pay monthly by payment card: 5 times the monthly network ticket price, then 20 zł for the sixth month (reduced 10 zł) if there are no gaps between the tickets."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Studencki Roczny",
+        "en": "Student annual"
+      },
+      "validity": {
+        "pl": "12 miesięcy",
+        "en": "12 months"
+      },
+      "scope": {
+        "pl": "Strefa I (Kraków)",
+        "en": "Zone I (Kraków)"
+      },
+      "priceReduced": 365,
+      "whereToBuy": {
+        "pl": "aplikacje mKKM, mKK/mKraków i iMKA, Elektroniczne Konto Pasażera, automat biletowy KKM lub MKA, Punkt Obsługi Pasażerów KMK",
+        "en": "mKKM, mKK/mKraków and iMKA apps, Electronic Passenger Account, KKM or MKA ticket machine, KMK Passenger Service Point"
+      },
+      "pairs": [
+        "app-period",
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Tylko ulgowy, dla osób z ważną legitymacją studencką; okres 12 kolejnych miesięcy wybierasz sam.",
+        "en": "Reduced fare only, for holders of a valid student ID; you choose the 12 consecutive months."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Metropolitalny miesięczny sieciowy (strefa I)",
+        "en": "Metropolitan monthly network (zone I)"
+      },
+      "validity": {
+        "pl": "1 miesiąc",
+        "en": "1 month"
+      },
+      "scope": {
+        "pl": "Strefa I (Kraków)",
+        "en": "Zone I (Kraków)"
+      },
+      "priceNormal": 193,
+      "priceReduced": 96.5,
+      "whereToBuy": {
+        "pl": "aplikacje mKKM i iMKA, Elektroniczne Konto Pasażera, automat biletowy KKM lub MKA, Punkt Obsługi Pasażerów KMK",
+        "en": "mKKM and iMKA apps, Electronic Passenger Account, KKM or MKA ticket machine, KMK Passenger Service Point"
+      },
+      "pairs": [
+        "app-period",
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Ważny też w pociągach Kolei Małopolskich, POLREGIO i Kolei Śląskich oraz w części komunikacji gminnych w swoich strefach.",
+        "en": "Also valid on Koleje Małopolskie, POLREGIO and Koleje Śląskie trains and on some municipal buses within its zones."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Metropolitalny miesięczny sieciowy (strefa II)",
+        "en": "Metropolitan monthly network (zone II)"
+      },
+      "validity": {
+        "pl": "1 miesiąc",
+        "en": "1 month"
+      },
+      "scope": {
+        "pl": "Strefa II",
+        "en": "Zone II"
+      },
+      "priceNormal": 132,
+      "priceReduced": 66,
+      "whereToBuy": {
+        "pl": "aplikacje mKKM i iMKA, Elektroniczne Konto Pasażera, automat biletowy KKM lub MKA, Punkt Obsługi Pasażerów KMK",
+        "en": "mKKM and iMKA apps, Electronic Passenger Account, KKM or MKA ticket machine, KMK Passenger Service Point"
+      },
+      "pairs": [
+        "app-period",
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Ważny też w pociągach Kolei Małopolskich, POLREGIO i Kolei Śląskich oraz w części komunikacji gminnych w swoich strefach.",
+        "en": "Also valid on Koleje Małopolskie, POLREGIO and Koleje Śląskie trains and on some municipal buses within its zones."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Metropolitalny miesięczny sieciowy (strefa III)",
+        "en": "Metropolitan monthly network (zone III)"
+      },
+      "validity": {
+        "pl": "1 miesiąc",
+        "en": "1 month"
+      },
+      "scope": {
+        "pl": "Strefa III",
+        "en": "Zone III"
+      },
+      "priceNormal": 132,
+      "priceReduced": 66,
+      "whereToBuy": {
+        "pl": "aplikacje mKKM i iMKA, Elektroniczne Konto Pasażera, automat biletowy KKM lub MKA, Punkt Obsługi Pasażerów KMK",
+        "en": "mKKM and iMKA apps, Electronic Passenger Account, KKM or MKA ticket machine, KMK Passenger Service Point"
+      },
+      "pairs": [
+        "app-period",
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Ważny też w pociągach Kolei Małopolskich, POLREGIO i Kolei Śląskich oraz w części komunikacji gminnych w swoich strefach.",
+        "en": "Also valid on Koleje Małopolskie, POLREGIO and Koleje Śląskie trains and on some municipal buses within its zones."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Metropolitalny miesięczny sieciowy (strefy I+II)",
+        "en": "Metropolitan monthly network (zones I+II)"
+      },
+      "validity": {
+        "pl": "1 miesiąc",
+        "en": "1 month"
+      },
+      "scope": {
+        "pl": "Strefy I+II",
+        "en": "Zones I+II"
+      },
+      "priceNormal": 204,
+      "priceReduced": 102,
+      "whereToBuy": {
+        "pl": "aplikacje mKKM i iMKA, Elektroniczne Konto Pasażera, automat biletowy KKM lub MKA, Punkt Obsługi Pasażerów KMK",
+        "en": "mKKM and iMKA apps, Electronic Passenger Account, KKM or MKA ticket machine, KMK Passenger Service Point"
+      },
+      "pairs": [
+        "app-period",
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Ważny też w pociągach Kolei Małopolskich, POLREGIO i Kolei Śląskich oraz w części komunikacji gminnych w swoich strefach.",
+        "en": "Also valid on Koleje Małopolskie, POLREGIO and Koleje Śląskie trains and on some municipal buses within its zones."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Metropolitalny miesięczny sieciowy (strefy II+III)",
+        "en": "Metropolitan monthly network (zones II+III)"
+      },
+      "validity": {
+        "pl": "1 miesiąc",
+        "en": "1 month"
+      },
+      "scope": {
+        "pl": "Strefy II+III",
+        "en": "Zones II+III"
+      },
+      "priceNormal": 204,
+      "priceReduced": 102,
+      "whereToBuy": {
+        "pl": "aplikacje mKKM i iMKA, Elektroniczne Konto Pasażera, automat biletowy KKM lub MKA, Punkt Obsługi Pasażerów KMK",
+        "en": "mKKM and iMKA apps, Electronic Passenger Account, KKM or MKA ticket machine, KMK Passenger Service Point"
+      },
+      "pairs": [
+        "app-period",
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Ważny też w pociągach Kolei Małopolskich, POLREGIO i Kolei Śląskich oraz w części komunikacji gminnych w swoich strefach.",
+        "en": "Also valid on Koleje Małopolskie, POLREGIO and Koleje Śląskie trains and on some municipal buses within its zones."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Metropolitalny miesięczny sieciowy (strefy I+II+III)",
+        "en": "Metropolitan monthly network (zones I+II+III)"
+      },
+      "validity": {
+        "pl": "1 miesiąc",
+        "en": "1 month"
+      },
+      "scope": {
+        "pl": "Strefy I+II+III (cała sieć)",
+        "en": "Zones I+II+III (whole network)"
+      },
+      "priceNormal": 241,
+      "priceReduced": 120.5,
+      "whereToBuy": {
+        "pl": "aplikacje mKKM i iMKA, Elektroniczne Konto Pasażera, automat biletowy KKM lub MKA, Punkt Obsługi Pasażerów KMK",
+        "en": "mKKM and iMKA apps, Electronic Passenger Account, KKM or MKA ticket machine, KMK Passenger Service Point"
+      },
+      "pairs": [
+        "app-period",
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Ważny też w pociągach Kolei Małopolskich, POLREGIO i Kolei Śląskich oraz w części komunikacji gminnych w swoich strefach.",
+        "en": "Also valid on Koleje Małopolskie, POLREGIO and Koleje Śląskie trains and on some municipal buses within its zones."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Socjalny miesięczny (strefa I)",
+        "en": "Social monthly (zone I)"
+      },
+      "validity": {
+        "pl": "1 miesiąc",
+        "en": "1 month"
+      },
+      "scope": {
+        "pl": "Strefa I (Kraków), linie dzienne",
+        "en": "Zone I (Kraków), day lines"
+      },
+      "priceNormal": 30,
+      "whereToBuy": {
+        "pl": "Punkt Obsługi Pasażerów KMK",
+        "en": "KMK Passenger Service Point"
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Socjalny miesięczny (strefy I+II)",
+        "en": "Social monthly (zones I+II)"
+      },
+      "validity": {
+        "pl": "1 miesiąc",
+        "en": "1 month"
+      },
+      "scope": {
+        "pl": "Strefy I+II, linie dzienne",
+        "en": "Zones I+II, day lines"
+      },
+      "priceNormal": 50,
+      "whereToBuy": {
+        "pl": "Punkt Obsługi Pasażerów KMK",
+        "en": "KMK Passenger Service Point"
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Socjalny miesięczny (strefy I+II+III)",
+        "en": "Social monthly (zones I+II+III)"
+      },
+      "validity": {
+        "pl": "1 miesiąc",
+        "en": "1 month"
+      },
+      "scope": {
+        "pl": "Strefy I+II+III (cała sieć), linie dzienne",
+        "en": "Zones I+II+III (whole network), day lines"
+      },
+      "priceNormal": 70,
+      "whereToBuy": {
+        "pl": "Punkt Obsługi Pasażerów KMK",
+        "en": "KMK Passenger Service Point"
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Aktywizujący dla osób bezrobotnych (strefa I)",
+        "en": "Activation ticket for the unemployed (zone I)"
+      },
+      "validity": {
+        "pl": "1 miesiąc",
+        "en": "1 month"
+      },
+      "scope": {
+        "pl": "Strefa I (Kraków), linie dzienne",
+        "en": "Zone I (Kraków), day lines"
+      },
+      "priceNormal": 50,
+      "whereToBuy": {
+        "pl": "Punkt Obsługi Pasażerów KMK, automat biletowy, aplikacje iMKA, mKK/mKraków i mKKM, Elektroniczne Konto Pasażera",
+        "en": "KMK Passenger Service Point, ticket machine, iMKA, mKK/mKraków and mKKM apps, Electronic Passenger Account"
+      },
+      "pairs": [
+        "app-period",
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Aktywizujący dla osób bezrobotnych (strefy I+II)",
+        "en": "Activation ticket for the unemployed (zones I+II)"
+      },
+      "validity": {
+        "pl": "1 miesiąc",
+        "en": "1 month"
+      },
+      "scope": {
+        "pl": "Strefy I+II, linie dzienne",
+        "en": "Zones I+II, day lines"
+      },
+      "priceNormal": 100,
+      "whereToBuy": {
+        "pl": "Punkt Obsługi Pasażerów KMK, automat biletowy, aplikacje iMKA, mKK/mKraków i mKKM, Elektroniczne Konto Pasażera",
+        "en": "KMK Passenger Service Point, ticket machine, iMKA, mKK/mKraków and mKKM apps, Electronic Passenger Account"
+      },
+      "pairs": [
+        "app-period",
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Aktywizujący dla osób bezrobotnych (strefy I+II+III)",
+        "en": "Activation ticket for the unemployed (zones I+II+III)"
+      },
+      "validity": {
+        "pl": "1 miesiąc",
+        "en": "1 month"
+      },
+      "scope": {
+        "pl": "Strefy I+II+III (cała sieć), linie dzienne",
+        "en": "Zones I+II+III (whole network), day lines"
+      },
+      "priceNormal": 140,
+      "whereToBuy": {
+        "pl": "Punkt Obsługi Pasażerów KMK, automat biletowy, aplikacje iMKA, mKK/mKraków i mKKM, Elektroniczne Konto Pasażera",
+        "en": "KMK Passenger Service Point, ticket machine, iMKA, mKK/mKraków and mKKM apps, Electronic Passenger Account"
+      },
+      "pairs": [
+        "app-period",
+        "city-card-period"
+      ]
+    }
+  ],
+  "media": [
+    {
+      "type": "cityCard",
+      "name": {
+        "pl": "Krakowska Karta Miejska",
+        "en": "Kraków City Card"
+      }
+    }
+  ],
+  "luggage": [
+    {
+      "type": "luggage",
+      "item": {
+        "pl": "Bagaż podręczny",
+        "en": "Hand luggage"
+      },
+      "note": {
+        "pl": "tak, by nie blokował przejścia",
+        "en": "placed so it does not block the aisle"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
+      },
+      "conditions": {
+        "pl": "Nie kładź bagażu na siedzeniach. Przy dużym tłoku kierowca może odmówić przewozu dużego bagażu.",
+        "en": "Do not put luggage on seats. When the vehicle is crowded the driver may refuse large luggage."
+      }
+    },
+    {
+      "type": "bike",
+      "item": {
+        "pl": "Rower",
+        "en": "Bike"
+      },
+      "note": {
+        "pl": "na bagażniku zewnętrznym lub w wyznaczonym miejscu w pojeździe",
+        "en": "on the external rack or in the marked place on board"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
+      },
+      "conditions": {
+        "pl": "Na bagażnik zewnętrzny rower wkładasz i zdejmujesz tylko na przystanku początkowym i końcowym. Do środka nie wejdziesz z rowerem, gdy w pojeździe jest tłok.",
+        "en": "You load and unload a bike on the external rack only at the first and last stop. You cannot take a bike inside when the vehicle is crowded."
+      }
+    },
+    {
+      "type": "pet",
+      "item": {
+        "pl": "Pies i inne zwierzęta",
+        "en": "Dogs and other animals"
+      },
+      "note": {
+        "pl": "pies w kagańcu i na smyczy, inne w transporterze",
+        "en": "dogs muzzled and on a leash, other animals in a carrier"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
+      },
+      "conditions": {
+        "pl": "Miej przy sobie zaświadczenie o szczepieniu psa przeciw wściekliźnie.",
+        "en": "Carry the dog's rabies vaccination certificate."
+      }
+    },
+    {
+      "type": "stroller",
+      "item": {
+        "pl": "Wózek dziecięcy",
+        "en": "Pram"
+      },
+      "note": {
+        "pl": "na stanowisku dla wózków",
+        "en": "in the space for prams"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
+      },
+      "conditions": {
+        "pl": "Zabezpiecz dziecko w wózku szelkami, a jeśli ich nie ma, wyjmij je z wózka.",
+        "en": "Secure the child in the pram with a harness; without one, take the child out of the pram."
+      }
+    }
+  ],
+  "rulesNote": {
+    "pl": "Za przewóz bagażu i zwierząt nie pobiera się opłat. Bilet papierowy skasuj od razu po wejściu do pojazdu, a bilet w aplikacji kup jako pierwszą czynność po wejściu.",
+    "en": "There is no charge for luggage or animals. Validate a paper ticket right after boarding, and buy an app ticket as the first thing after boarding."
+  },
+  "rulesUrl": "https://mpk.krakow.pl/zasady-podrozy-kmk"
+}
