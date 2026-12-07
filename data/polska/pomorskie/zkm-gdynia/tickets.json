@@ -1,0 +1,728 @@
+{
+  "tickets": [
+    {
+      "category": "single",
+      "name": {
+        "pl": "1-przejazdowy",
+        "en": "Single ride"
+      },
+      "validity": {
+        "pl": "jeden przejazd",
+        "en": "one ride"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 4.8,
+      "priceReduced": 2.4,
+      "whereToBuy": {
+        "pl": "aplikacja System FALA, karta płatnicza w pojeździe, Karta FALA, punkt sprzedaży",
+        "en": "System FALA app, payment card on board, FALA Card, point of sale"
+      },
+      "pairs": [
+        "app-active-on-purchase",
+        "payment-card-select-single-tap",
+        "city-card-tap",
+        "paper-unvalidated"
+      ],
+      "notes": {
+        "pl": "Ponowne przyłożenie tej samej karty do czytnika kończy ważność kupionego biletu.",
+        "en": "Tapping the same card on the reader again ends the validity of the ticket you bought."
+      }
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "75-minutowy",
+        "en": "75-minute"
+      },
+      "validity": {
+        "pl": "75 minut",
+        "en": "75 minutes"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 6,
+      "priceReduced": 3,
+      "whereToBuy": {
+        "pl": "aplikacja System FALA, karta płatnicza w pojeździe, Karta FALA, punkt sprzedaży, kierowca (karnet)",
+        "en": "System FALA app, payment card on board, FALA Card, point of sale, driver (ticket pair)"
+      },
+      "pairs": [
+        "app-active-on-purchase",
+        "payment-card-select-single-tap",
+        "city-card-tap",
+        "paper-unvalidated"
+      ],
+      "notes": {
+        "pl": "U kierowcy za gotówkę kupisz karnet: dwa połączone bilety ulgowe. Przy przejeździe bez ulgi skasuj oba odcinki.",
+        "en": "The driver sells a pair of joined reduced tickets for cash. Without a discount, validate both parts."
+      }
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "24-godzinny",
+        "en": "24-hour"
+      },
+      "validity": {
+        "pl": "24 godziny",
+        "en": "24 hours"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 22,
+      "priceReduced": 11,
+      "whereToBuy": {
+        "pl": "aplikacja System FALA, karta płatnicza w pojeździe, Karta FALA, punkt sprzedaży, kierowca (karnet)",
+        "en": "System FALA app, payment card on board, FALA Card, point of sale, driver (ticket pair)"
+      },
+      "pairs": [
+        "app-active-on-purchase-timed",
+        "payment-card-select-single-tap-timed",
+        "city-card-tap-timed",
+        "paper-unvalidated-timed"
+      ],
+      "notes": {
+        "pl": "U kierowcy za gotówkę kupisz karnet: dwa połączone bilety ulgowe. Przy przejeździe bez ulgi skasuj oba odcinki.",
+        "en": "The driver sells a pair of joined reduced tickets for cash. Without a discount, validate both parts."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny imienny (Gdynia, bez pospiesznych)",
+        "en": "Monthly personal (Gdynia, no rapid lines)"
+      },
+      "validity": {
+        "pl": "miesiąc",
+        "en": "one month"
+      },
+      "scope": {
+        "pl": "Strefa Gdyni, linie zwykłe i nocne",
+        "en": "Gdynia zone, standard and night lines"
+      },
+      "priceNormal": 103,
+      "priceReduced": 51.5,
+      "whereToBuy": {
+        "pl": "aplikacja System FALA, portal systemfala.pl, falomat, Biuro Obsługi Klienta, punkt sprzedaży biletów okresowych",
+        "en": "System FALA app, systemfala.pl portal, on-board ticket machine, Customer Service Office, period ticket sales point"
+      },
+      "pairs": [
+        "app-period",
+        "city-card-period",
+        "payment-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny na okaziciela (Gdynia, bez pospiesznych)",
+        "en": "Monthly bearer (Gdynia, no rapid lines)"
+      },
+      "validity": {
+        "pl": "miesiąc",
+        "en": "one month"
+      },
+      "scope": {
+        "pl": "Strefa Gdyni, linie zwykłe i nocne",
+        "en": "Gdynia zone, standard and night lines"
+      },
+      "priceNormal": 122,
+      "whereToBuy": {
+        "pl": "Biuro Obsługi Klienta, wybrane punkty sprzedaży biletów",
+        "en": "Customer Service Office, selected sales points"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Ważny tylko razem z plastikową Kartą FALA na okaziciela.",
+        "en": "Valid only together with a plastic bearer FALA Card."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny imienny (Gdynia, z pospiesznymi)",
+        "en": "Monthly personal (Gdynia, with rapid lines)"
+      },
+      "validity": {
+        "pl": "miesiąc",
+        "en": "one month"
+      },
+      "scope": {
+        "pl": "Strefa Gdyni, linie zwykłe, pospieszne i nocne",
+        "en": "Gdynia zone, standard, rapid and night lines"
+      },
+      "priceNormal": 115,
+      "priceReduced": 57.5,
+      "whereToBuy": {
+        "pl": "aplikacja System FALA, portal systemfala.pl, falomat, Biuro Obsługi Klienta, punkt sprzedaży biletów okresowych",
+        "en": "System FALA app, systemfala.pl portal, on-board ticket machine, Customer Service Office, period ticket sales point"
+      },
+      "pairs": [
+        "app-period",
+        "city-card-period",
+        "payment-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny na okaziciela (Gdynia, z pospiesznymi)",
+        "en": "Monthly bearer (Gdynia, with rapid lines)"
+      },
+      "validity": {
+        "pl": "miesiąc",
+        "en": "one month"
+      },
+      "scope": {
+        "pl": "Strefa Gdyni, linie zwykłe, pospieszne i nocne",
+        "en": "Gdynia zone, standard, rapid and night lines"
+      },
+      "priceNormal": 136,
+      "whereToBuy": {
+        "pl": "Biuro Obsługi Klienta, wybrane punkty sprzedaży biletów",
+        "en": "Customer Service Office, selected sales points"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Ważny tylko razem z plastikową Kartą FALA na okaziciela.",
+        "en": "Valid only together with a plastic bearer FALA Card."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny imienny (jedna strefa poza Gdynią)",
+        "en": "Monthly personal (one zone outside Gdynia)"
+      },
+      "validity": {
+        "pl": "miesiąc",
+        "en": "one month"
+      },
+      "scope": {
+        "pl": "Jedna strefa: Sopot, Rumia albo gmina Kosakowo, Żukowo, Szemud lub Wejherowo",
+        "en": "One zone: Sopot, Rumia or the Kosakowo, Żukowo, Szemud or Wejherowo commune"
+      },
+      "priceNormal": 81,
+      "priceReduced": 40.5,
+      "whereToBuy": {
+        "pl": "aplikacja System FALA, portal systemfala.pl, falomat, Biuro Obsługi Klienta, punkt sprzedaży biletów okresowych",
+        "en": "System FALA app, systemfala.pl portal, on-board ticket machine, Customer Service Office, period ticket sales point"
+      },
+      "pairs": [
+        "app-period",
+        "city-card-period",
+        "payment-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny na okaziciela (jedna strefa poza Gdynią)",
+        "en": "Monthly bearer (one zone outside Gdynia)"
+      },
+      "validity": {
+        "pl": "miesiąc",
+        "en": "one month"
+      },
+      "scope": {
+        "pl": "Jedna strefa: Sopot, Rumia albo gmina Kosakowo, Żukowo, Szemud lub Wejherowo",
+        "en": "One zone: Sopot, Rumia or the Kosakowo, Żukowo, Szemud or Wejherowo commune"
+      },
+      "priceNormal": 96,
+      "whereToBuy": {
+        "pl": "Biuro Obsługi Klienta, wybrane punkty sprzedaży biletów",
+        "en": "Customer Service Office, selected sales points"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Ważny tylko razem z plastikową Kartą FALA na okaziciela.",
+        "en": "Valid only together with a plastic bearer FALA Card."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny imienny (Rumia i Wejherowo)",
+        "en": "Monthly personal (Rumia and Wejherowo)"
+      },
+      "validity": {
+        "pl": "miesiąc",
+        "en": "one month"
+      },
+      "scope": {
+        "pl": "Rumia, Reda i miasto Wejherowo albo gmina Wejherowo i Rumia",
+        "en": "Rumia, Reda and Wejherowo town, or Wejherowo commune and Rumia"
+      },
+      "priceNormal": 108,
+      "priceReduced": 54,
+      "whereToBuy": {
+        "pl": "aplikacja System FALA, portal systemfala.pl, falomat, Biuro Obsługi Klienta, punkt sprzedaży biletów okresowych",
+        "en": "System FALA app, systemfala.pl portal, on-board ticket machine, Customer Service Office, period ticket sales point"
+      },
+      "pairs": [
+        "app-period",
+        "city-card-period",
+        "payment-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny na okaziciela (Rumia i Wejherowo)",
+        "en": "Monthly bearer (Rumia and Wejherowo)"
+      },
+      "validity": {
+        "pl": "miesiąc",
+        "en": "one month"
+      },
+      "scope": {
+        "pl": "Rumia, Reda i miasto Wejherowo albo gmina Wejherowo i Rumia",
+        "en": "Rumia, Reda and Wejherowo town, or Wejherowo commune and Rumia"
+      },
+      "priceNormal": 128,
+      "whereToBuy": {
+        "pl": "Biuro Obsługi Klienta, wybrane punkty sprzedaży biletów",
+        "en": "Customer Service Office, selected sales points"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Ważny tylko razem z plastikową Kartą FALA na okaziciela.",
+        "en": "Valid only together with a plastic bearer FALA Card."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny imienny (cała sieć)",
+        "en": "Monthly personal (whole network)"
+      },
+      "validity": {
+        "pl": "miesiąc",
+        "en": "one month"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 126,
+      "priceReduced": 63,
+      "whereToBuy": {
+        "pl": "aplikacja System FALA, portal systemfala.pl, falomat, Biuro Obsługi Klienta, punkt sprzedaży biletów okresowych",
+        "en": "System FALA app, systemfala.pl portal, on-board ticket machine, Customer Service Office, period ticket sales point"
+      },
+      "pairs": [
+        "app-period",
+        "city-card-period",
+        "payment-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny na okaziciela (cała sieć)",
+        "en": "Monthly bearer (whole network)"
+      },
+      "validity": {
+        "pl": "miesiąc",
+        "en": "one month"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 142,
+      "whereToBuy": {
+        "pl": "Biuro Obsługi Klienta, wybrane punkty sprzedaży biletów",
+        "en": "Customer Service Office, selected sales points"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Ważny tylko razem z plastikową Kartą FALA na okaziciela.",
+        "en": "Valid only together with a plastic bearer FALA Card."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny 4-miesięczny (Gdynia, bez pospiesznych)",
+        "en": "4-month semester (Gdynia, no rapid lines)"
+      },
+      "validity": {
+        "pl": "4 miesiące",
+        "en": "4 months"
+      },
+      "scope": {
+        "pl": "Strefa Gdyni, linie zwykłe i nocne",
+        "en": "Gdynia zone, standard and night lines"
+      },
+      "priceReduced": 194,
+      "whereToBuy": {
+        "pl": "aplikacja System FALA, portal systemfala.pl, Biuro Obsługi Klienta, punkt sprzedaży biletów okresowych",
+        "en": "System FALA app, systemfala.pl portal, Customer Service Office, period ticket sales point"
+      },
+      "pairs": [
+        "app-period",
+        "city-card-period",
+        "payment-card-period"
+      ],
+      "notes": {
+        "pl": "Imienny bilet ulgowy dla uczniów i studentów.",
+        "en": "A personal reduced ticket for pupils and students."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny 4-miesięczny (Gdynia, z pospiesznymi)",
+        "en": "4-month semester (Gdynia, with rapid lines)"
+      },
+      "validity": {
+        "pl": "4 miesiące",
+        "en": "4 months"
+      },
+      "scope": {
+        "pl": "Strefa Gdyni, linie zwykłe, pospieszne i nocne",
+        "en": "Gdynia zone, standard, rapid and night lines"
+      },
+      "priceReduced": 217,
+      "whereToBuy": {
+        "pl": "aplikacja System FALA, portal systemfala.pl, Biuro Obsługi Klienta, punkt sprzedaży biletów okresowych",
+        "en": "System FALA app, systemfala.pl portal, Customer Service Office, period ticket sales point"
+      },
+      "pairs": [
+        "app-period",
+        "city-card-period",
+        "payment-card-period"
+      ],
+      "notes": {
+        "pl": "Imienny bilet ulgowy dla uczniów i studentów.",
+        "en": "A personal reduced ticket for pupils and students."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny 4-miesięczny (jedna strefa poza Gdynią)",
+        "en": "4-month semester (one zone outside Gdynia)"
+      },
+      "validity": {
+        "pl": "4 miesiące",
+        "en": "4 months"
+      },
+      "scope": {
+        "pl": "Jedna strefa: Sopot, Rumia albo gmina Kosakowo, Żukowo, Szemud lub Wejherowo",
+        "en": "One zone: Sopot, Rumia or the Kosakowo, Żukowo, Szemud or Wejherowo commune"
+      },
+      "priceReduced": 152,
+      "whereToBuy": {
+        "pl": "aplikacja System FALA, portal systemfala.pl, Biuro Obsługi Klienta, punkt sprzedaży biletów okresowych",
+        "en": "System FALA app, systemfala.pl portal, Customer Service Office, period ticket sales point"
+      },
+      "pairs": [
+        "app-period",
+        "city-card-period",
+        "payment-card-period"
+      ],
+      "notes": {
+        "pl": "Imienny bilet ulgowy dla uczniów i studentów.",
+        "en": "A personal reduced ticket for pupils and students."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny 4-miesięczny (Rumia i Wejherowo)",
+        "en": "4-month semester (Rumia and Wejherowo)"
+      },
+      "validity": {
+        "pl": "4 miesiące",
+        "en": "4 months"
+      },
+      "scope": {
+        "pl": "Rumia, Reda i miasto Wejherowo albo gmina Wejherowo i Rumia",
+        "en": "Rumia, Reda and Wejherowo town, or Wejherowo commune and Rumia"
+      },
+      "priceReduced": 205,
+      "whereToBuy": {
+        "pl": "aplikacja System FALA, portal systemfala.pl, Biuro Obsługi Klienta, punkt sprzedaży biletów okresowych",
+        "en": "System FALA app, systemfala.pl portal, Customer Service Office, period ticket sales point"
+      },
+      "pairs": [
+        "app-period",
+        "city-card-period",
+        "payment-card-period"
+      ],
+      "notes": {
+        "pl": "Imienny bilet ulgowy dla uczniów i studentów.",
+        "en": "A personal reduced ticket for pupils and students."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny 4-miesięczny (cała sieć)",
+        "en": "4-month semester (whole network)"
+      },
+      "validity": {
+        "pl": "4 miesiące",
+        "en": "4 months"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceReduced": 239,
+      "whereToBuy": {
+        "pl": "aplikacja System FALA, portal systemfala.pl, Biuro Obsługi Klienta, punkt sprzedaży biletów okresowych",
+        "en": "System FALA app, systemfala.pl portal, Customer Service Office, period ticket sales point"
+      },
+      "pairs": [
+        "app-period",
+        "city-card-period",
+        "payment-card-period"
+      ],
+      "notes": {
+        "pl": "Imienny bilet ulgowy dla uczniów i studentów.",
+        "en": "A personal reduced ticket for pupils and students."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny 5-miesięczny (Gdynia, bez pospiesznych)",
+        "en": "5-month semester (Gdynia, no rapid lines)"
+      },
+      "validity": {
+        "pl": "5 miesięcy",
+        "en": "5 months"
+      },
+      "scope": {
+        "pl": "Strefa Gdyni, linie zwykłe i nocne",
+        "en": "Gdynia zone, standard and night lines"
+      },
+      "priceReduced": 242,
+      "whereToBuy": {
+        "pl": "aplikacja System FALA, portal systemfala.pl, Biuro Obsługi Klienta, punkt sprzedaży biletów okresowych",
+        "en": "System FALA app, systemfala.pl portal, Customer Service Office, period ticket sales point"
+      },
+      "pairs": [
+        "app-period",
+        "city-card-period",
+        "payment-card-period"
+      ],
+      "notes": {
+        "pl": "Imienny bilet ulgowy dla uczniów i studentów.",
+        "en": "A personal reduced ticket for pupils and students."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny 5-miesięczny (Gdynia, z pospiesznymi)",
+        "en": "5-month semester (Gdynia, with rapid lines)"
+      },
+      "validity": {
+        "pl": "5 miesięcy",
+        "en": "5 months"
+      },
+      "scope": {
+        "pl": "Strefa Gdyni, linie zwykłe, pospieszne i nocne",
+        "en": "Gdynia zone, standard, rapid and night lines"
+      },
+      "priceReduced": 271,
+      "whereToBuy": {
+        "pl": "aplikacja System FALA, portal systemfala.pl, Biuro Obsługi Klienta, punkt sprzedaży biletów okresowych",
+        "en": "System FALA app, systemfala.pl portal, Customer Service Office, period ticket sales point"
+      },
+      "pairs": [
+        "app-period",
+        "city-card-period",
+        "payment-card-period"
+      ],
+      "notes": {
+        "pl": "Imienny bilet ulgowy dla uczniów i studentów.",
+        "en": "A personal reduced ticket for pupils and students."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny 5-miesięczny (jedna strefa poza Gdynią)",
+        "en": "5-month semester (one zone outside Gdynia)"
+      },
+      "validity": {
+        "pl": "5 miesięcy",
+        "en": "5 months"
+      },
+      "scope": {
+        "pl": "Jedna strefa: Sopot, Rumia albo gmina Kosakowo, Żukowo, Szemud lub Wejherowo",
+        "en": "One zone: Sopot, Rumia or the Kosakowo, Żukowo, Szemud or Wejherowo commune"
+      },
+      "priceReduced": 190,
+      "whereToBuy": {
+        "pl": "aplikacja System FALA, portal systemfala.pl, Biuro Obsługi Klienta, punkt sprzedaży biletów okresowych",
+        "en": "System FALA app, systemfala.pl portal, Customer Service Office, period ticket sales point"
+      },
+      "pairs": [
+        "app-period",
+        "city-card-period",
+        "payment-card-period"
+      ],
+      "notes": {
+        "pl": "Imienny bilet ulgowy dla uczniów i studentów.",
+        "en": "A personal reduced ticket for pupils and students."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny 5-miesięczny (Rumia i Wejherowo)",
+        "en": "5-month semester (Rumia and Wejherowo)"
+      },
+      "validity": {
+        "pl": "5 miesięcy",
+        "en": "5 months"
+      },
+      "scope": {
+        "pl": "Rumia, Reda i miasto Wejherowo albo gmina Wejherowo i Rumia",
+        "en": "Rumia, Reda and Wejherowo town, or Wejherowo commune and Rumia"
+      },
+      "priceReduced": 257,
+      "whereToBuy": {
+        "pl": "aplikacja System FALA, portal systemfala.pl, Biuro Obsługi Klienta, punkt sprzedaży biletów okresowych",
+        "en": "System FALA app, systemfala.pl portal, Customer Service Office, period ticket sales point"
+      },
+      "pairs": [
+        "app-period",
+        "city-card-period",
+        "payment-card-period"
+      ],
+      "notes": {
+        "pl": "Imienny bilet ulgowy dla uczniów i studentów.",
+        "en": "A personal reduced ticket for pupils and students."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny 5-miesięczny (cała sieć)",
+        "en": "5-month semester (whole network)"
+      },
+      "validity": {
+        "pl": "5 miesięcy",
+        "en": "5 months"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceReduced": 299,
+      "whereToBuy": {
+        "pl": "aplikacja System FALA, portal systemfala.pl, Biuro Obsługi Klienta, punkt sprzedaży biletów okresowych",
+        "en": "System FALA app, systemfala.pl portal, Customer Service Office, period ticket sales point"
+      },
+      "pairs": [
+        "app-period",
+        "city-card-period",
+        "payment-card-period"
+      ],
+      "notes": {
+        "pl": "Imienny bilet ulgowy dla uczniów i studentów.",
+        "en": "A personal reduced ticket for pupils and students."
+      }
+    }
+  ],
+  "media": [
+    {
+      "type": "cityCard",
+      "name": {
+        "pl": "Karta FALA",
+        "en": "FALA Card"
+      }
+    }
+  ],
+  "luggage": [
+    {
+      "type": "luggage",
+      "item": {
+        "pl": "Bagaż podręczny i narty",
+        "en": "Hand luggage and skis"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
+      },
+      "conditions": {
+        "pl": "Nie może utrudniać przejścia ani leżeć na siedzeniach. Plecak zdejmij na czas przejazdu.",
+        "en": "It must not block the aisle or be put on seats. Take your backpack off during the ride."
+      }
+    },
+    {
+      "type": "bike",
+      "item": {
+        "pl": "Rower",
+        "en": "Bike"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
+      },
+      "conditions": {
+        "pl": "Ustaw go w miejscu dla wózków, zabezpiecz i stój przy nim. Pierwszeństwo mają wózki inwalidzkie i dziecięce.",
+        "en": "Put it in the pram area, secure it and stay next to it. Wheelchairs and prams have priority."
+      }
+    },
+    {
+      "type": "pet",
+      "item": {
+        "pl": "Pies i małe zwierzęta",
+        "en": "Dogs and small pets"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
+      },
+      "conditions": {
+        "pl": "Pies na smyczy, w kagańcu i z dokumentem szczepień. Inne małe zwierzęta w transporterze lub klatce.",
+        "en": "Dogs on a lead, muzzled, with proof of vaccination. Other small pets in a carrier or cage."
+      }
+    },
+    {
+      "type": "stroller",
+      "item": {
+        "pl": "Wózek dziecięcy i inwalidzki",
+        "en": "Stroller and wheelchair"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
+      },
+      "conditions": {
+        "pl": "Ustaw w wyznaczonym miejscu i zabezpiecz przed przemieszczaniem.",
+        "en": "Place it in the designated area and secure it."
+      }
+    }
+  ],
+  "rulesNote": {
+    "pl": "Skasuj bilet natychmiast po wejściu do pojazdu. Dwa bilety ulgowe 75-minutowe lub 24-godzinne skasowane razem dają bilet normalny.",
+    "en": "Validate your ticket as soon as you board. Two reduced 75-minute or 24-hour tickets validated together make one full fare ticket."
+  },
+  "rulesUrl": "https://zkmgdynia.pl/taryfa/przepisy-porzadkowe-regulamin-przewozow/"
+}
