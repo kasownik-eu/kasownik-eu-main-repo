@@ -783,6 +783,66 @@
     ]
   },
   {
+    "key": "app-operator-period",
+    "channel": "app-operator",
+    "title": {
+      "pl": "Aplikacja operatora: bilety okresowe",
+      "en": "Operator's app: period tickets"
+    },
+    "useWhen": {
+      "pl": "Aplikacja lub portal operatora sprzedaje tylko bilety okresowe, ważne od daty wybranej przy zakupie.",
+      "en": "The operator's app or portal sells only period tickets, valid from a date chosen at purchase."
+    },
+    "doNotUseWhen": {
+      "pl": "Aplikacja sprzedaje też bilety jednorazowe lub czasowe (wybierz inny klucz app-operator-*).",
+      "en": "The app also sells single or time tickets (pick another app-operator-* key)."
+    },
+    "context": "Placeholders are filled from data, keep them unchanged: <webShopUrl> is a URL. Step 1 has variants for an operator with only the app or only a website. Period tickets need no validation on board; the ticket card (app-period pair) gives the details.",
+    "params": [
+      "webShopUrl"
+    ],
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Przed pierwszym przejazdem pobierz aplikację albo wejdź na stronę <webShopUrl> i zaloguj się lub załóż konto.",
+          "en": "Before your first ride, download the app or go to <webShopUrl> and log in or create an account."
+        },
+        "variants": [
+          {
+            "only": "app",
+            "text": {
+              "pl": "Przed pierwszym przejazdem pobierz aplikację i zaloguj się lub załóż konto.",
+              "en": "Before your first ride, download the app and log in or create an account."
+            }
+          },
+          {
+            "only": "web",
+            "text": {
+              "pl": "Przed pierwszym przejazdem wejdź na stronę <webShopUrl> i zaloguj się lub załóż konto.",
+              "en": "Before your first ride, go to <webShopUrl> and log in or create an account."
+            }
+          }
+        ],
+        "context": "Default text is for an operator offering both the app and a website; variants apply when only one is offered."
+      },
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Kup bilet okresowy i wybierz datę, od której ma obowiązywać.",
+          "en": "Buy a period ticket and choose the date it should start on."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Bilet jest ważny od wybranej daty.",
+          "en": "The ticket is valid from the chosen date."
+        }
+      }
+    ]
+  },
+  {
     "key": "app-third-party-active-on-purchase",
     "channel": "app-third-party",
     "title": {

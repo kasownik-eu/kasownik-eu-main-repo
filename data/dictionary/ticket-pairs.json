@@ -92,6 +92,52 @@
     ]
   },
   {
+    "key": "vehicle-check-validation",
+    "ticketType": "time-single",
+    "medium": "vehicle",
+    "title": {
+      "pl": "Kupiony w pojeździe, sprawdź skasowanie",
+      "en": "Bought on board, check validation"
+    },
+    "useWhen": {
+      "pl": "Bilet kupuje się w pojeździe (u kierowcy lub w automacie), a operator nie podaje dla każdego sposobu zakupu, czy bilet jest skasowany od razu.",
+      "en": "The ticket is bought on board (from the driver or a machine) and the operator does not say for every way of buying whether it is validated at once."
+    },
+    "doNotUseWhen": {
+      "pl": "Operator podaje, że bilet z pojazdu jest skasowany od razu (użyj vehicle-validated) albo że trzeba go skasować w kasowniku (użyj paper-unvalidated).",
+      "en": "The operator says the ticket from the vehicle is validated at once (use vehicle-validated) or must be validated in a validator (use paper-unvalidated)."
+    },
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. A ticket bought on board where it is not certain it is validated at purchase; the passenger checks the printed date and time and asks the driver when it is missing. Same wording as the validate step of the driver-*-check-validation-ticket channels.",
+    "action": {
+      "pl": "Kup bilet i sprawdź skasowanie",
+      "en": "Buy a ticket and check validation"
+    },
+    "when": {
+      "pl": "Zaraz po zakupie w pojeździe",
+      "en": "Right after buying on board"
+    },
+    "steps": [
+      {
+        "text": {
+          "pl": "Po wejściu do pojazdu od razu kup bilet.",
+          "en": "After boarding, buy a ticket right away."
+        }
+      },
+      {
+        "text": {
+          "pl": "Sprawdź, czy na bilecie jest data i godzina skasowania.",
+          "en": "Check that the ticket shows the date and time of validation."
+        }
+      },
+      {
+        "text": {
+          "pl": "Jeśli ich nie ma, zapytaj kierowcę, czy bilet trzeba skasować. Jeśli tak, skasuj go w kasowniku w pojeździe.",
+          "en": "If it does not, ask the driver whether the ticket needs validating. If so, validate it in the validator on board."
+        }
+      }
+    ]
+  },
+  {
     "key": "app-active-on-purchase",
     "ticketType": "time-single",
     "medium": "app",
@@ -470,6 +516,33 @@
     },
     "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Inherits the texts of \"vehicle-validated\" and appends one step.",
     "basedOn": "vehicle-validated",
+    "appendSteps": [
+      {
+        "text": {
+          "pl": "Bilet działa przez cały okres ważności.",
+          "en": "The ticket works for its entire validity period."
+        }
+      }
+    ]
+  },
+  {
+    "key": "vehicle-check-validation-timed",
+    "ticketType": "time-short",
+    "medium": "vehicle",
+    "title": {
+      "pl": "Kupiony w pojeździe, sprawdź skasowanie (bilet czasowy)",
+      "en": "Bought on board, check validation (time ticket)"
+    },
+    "useWhen": {
+      "pl": "Jak vehicle-check-validation, ale dla biletu dziennego, 24h, weekendowego lub 7-dniowego (ważny przez cały okres od skasowania).",
+      "en": "Like vehicle-check-validation, but for a day, 24h, weekend or 7-day ticket (valid for the whole period from validation)."
+    },
+    "doNotUseWhen": {
+      "pl": "Bilet jednorazowy lub jednoprzejazdowy (użyj vehicle-check-validation).",
+      "en": "A single-ride ticket (use vehicle-check-validation)."
+    },
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. Inherits the texts of \"vehicle-check-validation\" and appends one step.",
+    "basedOn": "vehicle-check-validation",
     "appendSteps": [
       {
         "text": {

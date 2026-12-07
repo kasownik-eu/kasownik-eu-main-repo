@@ -3,5 +3,8 @@
   "name": {
     "pl": "Dolnośląskie",
     "en": "Lower Silesian"
+  },
+  "slugs": {
+    "en": "lower-silesia"
   }
 }

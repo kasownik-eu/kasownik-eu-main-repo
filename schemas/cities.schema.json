@@ -6,7 +6,7 @@
     "properties": {
       "slug": {
         "type": "string",
-        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        "pattern": "^([a-z0-9]+(?:-[a-z0-9]+)*)(?:_([2-9]|[1-9]\\d+))?$"
       },
       "name": {
         "type": "object",

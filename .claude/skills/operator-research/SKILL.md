@@ -2,7 +2,9 @@
 name: operator-research
 description: Research a public transport operator from its website URL and create or verify ALL its data in data/ (operator.json header with logo, transport modes and description; cities.json; tickets.json with how each ticket form is validated; purchase.json; zones.json; evidence.json with a quote for every fact). Use when the user asks to add, research, check or update an operator, or runs /operator-research <url>.
 argument-hint: <operator website URL> [--fresh]
-allowed-tools: WebSearch, WebFetch, Read, Write, Edit, Glob, Grep, Bash(npm run research:context:*), Bash(npm run -s research:context:*), Bash(npm run research:check-source:*), Bash(npm run -s research:check-source:*), Bash(npm run check:operators:*), Bash(npm run -s check:operators:*), Bash(npm run validate:data), Bash(npm run -s validate:data), Bash(curl:*), Bash(file:*), Bash(mkdir:*)
+model: sonnet
+effort: medium
+allowed-tools: mcp__claude-in-chrome, WebSearch, WebFetch, Read, Write, Edit, Glob, Grep, Bash(npm run research:context:*), Bash(npm run -s research:context:*), Bash(npm run research:check-source:*), Bash(npm run -s research:check-source:*), Bash(npm run check:operators:*), Bash(npm run -s check:operators:*), Bash(npm run validate:data), Bash(npm run -s validate:data), Bash(curl:*), Bash(file:*), Bash(mkdir:*)
 ---
 
 # Operator research
@@ -39,7 +41,12 @@ Prints JSON:
 
 ## 2. Research
 
-Use WebFetch/WebSearch.
+Browse with **Claude in Chrome** (`mcp__claude-in-chrome__*` tools; read the `chrome-browser` skill first). At the start
+open a new tab with the operator's URL and use it to explore the site: menus, footers, JavaScript-rendered pages, PDFs
+and photos (validators, ticket machines) a plain fetch cannot see. If Chrome is not connected, tell the user once and
+continue with WebFetch/WebSearch. Use WebSearch to find pages outside the site.
+Chrome only finds the sources: the text you quote still comes from `research:check-source` (below), because that is
+what the checker re-reads. A page that only renders in Chrome is not a source: list it in the report.
 
 **Always start from the official documents**, before news, marketing pages or aggregators. On the operator's website
 find the section named "Regulaminy", "Dokumenty", "Dokumenty do pobrania", "Taryfa", "Cennik", "Regulations",

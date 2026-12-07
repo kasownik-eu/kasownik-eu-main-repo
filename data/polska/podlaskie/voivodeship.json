@@ -3,5 +3,8 @@
   "name": {
     "pl": "Podlaskie",
     "en": "Podlaskie"
+  },
+  "slugs": {
+    "en": "podlasie"
   }
 }

@@ -3,5 +3,8 @@
   "name": {
     "pl": "Pomorskie",
     "en": "Pomeranian"
+  },
+  "slugs": {
+    "en": "pomerania"
   }
 }
