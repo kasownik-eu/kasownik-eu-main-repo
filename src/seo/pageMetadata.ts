@@ -37,7 +37,7 @@ type Options = {
   // ISO date the content was last checked against the official pages. With it the page is an `article` (LinkedIn and
   // Facebook read the publication date from article:* tags); without it, a plain `website`
   date?: string | null
-  // The page has a Markdown twin (<URL>index.md) for language models: advertised as <link rel="alternate">
+  // The page has a Markdown twin (<URL>index.html.md) for language models: advertised as <link rel="alternate">
   markdown?: boolean
 }
 

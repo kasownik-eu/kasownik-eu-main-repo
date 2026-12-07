@@ -1,6 +1,6 @@
 import { operatorMarkdownRoute } from '../../../../../_views/markdownRoutes'
 
-// <operator page URL>index.md: the Markdown twin of the operator page
+// <operator page URL>index.html.md: the Markdown twin of the operator page
 const route = operatorMarkdownRoute('en')
 export const dynamic = 'force-static'
 export const dynamicParams = false

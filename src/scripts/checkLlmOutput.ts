@@ -10,7 +10,7 @@ import { pageUrl } from '@/seo/pageMetadata'
 
 // After `next build`, the site must be readable by language models (see "LLM output" in CLAUDE.md):
 //  - robots.txt names the sitemap; sitemap.xml lists exactly the exported pages (no more, no fewer);
-//  - every city and operator page of every language has its Markdown twin (<page URL>index.md) and advertises it with
+//  - every city and operator page of every language has its Markdown twin (<page URL>index.html.md) and advertises it with
 //    <link rel="alternate" type="text/markdown">;
 //  - llms.txt and the per-language llms-full.txt exist, and every link on this site in them, in the sitemap and in any
 //    Markdown file points to a file in out/.

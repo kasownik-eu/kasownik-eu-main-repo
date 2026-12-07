@@ -337,7 +337,7 @@
     "playPlaceholder": "The game (an easter egg) will start here."
   },
   "Llm": {
-    "siteSummary": "Kasownik.eu is a public transport ticket guide for Poland: how much tickets cost, where to buy them, how to validate a ticket and which zones it covers. Data is collected from the operators' official websites; every fact has a source and a verification date.",
+    "siteSummary": "Kasownik.eu is a public transport ticket guide for Poland: how much tickets cost, where to buy them, how to validate a ticket and which zones it covers. Data is collected from the operators' official websites; each operator lists its sources and the date they were checked.",
     "disclaimer": "Content is drafted by AI from the operators' official websites and checked by a person. Prices and rules change: confirm them with the operator before you buy (sources and the verification date are listed for each operator).",
     "sampleWarning": "WARNING: this is sample data. Names, prices and rules are made up and do not describe a real operator.",
     "about": "About the site",

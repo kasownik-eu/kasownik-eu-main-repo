@@ -123,7 +123,7 @@ does not fit stops the build with `OG image generation failed for <locale>/<type
 ## For language models (LLM output)
 
 The site is readable by agents without scraping HTML: `/llms.txt` (index, <https://llmstxt.org>), a Markdown twin of every
-city and operator page at `<page URL>index.md`, `/pl/llms-full.txt` and `/en/llms-full.txt` (all operators in one file),
+city and operator page at `<page URL>index.html.md`, `/pl/llms-full.txt` and `/en/llms-full.txt` (all operators in one file),
 `/robots.txt` (everything allowed, AI crawlers included) and `/sitemap.xml` (with hreflang). All of it is generated at
 build time from `data/` by route handlers and metadata files in `src/app/` (code in `src/llm/`), so it never drifts from
 the pages; `npm run check:llm` verifies `out/`. The host must serve `.md` as `text/markdown; charset=utf-8` (the

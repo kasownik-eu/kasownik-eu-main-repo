@@ -12,11 +12,11 @@ import { cityMarkdown, operatorMarkdown, type Context, type Linker } from '@/llm
 const links: Linker = {
   city: ({ params }) => ({
     html: `https://x/${params.city}/`,
-    md: `https://x/${params.city}/index.md`,
+    md: `https://x/${params.city}/index.html.md`,
   }),
   operator: ({ params }) => ({
     html: `https://x/op/${params.slug}/`,
-    md: `https://x/op/${params.slug}/index.md`,
+    md: `https://x/op/${params.slug}/index.html.md`,
   }),
 }
 const ctx = (locale: 'pl' | 'en'): Context => ({ locale, links })

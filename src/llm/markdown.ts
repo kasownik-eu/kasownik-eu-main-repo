@@ -364,7 +364,7 @@ const pageLinks = (links: PageLinks, other: PageLinks | null, m: Messages) =>
     ...(other ? [`${m.Llm.otherLanguage}: ${other.md}`] : []),
   ])
 
-// The Markdown twin of an operator page (`/<locale>/<country>/operator/<slug>/index.md`)
+// The Markdown twin of an operator page (`/<locale>/<country>/operator/<slug>/index.html.md`)
 export const operatorMarkdown = (
   operator: OperatorView,
   ctx: Context,

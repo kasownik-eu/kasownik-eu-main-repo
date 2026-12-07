@@ -337,7 +337,7 @@
     "playPlaceholder": "Tu uruchomi się gra (easter egg)."
   },
   "Llm": {
-    "siteSummary": "Kasownik.eu to poradnik biletowy komunikacji miejskiej w Polsce: ile kosztują bilety, gdzie je kupić, jak skasować bilet i które strefy obejmuje. Dane są zbierane z oficjalnych stron przewoźników, każdy fakt ma źródło i datę sprawdzenia.",
+    "siteSummary": "Kasownik.eu to poradnik biletowy komunikacji miejskiej w Polsce: ile kosztują bilety, gdzie je kupić, jak skasować bilet i które strefy obejmuje. Dane są zbierane z oficjalnych stron przewoźników, przy każdym przewoźniku podajemy źródła i datę sprawdzenia.",
     "disclaimer": "Treści przygotowuje AI na podstawie oficjalnych stron przewoźników, sprawdza je człowiek. Ceny i zasady mogą się zmienić: przed zakupem potwierdź je u przewoźnika (źródła i data sprawdzenia są przy każdym przewoźniku).",
     "sampleWarning": "UWAGA: to przykładowe dane. Nazwy, ceny i zasady są zmyślone i nie opisują prawdziwego przewoźnika.",
     "about": "O serwisie",
