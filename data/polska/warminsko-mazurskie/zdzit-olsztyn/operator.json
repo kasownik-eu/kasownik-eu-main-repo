@@ -1,0 +1,219 @@
+{
+  "name": "Zarząd Dróg, Zieleni i Transportu w Olsztynie",
+  "displayName": {
+    "pl": "ZDZiT Olsztyn"
+  },
+  "shortName": "ZDZiT",
+  "label": {
+    "pl": "Organizator transportu · Olsztyn",
+    "en": "Transport authority · Olsztyn"
+  },
+  "logo": {
+    "file": "logo.png",
+    "alt": {
+      "pl": "Logo ZDZiT Olsztyn",
+      "en": "ZDZiT Olsztyn logo"
+    }
+  },
+  "description": {
+    "pl": "Zarząd Dróg, Zieleni i Transportu organizuje komunikację miejską w Olsztynie i w gminach objętych porozumieniami. Odpowiada za linie autobusowe i tramwajowe, rozkłady jazdy oraz sprzedaż biletów.",
+    "en": "The Roads, Greenery and Transport Authority (ZDZiT) organises public transport in Olsztyn and in partner municipalities. It is responsible for the bus and tram lines, timetables and ticket sales."
+  },
+  "pageDescription": {
+    "pl": "ZDZiT Olsztyn: ceny biletów w strefach 1 i 2, zakup w automacie, aplikacji i punkcie obsługi oraz kasowanie biletu krok po kroku. Karta miejska, bagaż i kontakt.",
+    "en": "ZDZiT Olsztyn: ticket prices for zones 1 and 2, buying at machines, in apps or at service points, and how to validate step by step. City card, luggage, contact."
+  },
+  "websiteUrl": "https://zdzit.olsztyn.eu/",
+  "timetableUrl": "https://rozklad.zdzit.olsztyn.eu/",
+  "transportModes": [
+    "bus",
+    "tram"
+  ],
+  "currency": "PLN",
+  "paymentInfo": {
+    "pl": "gotówka, karta płatnicza, BLIK, aplikacja",
+    "en": "cash, payment card, BLIK, app"
+  },
+  "hotline": "+48 89 544 31 11",
+  "servicePoint": {
+    "pl": "ul. Knosały 3/5B, pon.–pt. 8:00–15:30",
+    "en": "3/5B Knosały St, Mon–Fri 8:00–15:30"
+  },
+  "verifiedAt": "2026-12-07",
+  "tariffSources": [
+    {
+      "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/"
+    },
+    {
+      "url": "https://zdzit.olsztyn.eu/bilet-duzej-rodziny/"
+    },
+    {
+      "url": "https://edzienniki.olsztyn.uw.gov.pl/WDU_N/2026/1039/akt.pdf"
+    }
+  ],
+  "luggageSources": [
+    {
+      "url": "https://zdzit.olsztyn.eu/pytania-i-odpowiedzi/"
+    },
+    {
+      "url": "https://zdzit.olsztyn.eu/wp-content/uploads/2024/06/U-nr-XLVI-727-22-przepisy-porzadkowe.pdf"
+    }
+  ],
+  "purchaseSources": [
+    {
+      "url": "https://zdzit.olsztyn.eu/pytania-i-odpowiedzi/"
+    },
+    {
+      "url": "https://zdzit.olsztyn.eu/biletomaty/"
+    },
+    {
+      "url": "https://zdzit.olsztyn.eu/punkty-obslugi-klienta/"
+    },
+    {
+      "url": "https://zdzit.olsztyn.eu/bilety-w-aplikacjach-mobilnych/"
+    },
+    {
+      "url": "https://kartamiejska.olsztyn.eu/Info"
+    },
+    {
+      "url": "https://kartamiejska.olsztyn.eu/Info/WydanieKarty"
+    },
+    {
+      "url": "https://olsztyn.eu/o-olsztynie/aktualnosci/article/startuje-aplikacja-nasz-olsztyn-17779.html"
+    },
+    {
+      "url": "https://olsztyn.eu/o-olsztynie/aktualnosci/article/przywracanie-funkcjonalnoci-systemw-zdzit-w-olsztynie-15531.html"
+    },
+    {
+      "url": "https://mobilet.eu/pl/miasta/olsztyn/"
+    },
+    {
+      "url": "https://nasz.olsztyn.eu/storage/3720/Regulamin_u%C5%BCytkownika_aplikacji_Nasz_Olsztyn-.pdf"
+    }
+  ],
+  "zoneSources": [
+    {
+      "url": "https://gminadywity.pl/zmiana-taryfy-oplat-za-bilety-komunikacji-miejskiej-od-1-wrzesnia-2026"
+    },
+    {
+      "url": "https://edzienniki.olsztyn.uw.gov.pl/WDU_N/2026/1039/akt.pdf"
+    }
+  ],
+  "sources": {
+    "aiAssisted": true,
+    "items": [
+      {
+        "label": {
+          "pl": "Oficjalna strona",
+          "en": "Official website"
+        },
+        "url": "https://zdzit.olsztyn.eu/"
+      },
+      {
+        "label": {
+          "pl": "Taryfa biletowa",
+          "en": "Ticket tariff"
+        },
+        "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/"
+      },
+      {
+        "label": {
+          "pl": "Uchwała taryfowa XXIII/320/26 (PDF)",
+          "en": "Tariff resolution XXIII/320/26 (PDF)"
+        },
+        "url": "https://edzienniki.olsztyn.uw.gov.pl/WDU_N/2026/1039/akt.pdf"
+      },
+      {
+        "label": {
+          "pl": "Pytania i odpowiedzi",
+          "en": "Questions and answers"
+        },
+        "url": "https://zdzit.olsztyn.eu/pytania-i-odpowiedzi/"
+      },
+      {
+        "label": {
+          "pl": "Biletomaty",
+          "en": "Ticket machines"
+        },
+        "url": "https://zdzit.olsztyn.eu/biletomaty/"
+      },
+      {
+        "label": {
+          "pl": "Punkty Obsługi Klienta",
+          "en": "Customer Service Points"
+        },
+        "url": "https://zdzit.olsztyn.eu/punkty-obslugi-klienta/"
+      },
+      {
+        "label": {
+          "pl": "Bilety w aplikacjach mobilnych",
+          "en": "Tickets in mobile apps"
+        },
+        "url": "https://zdzit.olsztyn.eu/bilety-w-aplikacjach-mobilnych/"
+      },
+      {
+        "label": {
+          "pl": "Olsztyńska Karta Miejska",
+          "en": "Olsztyn City Card"
+        },
+        "url": "https://kartamiejska.olsztyn.eu/Info/WydanieKarty"
+      },
+      {
+        "label": {
+          "pl": "Aplikacja Nasz Olsztyn",
+          "en": "Nasz Olsztyn app"
+        },
+        "url": "https://olsztyn.eu/o-olsztynie/aktualnosci/article/startuje-aplikacja-nasz-olsztyn-17779.html"
+      },
+      {
+        "label": {
+          "pl": "Regulamin aplikacji Nasz Olsztyn (PDF)",
+          "en": "Nasz Olsztyn app terms (PDF)"
+        },
+        "url": "https://nasz.olsztyn.eu/storage/3720/Regulamin_u%C5%BCytkownika_aplikacji_Nasz_Olsztyn-.pdf"
+      },
+      {
+        "label": {
+          "pl": "Przepisy porządkowe (PDF)",
+          "en": "Carriage rules (PDF)"
+        },
+        "url": "https://zdzit.olsztyn.eu/wp-content/uploads/2024/06/U-nr-XLVI-727-22-przepisy-porzadkowe.pdf"
+      },
+      {
+        "label": {
+          "pl": "Strefy biletowe (Gmina Dywity)",
+          "en": "Fare zones (Dywity municipality)"
+        },
+        "url": "https://gminadywity.pl/zmiana-taryfy-oplat-za-bilety-komunikacji-miejskiej-od-1-wrzesnia-2026"
+      },
+      {
+        "label": {
+          "pl": "Kontakt",
+          "en": "Contact"
+        },
+        "url": "https://zdzit.olsztyn.eu/kontakt/"
+      },
+      {
+        "label": {
+          "pl": "Portal Olsztyńskiej Karty Miejskiej",
+          "en": "Olsztyn City Card portal"
+        },
+        "url": "https://kartamiejska.olsztyn.eu/Info"
+      },
+      {
+        "label": {
+          "pl": "Bilet Dużej Rodziny",
+          "en": "Large Family ticket"
+        },
+        "url": "https://zdzit.olsztyn.eu/bilet-duzej-rodziny/"
+      },
+      {
+        "label": {
+          "pl": "Gminy w komunikacji miejskiej",
+          "en": "Municipalities in the network"
+        },
+        "url": "https://zdzit.olsztyn.eu/od-wrzesnia-linia-129-przestanie-funkcjonowac/"
+      }
+    ]
+  }
+}
