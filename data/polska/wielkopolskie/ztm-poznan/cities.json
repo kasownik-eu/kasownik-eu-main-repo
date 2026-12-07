@@ -1,0 +1,124 @@
+[
+  {
+    "slug": "poznan",
+    "name": {
+      "pl": "Poznań",
+      "en": "Poznan"
+    },
+    "primary": true
+  },
+  {
+    "slug": "czerwonak",
+    "name": {
+      "pl": "Czerwonak"
+    }
+  },
+  {
+    "slug": "dopiewo",
+    "name": {
+      "pl": "Dopiewo"
+    }
+  },
+  {
+    "slug": "duszniki",
+    "name": {
+      "pl": "Duszniki"
+    }
+  },
+  {
+    "slug": "kazmierz",
+    "name": {
+      "pl": "Kaźmierz"
+    }
+  },
+  {
+    "slug": "kleszczewo",
+    "name": {
+      "pl": "Kleszczewo"
+    }
+  },
+  {
+    "slug": "komorniki",
+    "name": {
+      "pl": "Komorniki"
+    }
+  },
+  {
+    "slug": "kostrzyn",
+    "name": {
+      "pl": "Kostrzyn"
+    }
+  },
+  {
+    "slug": "kornik",
+    "name": {
+      "pl": "Kórnik"
+    }
+  },
+  {
+    "slug": "lubon",
+    "name": {
+      "pl": "Luboń"
+    }
+  },
+  {
+    "slug": "mosina",
+    "name": {
+      "pl": "Mosina"
+    }
+  },
+  {
+    "slug": "murowana-goslina",
+    "name": {
+      "pl": "Murowana Goślina"
+    }
+  },
+  {
+    "slug": "pobiedziska",
+    "name": {
+      "pl": "Pobiedziska"
+    }
+  },
+  {
+    "slug": "puszczykowo",
+    "name": {
+      "pl": "Puszczykowo"
+    }
+  },
+  {
+    "slug": "rokietnica",
+    "name": {
+      "pl": "Rokietnica"
+    }
+  },
+  {
+    "slug": "suchy-las",
+    "name": {
+      "pl": "Suchy Las"
+    }
+  },
+  {
+    "slug": "swarzedz",
+    "name": {
+      "pl": "Swarzędz"
+    }
+  },
+  {
+    "slug": "szamotuly",
+    "name": {
+      "pl": "Szamotuły"
+    }
+  },
+  {
+    "slug": "tarnowo-podgorne",
+    "name": {
+      "pl": "Tarnowo Podgórne"
+    }
+  },
+  {
+    "slug": "zaniemysl",
+    "name": {
+      "pl": "Zaniemyśl"
+    }
+  }
+]
