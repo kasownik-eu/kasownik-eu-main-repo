@@ -1,0 +1,127 @@
+{
+  "enabled": true,
+  "items": [
+    {
+      "name": {
+        "pl": "Gdańsk",
+        "en": "Gdansk"
+      },
+      "covers": {
+        "pl": "miasto Gdańsk",
+        "en": "the city of Gdansk"
+      }
+    },
+    {
+      "name": {
+        "pl": "Sopot",
+        "en": "Sopot"
+      },
+      "covers": {
+        "pl": "miasto Sopot",
+        "en": "the city of Sopot"
+      }
+    },
+    {
+      "name": {
+        "pl": "Pruszcz Gdański",
+        "en": "Pruszcz Gdański"
+      },
+      "covers": {
+        "pl": "miasto Pruszcz Gdański",
+        "en": "the town of Pruszcz Gdański"
+      }
+    },
+    {
+      "name": {
+        "pl": "Gmina Pruszcz Gdański",
+        "en": "Pruszcz Gdański Commune"
+      },
+      "covers": {
+        "pl": "wsie Bogatka, Przejazdowo i Wiślinka (bez miasta Pruszcz Gdański)",
+        "en": "the villages of Bogatka, Przejazdowo and Wiślinka (not the town of Pruszcz Gdański)"
+      }
+    },
+    {
+      "name": {
+        "pl": "Gmina Kolbudy",
+        "en": "Kolbudy Commune"
+      },
+      "covers": {
+        "pl": "gmina Kolbudy",
+        "en": "Kolbudy commune"
+      }
+    },
+    {
+      "name": {
+        "pl": "Gmina Żukowo",
+        "en": "Żukowo Commune"
+      },
+      "covers": {
+        "pl": "gmina Żukowo",
+        "en": "Żukowo commune"
+      }
+    }
+  ],
+  "diagram": {
+    "type": "cluster",
+    "places": [
+      {
+        "name": {
+          "pl": "Gdańsk",
+          "en": "Gdansk"
+        },
+        "zone": 0
+      },
+      {
+        "name": {
+          "pl": "Sopot"
+        },
+        "zone": 1
+      },
+      {
+        "name": {
+          "pl": "Pruszcz Gdański"
+        },
+        "zone": 2
+      },
+      {
+        "name": {
+          "pl": "Bogatka"
+        },
+        "zone": 3
+      },
+      {
+        "name": {
+          "pl": "Przejazdowo"
+        },
+        "zone": 3
+      },
+      {
+        "name": {
+          "pl": "Wiślinka"
+        },
+        "zone": 3
+      },
+      {
+        "name": {
+          "pl": "Kolbudy"
+        },
+        "zone": 4
+      },
+      {
+        "name": {
+          "pl": "Żukowo"
+        },
+        "zone": 5
+      }
+    ]
+  },
+  "noteTitle": {
+    "pl": "Strefy tylko dla biletów okresowych",
+    "en": "Zones apply to period tickets only"
+  },
+  "note": {
+    "pl": "Granice stref nie dotyczą biletów jednorazowych. Z biletem okresowym tylko na Gdańsk skasuj bilet jednorazowy najpóźniej przy odjeździe z przystanku granicznego, jeśli jedziesz dalej.",
+    "en": "Zone borders do not affect single tickets. With a Gdansk-only period ticket, validate a single ticket no later than when leaving the border stop if you travel further."
+  }
+}

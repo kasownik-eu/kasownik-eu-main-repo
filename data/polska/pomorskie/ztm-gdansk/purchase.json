@@ -1,0 +1,93 @@
+[
+  {
+    "type": "contactless",
+    "subtitle": {
+      "pl": "czytniki i falomaty Systemu FALA w pojazdach; samo zbliżenie karty to bilet jednoprzejazdowy",
+      "en": "FALA readers and ticket machines on board; a single tap buys a single-ride ticket"
+    },
+    "validation": [
+      "tap"
+    ],
+    "channels": [
+      "contactless-select-single-tap"
+    ]
+  },
+  {
+    "type": "app",
+    "subtitle": {
+      "pl": "System FALA",
+      "en": "System FALA"
+    },
+    "channels": [
+      "app-operator-active-on-purchase"
+    ],
+    "params": {
+      "access": "app"
+    }
+  },
+  {
+    "type": "app",
+    "title": {
+      "pl": "Inne aplikacje",
+      "en": "Other apps"
+    },
+    "subtitle": {
+      "pl": "GoPay, jakdojade.pl, moBiLET, mPay, SkyCash: tylko bilety metropolitalne MZKZG",
+      "en": "GoPay, jakdojade.pl, moBiLET, mPay, SkyCash: MZKZG metropolitan tickets only"
+    },
+    "channels": [
+      "app-third-party-activate-in-vehicle"
+    ]
+  },
+  {
+    "type": "machine",
+    "subtitle": {
+      "pl": "automaty biletowe na przystankach, gotówką lub kartą; bilet z kodem QR zeskanuj w pojeździe",
+      "en": "ticket machines at stops, cash or card; scan the QR code of the ticket on board"
+    },
+    "validation": [
+      "qr"
+    ],
+    "channels": [
+      "machine-print-unvalidated-ticket"
+    ]
+  },
+  {
+    "type": "metrokarta",
+    "title": {
+      "pl": "Karta FALA",
+      "en": "FALA Card"
+    },
+    "subtitle": {
+      "pl": "e-portmonetka w falomacie i czytniku, bilety okresowe na koncie FALA",
+      "en": "e-wallet at on-board machines and readers, period tickets on your FALA account"
+    },
+    "validation": [
+      "tap"
+    ],
+    "channels": [
+      "city-card-office-or-machine"
+    ],
+    "params": {
+      "servicePoint": {
+        "pl": "Punktu Obsługi Klienta",
+        "en": "a Customer Service Point"
+      },
+      "infoUrl": "https://systemfala.pl/",
+      "cityCard": {
+        "pl": "Kartę FALA",
+        "en": "a FALA Card"
+      }
+    }
+  },
+  {
+    "type": "office",
+    "subtitle": {
+      "pl": "Punkty Obsługi Klienta ZTM",
+      "en": "ZTM Customer Service Points"
+    },
+    "channels": [
+      "office"
+    ]
+  }
+]

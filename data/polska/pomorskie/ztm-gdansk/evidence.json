@@ -1,0 +1,586 @@
+{
+  "verifiedAt": "2026-12-07",
+  "facts": [
+    {
+      "file": "zones",
+      "path": "items[0].name.pl",
+      "value": "Gdańsk",
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "Bilet okresowy na miasto Gdańsk"
+    },
+    {
+      "file": "zones",
+      "path": "items[1].name.pl",
+      "value": "Sopot",
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "Bilet okresowy na Sopot"
+    },
+    {
+      "file": "zones",
+      "path": "items[2].name.pl",
+      "value": "Pruszcz Gdański",
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "Bilet okresowy na miasto Pruszcz Gdański"
+    },
+    {
+      "file": "zones",
+      "path": "items[3].name.pl",
+      "value": "Gmina Pruszcz Gdański",
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "Bilet okresowy na Gminę Pruszcz Gdański"
+    },
+    {
+      "file": "zones",
+      "path": "items[4].name.pl",
+      "value": "Gmina Kolbudy",
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "Bilet okresowy na gminę Kolbudy"
+    },
+    {
+      "file": "zones",
+      "path": "items[5].name.pl",
+      "value": "Gmina Żukowo",
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "Bilet okresowy na Gminę Żukowo"
+    },
+    {
+      "file": "zones",
+      "path": "diagram.places[0].name.pl",
+      "value": "Gdańsk",
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "Bilet okresowy na miasto Gdańsk"
+    },
+    {
+      "file": "zones",
+      "path": "diagram.places[1].name.pl",
+      "value": "Sopot",
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "Bilet okresowy na Sopot"
+    },
+    {
+      "file": "zones",
+      "path": "diagram.places[2].name.pl",
+      "value": "Pruszcz Gdański",
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "Bilet okresowy na miasto Pruszcz Gdański"
+    },
+    {
+      "file": "zones",
+      "path": "diagram.places[3].name.pl",
+      "value": "Bogatka",
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "Bilet dotyczy wyłącznie przejazdów w obrębie wsi Bogatka, Przejazdowo i Wiślinka!"
+    },
+    {
+      "file": "zones",
+      "path": "diagram.places[4].name.pl",
+      "value": "Przejazdowo",
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "Bilet dotyczy wyłącznie przejazdów w obrębie wsi Bogatka, Przejazdowo i Wiślinka!"
+    },
+    {
+      "file": "zones",
+      "path": "diagram.places[5].name.pl",
+      "value": "Wiślinka",
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "Bilet dotyczy wyłącznie przejazdów w obrębie wsi Bogatka, Przejazdowo i Wiślinka!"
+    },
+    {
+      "file": "zones",
+      "path": "diagram.places[6].name.pl",
+      "value": "Kolbudy",
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "Bilet okresowy na gminę Kolbudy"
+    },
+    {
+      "file": "zones",
+      "path": "diagram.places[7].name.pl",
+      "value": "Żukowo",
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "Bilet okresowy na Gminę Żukowo"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].type",
+      "value": "contactless",
+      "url": "https://systemfala.pl/news/aktualizacja-zasad-korzystania-z-systemu-fala-w-gdansku",
+      "quote": "Płatność zbliżeniowa to jedyna metoda płatności w falomatach i czytnikach dla osób nieposiadających konta FALA."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].channels[0]",
+      "value": "contactless-select-single-tap",
+      "url": "https://ztm.gda.pl/ztm/jak-podrozowac-po-gdansku-informacje-dla-turystow,a,11704",
+      "quote": "wybierz rodzaje biletów oraz określ ich liczbę, a następnie zapłać kartą."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].type",
+      "value": "app",
+      "url": "https://ztm.gda.pl/ztm/bilety-w-aplikacjach,a,9089",
+      "quote": "W aplikacji mobilnej FALA można kupić bilety jednorazowe ZTM w Gdańsku"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].channels[0]",
+      "value": "app-operator-active-on-purchase",
+      "url": "https://ztm.gda.pl/ztm/korzystam-z-linii-nocnej-n1-na-trasie-gdansk-sopot-gdynia-czy-musze-dokupywac-bilety-jednorazowe-na-terenie-sopotu-gdyni,a,9086",
+      "quote": "ważny od momentu skasowania, zeskanowania lub zakupienia w aplikacji mobilnej lub Falomacie"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].params.access",
+      "value": "app",
+      "url": "https://ztm.gda.pl/ztm/bilety-w-aplikacjach,a,9089",
+      "quote": "W aplikacji mobilnej FALA można kupić bilety jednorazowe ZTM w Gdańsku"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].type",
+      "value": "app",
+      "url": "https://ztm.gda.pl/ztm/bilety-w-aplikacjach,a,9089",
+      "quote": "W aplikacjach mobilnych: GoPay, jakdojade.pl, moBilet, MPay, SkyCash można kupić tylko bilety jednorazowe metropolitalne (MZKZG)."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].channels[0]",
+      "value": "app-third-party-activate-in-vehicle",
+      "url": "https://mzkzg.org/bilety-metropolitalne/bilety-jednorazowe-czasowe/",
+      "quote": "wymaga jednokrotnego nadania ważności (skasowania - w aplikacji mobilnej) niezwłocznie po wejściu do środka miejskiej komunikacji zbiorowej;"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].type",
+      "value": "machine",
+      "url": "https://ztm.gda.pl/ztm/jak-podrozowac-po-gdansku-informacje-dla-turystow,a,11704",
+      "quote": "Jeśli chcesz kupić bilety za gotówkę skorzystaj z automatów zlokalizowanych na przystankach."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].channels[0]",
+      "value": "machine-print-unvalidated-ticket",
+      "url": "https://systemfala.pl/news/system-fala-w-gdanskich-biletomatach",
+      "quote": "Po sfinalizowaniu transakcji automat wydrukuje bilet, który należy skasować w pojeździe."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].type",
+      "value": "metrokarta",
+      "url": "https://ztm.gda.pl/bilety/w-pojezdzie-komunikacji-miejskiej,a,5567",
+      "quote": "za pomocą karty płatniczej lub karty FALA z funkcją portmonetki."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].channels[0]",
+      "value": "city-card-office-or-machine",
+      "url": "https://systemfala.pl/news/system-fala-w-gdanskich-biletomatach",
+      "quote": "będzie można w nich kupić różne rodzaje biletów oraz doładować Kartę FALA."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].params.servicePoint.pl",
+      "value": "Punktu Obsługi Klienta",
+      "url": "https://systemfala.pl/news/aktualizacja-zasad-korzystania-z-systemu-fala-w-gdansku",
+      "quote": "możliwość zamawiania Karty FALA w portalu pasażera oraz w Punkcie Obsługi Klienta"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].params.infoUrl",
+      "value": "https://systemfala.pl/",
+      "url": "https://systemfala.pl/news/aktualizacja-zasad-korzystania-z-systemu-fala-w-gdansku",
+      "quote": "Zamówić ją można poprzez portal na stronie systemfala.pl."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].params.cityCard.pl",
+      "value": "Kartę FALA",
+      "url": "https://systemfala.pl/news/aktualizacja-zasad-korzystania-z-systemu-fala-w-gdansku",
+      "quote": "Pierwsza Karta FALA jest bezpłatna."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[5].type",
+      "value": "office",
+      "url": "https://ztm.gda.pl/kontakt/kontakt,a,3098",
+      "quote": "sprzedaż biletów jednorazowych"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[5].channels[0]",
+      "value": "office",
+      "url": "https://ztm.gda.pl/kontakt/kontakt,a,3098",
+      "quote": "Punkty Obsługi Klienta Zarządu Transportu Miejskiego w Gdańsku"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].priceNormal",
+      "value": 4.8,
+      "url": "https://ztm.gda.pl/ztm/jak-podrozowac-po-gdansku-informacje-dla-turystow,a,11704",
+      "quote": "bilet jednoprzejazdowy, którego cena wynosi 4,80 zł (normalny) lub 2,40 zł (ulgowy)"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].priceReduced",
+      "value": 2.4,
+      "url": "https://ztm.gda.pl/ztm/jak-podrozowac-po-gdansku-informacje-dla-turystow,a,11704",
+      "quote": "bilet jednoprzejazdowy, którego cena wynosi 4,80 zł (normalny) lub 2,40 zł (ulgowy)"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].priceNormal",
+      "value": 6,
+      "url": "https://ztm.gda.pl/ztm/jak-podrozowac-po-gdansku-informacje-dla-turystow,a,11704",
+      "quote": "bilet 75-minutowy kosztuje 6,00 zł (normalny) oraz 3,00 zł (ulgowy)"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].priceReduced",
+      "value": 3,
+      "url": "https://ztm.gda.pl/ztm/jak-podrozowac-po-gdansku-informacje-dla-turystow,a,11704",
+      "quote": "bilet 75-minutowy kosztuje 6,00 zł (normalny) oraz 3,00 zł (ulgowy)"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].priceNormal",
+      "value": 22,
+      "url": "https://ztm.gda.pl/bilety/bilety-jednorazowe,a,3019",
+      "quote": "24 – godzinny | 22,00 | 11,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].priceReduced",
+      "value": 11,
+      "url": "https://ztm.gda.pl/bilety/bilety-jednorazowe,a,3019",
+      "quote": "24 – godzinny | 22,00 | 11,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].priceNormal",
+      "value": 117,
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "w granicach Gdańska | 117,00 | 58,50 | 180,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].priceReduced",
+      "value": 58.5,
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "w granicach Gdańska | 117,00 | 58,50 | 180,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].notes.pl",
+      "value": "Biletu okresowego nie można zwrócić ani wymienić w okresie jego ważności.",
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "Bilety okresowe nabyte przez pasażera nie podlegają zwrotowi lub wymianie w okresie ich ważności."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].priceNormal",
+      "value": 81,
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "w granicach Gminy Kolbudy albo Pruszcza Gd. albo Gminy Pruszcz Gd. albo Gminy Żukowo albo Sopotu | 81,00 | 40,50 | 96,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].priceReduced",
+      "value": 40.5,
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "w granicach Gminy Kolbudy albo Pruszcza Gd. albo Gminy Pruszcz Gd. albo Gminy Żukowo albo Sopotu | 81,00 | 40,50 | 96,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].notes.pl",
+      "value": "Biletu okresowego nie można zwrócić ani wymienić w okresie jego ważności.",
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "Bilety okresowe nabyte przez pasażera nie podlegają zwrotowi lub wymianie w okresie ich ważności."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].priceNormal",
+      "value": 140,
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "w granicach Gdańska, Gminy Kolbudy, Pruszcza Gd., Gminy Pruszcz Gd., Gminy Żukowo i Sopotu | 140,00 | 70,00 | 200,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].priceReduced",
+      "value": 70,
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "w granicach Gdańska, Gminy Kolbudy, Pruszcza Gd., Gminy Pruszcz Gd., Gminy Żukowo i Sopotu | 140,00 | 70,00 | 200,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].notes.pl",
+      "value": "Biletu okresowego nie można zwrócić ani wymienić w okresie jego ważności.",
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "Bilety okresowe nabyte przez pasażera nie podlegają zwrotowi lub wymianie w okresie ich ważności."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[6].priceNormal",
+      "value": 180,
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "w granicach Gdańska | 117,00 | 58,50 | 180,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[6].notes.pl",
+      "value": "Biletu okresowego nie można zwrócić ani wymienić w okresie jego ważności.",
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "Bilety okresowe nabyte przez pasażera nie podlegają zwrotowi lub wymianie w okresie ich ważności."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[7].priceNormal",
+      "value": 96,
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "w granicach Gminy Kolbudy albo Pruszcza Gd. albo Gminy Pruszcz Gd. albo Gminy Żukowo albo Sopotu | 81,00 | 40,50 | 96,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[7].notes.pl",
+      "value": "Biletu okresowego nie można zwrócić ani wymienić w okresie jego ważności.",
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "Bilety okresowe nabyte przez pasażera nie podlegają zwrotowi lub wymianie w okresie ich ważności."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].priceNormal",
+      "value": 200,
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "w granicach Gdańska, Gminy Kolbudy, Pruszcza Gd., Gminy Pruszcz Gd., Gminy Żukowo i Sopotu | 140,00 | 70,00 | 200,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].notes.pl",
+      "value": "Biletu okresowego nie można zwrócić ani wymienić w okresie jego ważności.",
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "Bilety okresowe nabyte przez pasażera nie podlegają zwrotowi lub wymianie w okresie ich ważności."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[9].priceReduced",
+      "value": 222,
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "w granicach Gdańska | 222,00 | 278,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[9].notes.pl",
+      "value": "Biletu okresowego nie można zwrócić ani wymienić w okresie jego ważności.",
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "Bilety okresowe nabyte przez pasażera nie podlegają zwrotowi lub wymianie w okresie ich ważności."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[10].priceReduced",
+      "value": 154,
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "w granicach Gminy Kolbudy albo Pruszcza Gd. albo Gminy Pruszcz Gd. albo Gminy Żukowo | 154,00 | 192,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[10].notes.pl",
+      "value": "Biletu okresowego nie można zwrócić ani wymienić w okresie jego ważności.",
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "Bilety okresowe nabyte przez pasażera nie podlegają zwrotowi lub wymianie w okresie ich ważności."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[11].priceReduced",
+      "value": 152,
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "w granicach Sopotu | 152,00 | 190,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[11].notes.pl",
+      "value": "Biletu okresowego nie można zwrócić ani wymienić w okresie jego ważności.",
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "Bilety okresowe nabyte przez pasażera nie podlegają zwrotowi lub wymianie w okresie ich ważności."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[12].priceReduced",
+      "value": 266,
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "w granicach Gdańska, Gminy Kolbudy, Pruszcza Gd., Gminy Pruszcz Gd., Gminy Żukowo i Sopotu | 266,00 | 333,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[12].notes.pl",
+      "value": "Biletu okresowego nie można zwrócić ani wymienić w okresie jego ważności.",
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "Bilety okresowe nabyte przez pasażera nie podlegają zwrotowi lub wymianie w okresie ich ważności."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[13].priceReduced",
+      "value": 278,
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "w granicach Gdańska | 222,00 | 278,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[13].notes.pl",
+      "value": "Biletu okresowego nie można zwrócić ani wymienić w okresie jego ważności.",
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "Bilety okresowe nabyte przez pasażera nie podlegają zwrotowi lub wymianie w okresie ich ważności."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[14].priceReduced",
+      "value": 192,
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "w granicach Gminy Kolbudy albo Pruszcza Gd. albo Gminy Pruszcz Gd. albo Gminy Żukowo | 154,00 | 192,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[14].notes.pl",
+      "value": "Biletu okresowego nie można zwrócić ani wymienić w okresie jego ważności.",
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "Bilety okresowe nabyte przez pasażera nie podlegają zwrotowi lub wymianie w okresie ich ważności."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[15].priceReduced",
+      "value": 190,
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "w granicach Sopotu | 152,00 | 190,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[15].notes.pl",
+      "value": "Biletu okresowego nie można zwrócić ani wymienić w okresie jego ważności.",
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "Bilety okresowe nabyte przez pasażera nie podlegają zwrotowi lub wymianie w okresie ich ważności."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[16].priceReduced",
+      "value": 333,
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "w granicach Gdańska, Gminy Kolbudy, Pruszcza Gd., Gminy Pruszcz Gd., Gminy Żukowo i Sopotu | 266,00 | 333,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[16].notes.pl",
+      "value": "Biletu okresowego nie można zwrócić ani wymienić w okresie jego ważności.",
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020",
+      "quote": "Bilety okresowe nabyte przez pasażera nie podlegają zwrotowi lub wymianie w okresie ich ważności."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[0]",
+      "value": "app-active-on-purchase",
+      "url": "https://ztm.gda.pl/ztm/korzystam-z-linii-nocnej-n1-na-trasie-gdansk-sopot-gdynia-czy-musze-dokupywac-bilety-jednorazowe-na-terenie-sopotu-gdyni,a,9086",
+      "quote": "ważny od momentu skasowania, zeskanowania lub zakupienia w aplikacji mobilnej lub Falomacie"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[1]",
+      "value": "payment-card-select-single-tap",
+      "url": "https://systemfala.pl/help/trojmiasto-na-fali/bilety-w-trojmiescie",
+      "quote": "Na ekranie wybierz rodzaj i liczbę biletów, a następnie dokonaj płatności."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[2]",
+      "value": "city-card-tap",
+      "url": "https://systemfala.pl/news/aktualizacja-zasad-korzystania-z-systemu-fala-w-gdansku",
+      "quote": "kupią bilet Kartą FALA płacąc środkami z ePortmonetki"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].pairs[0]",
+      "value": "app-active-on-purchase-timed",
+      "url": "https://ztm.gda.pl/ztm/korzystam-z-linii-nocnej-n1-na-trasie-gdansk-sopot-gdynia-czy-musze-dokupywac-bilety-jednorazowe-na-terenie-sopotu-gdyni,a,9086",
+      "quote": "ważny od momentu skasowania, zeskanowania lub zakupienia w aplikacji mobilnej lub Falomacie"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].pairs[1]",
+      "value": "payment-card-select-single-tap-timed",
+      "url": "https://systemfala.pl/help/trojmiasto-na-fali/bilety-w-trojmiescie",
+      "quote": "Na ekranie wybierz rodzaj i liczbę biletów, a następnie dokonaj płatności."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].pairs[2]",
+      "value": "city-card-tap-timed",
+      "url": "https://systemfala.pl/news/aktualizacja-zasad-korzystania-z-systemu-fala-w-gdansku",
+      "quote": "kupią bilet Kartą FALA płacąc środkami z ePortmonetki"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].pairs[0]",
+      "value": "city-card-period",
+      "url": "https://systemfala.pl/help/trojmiasto-na-fali/bilety-w-trojmiescie",
+      "quote": "Posiadacze biletów miesięcznych nie muszą przykładać Karty FALA ani karty płatniczej przy rozpoczęciu ani zakończeniu podróży."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].pairs[1]",
+      "value": "app-period",
+      "url": "https://systemfala.pl/news/aktualizacja-zasad-korzystania-z-systemu-fala-w-gdansku",
+      "quote": "kupić lub odnowić bilet okresowy imienny (także w trybie automatycznego odnawiania)"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].pairs[2]",
+      "value": "payment-card-period",
+      "url": "https://systemfala.pl/news/aktualizacja-zasad-korzystania-z-systemu-fala-w-gdansku",
+      "quote": "Posiadacze aplikacji mobilnej, Karty FALA lub płatniczej, podpiętej jako identyfikator w Systemie FALA będą mieć wszystkie bilety dostępne w jednym miejscu."
+    },
+    {
+      "file": "tickets",
+      "path": "media[0].action.pl",
+      "value": "Zeskanuj kod QR z biletu",
+      "url": "https://systemfala.pl/help/trojmiasto-na-fali/bilety-papierowe",
+      "quote": "Taki bilet należy zeskanować w urządzeniu FALA niezwłocznie po wejściu do pojazdu."
+    },
+    {
+      "file": "tickets",
+      "path": "media[0].when.pl",
+      "value": "Zaraz po wejściu do pojazdu",
+      "url": "https://systemfala.pl/news/system-fala-w-gdanskich-biletomatach",
+      "quote": "Niezwłocznie po wejściu do pojazdu należy go zeskanować"
+    },
+    {
+      "file": "tickets",
+      "path": "media[0].steps[0].pl",
+      "value": "Po wejściu podejdź do czytnika lub falomatu.",
+      "url": "https://systemfala.pl/help/trojmiasto-na-fali/bilety-w-trojmiescie",
+      "quote": "Możesz zrobić to na czytniku lub falomacie."
+    },
+    {
+      "file": "tickets",
+      "path": "media[0].steps[1].pl",
+      "value": "Podłóż kod QR pod urządzenie, około 10 cm od skanera.",
+      "url": "https://systemfala.pl/help/trojmiasto-na-fali/bilety-papierowe",
+      "quote": "Podłóż bilet od spodu urządzenia w odległości około 10–15 cm."
+    },
+    {
+      "file": "tickets",
+      "path": "media[0].steps[2].pl",
+      "value": "Poczekaj na zielony komunikat potwierdzający skasowanie.",
+      "url": "https://systemfala.pl/help/trojmiasto-na-fali/bilety-w-trojmiescie",
+      "quote": "Przyłóż bilet do skanera z odległości około 10 cm i poczekaj na zielony komunikat."
+    },
+    {
+      "file": "tickets",
+      "path": "media[0].steps[3].pl",
+      "value": "Gdy skan się nie uda, skasuj bilet w starym kasowniku.",
+      "url": "https://systemfala.pl/help/trojmiasto-na-fali/bilety-papierowe",
+      "quote": "skorzystaj ze starego kasownika i skasuj bilet w tradycyjny sposób."
+    },
+    {
+      "file": "tickets",
+      "path": "media[0].steps[4].pl",
+      "value": "Zachowaj bilet do kontroli.",
+      "url": "https://systemfala.pl/news/system-fala-w-gdanskich-biletomatach",
+      "quote": "Skasowany bilet trzeba zachować do kontroli."
+    }
+  ]
+}
