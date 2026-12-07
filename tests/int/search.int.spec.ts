@@ -18,6 +18,7 @@ vi.mock('@/search/storage', () => ({
 
 const doc = (doc: Partial<SearchDocument> & Pick<SearchDocument, 'kind' | 'slug' | 'name'>) => ({
   id: `${doc.kind}:${doc.slug}`,
+  params: { slug: doc.slug },
   country: 'Polska',
   region: null,
   keywords: '',

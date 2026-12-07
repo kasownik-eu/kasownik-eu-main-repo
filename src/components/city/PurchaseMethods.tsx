@@ -22,7 +22,6 @@ import { cn } from '@/lib/utils'
 import type { purchaseMethodTypes } from '@/content/enums'
 import type { OperatorView, PurchaseMethodView } from '@/content'
 
-import { PrintButton } from './PrintButton'
 import { Section } from './Section'
 
 type Props = {
@@ -257,7 +256,6 @@ export async function PurchaseMethods({ methods, operator }: Props) {
           )}
           <p className="mt-1.5 text-sm text-muted-foreground">{t('helpDisclaimer')}</p>
         </div>
-        <PrintButton label={t('print')} />
       </Card>
     </Section>
   )

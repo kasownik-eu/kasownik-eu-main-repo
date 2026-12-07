@@ -8,7 +8,8 @@ type Item = ZonesEnabledView['items'][number]
 
 // Zones are a ramp of the brand colour, darkest = innermost. Meaning never rests on colour alone: every zone also
 // carries its number, and the table next to the diagram says the same in words.
-const shade = (rank: number, count: number) => Math.round(100 - (rank / Math.max(count - 1, 1)) * 75)
+const shade = (rank: number, count: number) =>
+  Math.round(100 - (rank / Math.max(count - 1, 1)) * 75)
 const mix = (percent: number) => `color-mix(in srgb, var(--primary) ${percent}%, var(--background))`
 
 type Paint = {
@@ -19,16 +20,29 @@ type Paint = {
 
 // `satellites`: zones outside the ramp (airport), neutral and dashed
 const makePaint = (count: number, satellites: number[] = []): Paint => {
-  const rings = Array.from({ length: count }, (_, zone) => zone).filter((zone) => !satellites.includes(zone))
+  const rings = Array.from({ length: count }, (_, zone) => zone).filter(
+    (zone) => !satellites.includes(zone),
+  )
   const percent = (zone: number) => shade(rings.indexOf(zone), rings.length)
   return {
     isSatellite: (zone) => satellites.includes(zone),
     background: (zone) => (satellites.includes(zone) ? 'var(--muted)' : mix(percent(zone))),
-    text: (zone) => (!satellites.includes(zone) && percent(zone) >= 55 ? 'text-primary-foreground' : 'text-foreground'),
+    text: (zone) =>
+      !satellites.includes(zone) && percent(zone) >= 55
+        ? 'text-primary-foreground'
+        : 'text-foreground',
   }
 }
 
-const Badge = ({ zone, paint, className = 'size-6 text-xs' }: { zone: number; paint: Paint; className?: string }) => (
+const Badge = ({
+  zone,
+  paint,
+  className = 'size-6 text-xs',
+}: {
+  zone: number
+  paint: Paint
+  className?: string
+}) => (
   <span
     aria-hidden="true"
     className={`grid shrink-0 place-items-center rounded-full border font-semibold ${
@@ -40,7 +54,15 @@ const Badge = ({ zone, paint, className = 'size-6 text-xs' }: { zone: number; pa
   </span>
 )
 
-const Legend = ({ items, paint, zoneLabel }: { items: Item[]; paint: Paint; zoneLabel: string }) => (
+const Legend = ({
+  items,
+  paint,
+  zoneLabel,
+}: {
+  items: Item[]
+  paint: Paint
+  zoneLabel: string
+}) => (
   <ol className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
     {items.map((item, zone) => (
       <li key={zone} className="flex items-center gap-2">
@@ -56,7 +78,17 @@ const Legend = ({ items, paint, zoneLabel }: { items: Item[]; paint: Paint; zone
 
 // Concentric zones, the first in the middle. Equal ring widths: it is a schematic, not a measured picture.
 // Satellites (an airport zone) sit outside the rings as small dashed circles, up to four in the corners
-function Rings({ diagram, items, paint, alt }: { diagram: Extract<Diagram, { type: 'rings' }>; items: Item[]; paint: Paint; alt: string }) {
+function Rings({
+  diagram,
+  items,
+  paint,
+  alt,
+}: {
+  diagram: Extract<Diagram, { type: 'rings' }>
+  items: Item[]
+  paint: Paint
+  alt: string
+}) {
   const size = 200
   const centre = size / 2
   const radius = 84
@@ -72,7 +104,12 @@ function Rings({ diagram, items, paint, alt }: { diagram: Extract<Diagram, { typ
   ]
 
   return (
-    <svg viewBox={`0 0 ${size} ${size}`} role="img" aria-label={alt} className="mx-auto w-full max-w-sm">
+    <svg
+      viewBox={`0 0 ${size} ${size}`}
+      role="img"
+      aria-label={alt}
+      className="mx-auto w-full max-w-sm"
+    >
       {[...rings].reverse().map((zone) => (
         <circle
           key={zone}
@@ -129,7 +166,17 @@ function Rings({ diagram, items, paint, alt }: { diagram: Extract<Diagram, { typ
 // Patchwork systems (each city its own zone): a section per zone (badge + name) with its places as chips in the
 // zone's colour. The chips only group places, they say nothing about where the cities lie. Sections flow into two
 // balanced columns from `md`
-function Chips({ diagram, items, paint, zoneLabel }: { diagram: Extract<Diagram, { type: 'cluster' }>; items: Item[]; paint: Paint; zoneLabel: string }) {
+function Chips({
+  diagram,
+  items,
+  paint,
+  zoneLabel,
+}: {
+  diagram: Extract<Diagram, { type: 'cluster' }>
+  items: Item[]
+  paint: Paint
+  zoneLabel: string
+}) {
   return (
     <ol className="md:columns-2 md:gap-x-8">
       {items.map((item, zone) => {
@@ -179,16 +226,23 @@ function Bands({
   zoneLabel: string
   outsideLabel: string
 }) {
-  const reached = new Set(diagram.lines.flatMap((line) => line.stops.flatMap((stop) => [stop.zone].flat())))
+  const reached = new Set(
+    diagram.lines.flatMap((line) => line.stops.flatMap((stop) => [stop.zone].flat())),
+  )
   const detached = (diagram.satellites ?? []).filter((zone) => !reached.has(zone))
-  const frame = (zone: number) => (paint.isSatellite(zone) ? 'border border-dashed border-foreground/50' : '')
+  const frame = (zone: number) =>
+    paint.isSatellite(zone) ? 'border border-dashed border-foreground/50' : ''
 
   return (
     <div className="space-y-6">
       {diagram.lines.map((line, lineIndex) => {
         const places = [
           { name: diagram.hub || hub, zones: [0], start: true },
-          ...line.stops.map((stop) => ({ name: stop.name, zones: [stop.zone].flat(), start: false })),
+          ...line.stops.map((stop) => ({
+            name: stop.name,
+            zones: [stop.zone].flat(),
+            start: false,
+          })),
         ]
         // satellites last, the rest in the order a rider meets them
         const order = [...new Set(places.flatMap((place) => place.zones))].sort(
@@ -218,7 +272,9 @@ function Bands({
                         <li
                           key={k}
                           className={`rounded-full border bg-background/70 px-2.5 py-0.5 text-xs text-foreground ${
-                            place.zones.length > 1 ? 'border-dashed border-foreground/60' : 'border-transparent'
+                            place.zones.length > 1
+                              ? 'border-dashed border-foreground/60'
+                              : 'border-transparent'
                           } ${place.start ? 'font-semibold' : ''}`}
                         >
                           {place.name}
@@ -263,7 +319,10 @@ function Bands({
 export async function ZoneDiagram({ zones }: { zones: ZonesEnabledView }) {
   const { diagram, items } = zones
   const t = await getTranslations('ZoneInfo')
-  const paint = makePaint(items.length, diagram.type === 'cluster' ? [] : (diagram.satellites ?? []))
+  const paint = makePaint(
+    items.length,
+    diagram.type === 'cluster' ? [] : (diagram.satellites ?? []),
+  )
 
   return (
     <figure className="rounded-xl border bg-card p-4">
@@ -272,7 +331,14 @@ export async function ZoneDiagram({ zones }: { zones: ZonesEnabledView }) {
       ) : diagram.type === 'cluster' ? (
         <Chips diagram={diagram} items={items} paint={paint} zoneLabel={t('zone')} />
       ) : (
-        <Bands diagram={diagram} items={items} paint={paint} hub={t('hub')} zoneLabel={t('zone')} outsideLabel={t('outsideRoutes')} />
+        <Bands
+          diagram={diagram}
+          items={items}
+          paint={paint}
+          hub={t('hub')}
+          zoneLabel={t('zone')}
+          outsideLabel={t('outsideRoutes')}
+        />
       )}
       {diagram.type === 'rings' && <Legend items={items} paint={paint} zoneLabel={t('zone')} />}
       <figcaption className="mt-3 text-sm text-muted-foreground">{t('diagramCaption')}</figcaption>

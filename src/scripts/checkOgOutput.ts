@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 
-import { getCitySlugs, getOperatorSlugs } from '@/content'
+import { getCity, getCityParams, getOperatorParams } from '@/content'
 import { SITE_URL } from '@/config/site'
 import { routing } from '@/i18n/routing'
 import { DIMENSIONS } from '@/og/spec'
@@ -9,7 +9,8 @@ import { DIMENSIONS } from '@/og/spec'
 // After `next build`, every page of every locale in out/ must point at an existing 1200×630 og:image and a
 // 1200×600 twitter:image on SITE_URL, with twitter:card summary_large_image, plus og:url / og:type / description /
 // author / publication date (see below):
-//  - a city / operator page at its own pictures (og/<locale>/city|operator/<slug>-…),
+//  - a city / operator page at its own pictures (og/<locale>/city/<country>/<voivodeship>/<slug>-…,
+//    og/<locale>/operator/<slug>-…),
 //  - every other page at the ONE picture of its language (og/<locale>/page/…), the same file on all of them.
 // Exit code 1 lists what is wrong.
 
@@ -17,13 +18,21 @@ const out = path.resolve('out')
 
 const entityPaths = (locale: (typeof routing.locales)[number]) => {
   const result = new Map<string, string>()
-  const add = (internal: '/city/[slug]' | '/operator/[slug]', type: string, slugs: string[]) => {
-    const entry = routing.pathnames[internal] as Record<string, string>
-    for (const slug of slugs)
-      result.set(`${locale}${entry[locale].replace('[slug]', slug)}`, `${type}/${slug}-`)
+  const add = (
+    internal: '/[country]/[voivodeship]/[city]' | '/[country]/operator/[slug]',
+    params: Record<string, string>,
+    picture: string,
+  ) => {
+    const entry: string | Record<string, string> = routing.pathnames[internal]
+    const template = typeof entry === 'string' ? entry : entry[locale]
+    const page = template.replace(/\[(\w+)\]/g, (_, name: string) => params[name])
+    result.set(`${locale}${page}`, picture)
   }
-  add('/city/[slug]', 'city', getCitySlugs())
-  add('/operator/[slug]', 'operator', getOperatorSlugs())
+  // The URL has the segments of the language, the picture the folder names (the city id)
+  for (const params of getCityParams(locale))
+    add('/[country]/[voivodeship]/[city]', params, `city/${getCity(params, locale)!.id}-`)
+  for (const params of getOperatorParams(locale))
+    add('/[country]/operator/[slug]', params, `operator/${params.slug}-`)
   return result
 }
 

@@ -10,18 +10,14 @@ export const routing = defineRouting({
       pl: '/miasta',
       en: '/cities',
     },
-    '/city/[slug]': {
-      pl: '/miasto/[slug]',
-      en: '/city/[slug]',
-    },
+    // A city: the country and voivodeship folders, then its slug from cities.json (`_2`, `_3`… for namesakes)
+    '/[country]/[voivodeship]/[city]': '/[country]/[voivodeship]/[city]',
     '/operators': {
       pl: '/przewoznicy',
       en: '/operators',
     },
-    '/operator/[slug]': {
-      pl: '/przewoznik/[slug]',
-      en: '/operator/[slug]',
-    },
+    // Static `operator` wins over a voivodeship (the loader rejects a voivodeship folder of that name)
+    '/[country]/operator/[slug]': '/[country]/operator/[slug]',
   },
 })
 

@@ -17,6 +17,7 @@ import {
   EmptyTitle,
 } from '@/components/ui/empty'
 import { SiteSearch } from '@/components/search/SiteSearch'
+import { operatorHref, type OperatorParams } from '@/i18n/hrefs'
 import { Link } from '@/i18n/navigation'
 import { useSearch } from '@/search/useSearch'
 import type { TransportMode } from '@/components/city/format'
@@ -25,12 +26,13 @@ import type { LogoBackground } from '@/content/enums'
 export type OperatorItem = {
   name: string
   slug: string
+  params: OperatorParams
   // Logo fallback: short name or initials
   fallback: string
   logo: { url: string; alt?: string | null; background?: LogoBackground } | null
   modes: TransportMode[]
   region: string
-  cities: { slug: string; name: string }[]
+  cities: { id: string; name: string }[]
 }
 
 type Props = {
@@ -47,10 +49,10 @@ function OperatorCard({ operator }: { operator: OperatorItem }) {
   const tHeader = useTranslations('OperatorHeader')
   const tModes = useTranslations('TransportModes')
   const [open, setOpen] = useState(false)
-  const href = { pathname: '/operator/[slug]', params: { slug: operator.slug } } as const
+  const href = operatorHref(operator.params)
 
   const cityLink = (city: OperatorItem['cities'][number]) => (
-    <li key={city.slug}>
+    <li key={city.id}>
       <Button
         variant="outline"
         size="lg"
@@ -141,7 +143,9 @@ export function OperatorsBrowser({ operators, reportUrl = REPORT_URL }: Props) {
     if (!active || !hits) return operators
     // In the order of relevance, like the search panel
     const rank = new Map(
-      hits.flatMap((hit) => (hit.kind === 'operator' ? [hit.slug] : [])).map((slug, i) => [slug, i]),
+      hits
+        .flatMap((hit) => (hit.kind === 'operator' ? [hit.slug] : []))
+        .map((slug, i) => [slug, i]),
     )
     return operators
       .filter((operator) => rank.has(operator.slug))
@@ -178,7 +182,11 @@ export function OperatorsBrowser({ operators, reportUrl = REPORT_URL }: Props) {
             <Button variant="outline" size="lg" onClick={() => search('')}>
               {t('clearSearch')}
             </Button>
-            <Button size="lg" nativeButton={false} render={<a href={reportUrl} target="_blank" rel="noopener noreferrer" />}>
+            <Button
+              size="lg"
+              nativeButton={false}
+              render={<a href={reportUrl} target="_blank" rel="noopener noreferrer" />}
+            >
               {t('reportMissing')}
             </Button>
           </EmptyContent>

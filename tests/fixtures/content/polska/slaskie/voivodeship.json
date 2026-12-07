@@ -1,4 +1,10 @@
 {
   "code": "PL-24",
-  "name": { "pl": "Śląskie", "en": "Silesian" }
+  "name": {
+    "pl": "Śląskie",
+    "en": "Silesian"
+  },
+  "slugs": {
+    "en": "silesia"
+  }
 }

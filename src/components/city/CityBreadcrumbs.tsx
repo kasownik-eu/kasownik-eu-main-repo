@@ -41,7 +41,9 @@ export async function CityBreadcrumbs({ city, region, section = 'cities' }: Prop
               ? t.rich('cityInRegion', {
                   city,
                   region,
-                  muted: (chunks) => <span className="font-normal text-muted-foreground">{chunks}</span>,
+                  muted: (chunks) => (
+                    <span className="font-normal text-muted-foreground">{chunks}</span>
+                  ),
                 })
               : city}
           </BreadcrumbPage>

@@ -5,15 +5,19 @@ import type { Options, SearchOptions } from 'minisearch'
 
 // Bump when the document shape or the options below change: it is part of every data version,
 // so browsers drop their stored copy even if the content itself did not change
-export const SEARCH_FORMAT = 1
+export const SEARCH_FORMAT = 2
 
 export type SearchKind = 'city' | 'operator'
 
+// Route params of the page: CityParams for a city, OperatorParams for an operator (src/i18n/hrefs.ts)
+export type SearchParams = Record<string, string>
+
 export type SearchDocument = {
-  // "city:<slug>" / "operator:<slug>": a city and an operator may share a slug
+  // "city:<country>/<voivodeship>/<slug>" / "operator:<slug>": a city and an operator may share a slug
   id: string
   kind: SearchKind
   slug: string
+  params: SearchParams
   name: string
   country: string | null
   // Cities: their voivodeship, so "śląskie" finds every Silesian city
@@ -57,7 +61,7 @@ export const normalize = (value: string) =>
 
 export const miniSearchOptions: Options<SearchDocument> = {
   fields: ['name', 'region', 'keywords'],
-  storeFields: ['kind', 'slug', 'name', 'country'],
+  storeFields: ['kind', 'slug', 'params', 'name', 'country'],
   processTerm: (term) => normalize(term) || null,
 }
 
