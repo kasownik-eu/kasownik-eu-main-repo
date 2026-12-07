@@ -327,5 +327,14 @@
   },
   "SiteFooter": {
     "reportError": "Report an error"
+  },
+  "NotFound": {
+    "metaTitle": "Page not found",
+    "kicker": "Error 404 · End of the line",
+    "title": "The tracks end here",
+    "lead": "This page doesn't exist or has moved. The tram has stopped and the driver is shrugging. Pick another direction:",
+    "depotTitle": "Since we're stuck in the depot anyway…",
+    "playButton": "Play a game",
+    "playPlaceholder": "The game (an easter egg) will start here."
   }
 }
