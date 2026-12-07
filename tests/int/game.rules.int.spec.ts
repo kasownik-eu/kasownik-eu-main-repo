@@ -18,11 +18,13 @@ const dt = 1 / 60
 
 describe('speed curve', () => {
   const t = mode.tuning
-  it('grows with every coin, ever more slowly, and is capped', () => {
+  it('holds for the first coins, then grows ever more slowly, and is capped', () => {
     const v = (n: number) => speeds(n, t).scroll
-    expect(v(1)).toBeGreaterThan(v(0))
-    expect(v(10)).toBeGreaterThan(v(1))
-    expect(v(2) - v(1)).toBeGreaterThan(v(21) - v(20))
+    const first = t.speedUpAfter
+    expect(v(first)).toBe(v(0))
+    expect(v(first + 1)).toBeGreaterThan(v(first))
+    expect(v(first + 10)).toBeGreaterThan(v(first + 1))
+    expect(v(first + 2) - v(first + 1)).toBeGreaterThan(v(first + 21) - v(first + 20))
     expect(v(1e9)).toBe(t.scrollMax)
   })
   it('lets the train outrun the board, always', () => {
@@ -52,16 +54,14 @@ describe('step', () => {
     expect(state.headD).toBe(trackLength(state.track))
   })
 
-  it('a coin on the nose is collected: score, one more wagon, faster', () => {
+  it('a coin on the nose is collected: score and one more wagon', () => {
     const state = running()
     const nose = pointAt(state.track, state.headD)
     state.coins.push({ x: nose.x, y: nose.y })
-    const before = speeds(state.score, mode.tuning).scroll
     step(state, dt, mode)
     expect(state.coins).toHaveLength(0)
     expect(state.score).toBe(1)
     expect(state.wagons).toBe(1)
-    expect(speeds(state.score, mode.tuning).scroll).toBeGreaterThan(before)
     expect(carPieces(state, mode)).toHaveLength(mode.locomotive.length + 1)
   })
 

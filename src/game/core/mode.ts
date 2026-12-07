@@ -23,10 +23,12 @@ export type TrackStyle = {
 
 // Every number a designer will want to tweak. Speeds are px per second, lengths px.
 export type Tuning = {
-  // Scroll speed after n coins: base · (1 + gain · ln(1 + n)), never above max
+  // Scroll speed after n coins: base · (1 + gain · ln(1 + n − speedUpAfter)), never above max
   scrollBase: number
   scrollGain: number
   scrollMax: number
+  // The first this many coins do not change the speed
+  speedUpAfter: number
   // The train drives this many times faster than the board scrolls (must be > 1, or drawing straight down loses)
   trainRatio: number
   coinRadius: number
