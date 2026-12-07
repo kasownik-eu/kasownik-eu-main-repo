@@ -1,5 +1,5 @@
 import type { GameMode } from '../core/mode'
-import { carDistances, type GameState } from '../core/state'
+import { carPieces, type GameState } from '../core/state'
 import { indexAt, pointAt, type TrackPoint } from '../core/track'
 import type { Sprite, Sprites } from './sprites'
 
@@ -35,13 +35,16 @@ const slice = (state: GameState, distance: number, radius: number) => {
   return pts.slice(indexAt(pts, distance - radius), indexAt(pts, distance + radius) + 2)
 }
 
+// A piece rests on two wheelsets: both stay on the rails and the body lies along the line between them
 const drawCar = (ctx: CanvasRenderingContext2D, sprite: Sprite, state: GameState, d: number) => {
-  const at = pointAt(state.track, d)
+  const front = pointAt(state.track, d + sprite.width * 0.35)
+  const rear = pointAt(state.track, d - sprite.width * 0.35)
+  const apart = Math.hypot(front.x - rear.x, front.y - rear.y) > 0.5
   ctx.save()
-  ctx.translate(at.x, at.y)
-  ctx.rotate(at.angle)
-  // The wheels sit on the rails: the lower edge of the sprite is on the line
-  ctx.drawImage(sprite.canvas, -sprite.width / 2, -sprite.height + 3, sprite.width, sprite.height)
+  ctx.translate((front.x + rear.x) / 2, (front.y + rear.y) / 2)
+  ctx.rotate(apart ? Math.atan2(front.y - rear.y, front.x - rear.x) : front.angle)
+  // Seen from above: centred on the track
+  ctx.drawImage(sprite.canvas, -sprite.width / 2, -sprite.height / 2, sprite.width, sprite.height)
   ctx.restore()
 }
 
@@ -91,10 +94,11 @@ export const drawGame = (
     ctx.drawImage(sprites.coin.canvas, c.x - sprites.coin.width / 2, c.y - sprites.coin.height / 2, sprites.coin.width, sprites.coin.height)
   }
 
-  const centers = carDistances(state, mode)
-  const onTop = (d: number) => track.crossings.some((c) => Math.abs(d - c.upperD) < R + mode.vehicle.width / 2)
-  const sprite = (i: number) => (i === 0 ? sprites!.vehicle : sprites!.wagon)
-  if (sprites) centers.forEach((d, i) => !onTop(d) && drawCar(ctx, sprite(i), state, d))
+  // Rear pieces first, so the nose is on top where the train overlaps itself
+  const pieces = carPieces(state, mode).map((piece, i) => ({ ...piece, i })).reverse()
+  const onTop = (d: number) => track.crossings.some((c) => Math.abs(d - c.upperD) < R)
+  const sprite = (i: number) => sprites!.locomotive[i] ?? sprites!.wagon
+  if (sprites) for (const p of pieces) if (!onTop(p.d)) drawCar(ctx, sprite(p.i), state, p.d)
 
   for (const c of track.crossings) {
     if (c.y < lo - R || c.y > hi + R) continue
@@ -125,19 +129,6 @@ export const drawGame = (
     }
     rails(ctx, slice(state, c.upperD, R), mode, -Infinity, Infinity)
   }
-  if (sprites) centers.forEach((d, i) => onTop(d) && drawCar(ctx, sprite(i), state, d))
-
-  // The stroke the finger is drawing right now, from the end of the track
-  if (state.draft.length) {
-    const end = track.pts[track.pts.length - 1]
-    ctx.strokeStyle = style.draft
-    ctx.lineWidth = 3
-    ctx.setLineDash([2, 8])
-    ctx.beginPath()
-    ctx.moveTo(end.x, end.y)
-    for (const p of state.draft) ctx.lineTo(p.x, p.y)
-    ctx.stroke()
-    ctx.setLineDash([])
-  }
+  if (sprites) for (const p of pieces) if (onTop(p.d)) drawCar(ctx, sprite(p.i), state, p.d)
   ctx.restore()
 }

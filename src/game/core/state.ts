@@ -1,16 +1,22 @@
 import type { GameMode } from './mode'
-import type { Point } from './path'
 import type { Rng } from './rng'
 import { speeds } from './speed'
 import {
-  appendStroke,
+  appendQuad,
+  connect,
   createTrack,
   pointAt,
   pruneTrack,
   trackEnd,
   trackLength,
+  type Point,
   type Track,
 } from './track'
+
+// Pointer samples closer than this are ignored: it damps hand jitter
+const SPACING = 8
+// The starter stub ends this far down the screen, leaving the rest free to draw on
+const START = 0.28
 
 export type Phase = 'idle' | 'running' | 'over'
 export type Coin = { x: number; y: number }
@@ -31,17 +37,16 @@ export type GameState = {
   score: number
   coins: Coin[]
   nextCoinY: number
-  // Points of the stroke being drawn that are not on the track yet
-  draft: Point[]
-  draftLength: number
+  // The stroke in progress: its last sample, and whether it has been joined to the track yet
+  stroke: { last: Point; joined: boolean } | null
   // Where the pointer is on screen while it is down
   pointer: Point | null
   rng: Rng
 }
 
 export const createState = (width: number, height: number, rng: Rng): GameState => {
-  // A starter track reaching above the top edge (room for wagons) and down to the lower part of the screen
-  const track = createTrack({ x: width / 2, y: -500 }, { x: width / 2, y: height * 0.85 })
+  // A stub coming in from above the top edge (room for wagons), with the train waiting at its end
+  const track = createTrack({ x: width / 2, y: -500 }, { x: width / 2, y: height * START })
   return {
     phase: 'idle',
     reason: null,
@@ -49,66 +54,79 @@ export const createState = (width: number, height: number, rng: Rng): GameState 
     height,
     scrollY: 0,
     track,
-    headD: 500 + height * 0.3,
+    headD: trackLength(track),
     wagons: 0,
     score: 0,
     coins: [],
     nextCoinY: height * 0.75,
-    draft: [],
-    draftLength: 0,
+    stroke: null,
     pointer: null,
     rng,
   }
 }
 
-// Centres of the locomotive (0) and its wagons, as distances along the track
-export const carDistances = (state: GameState, mode: GameMode) => {
-  const loco = mode.vehicle.width
-  const wagon = mode.wagon.width
-  const gap = mode.tuning.carGap
-  const result = [state.headD - loco / 2]
-  for (let i = 0; i < state.wagons; i++) result.push(state.headD - loco - gap - i * (wagon + gap) - wagon / 2)
-  return result
+// Every piece of the train, front to back: the sections of the locomotive, then the wagons. `d` is the distance of
+// the piece's centre along the track
+export const carPieces = (state: GameState, mode: GameMode) => {
+  const defs = [...mode.locomotive, ...Array.from({ length: state.wagons }, () => mode.wagon)]
+  let front = state.headD
+  return defs.map((def) => {
+    const d = front - def.width / 2
+    front -= def.width + mode.tuning.carGap
+    return { d, length: def.width }
+  })
 }
+
+const locomotiveLength = (mode: GameMode) =>
+  mode.locomotive.reduce((sum, section) => sum + section.width + mode.tuning.carGap, -mode.tuning.carGap)
 
 export const trainLength = (state: GameState, mode: GameMode) =>
-  mode.vehicle.width + state.wagons * (mode.tuning.carGap + mode.wagon.width)
+  locomotiveLength(mode) + state.wagons * (mode.tuning.carGap + mode.wagon.width)
 
-const commitDraft = (state: GameState) => {
-  if (state.draft.length) appendStroke(state.track, state.draft, state.rng)
-  state.draft = []
-  state.draftLength = 0
-}
-
-// A point of the stroke, given in screen coordinates
-const addPoint = (state: GameState, mode: GameMode, sx: number, sy: number) => {
+// A point of the stroke, given in screen coordinates. The track follows the midpoints between samples, with each
+// sample as the control point: smooth however fast or unevenly the pointer moves
+const addPoint = (state: GameState, sx: number, sy: number) => {
   const p = { x: sx, y: sy + state.scrollY }
-  const last = state.draft[state.draft.length - 1] ?? trackEnd(state.track)
-  const gap = Math.hypot(p.x - last.x, p.y - last.y)
-  if (gap < 3) return
-  state.draft.push(p)
-  state.draftLength += gap
-  // Commit while the pointer is still down: the train may run out of track before the finger lifts
-  if (state.draftLength >= mode.tuning.chunk) commitDraft(state)
+  const stroke = state.stroke
+  if (!stroke) {
+    state.stroke = { last: p, joined: false }
+    return
+  }
+  const { last } = stroke
+  if (Math.hypot(p.x - last.x, p.y - last.y) < SPACING) return
+  const middle = { x: (last.x + p.x) / 2, y: (last.y + p.y) / 2 }
+  if (stroke.joined) appendQuad(state.track, last, middle, state.rng)
+  else connect(state.track, middle, { x: p.x - last.x, y: p.y - last.y }, state.rng)
+  state.stroke = { last: p, joined: true }
 }
 
-export const pointerDown = (state: GameState, mode: GameMode, sx: number, sy: number) => {
+export const pointerDown = (state: GameState, sx: number, sy: number) => {
   if (state.phase === 'over') return
   if (state.phase === 'idle') state.phase = 'running'
   state.pointer = { x: sx, y: sy }
-  addPoint(state, mode, sx, sy)
+  state.stroke = null
+  addPoint(state, sx, sy)
 }
 
 // A move between frames; extra points (coalesced events) are passed one by one
-export const pointerMove = (state: GameState, mode: GameMode, sx: number, sy: number) => {
+export const pointerMove = (state: GameState, sx: number, sy: number) => {
   if (!state.pointer) return
   state.pointer = { x: sx, y: sy }
-  addPoint(state, mode, sx, sy)
+  addPoint(state, sx, sy)
 }
 
 export const pointerUp = (state: GameState) => {
+  const { stroke } = state
   state.pointer = null
-  commitDraft(state)
+  state.stroke = null
+  if (!stroke) return
+  // Finish at the last sample; a plain tap lays track straight to the spot
+  if (stroke.joined) appendQuad(state.track, stroke.last, stroke.last, state.rng)
+  else {
+    const end = trackEnd(state.track)
+    const direction = { x: stroke.last.x - end.x, y: stroke.last.y - end.y }
+    if (Math.hypot(direction.x, direction.y) >= SPACING) connect(state.track, stroke.last, direction, state.rng)
+  }
 }
 
 // One fixed time step
@@ -120,7 +138,7 @@ export const step = (state: GameState, dt: number, mode: GameMode) => {
   state.scrollY += speed.scroll * dt
   state.headD = Math.min(trackLength(state.track), state.headD + speed.train * dt)
   // A finger held still keeps drawing: the board moves under it
-  if (state.pointer) addPoint(state, mode, state.pointer.x, state.pointer.y)
+  if (state.pointer) addPoint(state, state.pointer.x, state.pointer.y)
 
   // Coins come in from below, spaced by scroll distance, so they stay fair as the game speeds up
   while (state.nextCoinY < state.scrollY + state.height + tuning.coinRadius) {
@@ -131,7 +149,7 @@ export const step = (state: GameState, dt: number, mode: GameMode) => {
 
   // Only the locomotive picks coins up: its nose or its middle
   const nose = pointAt(state.track, state.headD)
-  const middle = pointAt(state.track, state.headD - mode.vehicle.width / 2)
+  const middle = pointAt(state.track, state.headD - locomotiveLength(mode) / 2)
   const reach = tuning.coinRadius + tuning.pickupSlack
   const rest: Coin[] = []
   for (const coin of state.coins) {
@@ -144,10 +162,10 @@ export const step = (state: GameState, dt: number, mode: GameMode) => {
   state.coins = rest
 
   // A wagon that touches the top edge is cut off together with every wagon behind it: no penalty
-  const centers = carDistances(state, mode)
-  for (let i = 1; i < centers.length; i++) {
-    if (pointAt(state.track, centers[i]).y - state.scrollY <= 0) {
-      state.wagons = i - 1
+  const pieces = carPieces(state, mode)
+  for (let i = mode.locomotive.length; i < pieces.length; i++) {
+    if (pointAt(state.track, pieces[i].d).y - state.scrollY <= 0) {
+      state.wagons = i - mode.locomotive.length
       break
     }
   }

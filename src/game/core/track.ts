@@ -1,10 +1,9 @@
-import simplify from 'simplify-js'
-
-import { buildExactPath, type Point } from './path'
 import type { Rng } from './rng'
 
-// One growing polyline in world coordinates (y grows downward as the board scrolls). Every stroke is turned into
-// a smooth curve once, sampled every STEP px and appended: positions already ridden never change, and the train asks
+export type Point = { x: number; y: number }
+
+// One growing polyline in world coordinates (y grows downward as the board scrolls). The drawing is turned into
+// short Bézier pieces as the pointer moves, each sampled every STEP px and appended: positions already ridden never change, and the train asks
 // for "the point at distance d" with a binary search instead of re-evaluating a spline.
 export const STEP = 3
 const SLEEPER_EVERY = 12
@@ -126,33 +125,44 @@ const findCrossings = (track: Track, from: number, rng: Rng) => {
   }
 }
 
-// Appends a stroke (world coordinates) to the end of the track. The curve starts a few px before the old end, along
-// the old heading, so the joint is smooth, and passes through the old end exactly so nothing jumps.
-export const appendStroke = (track: Track, stroke: Point[], rng: Rng, tolerance = 2.5) => {
-  const end = trackEnd(track)
-  const back = track.pts[Math.max(0, track.pts.length - 1 - 3)]
-  const thinned = simplify(stroke, tolerance, true).filter((p) => dist(p, end) > 0.5)
-  if (!thinned.length) return false
-  const raw = [back, end, ...thinned].filter((p, i, all) => i === 0 || dist(p, all[i - 1]) > 0.5)
-  const path = buildExactPath(raw, 2)
-  if (!path) return false
-
-  const samples = path.sample(STEP)
-  // Drop the samples on the stretch behind the old end, then continue from the end itself
-  let first = 0
-  let best = Infinity
-  for (let i = 0; i < Math.min(samples.length, 8); i++) {
-    const gap = dist(samples[i], end)
-    if (gap < best) {
-      best = gap
-      first = i
-    }
-  }
+// Appends a cubic Bézier from the end of the track (nothing already on the track moves)
+export const appendCubic = (track: Track, c1: Point, c2: Point, to: Point, rng: Rng) => {
+  const start = trackEnd(track)
+  const count = Math.ceil((dist(start, c1) + dist(c1, c2) + dist(c2, to)) / STEP)
   const from = track.pts.length
-  for (const s of samples.slice(first + 1)) push(track, s, s.angle)
-  if (track.pts.length === from) return false
-  findCrossings(track, from, rng)
-  return true
+  for (let i = 1; i <= count; i++) {
+    const t = i / count
+    const u = 1 - t
+    const p = {
+      x: u * u * u * start.x + 3 * u * u * t * c1.x + 3 * u * t * t * c2.x + t * t * t * to.x,
+      y: u * u * u * start.y + 3 * u * u * t * c1.y + 3 * u * t * t * c2.y + t * t * t * to.y,
+    }
+    const last = track.pts[track.pts.length - 1]
+    if (dist(last, p) < 0.5) continue
+    push(track, p, Math.atan2(p.y - last.y, p.x - last.x))
+  }
+  if (track.pts.length > from) findCrossings(track, from, rng)
+}
+
+// The same for a quadratic Bézier with one control point
+export const appendQuad = (track: Track, control: Point, to: Point, rng: Rng) => {
+  const start = trackEnd(track)
+  const towards = (p: Point) => ({ x: p.x + ((control.x - p.x) * 2) / 3, y: p.y + ((control.y - p.y) * 2) / 3 })
+  appendCubic(track, towards(start), towards(to), to, rng)
+}
+
+// Joins the end of the track to a new stroke: leaves along the old heading and arrives heading `direction`
+export const connect = (track: Track, to: Point, direction: Point, rng: Rng) => {
+  const end = track.pts[track.pts.length - 1]
+  const reach = dist(end, to) / 3
+  const size = Math.hypot(direction.x, direction.y) || 1
+  appendCubic(
+    track,
+    { x: end.x + Math.cos(end.angle) * reach, y: end.y + Math.sin(end.angle) * reach },
+    { x: to.x - (direction.x / size) * reach, y: to.y - (direction.y / size) * reach },
+    to,
+    rng,
+  )
 }
 
 // Forget the stretch that is far behind the train and off the top of the screen

@@ -12,8 +12,6 @@ export type TrackStyle = {
   rail: string
   railGap: string
   sleeper: string
-  // Draft line while the finger is still down
-  draft: string
   // Crossings: the mound over a tunnel, its portals, and the deck of a viaduct
   hill: string
   portal: string
@@ -38,15 +36,14 @@ export type Tuning = {
   coinSpacing: number
   coinMargin: number
   carGap: number
-  // A stroke is appended to the track every this many px, while the pointer is still down
-  chunk: number
   // Half the length of a tunnel / viaduct along the track
   crossingRadius: number
 }
 
 export type GameMode = {
   id: string
-  vehicle: SpriteDef
+  // Articulated sections, front to back: each turns on its own, so the vehicle bends with the track
+  locomotive: SpriteDef[]
   wagon: SpriteDef
   coin: SpriteDef
   track: TrackStyle

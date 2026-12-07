@@ -106,7 +106,7 @@ export default function GameCanvas({ mode = tramMode }: { mode?: GameMode }) {
     if (!state.current) return
     event.currentTarget.setPointerCapture(event.pointerId)
     const p = at(event.clientX, event.clientY)
-    pointerDown(state.current, mode, p.x, p.y)
+    pointerDown(state.current, p.x, p.y)
   }
   const onMove = (event: React.PointerEvent<HTMLCanvasElement>) => {
     if (!state.current) return
@@ -114,7 +114,7 @@ export default function GameCanvas({ mode = tramMode }: { mode?: GameMode }) {
     const events = event.nativeEvent.getCoalescedEvents?.() ?? []
     for (const e of events.length ? events : [event.nativeEvent]) {
       const p = at(e.clientX, e.clientY)
-      pointerMove(state.current, mode, p.x, p.y)
+      pointerMove(state.current, p.x, p.y)
     }
   }
   const onUp = () => state.current && pointerUp(state.current)
