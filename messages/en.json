@@ -332,9 +332,13 @@
   },
   "Game": {
     "title": "Draw a track",
-    "intro": "Draw with your finger or mouse. The tram rides on the track you draw.",
-    "hint": "Draw a track by dragging your finger or mouse",
-    "clear": "Clear",
-    "canvasLabel": "Game area: draw a track for the tram"
+    "intro": "Draw with your finger or mouse. The tram follows the track down the board, and the board scrolls faster and faster.",
+    "hint": "Draw a track ahead of the tram and collect coins",
+    "canvasLabel": "Game area: draw a track for the tram",
+    "restart": "Restart",
+    "score": "Coins: {score}",
+    "gameOver": "Game over",
+    "gameOverBody": "Coins collected: {score}. The front of the tram or a coin touched the top edge.",
+    "playAgain": "Play again"
   }
 }

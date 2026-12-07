@@ -1,34 +1,41 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
-// Easter egg page: drawing a stroke leaves a track (and the tram) on a canvas that started empty
-const inkedPixels = (page: import('@playwright/test').Page) =>
+// Easter egg page: the canvas shows a starter track from the start; the first stroke starts the run
+const inkedPixels = (page: Page) =>
   page.locator('canvas').evaluate((canvas: HTMLCanvasElement) => {
     const { data } = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height)
+    // The board is white; count everything else (track, tram, coins)
     let count = 0
-    for (let i = 3; i < data.length; i += 4) if (data[i] > 0) count++
+    for (let i = 0; i < data.length; i += 4)
+      if (data[i] < 240 || data[i + 1] < 240 || data[i + 2] < 240) count++
     return count
   })
 
-for (const [locale, url] of [['pl', '/pl/gra/'], ['en', '/en/game/']] as const) {
-  test(`${locale}: drawing a stroke puts a track on the canvas`, async ({ page }) => {
+for (const [locale, url, restart] of [
+  ['pl', '/pl/gra/', 'Od nowa'],
+  ['en', '/en/game/', 'Restart'],
+] as const) {
+  test(`${locale}: a stroke starts the run; ignoring the game ends it`, async ({ page }) => {
     await page.goto(`http://localhost:3000${url}`)
     const canvas = page.locator('canvas')
     await expect(canvas).toBeVisible()
-    await expect(canvas).toHaveAttribute('data-has-track', 'false')
-    expect(await inkedPixels(page)).toBe(0)
+    await expect(canvas).toHaveAttribute('data-state', 'idle')
+    await expect.poll(() => inkedPixels(page)).toBeGreaterThan(1000) // starter track + tram
 
     const box = (await canvas.boundingBox())!
-    await page.mouse.move(box.x + 40, box.y + box.height / 2)
+    const x = box.x + box.width / 2
+    await page.mouse.move(x, box.y + box.height * 0.8)
     await page.mouse.down()
-    for (let i = 1; i <= 30; i++)
-      await page.mouse.move(box.x + 40 + i * 12, box.y + box.height / 2 + Math.sin(i / 4) * 40)
+    for (let i = 1; i <= 20; i++) await page.mouse.move(x + Math.sin(i / 3) * 60, box.y + box.height * 0.8 + i * 6)
     await page.mouse.up()
+    await expect(canvas).toHaveAttribute('data-state', 'running')
 
-    await expect(canvas).toHaveAttribute('data-has-track', 'true')
-    await expect.poll(() => inkedPixels(page)).toBeGreaterThan(2000)
-
-    await page.getByRole('button', { name: /Wyczyść|Clear/ }).click()
-    await expect(canvas).toHaveAttribute('data-has-track', 'false')
-    await expect.poll(() => inkedPixels(page)).toBe(0)
+    // Nothing more is drawn: the train runs out of track and the board pushes it into the top edge
+    await expect(canvas).toHaveAttribute('data-state', 'over', { timeout: 30_000 })
+    await expect(page.getByRole('dialog')).toBeVisible()
+    await page.getByRole('dialog').getByRole('button').click()
+    await expect(canvas).toHaveAttribute('data-state', 'idle')
+    await expect(canvas).toHaveAttribute('data-score', '0')
+    await expect(page.getByRole('button', { name: restart })).toBeVisible()
   })
 }

@@ -1,8 +1,9 @@
-import type { SpriteDef } from '../core/mode'
+import type { GameMode, SpriteDef } from '../core/mode'
 
 // An SVG drawn with drawImage every frame is re-rasterized each time, which is slow on phones. Rasterize once into
 // an offscreen canvas at the screen's pixel ratio, then draw that.
 export type Sprite = { canvas: HTMLCanvasElement; width: number; height: number }
+export type Sprites = { vehicle: Sprite; wagon: Sprite; coin: Sprite }
 
 export const rasterize = async (def: SpriteDef, dpr: number): Promise<Sprite> => {
   const image = new Image()
@@ -13,4 +14,13 @@ export const rasterize = async (def: SpriteDef, dpr: number): Promise<Sprite> =>
   canvas.height = Math.ceil(def.height * dpr)
   canvas.getContext('2d')!.drawImage(image, 0, 0, canvas.width, canvas.height)
   return { canvas, width: def.width, height: def.height }
+}
+
+export const rasterizeMode = async (mode: GameMode, dpr: number): Promise<Sprites> => {
+  const [vehicle, wagon, coin] = await Promise.all([
+    rasterize(mode.vehicle, dpr),
+    rasterize(mode.wagon, dpr),
+    rasterize(mode.coin, dpr),
+  ])
+  return { vehicle, wagon, coin }
 }

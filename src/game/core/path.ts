@@ -23,8 +23,10 @@ type Options = {
 export const buildPath = (
   raw: Point[],
   { tolerance = 3, minLength = 40 }: Options = {},
-): TrackPath | null => {
-  const points = simplify(raw, tolerance, true)
+): TrackPath | null => buildExactPath(simplify(raw, tolerance, true), minLength)
+
+// The curve through exactly these points (no thinning): used when a point must stay where it is
+export const buildExactPath = (points: Point[], minLength = 0): TrackPath | null => {
   if (points.length < 2) return null
 
   const curve = new CurveInterpolator(

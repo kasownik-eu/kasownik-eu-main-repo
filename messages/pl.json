@@ -332,9 +332,13 @@
   },
   "Game": {
     "title": "Narysuj tor",
-    "intro": "Rysuj palcem lub myszką. Tramwaj pojedzie po torze, który narysujesz.",
-    "hint": "Narysuj tor, przeciągając palcem lub myszką",
-    "clear": "Wyczyść",
-    "canvasLabel": "Pole gry: narysuj tor dla tramwaju"
+    "intro": "Rysuj palcem lub myszką. Tramwaj jedzie po torze w dół planszy, a plansza przesuwa się coraz szybciej.",
+    "hint": "Narysuj tor przed tramwajem i zbieraj monety",
+    "canvasLabel": "Pole gry: narysuj tor dla tramwaju",
+    "restart": "Od nowa",
+    "score": "Monety: {score}",
+    "gameOver": "Koniec gry",
+    "gameOverBody": "Zebrane monety: {score}. Przód tramwaju albo moneta dotknęły górnej krawędzi.",
+    "playAgain": "Zagraj jeszcze raz"
   }
 }
