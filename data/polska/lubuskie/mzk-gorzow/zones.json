@@ -1,0 +1,28 @@
+{
+  "enabled": true,
+  "items": [
+    {
+      "name": {
+        "pl": "Strefa miejska",
+        "en": "City zone"
+      },
+      "covers": {
+        "pl": "Gorzów Wielkopolski oraz Baczyna, Czechów, Chwalęcice, Łagodzin i Wawrów",
+        "en": "Gorzów Wielkopolski and Baczyna, Czechów, Chwalęcice, Łagodzin and Wawrów"
+      }
+    },
+    {
+      "name": {
+        "pl": "Strefa pozamiejska",
+        "en": "Suburban zone"
+      },
+      "covers": {
+        "pl": "linie normalne poza strefą miejską",
+        "en": "regular lines beyond the city zone"
+      }
+    }
+  ],
+  "diagram": {
+    "type": "rings"
+  }
+}
