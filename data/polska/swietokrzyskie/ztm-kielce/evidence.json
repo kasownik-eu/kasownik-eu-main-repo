@@ -1,0 +1,390 @@
+{
+  "verifiedAt": "2026-12-07",
+  "facts": [
+    {
+      "file": "zones",
+      "path": "items[0].name.pl",
+      "value": "Strefa 1 (miejska)",
+      "url": "https://ztm.kielce.pl/aktualnosci/2472-wzajemne-swiadczenie-uslug-pomiedzy-polregio-i-ztm-zintegrowany-bilet-swietokrzyski.html",
+      "quote": "może korzystać z przejazdów autobusami komunikacji miejskiej ZTM w Kielcach w całej Strefie Miejskiej oraz Strefie Aglomeracyjnej"
+    },
+    {
+      "file": "zones",
+      "path": "items[1].name.pl",
+      "value": "Strefa 2 (aglomeracyjna)",
+      "url": "https://ztm.kielce.pl/aktualnosci/2472-wzajemne-swiadczenie-uslug-pomiedzy-polregio-i-ztm-zintegrowany-bilet-swietokrzyski.html",
+      "quote": "może korzystać z przejazdów autobusami komunikacji miejskiej ZTM w Kielcach w całej Strefie Miejskiej oraz Strefie Aglomeracyjnej"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].type",
+      "value": "machine",
+      "url": "https://ztm.kielce.pl/regulamin-przewozu/regulamin-przewozu-2020.html",
+      "quote": "Bilety jednorazowe, dobowe i jednogodzinne można nabywać w automatach do sprzedaży biletów"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].type",
+      "value": "contactless",
+      "url": "https://ztm.kielce.pl/aktualnosci/2671-nowy-system-sprzedazy-biletow-w-autobusach-elektrycznych.html",
+      "quote": "Po wyborze biletu, wystarczy zbliżyć do urządzenia kartę płatniczą, telefon lub zegarek z funkcją płatności."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].type",
+      "value": "app",
+      "url": "https://ztm.kielce.pl/regulamin-przewozu/regulamin-przewozu-2020.html",
+      "quote": "poprzez aplikację umożliwiającą zakup biletu przez telefon."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].type",
+      "value": "metrokarta",
+      "url": "https://kkm.ztm.kielce.pl/Info/Doladowanie",
+      "quote": "Doładowanie e-karty odbywa się w PSB, w automatach stacjonarnych oraz poprzez stronę internetową"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].type",
+      "value": "office",
+      "url": "https://ztm.kielce.pl/regulamin-przewozu/regulamin-przewozu-2020.html",
+      "quote": "Wszystkie rodzaje biletów można nabywać w punktach sprzedaży prowadzonych przez Zarząd Transportu Miejskiego w Kielcach."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[5].type",
+      "value": "driver",
+      "url": "https://ztm.kielce.pl/regulamin-przewozu/regulamin-przewozu-2020.html",
+      "quote": "W przypadku niesprawności automatu do sprzedaży biletów uniemożliwiającej nabycie biletu przez pasażera, bilety jednorazowe można nabywać u kierowcy autobusu za odliczoną gotówkę."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].channels[0]",
+      "value": "machine-print-unvalidated-ticket",
+      "url": "https://ztm.kielce.pl/aktualnosci/2671-nowy-system-sprzedazy-biletow-w-autobusach-elektrycznych.html",
+      "quote": "Jeżeli posiadasz bilet papierowy zakupiony w stacjonarnym/mobilnym automacie biletowym lub w punkcie stacjonarnym, nadal możesz go skasować również w pojeździe elektrycznym."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].channels[1]",
+      "value": "machine-vehicle-print-unvalidated-ticket",
+      "url": "https://ztm.kielce.pl/aktualnosci/2671-nowy-system-sprzedazy-biletow-w-autobusach-elektrycznych.html",
+      "quote": "Jeżeli posiadasz bilet papierowy zakupiony w stacjonarnym/mobilnym automacie biletowym lub w punkcie stacjonarnym, nadal możesz go skasować również w pojeździe elektrycznym."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].channels[0]",
+      "value": "contactless-select-single-tap",
+      "url": "https://ztm.kielce.pl/aktualnosci/2671-nowy-system-sprzedazy-biletow-w-autobusach-elektrycznych.html",
+      "quote": "Zakupiony bilet jest automatycznie skasowany i przypisany w systemie do konkretnej karty płatniczej lub urządzenia płatniczego."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].channels[0]",
+      "value": "app-third-party-active-on-purchase",
+      "url": "https://ztm.kielce.pl/aktualnosci/991-bilety-ze-skycash-w-kielcach.html",
+      "quote": "Zakup biletu powinien nastąpić niezwłocznie po wejściu do pojazdu."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].channels[0]",
+      "value": "city-card-office-or-machine",
+      "url": "https://kkm.ztm.kielce.pl/Info/Doladowanie",
+      "quote": "Doładowanie e-karty odbywa się w PSB, w automatach stacjonarnych oraz poprzez stronę internetową"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].params.servicePoint.pl",
+      "value": "Punktu Sprzedaży Biletów",
+      "url": "https://ztm.kielce.pl/regulamin-przewozu/regulamin-przewozu-2020.html",
+      "quote": "Punkt Sprzedaży Biletów (PSB) – punkty sprzedaży biletów prowadzone przez Zarząd Transportu Miejskiego w Kielcach."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].params.infoUrl",
+      "value": "https://kkm.ztm.kielce.pl/Info/JakUzyskac",
+      "url": "https://kkm.ztm.kielce.pl/Info/JakUzyskac",
+      "quote": "Jak uzyskać e-kartę"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].params.cityCard.pl",
+      "value": "Kielecką Kartę Miejską",
+      "url": "https://kkm.ztm.kielce.pl/Info/FAQ",
+      "quote": "Kielecka Karta Miejska to bezkontaktowa, elektroniczna karta"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].channels[0]",
+      "value": "office",
+      "url": "https://ztm.kielce.pl/regulamin-przewozu/regulamin-przewozu-2020.html",
+      "quote": "Wszystkie rodzaje biletów można nabywać w punktach sprzedaży prowadzonych przez Zarząd Transportu Miejskiego w Kielcach."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[5].channels[0]",
+      "value": "driver-cash-check-validation-ticket",
+      "url": "https://ztm.kielce.pl/regulamin-przewozu/regulamin-przewozu-2020.html",
+      "quote": "W przypadku niesprawności automatu do sprzedaży biletów uniemożliwiającej nabycie biletu przez pasażera, bilety jednorazowe można nabywać u kierowcy autobusu za odliczoną gotówkę."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].channels[1]",
+      "value": "partner-shop",
+      "url": "https://ztm.kielce.pl/regulamin-przewozu/regulamin-przewozu-2020.html",
+      "quote": "a także w innych, ogólnie dostępnych punktach sprzedaży"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[0]",
+      "value": "paper-unvalidated",
+      "url": "https://ztm.kielce.pl/regulamin-przewozu/regulamin-przewozu-2020.html",
+      "quote": "Po wejściu do pojazdu pasażer obowiązany jest niezwłocznie i bez wezwania skasować bilet za przejazd"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[1]",
+      "value": "app-active-on-purchase",
+      "url": "https://ztm.kielce.pl/aktualnosci/991-bilety-ze-skycash-w-kielcach.html",
+      "quote": "Zakup biletu powinien nastąpić niezwłocznie po wejściu do pojazdu."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[2]",
+      "value": "payment-card-select-single-tap",
+      "url": "https://ztm.kielce.pl/aktualnosci/2671-nowy-system-sprzedazy-biletow-w-autobusach-elektrycznych.html",
+      "quote": "Naciśnij na ekranie „Zapłać” i przyłóż do czytnika kartę płatniczą, telefon lub zegarek z możliwością płacenia zbliżeniowego."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[3]",
+      "value": "vehicle-check-validation",
+      "url": "https://ztm.kielce.pl/regulamin-przewozu/regulamin-przewozu-2020.html",
+      "quote": "W przypadku niesprawności automatu do sprzedaży biletów uniemożliwiającej nabycie biletu przez pasażera, bilety jednorazowe można nabywać u kierowcy autobusu za odliczoną gotówkę."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].pairs[0]",
+      "value": "paper-unvalidated-timed",
+      "url": "https://ztm.kielce.pl/regulamin-przewozu/regulamin-przewozu-2020.html",
+      "quote": "Po wejściu do pojazdu pasażer obowiązany jest niezwłocznie i bez wezwania skasować bilet za przejazd"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].pairs[1]",
+      "value": "app-active-on-purchase-timed",
+      "url": "https://ztm.kielce.pl/regulamin-przewozu/regulamin-przewozu-2020.html",
+      "quote": "Bilety jednorazowe, dobowe i jednogodzinne można nabywać w automatach do sprzedaży biletów a także w innych, ogólnie dostępnych punktach sprzedaży oraz poprzez aplikację"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].pairs[0]",
+      "value": "city-card-start-stop",
+      "url": "https://kkm.ztm.kielce.pl/Info/Kasowniki",
+      "quote": "System kasowania e-karty z elektroniczną portmonetką funkcjonuje na zasadzie pobierania opłat typu wejście-wyjście"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].pairs[0]",
+      "value": "city-card-period",
+      "url": "https://ztm.kielce.pl/regulamin-przewozu/regulamin-przewozu-2020.html",
+      "quote": "Rejestracji przejazdu nie wymaga się w przypadku elektronicznych biletów okresowych."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].notes.pl",
+      "value": "Jedna przesiadka w ciągu 15 minut: płacisz za łączną liczbę przystanków, a po przejechaniu ponad 12 przystanków nic nie dopłacasz.",
+      "url": "https://kkm.ztm.kielce.pl/Info/FAQ",
+      "quote": "W przypadku gdy w pierwszym autobusie pasażer przejedzie więcej niż 12 przystanków to w kolejnym pojeździe przy rejestracji przejazdu opłata nie będzie pobierana."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].notes.pl",
+      "value": "Jedna przesiadka w ciągu 15 minut: płacisz za łączną liczbę przystanków, a po przejechaniu ponad 12 przystanków nic nie dopłacasz.",
+      "url": "https://kkm.ztm.kielce.pl/Info/FAQ",
+      "quote": "W przypadku gdy w pierwszym autobusie pasażer przejedzie więcej niż 12 przystanków to w kolejnym pojeździe przy rejestracji przejazdu opłata nie będzie pobierana."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[6].notes.pl",
+      "value": "Jedna przesiadka w ciągu 15 minut: płacisz za łączną liczbę przystanków, a po przejechaniu ponad 12 przystanków nic nie dopłacasz.",
+      "url": "https://kkm.ztm.kielce.pl/Info/FAQ",
+      "quote": "W przypadku gdy w pierwszym autobusie pasażer przejedzie więcej niż 12 przystanków to w kolejnym pojeździe przy rejestracji przejazdu opłata nie będzie pobierana."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[7].notes.pl",
+      "value": "Jedna przesiadka w ciągu 15 minut: płacisz za łączną liczbę przystanków, a po przejechaniu ponad 12 przystanków nic nie dopłacasz.",
+      "url": "https://kkm.ztm.kielce.pl/Info/FAQ",
+      "quote": "W przypadku gdy w pierwszym autobusie pasażer przejedzie więcej niż 12 przystanków to w kolejnym pojeździe przy rejestracji przejazdu opłata nie będzie pobierana."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].notes.pl",
+      "value": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+      "url": "https://ztm.kielce.pl/aktualnosci/2472-wzajemne-swiadczenie-uslug-pomiedzy-polregio-i-ztm-zintegrowany-bilet-swietokrzyski.html",
+      "quote": "Pasażer posiadający bilet okresowy wydany przez ZTM Kielce może poruszać się pociągami REGIO w obrębie przystanków kolejowych, które w swojej nazwie mają nazwę „Kielce”"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[9].notes.pl",
+      "value": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+      "url": "https://ztm.kielce.pl/aktualnosci/2472-wzajemne-swiadczenie-uslug-pomiedzy-polregio-i-ztm-zintegrowany-bilet-swietokrzyski.html",
+      "quote": "Pasażer posiadający bilet okresowy wydany przez ZTM Kielce może poruszać się pociągami REGIO w obrębie przystanków kolejowych, które w swojej nazwie mają nazwę „Kielce”"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[10].notes.pl",
+      "value": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+      "url": "https://ztm.kielce.pl/aktualnosci/2472-wzajemne-swiadczenie-uslug-pomiedzy-polregio-i-ztm-zintegrowany-bilet-swietokrzyski.html",
+      "quote": "Pasażer posiadający bilet okresowy wydany przez ZTM Kielce może poruszać się pociągami REGIO w obrębie przystanków kolejowych, które w swojej nazwie mają nazwę „Kielce”"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[11].notes.pl",
+      "value": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+      "url": "https://ztm.kielce.pl/aktualnosci/2472-wzajemne-swiadczenie-uslug-pomiedzy-polregio-i-ztm-zintegrowany-bilet-swietokrzyski.html",
+      "quote": "Pasażer posiadający bilet okresowy wydany przez ZTM Kielce może poruszać się pociągami REGIO w obrębie przystanków kolejowych, które w swojej nazwie mają nazwę „Kielce”"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[12].notes.pl",
+      "value": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+      "url": "https://ztm.kielce.pl/aktualnosci/2472-wzajemne-swiadczenie-uslug-pomiedzy-polregio-i-ztm-zintegrowany-bilet-swietokrzyski.html",
+      "quote": "Pasażer posiadający bilet okresowy wydany przez ZTM Kielce może poruszać się pociągami REGIO w obrębie przystanków kolejowych, które w swojej nazwie mają nazwę „Kielce”"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[13].notes.pl",
+      "value": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+      "url": "https://ztm.kielce.pl/aktualnosci/2472-wzajemne-swiadczenie-uslug-pomiedzy-polregio-i-ztm-zintegrowany-bilet-swietokrzyski.html",
+      "quote": "Pasażer posiadający bilet okresowy wydany przez ZTM Kielce może poruszać się pociągami REGIO w obrębie przystanków kolejowych, które w swojej nazwie mają nazwę „Kielce”"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[14].notes.pl",
+      "value": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+      "url": "https://ztm.kielce.pl/aktualnosci/2472-wzajemne-swiadczenie-uslug-pomiedzy-polregio-i-ztm-zintegrowany-bilet-swietokrzyski.html",
+      "quote": "Pasażer posiadający bilet okresowy wydany przez ZTM Kielce może poruszać się pociągami REGIO w obrębie przystanków kolejowych, które w swojej nazwie mają nazwę „Kielce”"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[15].notes.pl",
+      "value": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+      "url": "https://ztm.kielce.pl/aktualnosci/2472-wzajemne-swiadczenie-uslug-pomiedzy-polregio-i-ztm-zintegrowany-bilet-swietokrzyski.html",
+      "quote": "Pasażer posiadający bilet okresowy wydany przez ZTM Kielce może poruszać się pociągami REGIO w obrębie przystanków kolejowych, które w swojej nazwie mają nazwę „Kielce”"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[16].notes.pl",
+      "value": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+      "url": "https://ztm.kielce.pl/aktualnosci/2472-wzajemne-swiadczenie-uslug-pomiedzy-polregio-i-ztm-zintegrowany-bilet-swietokrzyski.html",
+      "quote": "Pasażer posiadający bilet okresowy wydany przez ZTM Kielce może poruszać się pociągami REGIO w obrębie przystanków kolejowych, które w swojej nazwie mają nazwę „Kielce”"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[17].notes.pl",
+      "value": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+      "url": "https://ztm.kielce.pl/aktualnosci/2472-wzajemne-swiadczenie-uslug-pomiedzy-polregio-i-ztm-zintegrowany-bilet-swietokrzyski.html",
+      "quote": "Pasażer posiadający bilet okresowy wydany przez ZTM Kielce może poruszać się pociągami REGIO w obrębie przystanków kolejowych, które w swojej nazwie mają nazwę „Kielce”"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[18].notes.pl",
+      "value": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+      "url": "https://ztm.kielce.pl/aktualnosci/2472-wzajemne-swiadczenie-uslug-pomiedzy-polregio-i-ztm-zintegrowany-bilet-swietokrzyski.html",
+      "quote": "Pasażer posiadający bilet okresowy wydany przez ZTM Kielce może poruszać się pociągami REGIO w obrębie przystanków kolejowych, które w swojej nazwie mają nazwę „Kielce”"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[19].notes.pl",
+      "value": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+      "url": "https://ztm.kielce.pl/aktualnosci/2472-wzajemne-swiadczenie-uslug-pomiedzy-polregio-i-ztm-zintegrowany-bilet-swietokrzyski.html",
+      "quote": "Pasażer posiadający bilet okresowy wydany przez ZTM Kielce może poruszać się pociągami REGIO w obrębie przystanków kolejowych, które w swojej nazwie mają nazwę „Kielce”"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[20].notes.pl",
+      "value": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+      "url": "https://ztm.kielce.pl/aktualnosci/2472-wzajemne-swiadczenie-uslug-pomiedzy-polregio-i-ztm-zintegrowany-bilet-swietokrzyski.html",
+      "quote": "Pasażer posiadający bilet okresowy wydany przez ZTM Kielce może poruszać się pociągami REGIO w obrębie przystanków kolejowych, które w swojej nazwie mają nazwę „Kielce”"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[21].notes.pl",
+      "value": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+      "url": "https://ztm.kielce.pl/aktualnosci/2472-wzajemne-swiadczenie-uslug-pomiedzy-polregio-i-ztm-zintegrowany-bilet-swietokrzyski.html",
+      "quote": "Pasażer posiadający bilet okresowy wydany przez ZTM Kielce może poruszać się pociągami REGIO w obrębie przystanków kolejowych, które w swojej nazwie mają nazwę „Kielce”"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[22].notes.pl",
+      "value": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+      "url": "https://ztm.kielce.pl/aktualnosci/2472-wzajemne-swiadczenie-uslug-pomiedzy-polregio-i-ztm-zintegrowany-bilet-swietokrzyski.html",
+      "quote": "Pasażer posiadający bilet okresowy wydany przez ZTM Kielce może poruszać się pociągami REGIO w obrębie przystanków kolejowych, które w swojej nazwie mają nazwę „Kielce”"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[23].notes.pl",
+      "value": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+      "url": "https://ztm.kielce.pl/aktualnosci/2472-wzajemne-swiadczenie-uslug-pomiedzy-polregio-i-ztm-zintegrowany-bilet-swietokrzyski.html",
+      "quote": "Pasażer posiadający bilet okresowy wydany przez ZTM Kielce może poruszać się pociągami REGIO w obrębie przystanków kolejowych, które w swojej nazwie mają nazwę „Kielce”"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[24].notes.pl",
+      "value": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+      "url": "https://ztm.kielce.pl/aktualnosci/2472-wzajemne-swiadczenie-uslug-pomiedzy-polregio-i-ztm-zintegrowany-bilet-swietokrzyski.html",
+      "quote": "Pasażer posiadający bilet okresowy wydany przez ZTM Kielce może poruszać się pociągami REGIO w obrębie przystanków kolejowych, które w swojej nazwie mają nazwę „Kielce”"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[25].notes.pl",
+      "value": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+      "url": "https://ztm.kielce.pl/aktualnosci/2472-wzajemne-swiadczenie-uslug-pomiedzy-polregio-i-ztm-zintegrowany-bilet-swietokrzyski.html",
+      "quote": "Pasażer posiadający bilet okresowy wydany przez ZTM Kielce może poruszać się pociągami REGIO w obrębie przystanków kolejowych, które w swojej nazwie mają nazwę „Kielce”"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[26].notes.pl",
+      "value": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+      "url": "https://ztm.kielce.pl/aktualnosci/2472-wzajemne-swiadczenie-uslug-pomiedzy-polregio-i-ztm-zintegrowany-bilet-swietokrzyski.html",
+      "quote": "Pasażer posiadający bilet okresowy wydany przez ZTM Kielce może poruszać się pociągami REGIO w obrębie przystanków kolejowych, które w swojej nazwie mają nazwę „Kielce”"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[27].notes.pl",
+      "value": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+      "url": "https://ztm.kielce.pl/aktualnosci/2472-wzajemne-swiadczenie-uslug-pomiedzy-polregio-i-ztm-zintegrowany-bilet-swietokrzyski.html",
+      "quote": "Pasażer posiadający bilet okresowy wydany przez ZTM Kielce może poruszać się pociągami REGIO w obrębie przystanków kolejowych, które w swojej nazwie mają nazwę „Kielce”"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[28].notes.pl",
+      "value": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+      "url": "https://ztm.kielce.pl/aktualnosci/2472-wzajemne-swiadczenie-uslug-pomiedzy-polregio-i-ztm-zintegrowany-bilet-swietokrzyski.html",
+      "quote": "Pasażer posiadający bilet okresowy wydany przez ZTM Kielce może poruszać się pociągami REGIO w obrębie przystanków kolejowych, które w swojej nazwie mają nazwę „Kielce”"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[29].notes.pl",
+      "value": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+      "url": "https://ztm.kielce.pl/aktualnosci/2472-wzajemne-swiadczenie-uslug-pomiedzy-polregio-i-ztm-zintegrowany-bilet-swietokrzyski.html",
+      "quote": "Pasażer posiadający bilet okresowy wydany przez ZTM Kielce może poruszać się pociągami REGIO w obrębie przystanków kolejowych, które w swojej nazwie mają nazwę „Kielce”"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[30].notes.pl",
+      "value": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+      "url": "https://ztm.kielce.pl/aktualnosci/2472-wzajemne-swiadczenie-uslug-pomiedzy-polregio-i-ztm-zintegrowany-bilet-swietokrzyski.html",
+      "quote": "Pasażer posiadający bilet okresowy wydany przez ZTM Kielce może poruszać się pociągami REGIO w obrębie przystanków kolejowych, które w swojej nazwie mają nazwę „Kielce”"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[31].notes.pl",
+      "value": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+      "url": "https://ztm.kielce.pl/aktualnosci/2472-wzajemne-swiadczenie-uslug-pomiedzy-polregio-i-ztm-zintegrowany-bilet-swietokrzyski.html",
+      "quote": "Pasażer posiadający bilet okresowy wydany przez ZTM Kielce może poruszać się pociągami REGIO w obrębie przystanków kolejowych, które w swojej nazwie mają nazwę „Kielce”"
+    }
+  ]
+}
