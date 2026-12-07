@@ -3,5 +3,8 @@
   "name": {
     "pl": "Opolskie",
     "en": "Opole"
+  },
+  "slugs": {
+    "en": "opole"
   }
 }

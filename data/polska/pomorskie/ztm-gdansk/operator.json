@@ -1,0 +1,180 @@
+{
+  "name": "Zarząd Transportu Miejskiego w Gdańsku",
+  "displayName": {
+    "pl": "ZTM Gdańsk",
+    "en": "ZTM Gdansk"
+  },
+  "shortName": "ZTM",
+  "label": {
+    "pl": "Organizator transportu · Gdańsk",
+    "en": "Transport authority · Gdansk"
+  },
+  "logo": {
+    "file": "logo.jpg",
+    "alt": {
+      "pl": "Logo ZTM Gdańsk",
+      "en": "ZTM Gdansk logo"
+    }
+  },
+  "description": {
+    "pl": "Zarząd Transportu Miejskiego w Gdańsku organizuje komunikację miejską w Gdańsku i gminach sąsiednich. Planuje linie autobusowe i tramwajowe, układa rozkłady jazdy i prowadzi sprzedaż biletów.",
+    "en": "ZTM Gdansk organises public transport in Gdansk and the neighbouring municipalities. It plans bus and tram routes, sets timetables and sells tickets."
+  },
+  "pageDescription": {
+    "pl": "ZTM Gdańsk: ceny biletów, zakup w pojeździe, aplikacji i automacie oraz kasowanie krok po kroku. Strefy biletów okresowych, bagaż i kontakt.",
+    "en": "ZTM Gdansk: ticket prices, how to buy on board, in apps and at machines, and how to validate step by step. Period ticket zones, luggage and contact."
+  },
+  "websiteUrl": "https://ztm.gda.pl/",
+  "timetableUrl": "https://ztm.gda.pl/rozklady",
+  "transportModes": [
+    "tram",
+    "bus"
+  ],
+  "currency": "PLN",
+  "paymentInfo": {
+    "pl": "gotówka, karta płatnicza, Karta FALA, aplikacja",
+    "en": "cash, payment card, FALA Card, app"
+  },
+  "hotline": "+48 58 520 57 75",
+  "servicePoint": {
+    "pl": "ul. Kilińskiego 4 (Galeria Metropolia), pon.–pt. 6:30–20:30",
+    "en": "4 Kilińskiego St (Galeria Metropolia), Mon–Fri 6:30–20:30"
+  },
+  "verifiedAt": "2026-12-07",
+  "sources": {
+    "items": [
+      {
+        "label": {
+          "pl": "Oficjalna strona",
+          "en": "Official website"
+        },
+        "url": "https://ztm.gda.pl/"
+      },
+      {
+        "label": {
+          "pl": "Cennik biletów jednorazowych",
+          "en": "Single ticket prices"
+        },
+        "url": "https://ztm.gda.pl/bilety/bilety-jednorazowe,a,3019"
+      },
+      {
+        "label": {
+          "pl": "Cennik i strefy biletów okresowych",
+          "en": "Period ticket prices and zones"
+        },
+        "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020"
+      },
+      {
+        "label": {
+          "pl": "Informacje dla pasażerów",
+          "en": "Passenger information"
+        },
+        "url": "https://ztm.gda.pl/ztm/jak-podrozowac-po-gdansku-informacje-dla-turystow,a,11704"
+      },
+      {
+        "label": {
+          "pl": "System FALA w Gdańsku",
+          "en": "System FALA in Gdansk"
+        },
+        "url": "https://systemfala.pl/news/aktualizacja-zasad-korzystania-z-systemu-fala-w-gdansku"
+      },
+      {
+        "label": {
+          "pl": "Regulamin Systemu FALA (PDF)",
+          "en": "System FALA terms (PDF)"
+        },
+        "url": "https://systemfala.pl/files/get/?name=root.FooterLinkDocument%2Fbytes%2Ffilename%2Fmimetype%2FRegulamin_Systemu_FALA_13_07_26_PL.pdf"
+      },
+      {
+        "label": {
+          "pl": "Bilety metropolitalne MZKZG",
+          "en": "MZKZG metropolitan tickets"
+        },
+        "url": "https://mzkzg.org/bilety-metropolitalne/bilety-jednorazowe-czasowe/"
+      },
+      {
+        "label": {
+          "pl": "Przepisy porządkowe",
+          "en": "Carriage rules"
+        },
+        "url": "https://ztm.gda.pl/o-nas/przepisy-porzadkowe,a,7238"
+      },
+      {
+        "label": {
+          "pl": "Kontakt",
+          "en": "Contact"
+        },
+        "url": "https://ztm.gda.pl/kontakt/kontakt,a,3098"
+      }
+    ],
+    "aiAssisted": true
+  },
+  "tariffSources": [
+    {
+      "url": "https://ztm.gda.pl/bilety/bilety-jednorazowe,a,3019"
+    },
+    {
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020"
+    },
+    {
+      "url": "https://ztm.gda.pl/ztm/jak-podrozowac-po-gdansku-informacje-dla-turystow,a,11704"
+    }
+  ],
+  "luggageSources": [
+    {
+      "url": "https://ztm.gda.pl/ztm/czy-przewoz-bagazu-w-autobusie-jest-platny,a,3140"
+    },
+    {
+      "url": "https://ztm.gda.pl/ztm/czy-przewoz-wozka-dzieciecego-inwalidzkiego-czy-roweru-jest-platny,a,3141"
+    },
+    {
+      "url": "https://ztm.gda.pl/ztm/czy-przewoz-zwierzat-lub-psa-jest-platny,a,3142"
+    },
+    {
+      "url": "https://ztm.gda.pl/ztm/czy-jest-mozliwy-przewoz-roweru-w-pojezdzie-komunikacji-miejskiej,a,5518"
+    }
+  ],
+  "purchaseSources": [
+    {
+      "url": "https://ztm.gda.pl/ztm/jak-podrozowac-po-gdansku-informacje-dla-turystow,a,11704"
+    },
+    {
+      "url": "https://ztm.gda.pl/ztm/bilety-w-aplikacjach,a,9089"
+    },
+    {
+      "url": "https://ztm.gda.pl/ztm/korzystam-z-linii-nocnej-n1-na-trasie-gdansk-sopot-gdynia-czy-musze-dokupywac-bilety-jednorazowe-na-terenie-sopotu-gdyni,a,9086"
+    },
+    {
+      "url": "https://ztm.gda.pl/bilety/w-pojezdzie-komunikacji-miejskiej,a,5567"
+    },
+    {
+      "url": "https://ztm.gda.pl/kontakt/kontakt,a,3098"
+    },
+    {
+      "url": "https://systemfala.pl/news/aktualizacja-zasad-korzystania-z-systemu-fala-w-gdansku"
+    },
+    {
+      "url": "https://systemfala.pl/news/system-fala-w-gdanskich-biletomatach"
+    },
+    {
+      "url": "https://systemfala.pl/help/trojmiasto-na-fali/bilety-w-trojmiescie"
+    },
+    {
+      "url": "https://systemfala.pl/help/trojmiasto-na-fali/bilety-papierowe"
+    },
+    {
+      "url": "https://mzkzg.org/bilety-metropolitalne/bilety-jednorazowe-czasowe/"
+    },
+    {
+      "url": "https://systemfala.pl/files/get/?name=root.FooterLinkDocument%2Fbytes%2Ffilename%2Fmimetype%2FRegulamin_Systemu_FALA_13_07_26_PL.pdf"
+    }
+  ],
+  "zoneSources": [
+    {
+      "url": "https://ztm.gda.pl/bilety/bilety-okresowe,a,3020"
+    },
+    {
+      "url": "https://ztm.gda.pl/bilety/strefy,a,3037"
+    }
+  ]
+}

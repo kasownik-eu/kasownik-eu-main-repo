@@ -1,0 +1,91 @@
+[
+  {
+    "type": "machine",
+    "subtitle": {
+      "pl": "automaty stacjonarne i automaty w autobusach",
+      "en": "stationary machines and machines on buses"
+    },
+    "validation": [
+      "punch"
+    ],
+    "channels": [
+      "machine-print-unvalidated-ticket",
+      "machine-vehicle-print-unvalidated-ticket"
+    ]
+  },
+  {
+    "type": "contactless",
+    "subtitle": {
+      "pl": "kasowniki EMV w autobusach elektrycznych (linie 13, 24, 103, 108, 112, 114)",
+      "en": "EMV validators on electric buses (lines 13, 24, 103, 108, 112, 114)"
+    },
+    "validation": [
+      "tap"
+    ],
+    "channels": [
+      "contactless-select-single-tap"
+    ]
+  },
+  {
+    "type": "app",
+    "subtitle": {
+      "pl": "moBILET, SkyCash, zBiletem",
+      "en": "moBILET, SkyCash, zBiletem"
+    },
+    "validation": [
+      "none"
+    ],
+    "channels": [
+      "app-third-party-active-on-purchase"
+    ]
+  },
+  {
+    "type": "metrokarta",
+    "title": {
+      "pl": "Kielecka Karta Miejska",
+      "en": "Kielce City Card"
+    },
+    "subtitle": {
+      "pl": "punkty sprzedaży, automaty stacjonarne, strona KKM",
+      "en": "points of sale, stationary machines, KKM website"
+    },
+    "validation": [
+      "tap"
+    ],
+    "channels": [
+      "city-card-office-or-machine"
+    ],
+    "params": {
+      "servicePoint": {
+        "pl": "Punktu Sprzedaży Biletów",
+        "en": "a Ticket Sales Point"
+      },
+      "infoUrl": "https://kkm.ztm.kielce.pl/Info/JakUzyskac",
+      "cityCard": {
+        "pl": "Kielecką Kartę Miejską",
+        "en": "a Kielce City Card"
+      }
+    }
+  },
+  {
+    "type": "office",
+    "subtitle": {
+      "pl": "punkty sprzedaży ZTM i inne punkty sprzedaży",
+      "en": "ZTM sales points and other points of sale"
+    },
+    "channels": [
+      "office",
+      "partner-shop"
+    ]
+  },
+  {
+    "type": "driver",
+    "subtitle": {
+      "pl": "tylko gdy automat nie działa: bilety jednorazowe za odliczoną gotówkę",
+      "en": "only if the machine is broken: single tickets, exact cash"
+    },
+    "channels": [
+      "driver-cash-check-validation-ticket"
+    ]
+  }
+]

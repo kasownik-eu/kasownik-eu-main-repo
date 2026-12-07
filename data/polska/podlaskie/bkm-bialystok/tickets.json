@@ -1,0 +1,1281 @@
+{
+  "tickets": [
+    {
+      "category": "single",
+      "name": {
+        "pl": "Jednoprzejazdowy papierowy – strefa 1",
+        "en": "Single paper – zone 1"
+      },
+      "validity": {
+        "pl": "jeden przejazd",
+        "en": "one ride"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 5,
+      "priceReduced": 2.5,
+      "whereToBuy": {
+        "pl": "punkt sprzedaży biletów",
+        "en": "ticket sales point"
+      },
+      "pairs": [
+        "paper-unvalidated"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Jednoprzejazdowy papierowy – sieciowy 1+2",
+        "en": "Single paper – network 1+2"
+      },
+      "validity": {
+        "pl": "jeden przejazd",
+        "en": "one ride"
+      },
+      "scope": {
+        "pl": "Strefy 1 i 2 (cała sieć)",
+        "en": "Zones 1 and 2 (whole network)"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 12,
+      "priceReduced": 6,
+      "whereToBuy": {
+        "pl": "punkt sprzedaży biletów",
+        "en": "ticket sales point"
+      },
+      "pairs": [
+        "paper-unvalidated"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Jednoprzejazdowy elektroniczny – strefa 1",
+        "en": "Single electronic – zone 1"
+      },
+      "validity": {
+        "pl": "jeden przejazd",
+        "en": "one ride"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 4,
+      "priceReduced": 2,
+      "whereToBuy": {
+        "pl": "kasownik i biletomat w autobusie, aplikacja SkyCash / PeoPay",
+        "en": "validator and ticket machine on the bus, SkyCash / PeoPay app"
+      },
+      "pairs": [
+        "payment-card-start-stop",
+        "city-card-start-stop",
+        "app-active-on-purchase",
+        "vehicle-check-validation"
+      ],
+      "notes": {
+        "pl": "Płacąc zbliżeniowo bez wybierania biletu (Smart Taryfa BKM) zapłacisz za dobę nie więcej niż za bilet 24-godzinny. Aby korzystać z ulgi, trzeba wcześniej zarejestrować kartę płatniczą i potwierdzić uprawnienia w Punkcie Obsługi Klienta.",
+        "en": "Tapping without choosing a ticket (BKM Smart Tariff), you pay no more per day than the 24-hour ticket price. For a discount, register your payment card first and confirm your entitlement at a Customer Service Point."
+      }
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Jednoprzejazdowy elektroniczny – strefa 2",
+        "en": "Single electronic – zone 2"
+      },
+      "validity": {
+        "pl": "jeden przejazd",
+        "en": "one ride"
+      },
+      "scope": {
+        "pl": "Strefa 2",
+        "en": "Zone 2"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 3.8,
+      "priceReduced": 1.9,
+      "whereToBuy": {
+        "pl": "kasownik i biletomat w autobusie, aplikacja SkyCash / PeoPay",
+        "en": "validator and ticket machine on the bus, SkyCash / PeoPay app"
+      },
+      "pairs": [
+        "payment-card-start-stop",
+        "city-card-start-stop",
+        "app-active-on-purchase",
+        "vehicle-check-validation"
+      ],
+      "notes": {
+        "pl": "Płacąc zbliżeniowo bez wybierania biletu (Smart Taryfa BKM) zapłacisz za dobę nie więcej niż za bilet 24-godzinny. Aby korzystać z ulgi, trzeba wcześniej zarejestrować kartę płatniczą i potwierdzić uprawnienia w Punkcie Obsługi Klienta.",
+        "en": "Tapping without choosing a ticket (BKM Smart Tariff), you pay no more per day than the 24-hour ticket price. For a discount, register your payment card first and confirm your entitlement at a Customer Service Point."
+      }
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Jednoprzejazdowy elektroniczny – sieciowy 1+2",
+        "en": "Single electronic – network 1+2"
+      },
+      "validity": {
+        "pl": "jeden przejazd",
+        "en": "one ride"
+      },
+      "scope": {
+        "pl": "Strefy 1 i 2 (cała sieć)",
+        "en": "Zones 1 and 2 (whole network)"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 7.8,
+      "priceReduced": 3.9,
+      "whereToBuy": {
+        "pl": "kasownik i biletomat w autobusie, aplikacja SkyCash / PeoPay",
+        "en": "validator and ticket machine on the bus, SkyCash / PeoPay app"
+      },
+      "pairs": [
+        "payment-card-start-stop",
+        "city-card-start-stop",
+        "app-active-on-purchase",
+        "vehicle-check-validation"
+      ],
+      "notes": {
+        "pl": "Płacąc zbliżeniowo bez wybierania biletu (Smart Taryfa BKM) zapłacisz za dobę nie więcej niż za bilet 24-godzinny. Aby korzystać z ulgi, trzeba wcześniej zarejestrować kartę płatniczą i potwierdzić uprawnienia w Punkcie Obsługi Klienta.",
+        "en": "Tapping without choosing a ticket (BKM Smart Tariff), you pay no more per day than the 24-hour ticket price. For a discount, register your payment card first and confirm your entitlement at a Customer Service Point."
+      }
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "30-minutowy – strefa 1",
+        "en": "30-minute – zone 1"
+      },
+      "validity": {
+        "pl": "30 minut",
+        "en": "30 minutes"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 5,
+      "priceReduced": 2.5,
+      "whereToBuy": {
+        "pl": "kasownik i biletomat w autobusie, aplikacja SkyCash / PeoPay",
+        "en": "validator and ticket machine on the bus, SkyCash / PeoPay app"
+      },
+      "pairs": [
+        "payment-card-select-single-tap",
+        "city-card-tap",
+        "app-active-on-purchase",
+        "vehicle-check-validation"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "60-minutowy – strefa 1",
+        "en": "60-minute – zone 1"
+      },
+      "validity": {
+        "pl": "60 minut",
+        "en": "60 minutes"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 7,
+      "priceReduced": 3.5,
+      "whereToBuy": {
+        "pl": "kasownik i biletomat w autobusie, aplikacja SkyCash / PeoPay",
+        "en": "validator and ticket machine on the bus, SkyCash / PeoPay app"
+      },
+      "pairs": [
+        "payment-card-select-single-tap",
+        "city-card-tap",
+        "app-active-on-purchase",
+        "vehicle-check-validation"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "60-minutowy – sieciowy 1+2",
+        "en": "60-minute – network 1+2"
+      },
+      "validity": {
+        "pl": "60 minut",
+        "en": "60 minutes"
+      },
+      "scope": {
+        "pl": "Strefy 1 i 2 (cała sieć)",
+        "en": "Zones 1 and 2 (whole network)"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 15,
+      "priceReduced": 7.5,
+      "whereToBuy": {
+        "pl": "kasownik i biletomat w autobusie, aplikacja SkyCash / PeoPay",
+        "en": "validator and ticket machine on the bus, SkyCash / PeoPay app"
+      },
+      "pairs": [
+        "payment-card-select-single-tap",
+        "city-card-tap",
+        "app-active-on-purchase",
+        "vehicle-check-validation"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "24-godzinny – strefa 1",
+        "en": "24-hour – zone 1"
+      },
+      "validity": {
+        "pl": "24 godziny",
+        "en": "24 hours"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 16,
+      "priceReduced": 8,
+      "whereToBuy": {
+        "pl": "kasownik i biletomat w autobusie, aplikacja SkyCash / PeoPay",
+        "en": "validator and ticket machine on the bus, SkyCash / PeoPay app"
+      },
+      "pairs": [
+        "payment-card-select-single-tap-timed",
+        "city-card-tap-timed",
+        "app-active-on-purchase-timed",
+        "vehicle-check-validation-timed"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "24-godzinny – sieciowy 1+2",
+        "en": "24-hour – network 1+2"
+      },
+      "validity": {
+        "pl": "24 godziny",
+        "en": "24 hours"
+      },
+      "scope": {
+        "pl": "Strefy 1 i 2 (cała sieć)",
+        "en": "Zones 1 and 2 (whole network)"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 28,
+      "priceReduced": 14,
+      "whereToBuy": {
+        "pl": "kasownik i biletomat w autobusie, aplikacja SkyCash / PeoPay",
+        "en": "validator and ticket machine on the bus, SkyCash / PeoPay app"
+      },
+      "pairs": [
+        "payment-card-select-single-tap-timed",
+        "city-card-tap-timed",
+        "app-active-on-purchase-timed",
+        "vehicle-check-validation-timed"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "3-dniowy – strefa 1",
+        "en": "3-day – zone 1"
+      },
+      "validity": {
+        "pl": "3 dni",
+        "en": "3 days"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 34,
+      "priceReduced": 17,
+      "whereToBuy": {
+        "pl": "kasownik i biletomat w autobusie, aplikacja SkyCash / PeoPay",
+        "en": "validator and ticket machine on the bus, SkyCash / PeoPay app"
+      },
+      "pairs": [
+        "payment-card-select-single-tap-timed",
+        "city-card-tap-timed",
+        "app-active-on-purchase-timed",
+        "vehicle-check-validation-timed"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "3-dniowy – sieciowy 1+2",
+        "en": "3-day – network 1+2"
+      },
+      "validity": {
+        "pl": "3 dni",
+        "en": "3 days"
+      },
+      "scope": {
+        "pl": "Strefy 1 i 2 (cała sieć)",
+        "en": "Zones 1 and 2 (whole network)"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 58,
+      "priceReduced": 29,
+      "whereToBuy": {
+        "pl": "kasownik i biletomat w autobusie, aplikacja SkyCash / PeoPay",
+        "en": "validator and ticket machine on the bus, SkyCash / PeoPay app"
+      },
+      "pairs": [
+        "payment-card-select-single-tap-timed",
+        "city-card-tap-timed",
+        "app-active-on-purchase-timed",
+        "vehicle-check-validation-timed"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "3-dniowy weekendowy – strefa 1",
+        "en": "3-day weekend – zone 1"
+      },
+      "validity": {
+        "pl": "piątek–niedziela",
+        "en": "Friday to Sunday"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 31,
+      "priceReduced": 15.5,
+      "whereToBuy": {
+        "pl": "kasownik i biletomat w autobusie, aplikacja SkyCash / PeoPay",
+        "en": "validator and ticket machine on the bus, SkyCash / PeoPay app"
+      },
+      "pairs": [
+        "payment-card-select-single-tap-timed",
+        "city-card-tap-timed",
+        "app-active-on-purchase-timed",
+        "vehicle-check-validation-timed"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "3-dniowy weekendowy – sieciowy 1+2",
+        "en": "3-day weekend – network 1+2"
+      },
+      "validity": {
+        "pl": "piątek–niedziela",
+        "en": "Friday to Sunday"
+      },
+      "scope": {
+        "pl": "Strefy 1 i 2 (cała sieć)",
+        "en": "Zones 1 and 2 (whole network)"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 57,
+      "priceReduced": 28.5,
+      "whereToBuy": {
+        "pl": "kasownik i biletomat w autobusie, aplikacja SkyCash / PeoPay",
+        "en": "validator and ticket machine on the bus, SkyCash / PeoPay app"
+      },
+      "pairs": [
+        "payment-card-select-single-tap-timed",
+        "city-card-tap-timed",
+        "app-active-on-purchase-timed",
+        "vehicle-check-validation-timed"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny imienny – strefa 1",
+        "en": "Calendar month, personal – zone 1"
+      },
+      "validity": {
+        "pl": "miesiąc kalendarzowy",
+        "en": "calendar month"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 130,
+      "priceReduced": 65,
+      "whereToBuy": {
+        "pl": "biletomat, punkt sprzedaży, Portal Pasażera",
+        "en": "ticket machine, sales point, Passenger Portal"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny imienny – strefa 2",
+        "en": "Calendar month, personal – zone 2"
+      },
+      "validity": {
+        "pl": "miesiąc kalendarzowy",
+        "en": "calendar month"
+      },
+      "scope": {
+        "pl": "Strefa 2",
+        "en": "Zone 2"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 134,
+      "priceReduced": 67,
+      "whereToBuy": {
+        "pl": "biletomat, punkt sprzedaży, Portal Pasażera",
+        "en": "ticket machine, sales point, Passenger Portal"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny imienny – sieciowy 1+2",
+        "en": "Calendar month, personal – network 1+2"
+      },
+      "validity": {
+        "pl": "miesiąc kalendarzowy",
+        "en": "calendar month"
+      },
+      "scope": {
+        "pl": "Strefy 1 i 2 (cała sieć)",
+        "en": "Zones 1 and 2 (whole network)"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 264,
+      "priceReduced": 132,
+      "whereToBuy": {
+        "pl": "biletomat, punkt sprzedaży, Portal Pasażera",
+        "en": "ticket machine, sales point, Passenger Portal"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Trzymiesięczny imienny – strefa 1",
+        "en": "Three calendar months, personal – zone 1"
+      },
+      "validity": {
+        "pl": "3 miesiące kalendarzowe",
+        "en": "3 calendar months"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 370,
+      "priceReduced": 185,
+      "whereToBuy": {
+        "pl": "biletomat, punkt sprzedaży, Portal Pasażera",
+        "en": "ticket machine, sales point, Passenger Portal"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Trzymiesięczny imienny – strefa 2",
+        "en": "Three calendar months, personal – zone 2"
+      },
+      "validity": {
+        "pl": "3 miesiące kalendarzowe",
+        "en": "3 calendar months"
+      },
+      "scope": {
+        "pl": "Strefa 2",
+        "en": "Zone 2"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 380,
+      "priceReduced": 190,
+      "whereToBuy": {
+        "pl": "biletomat, punkt sprzedaży, Portal Pasażera",
+        "en": "ticket machine, sales point, Passenger Portal"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Trzymiesięczny imienny – sieciowy 1+2",
+        "en": "Three calendar months, personal – network 1+2"
+      },
+      "validity": {
+        "pl": "3 miesiące kalendarzowe",
+        "en": "3 calendar months"
+      },
+      "scope": {
+        "pl": "Strefy 1 i 2 (cała sieć)",
+        "en": "Zones 1 and 2 (whole network)"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 750,
+      "priceReduced": 375,
+      "whereToBuy": {
+        "pl": "biletomat, punkt sprzedaży, Portal Pasażera",
+        "en": "ticket machine, sales point, Passenger Portal"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "30-dniowy imienny – strefa 1",
+        "en": "30-day, personal – zone 1"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 140,
+      "priceReduced": 70,
+      "whereToBuy": {
+        "pl": "biletomat, punkt sprzedaży, Portal Pasażera",
+        "en": "ticket machine, sales point, Passenger Portal"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "30-dniowy imienny – strefa 2",
+        "en": "30-day, personal – zone 2"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefa 2",
+        "en": "Zone 2"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 144,
+      "priceReduced": 72,
+      "whereToBuy": {
+        "pl": "biletomat, punkt sprzedaży, Portal Pasażera",
+        "en": "ticket machine, sales point, Passenger Portal"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "30-dniowy imienny – sieciowy 1+2",
+        "en": "30-day, personal – network 1+2"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefy 1 i 2 (cała sieć)",
+        "en": "Zones 1 and 2 (whole network)"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 284,
+      "priceReduced": 142,
+      "whereToBuy": {
+        "pl": "biletomat, punkt sprzedaży, Portal Pasażera",
+        "en": "ticket machine, sales point, Passenger Portal"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "10-dniowy imienny – strefa 1",
+        "en": "10-day, personal – zone 1"
+      },
+      "validity": {
+        "pl": "10 dni",
+        "en": "10 days"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 76,
+      "priceReduced": 38,
+      "whereToBuy": {
+        "pl": "biletomat, punkt sprzedaży, Portal Pasażera",
+        "en": "ticket machine, sales point, Passenger Portal"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "10-dniowy imienny – strefa 2",
+        "en": "10-day, personal – zone 2"
+      },
+      "validity": {
+        "pl": "10 dni",
+        "en": "10 days"
+      },
+      "scope": {
+        "pl": "Strefa 2",
+        "en": "Zone 2"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 66,
+      "priceReduced": 33,
+      "whereToBuy": {
+        "pl": "biletomat, punkt sprzedaży, Portal Pasażera",
+        "en": "ticket machine, sales point, Passenger Portal"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "10-dniowy imienny – sieciowy 1+2",
+        "en": "10-day, personal – network 1+2"
+      },
+      "validity": {
+        "pl": "10 dni",
+        "en": "10 days"
+      },
+      "scope": {
+        "pl": "Strefy 1 i 2 (cała sieć)",
+        "en": "Zones 1 and 2 (whole network)"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 142,
+      "priceReduced": 71,
+      "whereToBuy": {
+        "pl": "biletomat, punkt sprzedaży, Portal Pasażera",
+        "en": "ticket machine, sales point, Passenger Portal"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "5-dniowy imienny – strefa 1",
+        "en": "5-day, personal – zone 1"
+      },
+      "validity": {
+        "pl": "5 dni",
+        "en": "5 days"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 56,
+      "priceReduced": 28,
+      "whereToBuy": {
+        "pl": "biletomat, punkt sprzedaży, Portal Pasażera",
+        "en": "ticket machine, sales point, Passenger Portal"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "5-dniowy imienny – strefa 2",
+        "en": "5-day, personal – zone 2"
+      },
+      "validity": {
+        "pl": "5 dni",
+        "en": "5 days"
+      },
+      "scope": {
+        "pl": "Strefa 2",
+        "en": "Zone 2"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 42,
+      "priceReduced": 21,
+      "whereToBuy": {
+        "pl": "biletomat, punkt sprzedaży, Portal Pasażera",
+        "en": "ticket machine, sales point, Passenger Portal"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "5-dniowy imienny – sieciowy 1+2",
+        "en": "5-day, personal – network 1+2"
+      },
+      "validity": {
+        "pl": "5 dni",
+        "en": "5 days"
+      },
+      "scope": {
+        "pl": "Strefy 1 i 2 (cała sieć)",
+        "en": "Zones 1 and 2 (whole network)"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 98,
+      "priceReduced": 49,
+      "whereToBuy": {
+        "pl": "biletomat, punkt sprzedaży, Portal Pasażera",
+        "en": "ticket machine, sales point, Passenger Portal"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "30-dniowy na okaziciela – strefa 1",
+        "en": "30-day, bearer – zone 1"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 145,
+      "priceReduced": 145,
+      "whereToBuy": {
+        "pl": "biletomat, punkt sprzedaży, Portal Pasażera, aplikacja SkyCash / PeoPay",
+        "en": "ticket machine, sales point, Passenger Portal, SkyCash / PeoPay app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Na okaziciela: jedna cena dla wszystkich, bez dokumentowania prawa do ulgi.",
+        "en": "Bearer ticket: one price for everyone, no proof of discount entitlement needed."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "30-dniowy na okaziciela – strefa 2",
+        "en": "30-day, bearer – zone 2"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefa 2",
+        "en": "Zone 2"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 150,
+      "priceReduced": 150,
+      "whereToBuy": {
+        "pl": "biletomat, punkt sprzedaży, Portal Pasażera, aplikacja SkyCash / PeoPay",
+        "en": "ticket machine, sales point, Passenger Portal, SkyCash / PeoPay app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Na okaziciela: jedna cena dla wszystkich, bez dokumentowania prawa do ulgi.",
+        "en": "Bearer ticket: one price for everyone, no proof of discount entitlement needed."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "30-dniowy na okaziciela – sieciowy 1+2",
+        "en": "30-day, bearer – network 1+2"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefy 1 i 2 (cała sieć)",
+        "en": "Zones 1 and 2 (whole network)"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 295,
+      "priceReduced": 295,
+      "whereToBuy": {
+        "pl": "biletomat, punkt sprzedaży, Portal Pasażera, aplikacja SkyCash / PeoPay",
+        "en": "ticket machine, sales point, Passenger Portal, SkyCash / PeoPay app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Na okaziciela: jedna cena dla wszystkich, bez dokumentowania prawa do ulgi.",
+        "en": "Bearer ticket: one price for everyone, no proof of discount entitlement needed."
+      }
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "10-dniowy na okaziciela – strefa 1",
+        "en": "10-day, bearer – zone 1"
+      },
+      "validity": {
+        "pl": "10 dni",
+        "en": "10 days"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 80,
+      "priceReduced": 80,
+      "whereToBuy": {
+        "pl": "biletomat, punkt sprzedaży, Portal Pasażera, aplikacja SkyCash / PeoPay",
+        "en": "ticket machine, sales point, Passenger Portal, SkyCash / PeoPay app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Na okaziciela: jedna cena dla wszystkich, bez dokumentowania prawa do ulgi.",
+        "en": "Bearer ticket: one price for everyone, no proof of discount entitlement needed."
+      }
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "10-dniowy na okaziciela – strefa 2",
+        "en": "10-day, bearer – zone 2"
+      },
+      "validity": {
+        "pl": "10 dni",
+        "en": "10 days"
+      },
+      "scope": {
+        "pl": "Strefa 2",
+        "en": "Zone 2"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 68,
+      "priceReduced": 68,
+      "whereToBuy": {
+        "pl": "biletomat, punkt sprzedaży, Portal Pasażera, aplikacja SkyCash / PeoPay",
+        "en": "ticket machine, sales point, Passenger Portal, SkyCash / PeoPay app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Na okaziciela: jedna cena dla wszystkich, bez dokumentowania prawa do ulgi.",
+        "en": "Bearer ticket: one price for everyone, no proof of discount entitlement needed."
+      }
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "10-dniowy na okaziciela – sieciowy 1+2",
+        "en": "10-day, bearer – network 1+2"
+      },
+      "validity": {
+        "pl": "10 dni",
+        "en": "10 days"
+      },
+      "scope": {
+        "pl": "Strefy 1 i 2 (cała sieć)",
+        "en": "Zones 1 and 2 (whole network)"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 148,
+      "priceReduced": 148,
+      "whereToBuy": {
+        "pl": "biletomat, punkt sprzedaży, Portal Pasażera, aplikacja SkyCash / PeoPay",
+        "en": "ticket machine, sales point, Passenger Portal, SkyCash / PeoPay app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Na okaziciela: jedna cena dla wszystkich, bez dokumentowania prawa do ulgi.",
+        "en": "Bearer ticket: one price for everyone, no proof of discount entitlement needed."
+      }
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "5-dniowy na okaziciela – strefa 1",
+        "en": "5-day, bearer – zone 1"
+      },
+      "validity": {
+        "pl": "5 dni",
+        "en": "5 days"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 60,
+      "priceReduced": 60,
+      "whereToBuy": {
+        "pl": "biletomat, punkt sprzedaży, Portal Pasażera, aplikacja SkyCash / PeoPay",
+        "en": "ticket machine, sales point, Passenger Portal, SkyCash / PeoPay app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Na okaziciela: jedna cena dla wszystkich, bez dokumentowania prawa do ulgi.",
+        "en": "Bearer ticket: one price for everyone, no proof of discount entitlement needed."
+      }
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "5-dniowy na okaziciela – strefa 2",
+        "en": "5-day, bearer – zone 2"
+      },
+      "validity": {
+        "pl": "5 dni",
+        "en": "5 days"
+      },
+      "scope": {
+        "pl": "Strefa 2",
+        "en": "Zone 2"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 43,
+      "priceReduced": 43,
+      "whereToBuy": {
+        "pl": "biletomat, punkt sprzedaży, Portal Pasażera, aplikacja SkyCash / PeoPay",
+        "en": "ticket machine, sales point, Passenger Portal, SkyCash / PeoPay app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Na okaziciela: jedna cena dla wszystkich, bez dokumentowania prawa do ulgi.",
+        "en": "Bearer ticket: one price for everyone, no proof of discount entitlement needed."
+      }
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "5-dniowy na okaziciela – sieciowy 1+2",
+        "en": "5-day, bearer – network 1+2"
+      },
+      "validity": {
+        "pl": "5 dni",
+        "en": "5 days"
+      },
+      "scope": {
+        "pl": "Strefy 1 i 2 (cała sieć)",
+        "en": "Zones 1 and 2 (whole network)"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 103,
+      "priceReduced": 103,
+      "whereToBuy": {
+        "pl": "biletomat, punkt sprzedaży, Portal Pasażera, aplikacja SkyCash / PeoPay",
+        "en": "ticket machine, sales point, Passenger Portal, SkyCash / PeoPay app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Na okaziciela: jedna cena dla wszystkich, bez dokumentowania prawa do ulgi.",
+        "en": "Bearer ticket: one price for everyone, no proof of discount entitlement needed."
+      }
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "24-godzinny szkolny grupowy",
+        "en": "24-hour school group"
+      },
+      "validity": {
+        "pl": "24 godziny",
+        "en": "24 hours"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 45,
+      "whereToBuy": {
+        "pl": "aplikacja SkyCash / PeoPay",
+        "en": "SkyCash / PeoPay app"
+      },
+      "pairs": [
+        "app-active-on-purchase-timed"
+      ],
+      "notes": {
+        "pl": "Dla grupy uczniów szkół podstawowych z opiekunem (nauczycielem), łącznie do 30 osób.",
+        "en": "For a group of primary school pupils with a teacher, up to 30 people in total."
+      }
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "3-dniowy weekendowy grupowy (rodzinny)",
+        "en": "3-day weekend group (family)"
+      },
+      "validity": {
+        "pl": "piątek–niedziela",
+        "en": "Friday to Sunday"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 60,
+      "whereToBuy": {
+        "pl": "aplikacja SkyCash / PeoPay",
+        "en": "SkyCash / PeoPay app"
+      },
+      "pairs": [
+        "app-active-on-purchase-timed"
+      ],
+      "notes": {
+        "pl": "Dla grupy liczącej łącznie nie więcej niż 5 osób.",
+        "en": "For a group of no more than 5 people."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Specjalny seniora (12-miesięczny imienny)",
+        "en": "Senior special (12-month, personal)"
+      },
+      "validity": {
+        "pl": "12 miesięcy",
+        "en": "12 months"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 150,
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Dla mieszkańców Białegostoku po 60. roku życia z dochodem poniżej kryterium pomocy społecznej (wymagane zaświadczenie MOPR).",
+        "en": "For Białystok residents over 60 with an income below the social assistance threshold (certificate from the family support centre required)."
+      }
+    }
+  ],
+  "media": [
+    {
+      "type": "cityCard",
+      "name": {
+        "pl": "Białostocka Karta Miejska",
+        "en": "Białystok City Card"
+      }
+    }
+  ],
+  "luggage": [
+    {
+      "type": "luggage",
+      "item": {
+        "pl": "Bagaż ręczny",
+        "en": "Hand luggage"
+      },
+      "conditions": {
+        "pl": "Nie może utrudniać przejścia i dostępu do kasowników ani leżeć na siedzeniach. Plecak trzeba zdjąć na czas przejazdu.",
+        "en": "It must not block the aisle or validators or be put on seats. Take your backpack off during the ride."
+      }
+    },
+    {
+      "type": "bike",
+      "item": {
+        "pl": "Rower, hulajnoga bez silnika, sprzęt sportowy",
+        "en": "Bike, non-motor scooter, sports gear"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
+      },
+      "conditions": {
+        "pl": "Rower w pojazdach z piktogramem, w innych za zgodą kierowcy. Rowery i hulajnogi elektryczne są zabronione.",
+        "en": "Bikes on vehicles with the bike pictogram, otherwise with the driver’s permission. E-bikes and e-scooters are not allowed."
+      }
+    },
+    {
+      "type": "pet",
+      "item": {
+        "pl": "Zwierzęta",
+        "en": "Animals"
+      },
+      "note": {
+        "pl": "opłata za zwierzęta nietrzymane na rękach",
+        "en": "fee for animals not held in your arms"
+      },
+      "feeText": {
+        "pl": "jak bilet jednorazowy normalny na danej trasie",
+        "en": "same as a full-fare single ticket for the route"
+      },
+      "conditions": {
+        "pl": "Małe zwierzę w transporterze; pies na smyczy, w kagańcu i z dokumentem szczepień. Pies asystujący bez kagańca i smyczy, w uprzęży z oznaczeniem.",
+        "en": "Small pets in a carrier; dogs on a lead, muzzled, with proof of vaccination. Assistance dogs need no muzzle or lead but a marked harness."
+      }
+    },
+    {
+      "type": "stroller",
+      "item": {
+        "pl": "Wózek dziecięcy",
+        "en": "Pushchair"
+      },
+      "conditions": {
+        "pl": "W pojazdach są wydzielone miejsca dla osób z dzieckiem w wózku.",
+        "en": "Vehicles have designated spaces for passengers with a child in a pushchair."
+      }
+    }
+  ],
+  "rulesNote": {
+    "pl": "Skasuj, kup lub zarejestruj bilet zaraz po wejściu do pojazdu i zachowaj go do końca przejazdu.",
+    "en": "Validate, buy or register your ticket as soon as you board and keep it until the end of the ride."
+  },
+  "rulesUrl": "https://komunikacja.bialystok.pl/pl/informacje/przepisy-i-regulaminy/regulamin_przewozu_osob_bagazu_i_zwierzat/"
+}

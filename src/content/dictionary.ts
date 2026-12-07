@@ -14,7 +14,8 @@ export type Channel = DictionaryChannelsFile[number]
 export type Pair = DictionaryPairsFile[number]
 export type Params = NonNullable<PurchaseFile[number]['params']>
 
-export type ChannelStep = { kind: 'buy' | 'validate'; text: string }
+// `links`: the URL values filled into `text` (`<webShopUrl>`, `<infoUrl>`), which the page renders as links
+export type ChannelStep = { kind: 'buy' | 'validate'; text: string; links?: string[] }
 export type ResolvedPair = { action: string; when: string | null; steps: string[] }
 
 type Text = { pl: string; en: string }
@@ -47,6 +48,9 @@ const accessPlace = (
   return term ? pick(term.term, locale) : ACCESS_TERM[access]
 }
 
+// Placeholders whose value is a URL
+const URL_PARAMS = new Set<string>(['webShopUrl', 'infoUrl'])
+
 // Parameters the channel needs from the method (`access`, `servicePoint`...) that are missing
 export const missingParams = (channel: Channel, params: Params | null | undefined) => {
   const missing = new Set<string>()
@@ -71,17 +75,21 @@ export const resolveChannel = (
 ): ChannelStep[] =>
   channel.steps.map((step, index) => {
     let text = pick(textOf(step, params), locale)
+    const links: string[] = []
     text = text.replace(/<([^<>]*)>/g, (whole, name: string) => {
       if (name === 'accessPlace')
         return params?.access ? accessPlace(params.access, glossary, locale) : whole
       const value = params?.[name as keyof Params]
-      if (typeof value === 'string') return value
+      if (typeof value === 'string') {
+        if (URL_PARAMS.has(name)) links.push(value)
+        return value
+      }
       return pickOptional(value as { pl: string; en?: string } | null | undefined, locale) ?? whole
     })
     // The commission belongs to the payment step of the driver channels
     const commission = pickOptional(params?.commission, locale)
     if (channel.channel === 'driver' && index === 1 && commission) text = `${text} ${commission}`
-    return { kind: step.kind, text }
+    return links.length ? { kind: step.kind, text, links } : { kind: step.kind, text }
   })
 
 // A pair with `basedOn` takes the texts of its base and appends its own steps

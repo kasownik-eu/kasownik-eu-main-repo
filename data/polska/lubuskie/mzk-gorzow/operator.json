@@ -1,0 +1,126 @@
+{
+  "name": "Miejski Zakład Komunikacji w Gorzowie Wielkopolskim Sp. z o.o.",
+  "displayName": {
+    "pl": "MZK Gorzów Wielkopolski"
+  },
+  "shortName": "MZK",
+  "label": {
+    "pl": "Przewoźnik miejski · Gorzów",
+    "en": "City carrier · Gorzów"
+  },
+  "logo": {
+    "file": "logo.png",
+    "alt": {
+      "pl": "Logo MZK Gorzów",
+      "en": "MZK Gorzów logo"
+    },
+    "background": "light"
+  },
+  "description": {
+    "pl": "Miejski Zakład Komunikacji w Gorzowie Wielkopolskim Sp. z o.o. obsługuje tramwaje i autobusy w Gorzowie Wielkopolskim i sąsiednich gminach. Transport organizuje Miasto Gorzów Wielkopolski. Mieszkańcy z Kartą Miejską GORZÓW #StądJestem lub Gorzowską Kartą Mieszkańca jeżdżą bezpłatnie.",
+    "en": "Miejski Zakład Komunikacji in Gorzów Wielkopolski runs the trams and buses of Gorzów Wielkopolski and the neighbouring municipalities. Public transport is organised by the City of Gorzów Wielkopolski. Residents holding the GORZÓW #StądJestem city card or the Gorzów Resident Card ride free."
+  },
+  "pageDescription": {
+    "pl": "MZK Gorzów Wielkopolski: ceny biletów, zakup w automacie w pojeździe i w moBILET oraz kasowanie krok po kroku. Strefy, bagaż i kontakt.",
+    "en": "MZK Gorzów Wielkopolski: ticket prices, buying on board or in the moBILET app, and validating step by step. Zones, luggage and contact."
+  },
+  "websiteUrl": "https://mzk-gorzow.com.pl/",
+  "timetableUrl": "https://mzk-gorzow.com.pl/51-rozklad-jazdy.html",
+  "transportModes": [
+    "bus",
+    "tram"
+  ],
+  "currency": "PLN",
+  "paymentInfo": {
+    "pl": "tylko bilon w automatach biletowych w pojazdach; płatność w aplikacji moBILET",
+    "en": "coins only at the on-board ticket machines; in-app payment in moBILET"
+  },
+  "hotline": "+48 95 728 78 33",
+  "verifiedAt": "2026-12-07",
+  "sources": {
+    "aiAssisted": true,
+    "items": [
+      {
+        "label": {
+          "pl": "Cennik",
+          "en": "Price list"
+        },
+        "url": "https://mzk-gorzow.com.pl/cennik.html"
+      },
+      {
+        "label": {
+          "pl": "Dystrybucja biletów",
+          "en": "Ticket sales"
+        },
+        "url": "https://mzk-gorzow.com.pl/dystrybucja-biletow.html"
+      },
+      {
+        "label": {
+          "pl": "Zmiany w sprzedaży biletów od 2026 r.",
+          "en": "Changes to ticket sales from 2026"
+        },
+        "url": "https://mzk-gorzow.com.pl/komunikaty/zmiany-w-sprzedazy-i-korzystaniu-z-biletow-komunikacji-miejskiej-od-2026-roku-pytania-i-odpowiedzi.html"
+      },
+      {
+        "label": {
+          "pl": "Biletomaty",
+          "en": "Ticket machines"
+        },
+        "url": "https://mzk-gorzow.com.pl/biletomaty.html"
+      },
+      {
+        "label": {
+          "pl": "Obowiązujące przepisy",
+          "en": "Regulations"
+        },
+        "url": "https://mzk-gorzow.com.pl/obowiazujace-przepisy.html"
+      },
+      {
+        "label": {
+          "pl": "Rozkład jazdy",
+          "en": "Timetable"
+        },
+        "url": "https://mzk-gorzow.com.pl/51-rozklad-jazdy.html"
+      },
+      {
+        "label": {
+          "pl": "Kontakt",
+          "en": "Contact"
+        },
+        "url": "https://mzk-gorzow.com.pl/kontakt.html"
+      }
+    ]
+  },
+  "tariffSources": [
+    {
+      "url": "https://mzk-gorzow.com.pl/cennik.html",
+      "xpath": "//section[@id='wcag_content']"
+    }
+  ],
+  "luggageSources": [
+    {
+      "url": "https://mzk-gorzow.com.pl/cennik.html",
+      "xpath": "//section[@id='wcag_content']"
+    }
+  ],
+  "purchaseSources": [
+    {
+      "url": "https://mzk-gorzow.com.pl/dystrybucja-biletow.html",
+      "xpath": "//section[@id='wcag_content']"
+    },
+    {
+      "url": "https://mzk-gorzow.com.pl/komunikaty/zmiany-w-sprzedazy-i-korzystaniu-z-biletow-komunikacji-miejskiej-od-2026-roku-pytania-i-odpowiedzi.html",
+      "xpath": "//section[@id='wcag_content']"
+    },
+    {
+      "url": "https://mzk-gorzow.com.pl/biletomaty.html",
+      "xpath": "//section[@id='wcag_content']"
+    }
+  ],
+  "zoneSources": [
+    {
+      "url": "https://mzk-gorzow.com.pl/cennik.html",
+      "xpath": "//section[@id='wcag_content']"
+    }
+  ]
+}

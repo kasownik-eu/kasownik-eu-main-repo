@@ -7,8 +7,8 @@
         "en": "Zone I"
       },
       "covers": {
-        "pl": "Obszar Gminy Miejskiej Kraków",
-        "en": "Area of the City of Krakow"
+        "pl": "Kraków",
+        "en": "Kraków"
       }
     },
     {
@@ -17,8 +17,8 @@
         "en": "Zone II"
       },
       "covers": {
-        "pl": "Gminy: Biskupice, Czernichów, Iwanowice, Kocmyrzów-Luborzyca, Liszki, Michałowice, Mogilany, Niepołomice, Skawina, Świątniki Górne, Wieliczka, Wielka Wieś, Zabierzów, Zielonki",
-        "en": "Municipalities: Biskupice, Czernichów, Iwanowice, Kocmyrzów-Luborzyca, Liszki, Michałowice, Mogilany, Niepołomice, Skawina, Świątniki Górne, Wieliczka, Wielka Wieś, Zabierzów, Zielonki"
+        "pl": "gminy: Biskupice, Czernichów, Iwanowice, Kocmyrzów-Luborzyca, Liszki, Michałowice, Mogilany, Niepołomice, Skawina, Świątniki Górne, Wieliczka, Wielka Wieś, Zabierzów, Zielonki",
+        "en": "municipalities: Biskupice, Czernichów, Iwanowice, Kocmyrzów-Luborzyca, Liszki, Michałowice, Mogilany, Niepołomice, Skawina, Świątniki Górne, Wieliczka, Wielka Wieś, Zabierzów, Zielonki"
       }
     },
     {
@@ -27,8 +27,8 @@
         "en": "Zone III"
       },
       "covers": {
-        "pl": "Gminy: Brzeźnica, Krzeszowice, Skała, Słomniki oraz pozostały obszar sieci KMK",
-        "en": "Municipalities: Brzeźnica, Krzeszowice, Skała, Słomniki and the rest of the KMK network area"
+        "pl": "gminy: Brzeźnica, Jerzmanowice-Przeginia, Krzeszowice, Skała, Słomniki i pozostały obszar sieci KMK",
+        "en": "municipalities: Brzeźnica, Jerzmanowice-Przeginia, Krzeszowice, Skała, Słomniki and the rest of the KMK network"
       }
     }
   ],
@@ -36,11 +36,11 @@
     "type": "rings"
   },
   "noteTitle": {
-    "pl": "Podstawa prawna",
-    "en": "Legal basis"
+    "pl": "Przystanek na granicy stref",
+    "en": "A stop on a zone border"
   },
   "note": {
-    "pl": "Podział na strefy określa załącznik nr 4 do uchwały Rady Miasta Krakowa nr XXI/231/11.",
-    "en": "The division into zones is set by annex 4 to Kraków City Council resolution XXI/231/11."
+    "pl": "Na odcinku między przystankami, który leży w dwóch strefach, potrzebujesz biletu ważnego w obu tych strefach.",
+    "en": "Between two stops that lie in two zones you need a ticket valid in both of them."
   }
 }

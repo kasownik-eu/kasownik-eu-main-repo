@@ -1,0 +1,30 @@
+[
+  {
+    "type": "machine",
+    "subtitle": {
+      "pl": "automaty w każdym autobusie i tramwaju: tylko bilety jednorazowe, płatność tylko bilonem",
+      "en": "machines on every bus and tram: single tickets only, coins only"
+    },
+    "validation": [
+      "punch",
+      "none"
+    ],
+    "channels": [
+      "machine-vehicle-print-unvalidated-ticket",
+      "machine-vehicle-print-validated-ticket"
+    ]
+  },
+  {
+    "type": "app",
+    "subtitle": {
+      "pl": "moBILET: bilety jednorazowe i okresowe",
+      "en": "moBILET: single and period tickets"
+    },
+    "validation": [
+      "qr"
+    ],
+    "channels": [
+      "app-third-party-activate-in-vehicle"
+    ]
+  }
+]

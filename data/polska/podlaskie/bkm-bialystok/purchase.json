@@ -1,0 +1,78 @@
+[
+  {
+    "type": "contactless",
+    "subtitle": {
+      "pl": "karta płatnicza, telefon lub zegarek przy czytniku w kasowniku albo biletomacie; wybór biletu na ekranie lub Smart Taryfa BKM",
+      "en": "payment card, phone or watch on the reader of a validator or ticket machine; pick a ticket on screen or use BKM Smart Tariff"
+    },
+    "validation": [
+      "tap"
+    ],
+    "channels": [
+      "contactless-start-stop",
+      "contactless-select-single-tap"
+    ]
+  },
+  {
+    "type": "machine",
+    "subtitle": {
+      "pl": "biletomat w każdym autobusie (karta płatnicza, BLIK, e-Portmonetka); przy płatności BLIK bilet jest drukowany",
+      "en": "ticket machine on every bus (payment card, BLIK, card e-purse); paying by BLIK prints a paper ticket"
+    },
+    "channels": [
+      "machine-vehicle-print-check-validation-ticket"
+    ]
+  },
+  {
+    "type": "metrokarta",
+    "title": {
+      "pl": "Białostocka Karta Miejska",
+      "en": "Białystok City Card"
+    },
+    "subtitle": {
+      "pl": "bilety okresowe i e-Portmonetka; zakup w biletomacie, punkcie sprzedaży lub na Portalu Pasażera (wtedy odbiór w autobusie)",
+      "en": "period tickets and e-purse; bought at a ticket machine, a sales point or the Passenger Portal (then collected on a bus)"
+    },
+    "validation": [
+      "tap"
+    ],
+    "channels": [
+      "city-card-office-or-machine"
+    ],
+    "params": {
+      "servicePoint": {
+        "pl": "Punktu Obsługi Klienta BKM",
+        "en": "a BKM Customer Service Point"
+      },
+      "infoUrl": "https://komunikacja.bialystok.pl/pl/karta-miejska/bialostocka-karta-miejska/",
+      "cityCard": {
+        "pl": "Białostocką Kartę Miejską",
+        "en": "a Białystok City Card"
+      }
+    }
+  },
+  {
+    "type": "office",
+    "subtitle": {
+      "pl": "stacjonarne punkty sprzedaży biletów: bilety okresowe i papierowe jednorazowe",
+      "en": "ticket sales points: period tickets and paper single tickets"
+    },
+    "validation": [
+      "punch"
+    ],
+    "channels": [
+      "office",
+      "partner-shop"
+    ]
+  },
+  {
+    "type": "app",
+    "subtitle": {
+      "pl": "SkyCash / PeoPay",
+      "en": "SkyCash / PeoPay"
+    },
+    "channels": [
+      "app-third-party-active-on-purchase"
+    ]
+  }
+]

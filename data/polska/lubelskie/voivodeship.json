@@ -3,5 +3,8 @@
   "name": {
     "pl": "Lubelskie",
     "en": "Lublin"
+  },
+  "slugs": {
+    "en": "lublin"
   }
 }

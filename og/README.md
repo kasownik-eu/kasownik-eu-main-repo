@@ -3,7 +3,7 @@
 Zatwierdzony projekt: układ "3B". Geometria jest w tabelach poniżej i w `src/og/spec.ts`. Wzorcowe PNG i HTML (miasto, przewoźnik, dwie linie, zwykłe strony) były w `og/reference/`, usunięte po wdrożeniu: dostępne w historii gita (commit `6636186` i wcześniejsze).
 
 ## Zakres
-- Strony: `/pl/miasto/[slug]`, `/pl/przewoznik/[slug]`, `/en/city/[slug]`, `/en/operator/[slug]`.
+- Strony: `/<locale>/[country]/[voivodeship]/[city]` i `/<locale>/[country]/operator/[slug]`. Segmenty kraju i województwa są w adresie tłumaczone, w nazwach plików to zawsze nazwy folderów. Pliki: `og/<locale>/city/<country>/<voivodeship>/<slug>-…` i `og/<locale>/operator/<slug>-…`.
 - Rozmiary: 1200×630 (`og:image`) i 1200×600 (`twitter:image`). Bez kwadratu i 1200×627.
 - Strona główna, listy i każda inna strona bez własnego obrazka: jeden wspólny obrazek na język (patrz „Obrazek zwykłych stron”).
 - Bez logo przewoźnika.

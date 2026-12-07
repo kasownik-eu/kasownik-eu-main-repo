@@ -3,5 +3,8 @@
   "name": {
     "pl": "Świętokrzyskie",
     "en": "Holy Cross"
+  },
+  "slugs": {
+    "en": "holy-cross"
   }
 }

@@ -7,6 +7,7 @@ import { Link } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
 
 import { SiteSearch } from '@/components/search/SiteSearch'
+import { getRegionSlugs } from '@/content'
 
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { MainNav } from './MainNav'
@@ -30,7 +31,10 @@ export async function SiteHeader() {
       </a>
       <div className="mx-auto flex min-h-16 w-full max-w-6xl flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 sm:gap-x-4 sm:px-6">
         <Link href="/" className="flex min-h-11 items-center gap-2.5 font-bold md:order-1">
-          <span className="grid size-8 place-items-center rounded-md bg-primary text-primary-foreground ring-2 ring-primary-foreground" aria-hidden="true">
+          <span
+            className="grid size-8 place-items-center rounded-md bg-primary text-primary-foreground ring-2 ring-primary-foreground"
+            aria-hidden="true"
+          >
             <TramFrontIcon className="size-[18px]" />
           </span>
           <span>{tMeta('siteTitle')}</span>
@@ -45,7 +49,7 @@ export async function SiteHeader() {
         <div className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-1 md:contents">
           <MainNav className="-ml-3 flex flex-wrap gap-1 md:order-2 md:ml-0" />
           <div className="md:order-5">
-            <LanguageSwitcher />
+            <LanguageSwitcher regions={getRegionSlugs()} />
           </div>
         </div>
       </div>

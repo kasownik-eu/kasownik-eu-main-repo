@@ -79,7 +79,7 @@
     "timetables": "Timetables",
     "facts": "Key facts",
     "factModes": "Transport modes",
-    "zonesUnknown": "No zones defined",
+    "zonesUnknown": "No zones",
     "factZones": "Number of zones",
     "factPayment": "Payment",
     "factVerified": "Verified",
@@ -119,7 +119,6 @@
     "hotline": "{operator} hotline",
     "servicePoint": "{operator} customer service point",
     "helpDisclaimer": "The hotline and service points belong to the transport operator, not to our site.",
-    "print": "Print these instructions",
     "photoAlt": "Validation photo {index} of {count}"
   },
   "TicketTabs": {
@@ -184,7 +183,7 @@
     "diagramCaption": "Schematic, not to scale.",
     "hub": "Centre",
     "outsideRoutes": "Outside the routes",
-    "none": "No zones defined",
+    "none": "No zones",
     "noneText": "We have no zone description for this operator yet."
   },
   "SourceFooter": {

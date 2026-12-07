@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet'
+import { cityHref, type CityParams, operatorHref, type OperatorParams } from '@/i18n/hrefs'
 import { Link, useRouter } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
 import type { SearchHit } from '@/search/engine'
@@ -20,8 +21,8 @@ const DIALOG_LIMIT = 8
 
 const hrefOf = (hit: SearchHit) =>
   hit.kind === 'city'
-    ? ({ pathname: '/city/[slug]', params: { slug: hit.slug } } as const)
-    : ({ pathname: '/operator/[slug]', params: { slug: hit.slug } } as const)
+    ? cityHref(hit.params as CityParams)
+    : operatorHref(hit.params as OperatorParams)
 
 type Row = { type: 'hit'; hit: SearchHit } | { type: 'all'; count: number }
 
@@ -120,11 +121,7 @@ export function SiteSearch({
       setPanelOpen(true)
       if (!count) return
       setActive((current) =>
-        event.key === 'ArrowDown'
-          ? (current + 1) % count
-          : current <= 0
-            ? count - 1
-            : current - 1,
+        event.key === 'ArrowDown' ? (current + 1) % count : current <= 0 ? count - 1 : current - 1,
       )
     } else if (event.key === 'Enter' && active >= 0 && rows[active]) {
       event.preventDefault()
@@ -249,8 +246,16 @@ export function SiteSearch({
                 className="h-12 gap-2 rounded-[6px] border-2 border-foreground pr-4 pl-3 text-[1.0625rem] font-bold"
                 onClick={close}
               >
-                <ArrowLeftIcon aria-hidden="true" className="size-[22px] md:hidden" strokeWidth={2.5} />
-                <XIcon aria-hidden="true" className="hidden size-[22px] md:block" strokeWidth={2.5} />
+                <ArrowLeftIcon
+                  aria-hidden="true"
+                  className="size-[22px] md:hidden"
+                  strokeWidth={2.5}
+                />
+                <XIcon
+                  aria-hidden="true"
+                  className="hidden size-[22px] md:block"
+                  strokeWidth={2.5}
+                />
                 <span className="md:hidden">{t('back')}</span>
                 <span className="hidden md:inline">{t('close')}</span>
               </Button>
@@ -411,7 +416,8 @@ function Results({
     cn(
       'flex w-full flex-wrap items-center gap-x-3 gap-y-1 px-4 text-left text-foreground hover:bg-highlight',
       large ? 'min-h-16 py-2' : 'min-h-14 py-1.5',
-      index === active && 'bg-highlight-hover outline-3 -outline-offset-3 outline-foreground hover:bg-highlight-hover',
+      index === active &&
+        'bg-highlight-hover outline-3 -outline-offset-3 outline-foreground hover:bg-highlight-hover',
     )
 
   return (
@@ -419,7 +425,11 @@ function Results({
       {rows.length > 0 && (
         <ul id={listboxId} role="listbox" aria-label={t('results')}>
           {rows.map((row, index) => (
-            <li key={row.type === 'hit' ? row.hit.id : 'all'} role="presentation" className="border-t border-line-soft">
+            <li
+              key={row.type === 'hit' ? row.hit.id : 'all'}
+              role="presentation"
+              className="border-t border-line-soft"
+            >
               {row.type === 'hit' ? (
                 <Link
                   href={hrefOf(row.hit)}
@@ -430,7 +440,12 @@ function Results({
                   className={optionClass(index)}
                   onClick={(event) => onChoose(row, event)}
                 >
-                  <span className={cn('min-w-0 flex-[1_1_9em] font-medium', large ? 'text-lg' : 'text-[1.0625rem]')}>
+                  <span
+                    className={cn(
+                      'min-w-0 flex-[1_1_9em] font-medium',
+                      large ? 'text-lg' : 'text-[1.0625rem]',
+                    )}
+                  >
                     <Marked name={row.hit.name} marks={row.hit.marks} />
                   </span>
                   <Badge
@@ -450,7 +465,11 @@ function Results({
                   role="option"
                   aria-selected={index === active}
                   tabIndex={-1}
-                  className={cn(optionClass(index), 'font-bold', large ? 'text-lg' : 'text-[1.0625rem]')}
+                  className={cn(
+                    optionClass(index),
+                    'font-bold',
+                    large ? 'text-lg' : 'text-[1.0625rem]',
+                  )}
                   onClick={(event) => onChoose(row, event)}
                 >
                   {t('showAll', { count: row.count })}
@@ -464,7 +483,12 @@ function Results({
         <div className="border-t border-line-soft p-4">
           <p className="mb-1 font-bold">{t('noResultsTitle', { query })}</p>
           <p className="mb-3">{t('noResultsText')}</p>
-          <Button size="lg" className="font-bold" nativeButton={false} render={<Link href="/cities" onClick={onAllCities} />}>
+          <Button
+            size="lg"
+            className="font-bold"
+            nativeButton={false}
+            render={<Link href="/cities" onClick={onAllCities} />}
+          >
             {t('allCities')}
           </Button>
         </div>

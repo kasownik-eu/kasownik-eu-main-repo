@@ -4,6 +4,10 @@
     "pl": "MPK Wrocław"
   },
   "shortName": "MPK",
+  "label": {
+    "pl": "Przewoźnik miejski · Wrocław",
+    "en": "City carrier · Wrocław"
+  },
   "logo": {
     "file": "logo.png",
     "alt": {
@@ -12,35 +16,31 @@
     },
     "background": "light"
   },
-  "label": {
-    "pl": "Przewoźnik miejski · Wrocław",
-    "en": "City carrier · Wrocław"
-  },
   "description": {
-    "pl": "Spółka miejska, która obsługuje tramwajowo-autobusową komunikację miejską we Wrocławiu i aglomeracji. Przewozy są organizowane przez Gminę Wrocław, która ustala ceny biletów. MPK realizuje przewozy, a bilety sprzedaje wspólnie z systemem URBANCARD.",
-    "en": "A municipal company running tram and bus public transport in Wrocław and its agglomeration. Services are organised by the City of Wrocław, which sets the fares. MPK runs the vehicles; tickets are sold through the URBANCARD system."
+    "pl": "MPK Wrocław to miejski przewoźnik, który obsługuje tramwaje i autobusy komunikacji miejskiej we Wrocławiu na zlecenie Gminy Wrocław. Bilety sprzedaje system URBANCARD (Wrocławska Karta Miejska): automaty na przystankach, kasowniki w pojazdach, punkty sprzedaży i aplikacje. Ceny biletów ustala Rada Miejska Wrocławia, a MPK prowadzi też kontrolę biletów.",
+    "en": "MPK Wrocław is the city carrier that runs the trams and buses of Wrocław public transport on behalf of the Municipality of Wrocław. Tickets are sold through the URBANCARD system (Wrocław City Card): machines at stops, validators on board, points of sale and apps. Fares are set by the Wrocław City Council, and MPK also carries out ticket inspections."
   },
   "pageDescription": {
-    "pl": "MPK Wrocław: ceny biletów tramwajowych i autobusowych, zakup w automacie, aplikacji lub kartą płatniczą oraz skasowanie biletu krok po kroku. Bagaż i kontakt.",
-    "en": "MPK Wrocław: tram and bus ticket prices, buying at a machine, in the app or by payment card, and how to validate your ticket step by step. Luggage and contact."
+    "pl": "MPK Wrocław: ceny biletów, zakup w automacie, kasowniku kartą płatniczą, aplikacji, kiosku i na kartę URBANCARD oraz skasowanie biletu krok po kroku. Zasady przewozu bagażu i kontakt.",
+    "en": "MPK Wrocław: ticket prices, buying at machines, by bank card at the on-board validator, in apps, at kiosks or on the URBANCARD, and how to validate step by step. Luggage rules and contact."
   },
   "websiteUrl": "https://mpk.wroc.pl/",
-  "timetableUrl": "https://www.wroclaw.pl/rozklady-jazdy",
+  "timetableUrl": "https://www.wroclaw.pl/komunikacja/rozklady-jazdy",
   "transportModes": [
     "tram",
     "bus"
   ],
   "currency": "PLN",
   "paymentInfo": {
-    "pl": "gotówka (automaty i punkty), karta płatnicza, aplikacja Urbancard, URBANCARD EP",
-    "en": "cash (machines and points of sale), payment card, Urbancard app, URBANCARD EP"
+    "pl": "gotówka lub karta płatnicza w automatach na przystankach, karta płatnicza lub URBANCARD EP w kasownikach w pojazdach, BLIK, Google Pay i Apple Pay w aplikacji URBANCARD",
+    "en": "cash or payment card at machines at stops, payment card or URBANCARD EP at the validators on board, BLIK, Google Pay and Apple Pay in the URBANCARD app"
   },
   "hotline": "+48 71 308 50 30",
   "servicePoint": {
-    "pl": "Biuro Obsługi Pasażera, al. Kromera 21a, pon.–pt. 8:00–19:00",
-    "en": "Passenger Service Office, 21a Kromera Ave, Mon–Fri 8:00–19:00"
+    "pl": "Biuro Obsługi Pasażera MPK, al. Kromera 21a i ul. Świeradowska 22, pon.–pt. 8:00–19:00",
+    "en": "MPK Passenger Service Office, 21a Kromera Ave and 22 Świeradowska St, Mon–Fri 8:00–19:00"
   },
-  "verifiedAt": "2026-11-30",
+  "verifiedAt": "2026-12-05",
   "sources": {
     "items": [
       {
@@ -52,13 +52,6 @@
       },
       {
         "label": {
-          "pl": "Kontakt",
-          "en": "Contact"
-        },
-        "url": "https://mpk.wroc.pl/kontakt"
-      },
-      {
-        "label": {
           "pl": "Bilety, ceny i ich rodzaje (URBANCARD)",
           "en": "Tickets, prices and types (URBANCARD)"
         },
@@ -66,38 +59,80 @@
       },
       {
         "label": {
+          "pl": "MPK Wrocław – ceny i rodzaje biletów (wroclaw.pl)",
+          "en": "MPK Wrocław ticket prices and types (wroclaw.pl)"
+        },
+        "url": "https://www.wroclaw.pl/komunikacja/mpk-wroclaw-ceny-biletow"
+      },
+      {
+        "label": {
           "pl": "Jak obsługiwać automat i kasownik",
-          "en": "How to use the machine and validator"
+          "en": "How to use the ticket machine and validator"
         },
         "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik"
       },
       {
         "label": {
-          "pl": "Aplikacja mobilna Urbancard",
-          "en": "Urbancard mobile app"
+          "pl": "Aplikacja mobilna URBANCARD",
+          "en": "URBANCARD mobile app"
         },
         "url": "https://www.urbancard.pl/aplikacja-mobilna-urbancard"
       },
       {
         "label": {
-          "pl": "Rodzaje i ceny biletów (wroclaw.pl)",
-          "en": "Ticket types and prices (wroclaw.pl)"
+          "pl": "Punkty sprzedaży biletów",
+          "en": "Ticket points of sale"
         },
-        "url": "https://www.wroclaw.pl/rodzaje-i-ceny-biletow"
+        "url": "https://www.urbancard.pl/punktysprzedazy"
       },
       {
         "label": {
-          "pl": "Karta URBANCARD (wroclaw.pl)",
-          "en": "URBANCARD card (wroclaw.pl)"
+          "pl": "URBANCARD – Wrocławska Karta Miejska (wroclaw.pl)",
+          "en": "URBANCARD – Wrocław City Card (wroclaw.pl)"
         },
         "url": "https://www.wroclaw.pl/komunikacja/urbancard"
       },
       {
         "label": {
-          "pl": "Regulamin przewozu (PDF)",
-          "en": "Carriage regulations (PDF)"
+          "pl": "Bilety MPK w aplikacjach (wroclaw.pl)",
+          "en": "MPK tickets in apps (wroclaw.pl)"
+        },
+        "url": "https://www.wroclaw.pl/komunikacja/z-aplikacja-jak-dojade-kupisz-bilet-mpk-wroclaw"
+      },
+      {
+        "label": {
+          "pl": "Regulamin przewozu (BIP MPK)",
+          "en": "Conditions of carriage (MPK BIP)"
+        },
+        "url": "https://bip.mpk.wroc.pl/regulamin-przewozu"
+      },
+      {
+        "label": {
+          "pl": "Regulamin przewozu osób i bagażu (PDF)",
+          "en": "Conditions of carriage of passengers and luggage (PDF)"
         },
         "url": "https://bip.mpk.wroc.pl/userfiles/regulamin%20przewozu.pdf"
+      },
+      {
+        "label": {
+          "pl": "Zasady przewozu zwierząt (wroclaw.pl)",
+          "en": "Rules for carrying animals (wroclaw.pl)"
+        },
+        "url": "https://www.wroclaw.pl/poradnik-mieszkanca/pytanie/jakie-sa-zasady-przewozu-zwierzat-w-komunikacji-miejskiej"
+      },
+      {
+        "label": {
+          "pl": "Biuro Obsługi Pasażera",
+          "en": "Passenger Service Office"
+        },
+        "url": "https://mpk.wroc.pl/strefa-pasazera/obsluga-pasazera/biuro-obslugi-pasazera"
+      },
+      {
+        "label": {
+          "pl": "Kontakt",
+          "en": "Contact"
+        },
+        "url": "https://mpk.wroc.pl/kontakt"
       }
     ],
     "aiAssisted": true
@@ -105,14 +140,23 @@
   "tariffSources": [
     {
       "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje"
+    },
+    {
+      "url": "https://www.wroclaw.pl/komunikacja/mpk-wroclaw-ceny-biletow"
     }
   ],
   "luggageSources": [
     {
       "url": "https://bip.mpk.wroc.pl/userfiles/regulamin%20przewozu.pdf"
+    },
+    {
+      "url": "https://www.wroclaw.pl/poradnik-mieszkanca/pytanie/jakie-sa-zasady-przewozu-zwierzat-w-komunikacji-miejskiej"
     }
   ],
   "purchaseSources": [
+    {
+      "url": "https://www.wroclaw.pl/komunikacja/mpk-wroclaw-ceny-biletow"
+    },
     {
       "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik"
     },
@@ -120,7 +164,10 @@
       "url": "https://www.urbancard.pl/aplikacja-mobilna-urbancard"
     },
     {
-      "url": "https://www.wroclaw.pl/rodzaje-i-ceny-biletow"
+      "url": "https://www.wroclaw.pl/komunikacja/z-aplikacja-jak-dojade-kupisz-bilet-mpk-wroclaw"
+    },
+    {
+      "url": "https://www.urbancard.pl/punktysprzedazy"
     },
     {
       "url": "https://www.wroclaw.pl/komunikacja/urbancard"

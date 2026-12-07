@@ -12,7 +12,13 @@ const lineMarkSizes = {
 }
 
 // Yellow route line that ends in a stop, placed before a heading
-export function LineMark({ size = 'md', className }: { size?: keyof typeof lineMarkSizes; className?: string }) {
+export function LineMark({
+  size = 'md',
+  className,
+}: {
+  size?: keyof typeof lineMarkSizes
+  className?: string
+}) {
   const s = lineMarkSizes[size]
 
   return (
@@ -24,7 +30,13 @@ export function LineMark({ size = 'md', className }: { size?: keyof typeof lineM
       className={cn('shrink-0', className)}
     >
       <rect x="0" y={(s.h - s.bar) / 2} width={s.barW} height={s.bar} className="fill-primary" />
-      <circle cx={s.cx} cy={s.h / 2} r={s.r} strokeWidth={s.stroke} className="fill-background stroke-foreground" />
+      <circle
+        cx={s.cx}
+        cy={s.h / 2}
+        r={s.r}
+        strokeWidth={s.stroke}
+        className="fill-background stroke-foreground"
+      />
     </svg>
   )
 }
@@ -62,7 +74,10 @@ export function StopDot({ className }: { className?: string }) {
   return (
     <span
       aria-hidden="true"
-      className={cn('size-[18px] shrink-0 rounded-full border-4 border-foreground bg-background', className)}
+      className={cn(
+        'size-[18px] shrink-0 rounded-full border-4 border-foreground bg-background',
+        className,
+      )}
     />
   )
 }
@@ -76,7 +91,10 @@ export function TicketNotches() {
   return (
     <>
       <span aria-hidden="true" className={cn(notch, '-left-[27px] [clip-path:inset(0_0_0_9px)]')} />
-      <span aria-hidden="true" className={cn(notch, '-right-[27px] [clip-path:inset(0_9px_0_0)]')} />
+      <span
+        aria-hidden="true"
+        className={cn(notch, '-right-[27px] [clip-path:inset(0_9px_0_0)]')}
+      />
     </>
   )
 }

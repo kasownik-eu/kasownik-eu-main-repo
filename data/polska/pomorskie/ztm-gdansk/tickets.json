@@ -1,0 +1,588 @@
+{
+  "tickets": [
+    {
+      "category": "single",
+      "name": {
+        "pl": "Jednoprzejazdowy",
+        "en": "Single ride"
+      },
+      "validity": {
+        "pl": "jeden przejazd",
+        "en": "one ride"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 4.8,
+      "priceReduced": 2.4,
+      "whereToBuy": {
+        "pl": "aplikacja System FALA, karta płatnicza w pojeździe, Karta FALA, automat biletowy, Punkt Obsługi Klienta",
+        "en": "System FALA app, payment card on board, FALA Card, ticket machine, Customer Service Point"
+      },
+      "media": [
+        "paper"
+      ],
+      "pairs": [
+        "app-active-on-purchase",
+        "payment-card-select-single-tap",
+        "city-card-tap"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "75-minutowy",
+        "en": "75-minute"
+      },
+      "validity": {
+        "pl": "75 minut",
+        "en": "75 minutes"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 6,
+      "priceReduced": 3,
+      "whereToBuy": {
+        "pl": "aplikacja System FALA, karta płatnicza w pojeździe, Karta FALA, automat biletowy, Punkt Obsługi Klienta",
+        "en": "System FALA app, payment card on board, FALA Card, ticket machine, Customer Service Point"
+      },
+      "media": [
+        "paper"
+      ],
+      "pairs": [
+        "app-active-on-purchase",
+        "payment-card-select-single-tap",
+        "city-card-tap"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "24-godzinny",
+        "en": "24-hour"
+      },
+      "validity": {
+        "pl": "24 godziny",
+        "en": "24 hours"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 22,
+      "priceReduced": 11,
+      "whereToBuy": {
+        "pl": "aplikacja System FALA, karta płatnicza w pojeździe, Karta FALA, automat biletowy, Punkt Obsługi Klienta",
+        "en": "System FALA app, payment card on board, FALA Card, ticket machine, Customer Service Point"
+      },
+      "media": [
+        "paper"
+      ],
+      "pairs": [
+        "app-active-on-purchase-timed",
+        "payment-card-select-single-tap-timed",
+        "city-card-tap-timed"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny imienny (Gdańsk)",
+        "en": "Monthly personal (Gdansk)"
+      },
+      "validity": {
+        "pl": "miesiąc",
+        "en": "one month"
+      },
+      "scope": {
+        "pl": "W granicach Gdańska",
+        "en": "Within Gdansk"
+      },
+      "priceNormal": 117,
+      "priceReduced": 58.5,
+      "whereToBuy": {
+        "pl": "aplikacja System FALA, portal systemfala.pl, falomat, Karta FALA, Punkt Obsługi Klienta",
+        "en": "System FALA app, systemfala.pl portal, on-board ticket machine, FALA Card, Customer Service Point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ],
+      "notes": {
+        "pl": "Biletu okresowego nie można zwrócić ani wymienić w okresie jego ważności.",
+        "en": "A period ticket cannot be refunded or exchanged during its validity."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny imienny (jedna gmina, Pruszcz Gd. lub Sopot)",
+        "en": "Monthly personal (one commune, Pruszcz Gd. or Sopot)"
+      },
+      "validity": {
+        "pl": "miesiąc",
+        "en": "one month"
+      },
+      "scope": {
+        "pl": "Jedna strefa: gmina Kolbudy, Pruszcz Gdański, gmina Pruszcz Gdański, gmina Żukowo albo Sopot",
+        "en": "One zone: Kolbudy commune, Pruszcz Gdański, Pruszcz Gdański commune, Żukowo commune or Sopot"
+      },
+      "priceNormal": 81,
+      "priceReduced": 40.5,
+      "whereToBuy": {
+        "pl": "aplikacja System FALA, portal systemfala.pl, falomat, Karta FALA, Punkt Obsługi Klienta",
+        "en": "System FALA app, systemfala.pl portal, on-board ticket machine, FALA Card, Customer Service Point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ],
+      "notes": {
+        "pl": "Biletu okresowego nie można zwrócić ani wymienić w okresie jego ważności.",
+        "en": "A period ticket cannot be refunded or exchanged during its validity."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny imienny (cała sieć)",
+        "en": "Monthly personal (whole network)"
+      },
+      "validity": {
+        "pl": "miesiąc",
+        "en": "one month"
+      },
+      "scope": {
+        "pl": "Gdańsk, Sopot, Pruszcz Gdański oraz gminy Kolbudy, Pruszcz Gdański i Żukowo",
+        "en": "Gdansk, Sopot, Pruszcz Gdański and the Kolbudy, Pruszcz Gdański and Żukowo communes"
+      },
+      "priceNormal": 140,
+      "priceReduced": 70,
+      "whereToBuy": {
+        "pl": "aplikacja System FALA, portal systemfala.pl, falomat, Karta FALA, Punkt Obsługi Klienta",
+        "en": "System FALA app, systemfala.pl portal, on-board ticket machine, FALA Card, Customer Service Point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ],
+      "notes": {
+        "pl": "Biletu okresowego nie można zwrócić ani wymienić w okresie jego ważności.",
+        "en": "A period ticket cannot be refunded or exchanged during its validity."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny na okaziciela (Gdańsk)",
+        "en": "Monthly bearer (Gdansk)"
+      },
+      "validity": {
+        "pl": "miesiąc",
+        "en": "one month"
+      },
+      "scope": {
+        "pl": "W granicach Gdańska",
+        "en": "Within Gdansk"
+      },
+      "priceNormal": 180,
+      "whereToBuy": {
+        "pl": "Punkt Obsługi Klienta (na Karcie FALA na okaziciela)",
+        "en": "Customer Service Point (on a bearer FALA Card)"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Biletu okresowego nie można zwrócić ani wymienić w okresie jego ważności.",
+        "en": "A period ticket cannot be refunded or exchanged during its validity."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny na okaziciela (jedna gmina, Pruszcz Gd. lub Sopot)",
+        "en": "Monthly bearer (one commune, Pruszcz Gd. or Sopot)"
+      },
+      "validity": {
+        "pl": "miesiąc",
+        "en": "one month"
+      },
+      "scope": {
+        "pl": "Jedna strefa: gmina Kolbudy, Pruszcz Gdański, gmina Pruszcz Gdański, gmina Żukowo albo Sopot",
+        "en": "One zone: Kolbudy commune, Pruszcz Gdański, Pruszcz Gdański commune, Żukowo commune or Sopot"
+      },
+      "priceNormal": 96,
+      "whereToBuy": {
+        "pl": "Punkt Obsługi Klienta (na Karcie FALA na okaziciela)",
+        "en": "Customer Service Point (on a bearer FALA Card)"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Biletu okresowego nie można zwrócić ani wymienić w okresie jego ważności.",
+        "en": "A period ticket cannot be refunded or exchanged during its validity."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny na okaziciela (cała sieć)",
+        "en": "Monthly bearer (whole network)"
+      },
+      "validity": {
+        "pl": "miesiąc",
+        "en": "one month"
+      },
+      "scope": {
+        "pl": "Gdańsk, Sopot, Pruszcz Gdański oraz gminy Kolbudy, Pruszcz Gdański i Żukowo",
+        "en": "Gdansk, Sopot, Pruszcz Gdański and the Kolbudy, Pruszcz Gdański and Żukowo communes"
+      },
+      "priceNormal": 200,
+      "whereToBuy": {
+        "pl": "Punkt Obsługi Klienta (na Karcie FALA na okaziciela)",
+        "en": "Customer Service Point (on a bearer FALA Card)"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Biletu okresowego nie można zwrócić ani wymienić w okresie jego ważności.",
+        "en": "A period ticket cannot be refunded or exchanged during its validity."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny 4-miesięczny (Gdańsk)",
+        "en": "Semester 4-month (Gdansk)"
+      },
+      "validity": {
+        "pl": "4 miesiące",
+        "en": "4 months"
+      },
+      "scope": {
+        "pl": "W granicach Gdańska",
+        "en": "Within Gdansk"
+      },
+      "priceReduced": 222,
+      "whereToBuy": {
+        "pl": "aplikacja System FALA, portal systemfala.pl, falomat, Karta FALA, Punkt Obsługi Klienta",
+        "en": "System FALA app, systemfala.pl portal, on-board ticket machine, FALA Card, Customer Service Point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ],
+      "notes": {
+        "pl": "Biletu okresowego nie można zwrócić ani wymienić w okresie jego ważności.",
+        "en": "A period ticket cannot be refunded or exchanged during its validity."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny 4-miesięczny (jedna gmina lub Pruszcz Gd.)",
+        "en": "Semester 4-month (one commune or Pruszcz Gd.)"
+      },
+      "validity": {
+        "pl": "4 miesiące",
+        "en": "4 months"
+      },
+      "scope": {
+        "pl": "Jedna strefa: gmina Kolbudy, Pruszcz Gdański, gmina Pruszcz Gdański albo gmina Żukowo",
+        "en": "One zone: Kolbudy commune, Pruszcz Gdański, Pruszcz Gdański commune or Żukowo commune"
+      },
+      "priceReduced": 154,
+      "whereToBuy": {
+        "pl": "aplikacja System FALA, portal systemfala.pl, falomat, Karta FALA, Punkt Obsługi Klienta",
+        "en": "System FALA app, systemfala.pl portal, on-board ticket machine, FALA Card, Customer Service Point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ],
+      "notes": {
+        "pl": "Biletu okresowego nie można zwrócić ani wymienić w okresie jego ważności.",
+        "en": "A period ticket cannot be refunded or exchanged during its validity."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny 4-miesięczny (Sopot)",
+        "en": "Semester 4-month (Sopot)"
+      },
+      "validity": {
+        "pl": "4 miesiące",
+        "en": "4 months"
+      },
+      "scope": {
+        "pl": "W granicach Sopotu",
+        "en": "Within Sopot"
+      },
+      "priceReduced": 152,
+      "whereToBuy": {
+        "pl": "aplikacja System FALA, portal systemfala.pl, falomat, Karta FALA, Punkt Obsługi Klienta",
+        "en": "System FALA app, systemfala.pl portal, on-board ticket machine, FALA Card, Customer Service Point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ],
+      "notes": {
+        "pl": "Biletu okresowego nie można zwrócić ani wymienić w okresie jego ważności.",
+        "en": "A period ticket cannot be refunded or exchanged during its validity."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny 4-miesięczny (cała sieć)",
+        "en": "Semester 4-month (whole network)"
+      },
+      "validity": {
+        "pl": "4 miesiące",
+        "en": "4 months"
+      },
+      "scope": {
+        "pl": "Gdańsk, Sopot, Pruszcz Gdański oraz gminy Kolbudy, Pruszcz Gdański i Żukowo",
+        "en": "Gdansk, Sopot, Pruszcz Gdański and the Kolbudy, Pruszcz Gdański and Żukowo communes"
+      },
+      "priceReduced": 266,
+      "whereToBuy": {
+        "pl": "aplikacja System FALA, portal systemfala.pl, falomat, Karta FALA, Punkt Obsługi Klienta",
+        "en": "System FALA app, systemfala.pl portal, on-board ticket machine, FALA Card, Customer Service Point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ],
+      "notes": {
+        "pl": "Biletu okresowego nie można zwrócić ani wymienić w okresie jego ważności.",
+        "en": "A period ticket cannot be refunded or exchanged during its validity."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny 5-miesięczny (Gdańsk)",
+        "en": "Semester 5-month (Gdansk)"
+      },
+      "validity": {
+        "pl": "5 miesięcy",
+        "en": "5 months"
+      },
+      "scope": {
+        "pl": "W granicach Gdańska",
+        "en": "Within Gdansk"
+      },
+      "priceReduced": 278,
+      "whereToBuy": {
+        "pl": "aplikacja System FALA, portal systemfala.pl, falomat, Karta FALA, Punkt Obsługi Klienta",
+        "en": "System FALA app, systemfala.pl portal, on-board ticket machine, FALA Card, Customer Service Point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ],
+      "notes": {
+        "pl": "Biletu okresowego nie można zwrócić ani wymienić w okresie jego ważności.",
+        "en": "A period ticket cannot be refunded or exchanged during its validity."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny 5-miesięczny (jedna gmina lub Pruszcz Gd.)",
+        "en": "Semester 5-month (one commune or Pruszcz Gd.)"
+      },
+      "validity": {
+        "pl": "5 miesięcy",
+        "en": "5 months"
+      },
+      "scope": {
+        "pl": "Jedna strefa: gmina Kolbudy, Pruszcz Gdański, gmina Pruszcz Gdański albo gmina Żukowo",
+        "en": "One zone: Kolbudy commune, Pruszcz Gdański, Pruszcz Gdański commune or Żukowo commune"
+      },
+      "priceReduced": 192,
+      "whereToBuy": {
+        "pl": "aplikacja System FALA, portal systemfala.pl, falomat, Karta FALA, Punkt Obsługi Klienta",
+        "en": "System FALA app, systemfala.pl portal, on-board ticket machine, FALA Card, Customer Service Point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ],
+      "notes": {
+        "pl": "Biletu okresowego nie można zwrócić ani wymienić w okresie jego ważności.",
+        "en": "A period ticket cannot be refunded or exchanged during its validity."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny 5-miesięczny (Sopot)",
+        "en": "Semester 5-month (Sopot)"
+      },
+      "validity": {
+        "pl": "5 miesięcy",
+        "en": "5 months"
+      },
+      "scope": {
+        "pl": "W granicach Sopotu",
+        "en": "Within Sopot"
+      },
+      "priceReduced": 190,
+      "whereToBuy": {
+        "pl": "aplikacja System FALA, portal systemfala.pl, falomat, Karta FALA, Punkt Obsługi Klienta",
+        "en": "System FALA app, systemfala.pl portal, on-board ticket machine, FALA Card, Customer Service Point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ],
+      "notes": {
+        "pl": "Biletu okresowego nie można zwrócić ani wymienić w okresie jego ważności.",
+        "en": "A period ticket cannot be refunded or exchanged during its validity."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny 5-miesięczny (cała sieć)",
+        "en": "Semester 5-month (whole network)"
+      },
+      "validity": {
+        "pl": "5 miesięcy",
+        "en": "5 months"
+      },
+      "scope": {
+        "pl": "Gdańsk, Sopot, Pruszcz Gdański oraz gminy Kolbudy, Pruszcz Gdański i Żukowo",
+        "en": "Gdansk, Sopot, Pruszcz Gdański and the Kolbudy, Pruszcz Gdański and Żukowo communes"
+      },
+      "priceReduced": 333,
+      "whereToBuy": {
+        "pl": "aplikacja System FALA, portal systemfala.pl, falomat, Karta FALA, Punkt Obsługi Klienta",
+        "en": "System FALA app, systemfala.pl portal, on-board ticket machine, FALA Card, Customer Service Point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ],
+      "notes": {
+        "pl": "Biletu okresowego nie można zwrócić ani wymienić w okresie jego ważności.",
+        "en": "A period ticket cannot be refunded or exchanged during its validity."
+      }
+    }
+  ],
+  "media": [
+    {
+      "type": "paper",
+      "action": {
+        "pl": "Zeskanuj kod QR z biletu",
+        "en": "Scan the QR code on the ticket"
+      },
+      "when": {
+        "pl": "Zaraz po wejściu do pojazdu",
+        "en": "Right after boarding"
+      },
+      "steps": [
+        {
+          "pl": "Po wejściu podejdź do czytnika lub falomatu.",
+          "en": "After boarding, go to a reader or ticket machine."
+        },
+        {
+          "pl": "Podłóż kod QR pod urządzenie, około 10 cm od skanera.",
+          "en": "Hold the QR code under the device, about 10 cm away."
+        },
+        {
+          "pl": "Poczekaj na zielony komunikat potwierdzający skasowanie.",
+          "en": "Wait for the green message confirming validation."
+        },
+        {
+          "pl": "Gdy skan się nie uda, skasuj bilet w starym kasowniku.",
+          "en": "If scanning fails, validate the ticket in an old validator."
+        },
+        {
+          "pl": "Zachowaj bilet do kontroli.",
+          "en": "Keep the ticket for inspection."
+        }
+      ]
+    }
+  ],
+  "luggage": [
+    {
+      "type": "luggage",
+      "item": {
+        "pl": "Bagaż ręczny",
+        "en": "Hand luggage"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
+      },
+      "conditions": {
+        "pl": "Nie może utrudniać przejścia, zasłaniać widoczności kierującemu ani leżeć na siedzeniach.",
+        "en": "It must not block the aisle or the driver’s view, or be put on seats."
+      }
+    },
+    {
+      "type": "bike",
+      "item": {
+        "pl": "Rower",
+        "en": "Bike"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
+      },
+      "conditions": {
+        "pl": "Tylko w pojazdach z pasami, stojakami lub wieszakami, tyle rowerów, ile miejsc. Rowery elektryczne i z wypożyczalni są zabronione.",
+        "en": "Only in vehicles with straps, racks or hangers, as many bikes as there are places. E-bikes and rental bikes are not allowed."
+      }
+    },
+    {
+      "type": "pet",
+      "item": {
+        "pl": "Pies i małe zwierzęta",
+        "en": "Dogs and small pets"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
+      },
+      "conditions": {
+        "pl": "Małe zwierzę w koszu lub klatce. Jeden pies na dorosłego: na smyczy, w kagańcu, ze świadectwem szczepienia i nie na siedzeniu.",
+        "en": "Small animals in a basket or cage. One dog per adult: on a lead, muzzled, with proof of vaccination and not on a seat."
+      }
+    },
+    {
+      "type": "stroller",
+      "item": {
+        "pl": "Wózek dziecięcy i inwalidzki",
+        "en": "Stroller and wheelchair"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
+      }
+    }
+  ],
+  "rulesUrl": "https://ztm.gda.pl/o-nas/przepisy-porzadkowe,a,7238"
+}

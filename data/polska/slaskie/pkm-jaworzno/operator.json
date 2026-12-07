@@ -1,5 +1,5 @@
 {
-  "name": "Przedsiębiorstwo Komunikacji Miejskiej Spółka z o.o. w Jaworznie",
+  "name": "Przedsiębiorstwo Komunikacji Miejskiej Sp. z o.o. w Jaworznie",
   "displayName": {
     "pl": "PKM Jaworzno"
   },
@@ -17,12 +17,12 @@
     "background": "dark"
   },
   "description": {
-    "pl": "Miejski przewoźnik autobusowy z Jaworzna, obsługujący linie dzienne i nocne w mieście oraz połączenia do Katowic, Sosnowca, Mysłowic i Chrzanowa. Sprzedaje bilety i prowadzi kontrolę biletów, a organizatorem transportu w mieście jest Miejski Zarząd Dróg i Mostów.",
-    "en": "Municipal bus operator from Jaworzno, running day and night lines in the city and links to Katowice, Sosnowiec, Mysłowice and Chrzanów. It sells tickets and checks them on board, while the transport authority of the city is the Municipal Roads and Bridges Authority (MZDiM)."
+    "pl": "PKM Sp. z o.o. w Jaworznie to miejska spółka, która obsługuje autobusową komunikację miejską w Jaworznie, z liniami także do Sosnowca, Mysłowic, Katowic i Chrzanowa. Sprzedaje bilety u kierowców, w automatach i terminalach Open Payment System w autobusach, w aplikacji mPKM Jaworzno i na Jaworznicką Kartę Miejską. Organizatorem transportu publicznego w Jaworznie jest Miejski Zarząd Dróg i Mostów.",
+    "en": "PKM Sp. z o.o. in Jaworzno is the municipal company that runs the city buses of Jaworzno, with lines also to Sosnowiec, Mysłowice, Katowice and Chrzanów. It sells tickets from drivers, at machines and Open Payment System terminals on the buses, in the mPKM Jaworzno app and on the Jaworzno City Card. Public transport in Jaworzno is organised by the Municipal Roads and Bridges Authority (MZDiM)."
   },
   "pageDescription": {
-    "pl": "PKM Jaworzno: ceny biletów autobusowych, zakup w automacie, aplikacji, u kierowcy lub kartą płatniczą oraz skasowanie biletu krok po kroku. Bagaż i kontakt.",
-    "en": "PKM Jaworzno: bus ticket prices, buying at a machine, in the app, from the driver or by payment card, and how to validate your ticket step by step. Luggage and contact."
+    "pl": "PKM Jaworzno: ceny biletów, zakup u kierowcy, w automacie, terminalu Open Payment System, aplikacji mPKM i na kartę miejską oraz bilet krok po kroku. Strefy, bagaż i kontakt.",
+    "en": "PKM Jaworzno: ticket prices, buying from the driver, at machines, Open Payment System terminals, in the mPKM app or on the city card, and each ticket step by step. Zones, luggage, contact."
   },
   "websiteUrl": "https://www.pkm.jaworzno.pl/www/",
   "timetableUrl": "https://www.pkm.jaworzno.pl/rozklady/",
@@ -31,15 +31,15 @@
   ],
   "currency": "PLN",
   "paymentInfo": {
-    "pl": "gotówka, karta płatnicza (zbliżeniowo), BLIK, Przelewy24, aplikacja mPKM Jaworzno",
-    "en": "cash, contactless payment card, BLIK, Przelewy24, mPKM Jaworzno app"
+    "pl": "gotówka i karta płatnicza u kierowcy, monety i karta zbliżeniowa w automacie, karta zbliżeniowa w terminalu Open Payment System, płatności internetowe w aplikacji i sklepie internetowym",
+    "en": "cash or payment card at the driver, coins or contactless card at the machine, contactless card at the Open Payment System terminal, online payment in the app and the web shop"
   },
   "hotline": "+48 32 753 55 47",
   "servicePoint": {
     "pl": "Centrum Obsługi Klienta, ul. Krakowska 9, pon. i pt. 7:00–15:00, wt.–śr. 8:00–16:00, czw. 9:00–17:00",
     "en": "Customer Service Centre, 9 Krakowska St, Mon and Fri 7:00–15:00, Tue–Wed 8:00–16:00, Thu 9:00–17:00"
   },
-  "verifiedAt": "2026-11-22",
+  "verifiedAt": "2026-12-05",
   "sources": {
     "items": [
       {
@@ -58,31 +58,17 @@
       },
       {
         "label": {
+          "pl": "Cennik opłat od 16 stycznia 2026 r. (PDF)",
+          "en": "Fare list from 16 January 2026 (PDF)"
+        },
+        "url": "https://www.pkm.jaworzno.pl/www/wp-content/uploads/2026/04/CENNIK-OPLAT-OD-20260420.pdf"
+      },
+      {
+        "label": {
           "pl": "Regulamin przewozów",
-          "en": "Carriage regulations"
+          "en": "Conditions of carriage"
         },
         "url": "https://www.pkm.jaworzno.pl/www/bilety/regulamin-przewozow/"
-      },
-      {
-        "label": {
-          "pl": "Automaty biletowe",
-          "en": "Ticket machines"
-        },
-        "url": "https://www.pkm.jaworzno.pl/www/bilety/automaty-biletowe/"
-      },
-      {
-        "label": {
-          "pl": "Open Payment System",
-          "en": "Open Payment System"
-        },
-        "url": "https://www.pkm.jaworzno.pl/www/bilety/open-payment-system/"
-      },
-      {
-        "label": {
-          "pl": "Sprzedaż biletów u kierowców",
-          "en": "Tickets from drivers"
-        },
-        "url": "https://www.pkm.jaworzno.pl/www/bilety/sprzedaz-biletow-u-kierowcow/"
       },
       {
         "label": {
@@ -93,10 +79,44 @@
       },
       {
         "label": {
+          "pl": "Automaty biletowe",
+          "en": "Ticket machines"
+        },
+        "url": "https://www.pkm.jaworzno.pl/www/bilety/automaty-biletowe/"
+      },
+      {
+        "label": {
+          "pl": "Open Payment System"
+        },
+        "url": "https://www.pkm.jaworzno.pl/www/bilety/open-payment-system/"
+      },
+      {
+        "label": {
+          "pl": "Sprzedaż biletów u kierowców",
+          "en": "Tickets from the driver"
+        },
+        "url": "https://www.pkm.jaworzno.pl/www/bilety/sprzedaz-biletow-u-kierowcow/"
+      },
+      {
+        "label": {
           "pl": "Sklep internetowy",
-          "en": "Online shop"
+          "en": "Web shop"
         },
         "url": "https://www.pkm.jaworzno.pl/www/sklep-internetowy/"
+      },
+      {
+        "label": {
+          "pl": "Jaworznicka Karta Miejska",
+          "en": "Jaworzno City Card"
+        },
+        "url": "https://www.pkm.jaworzno.pl/www/inne/jaworznicka-karta-miejska/"
+      },
+      {
+        "label": {
+          "pl": "Stacjonarne punkty sprzedaży",
+          "en": "Sales points"
+        },
+        "url": "https://www.pkm.jaworzno.pl/www/inne/jaworznicka-karta-miejska/gdzie-doladowac-karte/"
       },
       {
         "label": {
@@ -107,17 +127,24 @@
       },
       {
         "label": {
+          "pl": "Lista przystanków",
+          "en": "List of stops"
+        },
+        "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html"
+      },
+      {
+        "label": {
+          "pl": "Koniec Elektronicznej Portmonetki",
+          "en": "End of the Electronic Purse"
+        },
+        "url": "https://www.pkm.jaworzno.pl/www/2025/03/koniec-elektronicznej-portmonetki/"
+      },
+      {
+        "label": {
           "pl": "Kontakt",
           "en": "Contact"
         },
         "url": "https://www.pkm.jaworzno.pl/www/inne/kontakt/"
-      },
-      {
-        "label": {
-          "pl": "Rozkłady jazdy",
-          "en": "Timetables"
-        },
-        "url": "https://www.pkm.jaworzno.pl/rozklady/"
       }
     ],
     "aiAssisted": true
@@ -125,6 +152,9 @@
   "tariffSources": [
     {
       "url": "https://www.pkm.jaworzno.pl/www/bilety/cennik-biletow/"
+    },
+    {
+      "url": "https://www.pkm.jaworzno.pl/www/wp-content/uploads/2026/04/CENNIK-OPLAT-OD-20260420.pdf"
     }
   ],
   "luggageSources": [
@@ -137,6 +167,9 @@
       "url": "https://www.pkm.jaworzno.pl/www/bilety/cennik-biletow/"
     },
     {
+      "url": "https://www.pkm.jaworzno.pl/www/bilety/aplikacja-mobilna-pkm/"
+    },
+    {
       "url": "https://www.pkm.jaworzno.pl/www/bilety/automaty-biletowe/"
     },
     {
@@ -146,17 +179,24 @@
       "url": "https://www.pkm.jaworzno.pl/www/bilety/sprzedaz-biletow-u-kierowcow/"
     },
     {
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/aplikacja-mobilna-pkm/"
-    },
-    {
       "url": "https://www.pkm.jaworzno.pl/www/sklep-internetowy/"
     },
     {
-      "url": "https://www.pkm.jaworzno.pl/www/inne/centrum-obslugi-klienta/"
+      "url": "https://www.pkm.jaworzno.pl/www/inne/jaworznicka-karta-miejska/"
     },
     {
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/regulamin-przewozow/"
+      "url": "https://www.pkm.jaworzno.pl/www/inne/jaworznicka-karta-miejska/gdzie-doladowac-karte/"
+    },
+    {
+      "url": "https://www.pkm.jaworzno.pl/www/inne/centrum-obslugi-klienta/"
     }
   ],
-  "zoneSources": []
+  "zoneSources": [
+    {
+      "url": "https://www.pkm.jaworzno.pl/www/bilety/cennik-biletow/"
+    },
+    {
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html"
+    }
+  ]
 }

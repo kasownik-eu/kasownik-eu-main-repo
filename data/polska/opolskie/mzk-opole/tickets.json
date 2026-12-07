@@ -4,15 +4,15 @@
       "category": "single",
       "name": {
         "pl": "Jednorazowy miejski",
-        "en": "Single ride (city)"
+        "en": "Single, city"
       },
       "validity": {
         "pl": "45 minut",
         "en": "45 minutes"
       },
       "scope": {
-        "pl": "Strefa miejska",
-        "en": "City zone"
+        "pl": "Strefa miejska (Opole), linie dzienne",
+        "en": "City zone (Opole), day lines"
       },
       "transportModes": [
         "bus"
@@ -20,27 +20,28 @@
       "priceNormal": 4.2,
       "priceReduced": 2.1,
       "whereToBuy": {
-        "pl": "biletomat, punkt sprzedaży, e-portmonetka Opolki",
-        "en": "ticket machine, point of sale, Opolka e-wallet"
+        "pl": "biletomat stacjonarny, biletomat w autobusie, kasa MZK, kiosk; e-portmonetka Opolki; aplikacje Opole+, SkyCash, zBiletem, moBilet",
+        "en": "ticket machine at the stop, machine on the bus, MZK ticket office, kiosk; Opolka e-purse; Opole+, SkyCash, zBiletem, moBilet apps"
       },
-      "media": [
-        "paper",
-        "cityCard"
+      "pairs": [
+        "paper-unvalidated",
+        "city-card-tap",
+        "app-active-on-purchase"
       ]
     },
     {
       "category": "single",
       "name": {
         "pl": "Jednorazowy nocny miejski",
-        "en": "Single ride, night (city)"
+        "en": "Single night, city"
       },
       "validity": {
         "pl": "45 minut",
         "en": "45 minutes"
       },
       "scope": {
-        "pl": "Strefa miejska (linie nocne)",
-        "en": "City zone (night lines)"
+        "pl": "Strefa miejska (Opole), linie nocne",
+        "en": "City zone (Opole), night lines"
       },
       "transportModes": [
         "bus"
@@ -48,26 +49,28 @@
       "priceNormal": 5.2,
       "priceReduced": 2.6,
       "whereToBuy": {
-        "pl": "biletomat, punkt sprzedaży",
-        "en": "ticket machine, point of sale"
+        "pl": "biletomat stacjonarny, biletomat w autobusie, kasa MZK, kiosk; e-portmonetka Opolki; aplikacje Opole+, SkyCash, zBiletem, moBilet",
+        "en": "ticket machine at the stop, machine on the bus, MZK ticket office, kiosk; Opolka e-purse; Opole+, SkyCash, zBiletem, moBilet apps"
       },
-      "media": [
-        "paper"
+      "pairs": [
+        "paper-unvalidated",
+        "city-card-tap",
+        "app-active-on-purchase"
       ]
     },
     {
       "category": "short",
       "name": {
         "pl": "Dobowy miejski",
-        "en": "24 hours (city)"
+        "en": "24-hour, city"
       },
       "validity": {
         "pl": "24 godziny",
         "en": "24 hours"
       },
       "scope": {
-        "pl": "Strefa miejska",
-        "en": "City zone"
+        "pl": "Strefa miejska (Opole)",
+        "en": "City zone (Opole)"
       },
       "transportModes": [
         "bus"
@@ -75,47 +78,51 @@
       "priceNormal": 13,
       "priceReduced": 6.5,
       "whereToBuy": {
-        "pl": "biletomat, punkt sprzedaży, e-portmonetka Opolki",
-        "en": "ticket machine, point of sale, Opolka e-wallet"
+        "pl": "biletomat stacjonarny, biletomat w autobusie, kasa MZK, kiosk; e-portmonetka Opolki; aplikacje Opole+, SkyCash, zBiletem, moBilet",
+        "en": "ticket machine at the stop, machine on the bus, MZK ticket office, kiosk; Opolka e-purse; Opole+, SkyCash, zBiletem, moBilet apps"
       },
-      "media": [
-        "paper",
-        "cityCard"
+      "pairs": [
+        "paper-unvalidated-timed",
+        "city-card-tap-timed",
+        "app-active-on-purchase-timed"
       ]
     },
     {
       "category": "single",
       "name": {
-        "pl": "Grupowy jednorazowy miejski",
-        "en": "Group single ride (city)"
+        "pl": "Grupowy jednorazowy miejski (do 15 osób)",
+        "en": "Group single, city (up to 15 people)"
       },
       "validity": {
         "pl": "45 minut",
         "en": "45 minutes"
       },
       "scope": {
-        "pl": "Strefa miejska (grupa do 15 osób)",
-        "en": "City zone (group of up to 15)"
+        "pl": "Strefa miejska (Opole), linie dzienne",
+        "en": "City zone (Opole), day lines"
       },
       "transportModes": [
         "bus"
       ],
       "priceNormal": 54,
-      "priceReduced": 27
+      "priceReduced": 27,
+      "pairs": [
+        "paper-unvalidated"
+      ]
     },
     {
       "category": "short",
       "name": {
         "pl": "Weekendowy miejski",
-        "en": "Weekend (city)"
+        "en": "Weekend, city"
       },
       "validity": {
         "pl": "od piątku 19:00 do niedzieli 23:00",
         "en": "Friday 19:00 to Sunday 23:00"
       },
       "scope": {
-        "pl": "Strefa miejska",
-        "en": "City zone"
+        "pl": "Strefa miejska (Opole)",
+        "en": "City zone (Opole)"
       },
       "transportModes": [
         "bus"
@@ -123,27 +130,28 @@
       "priceNormal": 22.2,
       "priceReduced": 11.1,
       "whereToBuy": {
-        "pl": "biletomat, punkt sprzedaży, e-portmonetka Opolki",
-        "en": "ticket machine, point of sale, Opolka e-wallet"
+        "pl": "biletomat stacjonarny, biletomat w autobusie, kasa MZK, kiosk; e-portmonetka Opolki; aplikacje Opole+, SkyCash, zBiletem, moBilet",
+        "en": "ticket machine at the stop, machine on the bus, MZK ticket office, kiosk; Opolka e-purse; Opole+, SkyCash, zBiletem, moBilet apps"
       },
-      "media": [
-        "paper",
-        "cityCard"
+      "pairs": [
+        "paper-unvalidated-timed",
+        "city-card-tap-timed",
+        "app-active-on-purchase-timed"
       ]
     },
     {
       "category": "other",
       "name": {
         "pl": "10-dniowy na okaziciela miejski",
-        "en": "10 days, bearer (city)"
+        "en": "10-day bearer, city"
       },
       "validity": {
         "pl": "10 dni",
         "en": "10 days"
       },
       "scope": {
-        "pl": "Strefa miejska",
-        "en": "City zone"
+        "pl": "Strefa miejska (Opole)",
+        "en": "City zone (Opole)"
       },
       "transportModes": [
         "bus"
@@ -151,23 +159,26 @@
       "priceNormal": 61,
       "priceReduced": 30.5,
       "whereToBuy": {
-        "pl": "Opolka: e-sklep, biletomat, punkt obsługi",
-        "en": "Opolka card: online shop, ticket machine, service point"
-      }
+        "pl": "na Opolkę: kasa MZK, punkt POS, biletomat stacjonarny, e-sklep opolka.mzkopole.pl",
+        "en": "on the Opolka card: MZK ticket office, POS outlet, ticket machine at the stop, opolka.mzkopole.pl web shop"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
     },
     {
       "category": "long",
       "name": {
         "pl": "30-dniowy na okaziciela miejski",
-        "en": "30 days, bearer (city)"
+        "en": "30-day bearer, city"
       },
       "validity": {
         "pl": "30 dni",
         "en": "30 days"
       },
       "scope": {
-        "pl": "Strefa miejska",
-        "en": "City zone"
+        "pl": "Strefa miejska (Opole)",
+        "en": "City zone (Opole)"
       },
       "transportModes": [
         "bus"
@@ -175,23 +186,26 @@
       "priceNormal": 190,
       "priceReduced": 95,
       "whereToBuy": {
-        "pl": "Opolka: e-sklep, biletomat, punkt obsługi",
-        "en": "Opolka card: online shop, ticket machine, service point"
-      }
+        "pl": "na Opolkę: kasa MZK, punkt POS, biletomat stacjonarny, e-sklep opolka.mzkopole.pl",
+        "en": "on the Opolka card: MZK ticket office, POS outlet, ticket machine at the stop, opolka.mzkopole.pl web shop"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
     },
     {
       "category": "long",
       "name": {
         "pl": "30-dniowy imienny miejski",
-        "en": "30 days, named (city)"
+        "en": "30-day personal, city"
       },
       "validity": {
         "pl": "30 dni",
         "en": "30 days"
       },
       "scope": {
-        "pl": "Strefa miejska",
-        "en": "City zone"
+        "pl": "Strefa miejska (Opole)",
+        "en": "City zone (Opole)"
       },
       "transportModes": [
         "bus"
@@ -199,23 +213,27 @@
       "priceNormal": 121,
       "priceReduced": 60.5,
       "whereToBuy": {
-        "pl": "Opolka: e-sklep, biletomat, punkt obsługi",
-        "en": "Opolka card: online shop, ticket machine, service point"
-      }
+        "pl": "na Opolkę: kasa MZK, punkt POS, biletomat stacjonarny, e-sklep opolka.mzkopole.pl; aplikacja Opole+",
+        "en": "on the Opolka card: MZK ticket office, POS outlet, ticket machine at the stop, opolka.mzkopole.pl web shop; Opole+ app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
     },
     {
       "category": "long",
       "name": {
-        "pl": "30-dniowy imienny miejski trasowany (1–2 linie)",
-        "en": "30 days, named, route-based (city, 1–2 lines)"
+        "pl": "30-dniowy imienny miejski trasowany (1 lub 2 linie)",
+        "en": "30-day personal, city, 1 or 2 lines"
       },
       "validity": {
         "pl": "30 dni",
         "en": "30 days"
       },
       "scope": {
-        "pl": "Strefa miejska (1–2 wybrane linie dzienne)",
-        "en": "City zone (1–2 chosen day lines)"
+        "pl": "Strefa miejska (Opole), 1 lub 2 wybrane linie dzienne",
+        "en": "City zone (Opole), 1 or 2 chosen day lines"
       },
       "transportModes": [
         "bus"
@@ -223,23 +241,27 @@
       "priceNormal": 96,
       "priceReduced": 48,
       "whereToBuy": {
-        "pl": "Opolka: e-sklep, biletomat, punkt obsługi",
-        "en": "Opolka card: online shop, ticket machine, service point"
-      }
+        "pl": "na Opolkę: kasa MZK, punkt POS, biletomat stacjonarny, e-sklep opolka.mzkopole.pl; aplikacja Opole+",
+        "en": "on the Opolka card: MZK ticket office, POS outlet, ticket machine at the stop, opolka.mzkopole.pl web shop; Opole+ app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
     },
     {
       "category": "long",
       "name": {
         "pl": "90-dniowy imienny miejski",
-        "en": "90 days, named (city)"
+        "en": "90-day personal, city"
       },
       "validity": {
         "pl": "90 dni",
         "en": "90 days"
       },
       "scope": {
-        "pl": "Strefa miejska",
-        "en": "City zone"
+        "pl": "Strefa miejska (Opole)",
+        "en": "City zone (Opole)"
       },
       "transportModes": [
         "bus"
@@ -247,65 +269,104 @@
       "priceNormal": 350,
       "priceReduced": 175,
       "whereToBuy": {
-        "pl": "Opolka: e-sklep, biletomat, punkt obsługi",
-        "en": "Opolka card: online shop, ticket machine, service point"
-      }
+        "pl": "na Opolkę: kasa MZK, punkt POS, biletomat stacjonarny, e-sklep opolka.mzkopole.pl; aplikacja Opole+",
+        "en": "on the Opolka card: MZK ticket office, POS outlet, ticket machine at the stop, opolka.mzkopole.pl web shop; Opole+ app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
     },
     {
       "category": "long",
       "name": {
         "pl": "150-dniowy semestralny imienny miejski",
-        "en": "150 days, semester, named (city)"
+        "en": "150-day semester personal, city"
       },
       "validity": {
         "pl": "150 dni",
         "en": "150 days"
       },
       "scope": {
-        "pl": "Strefa miejska (1–2 wybrane linie dzienne)",
-        "en": "City zone (1–2 chosen day lines)"
+        "pl": "Strefa miejska (Opole), 1 lub 2 wybrane linie dzienne",
+        "en": "City zone (Opole), 1 or 2 chosen day lines"
       },
       "transportModes": [
         "bus"
       ],
       "priceReduced": 224,
       "whereToBuy": {
-        "pl": "Opolka: e-sklep, biletomat, punkt obsługi",
-        "en": "Opolka card: online shop, ticket machine, service point"
-      }
+        "pl": "na Opolkę: kasa MZK, punkt POS, biletomat stacjonarny, e-sklep opolka.mzkopole.pl",
+        "en": "on the Opolka card: MZK ticket office, POS outlet, ticket machine at the stop, opolka.mzkopole.pl web shop"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
     },
     {
       "category": "long",
       "name": {
         "pl": "Wakacyjny szkolny imienny miejski",
-        "en": "School summer, named (city)"
+        "en": "Summer school pass, city"
       },
       "validity": {
         "pl": "1 lipca – 31 sierpnia",
         "en": "1 July – 31 August"
       },
       "scope": {
-        "pl": "Strefa miejska (linie dzienne)",
-        "en": "City zone (day lines)"
+        "pl": "Strefa miejska (Opole), linie dzienne",
+        "en": "City zone (Opole), day lines"
       },
       "transportModes": [
         "bus"
       ],
       "priceReduced": 82,
       "whereToBuy": {
-        "pl": "Opolka: e-sklep, biletomat, punkt obsługi",
-        "en": "Opolka card: online shop, ticket machine, service point"
-      }
+        "pl": "na Opolkę: kasa MZK, punkt POS, biletomat stacjonarny, e-sklep opolka.mzkopole.pl",
+        "en": "on the Opolka card: MZK ticket office, POS outlet, ticket machine at the stop, opolka.mzkopole.pl web shop"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
     },
     {
       "category": "single",
       "name": {
         "pl": "Jednorazowy pozamiejski",
-        "en": "Single ride (suburban)"
+        "en": "Single, suburban"
       },
       "validity": {
         "pl": "60 minut",
         "en": "60 minutes"
+      },
+      "scope": {
+        "pl": "Cała sieć, linie dzienne",
+        "en": "Whole network, day lines"
+      },
+      "transportModes": [
+        "bus"
+      ],
+      "priceNormal": 5.4,
+      "priceReduced": 2.7,
+      "whereToBuy": {
+        "pl": "biletomat stacjonarny, biletomat w autobusie, kasa MZK, kiosk; e-portmonetka Opolki; aplikacje Opole+, SkyCash, zBiletem, moBilet",
+        "en": "ticket machine at the stop, machine on the bus, MZK ticket office, kiosk; Opolka e-purse; Opole+, SkyCash, zBiletem, moBilet apps"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "city-card-tap",
+        "app-active-on-purchase"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Jednorazowy wewnątrzstrefowy",
+        "en": "Single, within the suburban zone"
+      },
+      "validity": {
+        "pl": "1 przejazd",
+        "en": "1 ride"
       },
       "scope": {
         "pl": "Strefa pozamiejska",
@@ -314,58 +375,31 @@
       "transportModes": [
         "bus"
       ],
-      "priceNormal": 5.4,
-      "priceReduced": 2.7,
-      "whereToBuy": {
-        "pl": "biletomat, punkt sprzedaży, e-portmonetka Opolki",
-        "en": "ticket machine, point of sale, Opolka e-wallet"
-      },
-      "media": [
-        "paper",
-        "cityCard"
-      ]
-    },
-    {
-      "category": "single",
-      "name": {
-        "pl": "Jednorazowy wewnątrzstrefowy",
-        "en": "Single ride within the suburban zone"
-      },
-      "validity": {
-        "pl": "Jeden przejazd",
-        "en": "One ride"
-      },
-      "scope": {
-        "pl": "Wyłącznie strefa pozamiejska",
-        "en": "Suburban zone only"
-      },
-      "transportModes": [
-        "bus"
-      ],
       "priceNormal": 3.2,
       "priceReduced": 1.6,
       "whereToBuy": {
-        "pl": "biletomat, punkt sprzedaży, e-portmonetka Opolki",
-        "en": "ticket machine, point of sale, Opolka e-wallet"
+        "pl": "biletomat stacjonarny, biletomat w autobusie, kasa MZK, kiosk; e-portmonetka Opolki; aplikacje Opole+, SkyCash, zBiletem, moBilet",
+        "en": "ticket machine at the stop, machine on the bus, MZK ticket office, kiosk; Opolka e-purse; Opole+, SkyCash, zBiletem, moBilet apps"
       },
-      "media": [
-        "paper",
-        "cityCard"
+      "pairs": [
+        "paper-unvalidated",
+        "city-card-tap",
+        "app-active-on-purchase"
       ]
     },
     {
       "category": "short",
       "name": {
         "pl": "Dobowy pozamiejski",
-        "en": "24 hours (suburban)"
+        "en": "24-hour, suburban"
       },
       "validity": {
         "pl": "24 godziny",
         "en": "24 hours"
       },
       "scope": {
-        "pl": "Cała sieć",
-        "en": "Whole network"
+        "pl": "Cała sieć (strefa miejska i pozamiejska)",
+        "en": "Whole network (city and suburban zones)"
       },
       "transportModes": [
         "bus"
@@ -373,27 +407,28 @@
       "priceNormal": 19,
       "priceReduced": 9.5,
       "whereToBuy": {
-        "pl": "biletomat, punkt sprzedaży, e-portmonetka Opolki",
-        "en": "ticket machine, point of sale, Opolka e-wallet"
+        "pl": "biletomat stacjonarny, biletomat w autobusie, kasa MZK, kiosk; e-portmonetka Opolki; aplikacje Opole+, SkyCash, zBiletem, moBilet",
+        "en": "ticket machine at the stop, machine on the bus, MZK ticket office, kiosk; Opolka e-purse; Opole+, SkyCash, zBiletem, moBilet apps"
       },
-      "media": [
-        "paper",
-        "cityCard"
+      "pairs": [
+        "paper-unvalidated-timed",
+        "city-card-tap-timed",
+        "app-active-on-purchase-timed"
       ]
     },
     {
       "category": "long",
       "name": {
         "pl": "30-dniowy imienny pozamiejski trasowany (1 linia)",
-        "en": "30 days, named, route-based (suburban, 1 line)"
+        "en": "30-day personal, suburban, 1 line"
       },
       "validity": {
         "pl": "30 dni",
         "en": "30 days"
       },
       "scope": {
-        "pl": "Strefa pozamiejska (1 wybrana linia)",
-        "en": "Suburban zone (1 chosen line)"
+        "pl": "Wybrana linia (strefa miejska i pozamiejska)",
+        "en": "One chosen line (city and suburban zones)"
       },
       "transportModes": [
         "bus"
@@ -401,23 +436,27 @@
       "priceNormal": 143,
       "priceReduced": 71.5,
       "whereToBuy": {
-        "pl": "Opolka: e-sklep, biletomat, punkt obsługi",
-        "en": "Opolka card: online shop, ticket machine, service point"
-      }
+        "pl": "na Opolkę: kasa MZK, punkt POS, biletomat stacjonarny, e-sklep opolka.mzkopole.pl; aplikacja Opole+",
+        "en": "on the Opolka card: MZK ticket office, POS outlet, ticket machine at the stop, opolka.mzkopole.pl web shop; Opole+ app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
     },
     {
       "category": "long",
       "name": {
         "pl": "30-dniowy imienny pozamiejski",
-        "en": "30 days, named (suburban)"
+        "en": "30-day personal, suburban"
       },
       "validity": {
         "pl": "30 dni",
         "en": "30 days"
       },
       "scope": {
-        "pl": "Cała sieć",
-        "en": "Whole network"
+        "pl": "Cała sieć (strefa miejska i pozamiejska)",
+        "en": "Whole network (city and suburban zones)"
       },
       "transportModes": [
         "bus"
@@ -425,23 +464,27 @@
       "priceNormal": 160,
       "priceReduced": 80,
       "whereToBuy": {
-        "pl": "Opolka: e-sklep, biletomat, punkt obsługi",
-        "en": "Opolka card: online shop, ticket machine, service point"
-      }
+        "pl": "na Opolkę: kasa MZK, punkt POS, biletomat stacjonarny, e-sklep opolka.mzkopole.pl; aplikacja Opole+",
+        "en": "on the Opolka card: MZK ticket office, POS outlet, ticket machine at the stop, opolka.mzkopole.pl web shop; Opole+ app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
     },
     {
       "category": "long",
       "name": {
         "pl": "30-dniowy imienny wewnątrzstrefowy",
-        "en": "30 days, named, within the suburban zone"
+        "en": "30-day personal, within the suburban zone"
       },
       "validity": {
         "pl": "30 dni",
         "en": "30 days"
       },
       "scope": {
-        "pl": "Wyłącznie strefa pozamiejska",
-        "en": "Suburban zone only"
+        "pl": "Strefa pozamiejska",
+        "en": "Suburban zone"
       },
       "transportModes": [
         "bus"
@@ -449,23 +492,27 @@
       "priceNormal": 89,
       "priceReduced": 44.5,
       "whereToBuy": {
-        "pl": "Opolka: e-sklep, biletomat, punkt obsługi",
-        "en": "Opolka card: online shop, ticket machine, service point"
-      }
+        "pl": "na Opolkę: kasa MZK, punkt POS, biletomat stacjonarny, e-sklep opolka.mzkopole.pl; aplikacja Opole+",
+        "en": "on the Opolka card: MZK ticket office, POS outlet, ticket machine at the stop, opolka.mzkopole.pl web shop; Opole+ app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
     },
     {
       "category": "long",
       "name": {
         "pl": "90-dniowy imienny pozamiejski",
-        "en": "90 days, named (suburban)"
+        "en": "90-day personal, suburban"
       },
       "validity": {
         "pl": "90 dni",
         "en": "90 days"
       },
       "scope": {
-        "pl": "Cała sieć",
-        "en": "Whole network"
+        "pl": "Cała sieć (strefa miejska i pozamiejska)",
+        "en": "Whole network (city and suburban zones)"
       },
       "transportModes": [
         "bus"
@@ -473,91 +520,38 @@
       "priceNormal": 462,
       "priceReduced": 231,
       "whereToBuy": {
-        "pl": "Opolka: e-sklep, biletomat, punkt obsługi",
-        "en": "Opolka card: online shop, ticket machine, service point"
-      }
+        "pl": "na Opolkę: kasa MZK, punkt POS, biletomat stacjonarny, e-sklep opolka.mzkopole.pl; aplikacja Opole+",
+        "en": "on the Opolka card: MZK ticket office, POS outlet, ticket machine at the stop, opolka.mzkopole.pl web shop; Opole+ app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
     },
     {
       "category": "long",
       "name": {
         "pl": "Wakacyjny szkolny imienny pozamiejski",
-        "en": "School summer, named (suburban)"
+        "en": "Summer school pass, suburban"
       },
       "validity": {
         "pl": "1 lipca – 31 sierpnia",
         "en": "1 July – 31 August"
       },
       "scope": {
-        "pl": "Cała sieć (linie dzienne)",
-        "en": "Whole network (day lines)"
+        "pl": "Cała sieć, linie dzienne",
+        "en": "Whole network, day lines"
       },
       "transportModes": [
         "bus"
       ],
       "priceReduced": 122,
       "whereToBuy": {
-        "pl": "Opolka: e-sklep, biletomat, punkt obsługi",
-        "en": "Opolka card: online shop, ticket machine, service point"
-      }
-    }
-  ],
-  "media": [
-    {
-      "type": "paper",
-      "action": {
-        "pl": "Skasuj w kasowniku",
-        "en": "Validate in the validator"
+        "pl": "na Opolkę: kasa MZK, punkt POS, biletomat stacjonarny, e-sklep opolka.mzkopole.pl",
+        "en": "on the Opolka card: MZK ticket office, POS outlet, ticket machine at the stop, opolka.mzkopole.pl web shop"
       },
-      "when": {
-        "pl": "Zaraz po wejściu do autobusu",
-        "en": "Right after boarding the bus"
-      },
-      "steps": [
-        {
-          "pl": "Skasuj bilet w kasowniku zaraz po wejściu.",
-          "en": "Validate the ticket right after boarding."
-        },
-        {
-          "pl": "Sprawdź, czy kasownik nadrukował bilet.",
-          "en": "Check that the validator printed on the ticket."
-        },
-        {
-          "pl": "Bilet z biletomatu w autobusie skasuj od razu po zakupie.",
-          "en": "Validate a ticket from the on-board machine right after buying."
-        },
-        {
-          "pl": "Okaż skasowany bilet kontrolerowi na żądanie.",
-          "en": "Show the validated ticket to an inspector on request."
-        }
-      ]
-    },
-    {
-      "type": "cityCard",
-      "name": {
-        "pl": "Opolka",
-        "en": "Opolka"
-      },
-      "action": {
-        "pl": "Zbliż kartę do kasownika",
-        "en": "Tap the card on the validator"
-      },
-      "when": {
-        "pl": "Zaraz po wejściu do autobusu",
-        "en": "Right after boarding the bus"
-      },
-      "steps": [
-        {
-          "pl": "Wybierz bilet na wyświetlaczu kasownika.",
-          "en": "Choose the ticket on the validator display."
-        },
-        {
-          "pl": "Zbliż kartę Opolka do czytnika kasownika.",
-          "en": "Tap your Opolka card on the validator reader."
-        },
-        {
-          "pl": "Poczekaj na sygnał dźwiękowy i komunikat.",
-          "en": "Wait for the beep and the message."
-        }
+      "pairs": [
+        "city-card-period"
       ]
     }
   ],
@@ -569,51 +563,54 @@
         "en": "Luggage"
       },
       "note": {
-        "pl": "Nie na siedzeniach i nie w przejściu",
-        "en": "Not on seats or in the aisle"
+        "pl": "tak, by nie utrudniał przejścia",
+        "en": "placed so it does not block the aisle"
       },
-      "transportModes": [
-        "bus"
-      ],
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
+      },
       "conditions": {
-        "pl": "Bagaż nie może blokować przejścia, kasowników ani biletomatu. Duży plecak zdejmij zaraz po wejściu.",
-        "en": "Luggage must not block the aisle, validators or the ticket machine. Take off a large backpack right after boarding."
+        "pl": "Bagażu nie wolno kłaść na siedzeniach. Plecak turystyczny zdejmij po wejściu do autobusu.",
+        "en": "Luggage may not be put on seats. Take off a large backpack when you board."
       }
     },
     {
       "type": "bike",
       "item": {
         "pl": "Rower",
-        "en": "Bicycle"
+        "en": "Bike"
       },
       "note": {
-        "pl": "Bez opłaty",
-        "en": "Free of charge"
+        "pl": "tylko w miejscu z piktogramem roweru",
+        "en": "only in the place marked with a bike sign"
       },
-      "transportModes": [
-        "bus"
-      ],
+      "feeText": {
+        "pl": "bezpłatnie, w dni robocze poza 6:00–9:00 i 13:00–17:00",
+        "en": "free, on working days outside 6:00–9:00 and 13:00–17:00"
+      },
       "conditions": {
-        "pl": "Tylko w miejscu z piktogramem roweru; wchodzisz ostatni i unieruchamiasz rower. W dni robocze nie w godz. 6:00–9:00 i 13:00–17:00.",
-        "en": "Only in the place with the bicycle pictogram; board last and secure the bicycle. On working days not 6:00–9:00 and 13:00–17:00."
+        "pl": "Wsiadaj jako ostatni i unieruchom rower na cały przejazd. Na żądanie osoby uprawnionej do tego miejsca opuść autobus.",
+        "en": "Board last and secure the bike for the whole ride. Leave the bus if someone entitled to that space asks for it."
       }
     },
     {
       "type": "other",
       "item": {
-        "pl": "Hulajnoga i inne urządzenia transportu osobistego",
-        "en": "Scooter and other personal transport devices"
+        "pl": "Hulajnoga elektryczna, UTO",
+        "en": "E-scooter, personal transporter"
       },
       "note": {
-        "pl": "Tylko w miejscu z piktogramem roweru",
-        "en": "Only in the place with the bicycle pictogram"
+        "pl": "tylko w miejscu z piktogramem roweru",
+        "en": "only in the place marked with a bike sign"
       },
-      "transportModes": [
-        "bus"
-      ],
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
+      },
       "conditions": {
-        "pl": "Złóż urządzenie na czas przejazdu, jeśli konstrukcja na to pozwala. Wchodzisz ostatni i unieruchamiasz je.",
-        "en": "Fold the device for the ride if its design allows. Board last and secure it."
+        "pl": "Wsiadaj jako ostatni i złóż urządzenie, jeśli się da.",
+        "en": "Board last and fold the device if it can be folded."
       }
     },
     {
@@ -623,39 +620,41 @@
         "en": "Animal"
       },
       "note": {
-        "pl": "Mały zwierzak w transporterze, pies na smyczy z kagańcem",
-        "en": "Small pet in a carrier, dog on a lead with a muzzle"
+        "pl": "małe zwierzę w transporterze; pies na smyczy i w kagańcu",
+        "en": "small pet in a carrier; dog on a lead and muzzled"
       },
-      "transportModes": [
-        "bus"
-      ],
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
+      },
       "conditions": {
-        "pl": "Pies musi mieć smycz i kaganiec albo jechać w zamkniętym transporterze; miej przy sobie dokument szczepień. Zwierząt gospodarskich nie wolno przewozić.",
-        "en": "A dog needs a lead and a muzzle or a closed carrier; carry the vaccination document. Farm animals are not allowed."
+        "pl": "Miej przy sobie dokument aktualnych szczepień psa. Zwierząt gospodarskich przewozić nie wolno.",
+        "en": "Carry the dog’s up-to-date vaccination record. Farm animals are not allowed."
       }
     },
     {
       "type": "stroller",
       "item": {
-        "pl": "Wózek dziecięcy i inwalidzki",
-        "en": "Pram and wheelchair"
+        "pl": "Wózek dziecięcy",
+        "en": "Pushchair"
       },
       "note": {
-        "pl": "Oznaczone miejsce w autobusie",
-        "en": "Marked place on the bus"
+        "pl": "w miejscu oznaczonym piktogramem",
+        "en": "in the marked space"
       },
-      "transportModes": [
-        "bus"
-      ],
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
+      },
       "conditions": {
-        "pl": "Wózek jedzie w oznaczonym miejscu. Na żądanie osoby na wózku inwalidzkim zwolnij to miejsce z wózka dziecięcego.",
-        "en": "A pram goes in the marked place. At the request of a wheelchair user, free that place."
+        "pl": "Osoby z dzieckiem w wózku mają pierwszeństwo do oznaczonych miejsc.",
+        "en": "People with a child in a pushchair have priority to the marked spaces."
       }
     }
   ],
   "rulesNote": {
-    "pl": "Przewóz roweru jest bezpłatny. Zasady bagażu i zwierząt pochodzą z Regulaminu przewozu obowiązującego od 1.10.2026 (PDF).",
-    "en": "Carrying a bicycle is free. Luggage and animal rules come from the Carriage Regulations valid from 1 Oct 2026 (PDF)."
+    "pl": "Bilet papierowy skasuj zaraz po wejściu do autobusu albo zaraz po zakupie w biletomacie w autobusie i sprawdź nadruk z kasownika. W piątki właściciele samochodów osobowych jeżdżą bezpłatnie z dowodem rejestracyjnym i dokumentem tożsamości.",
+    "en": "Validate a paper ticket right after boarding, or right after buying it at the machine on the bus, and check the validator print. On Fridays car owners ride free with the vehicle registration and an ID."
   },
   "rulesUrl": "https://pop.mzkopole.pl/wp-content/uploads/Regulamin-Przewozu-obowiazujacy-od-01.10.2026.pdf"
 }

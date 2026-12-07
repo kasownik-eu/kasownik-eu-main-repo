@@ -1,0 +1,33 @@
+[
+  {
+    "slug": "bialystok",
+    "name": {
+      "pl": "Białystok"
+    },
+    "primary": true
+  },
+  {
+    "slug": "choroszcz",
+    "name": {
+      "pl": "Choroszcz"
+    }
+  },
+  {
+    "slug": "dobrzyniewo-duze",
+    "name": {
+      "pl": "Dobrzyniewo Duże"
+    }
+  },
+  {
+    "slug": "juchnowiec-koscielny",
+    "name": {
+      "pl": "Juchnowiec Kościelny"
+    }
+  },
+  {
+    "slug": "wasilkow",
+    "name": {
+      "pl": "Wasilków"
+    }
+  }
+]

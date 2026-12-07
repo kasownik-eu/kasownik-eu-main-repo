@@ -1,0 +1,171 @@
+{
+  "enabled": true,
+  "items": [
+    {
+      "name": {
+        "pl": "Gdynia",
+        "en": "Gdynia"
+      },
+      "covers": {
+        "pl": "miasto Gdynia",
+        "en": "the city of Gdynia"
+      }
+    },
+    {
+      "name": {
+        "pl": "Sopot",
+        "en": "Sopot"
+      },
+      "covers": {
+        "pl": "miasto Sopot",
+        "en": "the city of Sopot"
+      }
+    },
+    {
+      "name": {
+        "pl": "Rumia",
+        "en": "Rumia"
+      },
+      "covers": {
+        "pl": "miasto Rumia",
+        "en": "the town of Rumia"
+      }
+    },
+    {
+      "name": {
+        "pl": "Reda",
+        "en": "Reda"
+      },
+      "covers": {
+        "pl": "miasto Reda",
+        "en": "the town of Reda"
+      }
+    },
+    {
+      "name": {
+        "pl": "Wejherowo",
+        "en": "Wejherowo"
+      },
+      "covers": {
+        "pl": "miasto Wejherowo",
+        "en": "the town of Wejherowo"
+      }
+    },
+    {
+      "name": {
+        "pl": "Gmina Wejherowo",
+        "en": "Wejherowo Commune"
+      },
+      "covers": {
+        "pl": "Łężyce",
+        "en": "Łężyce"
+      }
+    },
+    {
+      "name": {
+        "pl": "Gmina Kosakowo",
+        "en": "Kosakowo Commune"
+      },
+      "covers": {
+        "pl": "m.in. Kosakowo, Pogórze, Rewa, Mosty",
+        "en": "including Kosakowo, Pogórze, Rewa, Mosty"
+      }
+    },
+    {
+      "name": {
+        "pl": "Gmina Żukowo",
+        "en": "Żukowo Commune"
+      },
+      "covers": {
+        "pl": "m.in. Chwaszczyno, Miszewo, Tuchom, Żukowo",
+        "en": "including Chwaszczyno, Miszewo, Tuchom, Żukowo"
+      }
+    },
+    {
+      "name": {
+        "pl": "Gmina Szemud",
+        "en": "Szemud Commune"
+      },
+      "covers": {
+        "pl": "m.in. Bojano, Kielno, Koleczkowo, Szemud",
+        "en": "including Bojano, Kielno, Koleczkowo, Szemud"
+      }
+    }
+  ],
+  "diagram": {
+    "type": "cluster",
+    "places": [
+      {
+        "name": {
+          "pl": "Gdynia",
+          "en": "Gdynia"
+        },
+        "zone": 0
+      },
+      {
+        "name": {
+          "pl": "Sopot",
+          "en": "Sopot"
+        },
+        "zone": 1
+      },
+      {
+        "name": {
+          "pl": "Rumia",
+          "en": "Rumia"
+        },
+        "zone": 2
+      },
+      {
+        "name": {
+          "pl": "Reda",
+          "en": "Reda"
+        },
+        "zone": 3
+      },
+      {
+        "name": {
+          "pl": "Wejherowo",
+          "en": "Wejherowo"
+        },
+        "zone": 4
+      },
+      {
+        "name": {
+          "pl": "Gmina Wejherowo",
+          "en": "Wejherowo Commune"
+        },
+        "zone": 5
+      },
+      {
+        "name": {
+          "pl": "Gmina Kosakowo",
+          "en": "Kosakowo Commune"
+        },
+        "zone": 6
+      },
+      {
+        "name": {
+          "pl": "Gmina Żukowo",
+          "en": "Żukowo Commune"
+        },
+        "zone": 7
+      },
+      {
+        "name": {
+          "pl": "Gmina Szemud",
+          "en": "Szemud Commune"
+        },
+        "zone": 8
+      }
+    ]
+  },
+  "noteTitle": {
+    "pl": "Strefa Sopotu",
+    "en": "Sopot zone"
+  },
+  "note": {
+    "pl": "W strefie Sopotu pojedziesz też na biletach ZTM Gdańsk: 1-przejazdowych, 75-minutowych i 24-godzinnych.",
+    "en": "In the Sopot zone you can also travel on ZTM Gdansk single-ride, 75-minute and 24-hour tickets."
+  }
+}

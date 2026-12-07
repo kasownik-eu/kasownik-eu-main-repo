@@ -1,0 +1,36 @@
+{
+  "enabled": true,
+  "items": [
+    {
+      "name": {
+        "pl": "Strefa I",
+        "en": "Zone I"
+      },
+      "covers": {
+        "pl": "Bydgoszcz w granicach miasta oraz całe linie 56, 80 i 35N",
+        "en": "Bydgoszcz within city limits, plus lines 56, 80 and 35N in full"
+      }
+    },
+    {
+      "name": {
+        "pl": "Strefa II",
+        "en": "Zone II"
+      },
+      "covers": {
+        "pl": "Gminy Osielsko, Białe Błota, Dobrcz, Nowa Wieś Wielka i Dąbrowa Chełmińska",
+        "en": "The municipalities of Osielsko, Białe Błota, Dobrcz, Nowa Wieś Wielka and Dąbrowa Chełmińska"
+      }
+    }
+  ],
+  "diagram": {
+    "type": "rings"
+  },
+  "noteTitle": {
+    "pl": "Bilet na właściwą strefę",
+    "en": "A ticket for the right zone"
+  },
+  "note": {
+    "pl": "W strefie II potrzebny jest bilet ważny w strefie I i II. Bilet godzinny działa tylko w strefie I, a jednorazowy, dobowy i 5-dobowy w całej sieci.",
+    "en": "In zone II you need a ticket valid in zones I and II. The 1-hour ticket works in zone I only; single, 24-hour and 5-day tickets cover the whole network."
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "name": "Zarząd Białostockiej Komunikacji Miejskiej",
+  "displayName": {
+    "pl": "BKM Białystok"
+  },
+  "shortName": "BKM",
+  "label": {
+    "pl": "Organizator transportu · Białystok",
+    "en": "Transport authority · Białystok"
+  },
+  "logo": {
+    "file": "logo.png",
+    "alt": {
+      "pl": "Logo BKM Białystok",
+      "en": "BKM Białystok logo"
+    },
+    "background": "light"
+  },
+  "description": {
+    "pl": "Zarząd Białostockiej Komunikacji Miejskiej to jednostka Urzędu Miejskiego w Białymstoku, która organizuje autobusową komunikację miejską w Białymstoku i w sąsiednich gminach. Ustala trasy i rozkłady jazdy oraz sprzedaje bilety, a przewozy realizują trzy spółki komunalne.",
+    "en": "The Białystok City Transport Board is a unit of the Białystok City Office that organises bus transport in Białystok and neighbouring municipalities. It plans routes and timetables and sells tickets, while three municipal companies run the buses."
+  },
+  "pageDescription": {
+    "pl": "BKM Białystok: ceny biletów, płatność kartą w autobusie, biletomat, Karta Miejska i aplikacje oraz kasowanie krok po kroku. Strefy, bagaż i kontakt.",
+    "en": "BKM Białystok: ticket prices, paying by card on board, ticket machines, the City Card and apps, and validating step by step. Zones, luggage and contact."
+  },
+  "websiteUrl": "https://komunikacja.bialystok.pl/",
+  "timetableUrl": "https://komunikacja.bialystok.pl/pl/rozklad-jazdy/rozklady-jazdy/",
+  "transportModes": [
+    "bus"
+  ],
+  "currency": "PLN",
+  "paymentInfo": {
+    "pl": "karta płatnicza, telefon lub zegarek, BLIK w biletomatach, e-Portmonetka; gotówka i karta w punktach sprzedaży; aplikacje",
+    "en": "payment card, phone or watch, BLIK at ticket machines, card e-purse; cash and card at sales points; apps"
+  },
+  "hotline": "+48 85 869 69 69",
+  "servicePoint": {
+    "pl": "Punkt Obsługi Klienta BKM, ul. Lipowa 16, pon.–pt. 9:00–17:00",
+    "en": "BKM Customer Service Point, 16 Lipowa St, Mon–Fri 9:00–17:00"
+  },
+  "verifiedAt": "2026-12-07",
+  "sources": {
+    "items": [
+      {
+        "label": {
+          "pl": "Oficjalna strona",
+          "en": "Official website"
+        },
+        "url": "https://komunikacja.bialystok.pl/"
+      },
+      {
+        "label": {
+          "pl": "Cennik biletów",
+          "en": "Price list"
+        },
+        "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/"
+      },
+      {
+        "label": {
+          "pl": "Strefy taryfowe",
+          "en": "Fare zones"
+        },
+        "url": "https://komunikacja.bialystok.pl/pl/bilety/strefy-taryfowe/"
+      },
+      {
+        "label": {
+          "pl": "Gdzie kupić bilet",
+          "en": "Where to buy a ticket"
+        },
+        "url": "https://komunikacja.bialystok.pl/pl/bilety/gdzie-kupic-bilet/"
+      },
+      {
+        "label": {
+          "pl": "Jak kupić bilet jednorazowy",
+          "en": "How to buy a single ticket"
+        },
+        "url": "https://komunikacja.bialystok.pl/pl/bilety/jak-kupic-bilet-jednorazowy/"
+      },
+      {
+        "label": {
+          "pl": "Smart Taryfa",
+          "en": "Smart Tariff"
+        },
+        "url": "https://komunikacja.bialystok.pl/pl/bilety/smart-taryfa/"
+      },
+      {
+        "label": {
+          "pl": "Bilet przez Internet",
+          "en": "Tickets online"
+        },
+        "url": "https://komunikacja.bialystok.pl/pl/bilety/bilet-przez-internet/"
+      },
+      {
+        "label": {
+          "pl": "Białostocka Karta Miejska",
+          "en": "City Card"
+        },
+        "url": "https://komunikacja.bialystok.pl/pl/karta-miejska/bialostocka-karta-miejska/"
+      },
+      {
+        "label": {
+          "pl": "Karta Miejska – FAQ",
+          "en": "City Card FAQ"
+        },
+        "url": "https://komunikacja.bialystok.pl/pl/karta-miejska/bialostocka-karta-miejska-faq/"
+      },
+      {
+        "label": {
+          "pl": "Punkty sprzedaży",
+          "en": "Sales points"
+        },
+        "url": "https://komunikacja.bialystok.pl/pl/bilety/punkty-sprzedazy-biletow/"
+      },
+      {
+        "label": {
+          "pl": "Regulamin przewozu",
+          "en": "Conditions of carriage"
+        },
+        "url": "https://komunikacja.bialystok.pl/pl/informacje/przepisy-i-regulaminy/regulamin_przewozu_osob_bagazu_i_zwierzat/"
+      },
+      {
+        "label": {
+          "pl": "Kontakt",
+          "en": "Contact"
+        },
+        "url": "https://komunikacja.bialystok.pl/pl/informacje/kontakt/kontakt.html"
+      }
+    ],
+    "aiAssisted": true
+  },
+  "tariffSources": [
+    {
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/"
+    }
+  ],
+  "luggageSources": [
+    {
+      "url": "https://komunikacja.bialystok.pl/pl/informacje/przepisy-i-regulaminy/regulamin_przewozu_osob_bagazu_i_zwierzat/"
+    },
+    {
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/"
+    }
+  ],
+  "purchaseSources": [
+    {
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/gdzie-kupic-bilet/"
+    },
+    {
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/jak-kupic-bilet-jednorazowy/"
+    },
+    {
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/smart-taryfa/"
+    },
+    {
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/bilet-przez-internet/"
+    },
+    {
+      "url": "https://komunikacja.bialystok.pl/pl/karta-miejska/bialostocka-karta-miejska/"
+    },
+    {
+      "url": "https://komunikacja.bialystok.pl/pl/karta-miejska/bialostocka-karta-miejska-faq/"
+    },
+    {
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/punkty-sprzedazy-biletow/"
+    },
+    {
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/"
+    },
+    {
+      "url": "https://komunikacja.bialystok.pl/pl/informacje/przepisy-i-regulaminy/regulamin_przewozu_osob_bagazu_i_zwierzat/"
+    }
+  ],
+  "zoneSources": [
+    {
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/"
+    },
+    {
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/strefy-taryfowe/"
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "name": "Zarząd Dróg i Transportu Miejskiego w Lublinie",
+  "displayName": {
+    "pl": "ZDiTM Lublin"
+  },
+  "shortName": "ZDiTM",
+  "label": {
+    "pl": "Organizator transportu · Lublin",
+    "en": "Transport authority · Lublin"
+  },
+  "logo": {
+    "file": "logo.png",
+    "alt": {
+      "pl": "Logo ZDiTM Lublin",
+      "en": "ZDiTM Lublin logo"
+    },
+    "background": "light"
+  },
+  "description": {
+    "pl": "Zarząd Dróg i Transportu Miejskiego w Lublinie organizuje komunikację autobusową i trolejbusową w Lublinie i gminach ościennych. Odpowiada za linie, rozkłady jazdy i bilety, w tym system Lubika, a przejazdy wykonują przewoźnicy na jego zlecenie.",
+    "en": "Zarząd Dróg i Transportu Miejskiego in Lublin organises bus and trolleybus transport in Lublin and the neighbouring municipalities. It is responsible for routes, timetables and tickets, including the Lubika system, and contracted carriers run the vehicles."
+  },
+  "pageDescription": {
+    "pl": "ZDiTM Lublin: ceny biletów, zakup w kasowniku, aplikacji, automacie i na Karcie Lubika oraz kasowanie krok po kroku. Strefy, bagaż i kontakt.",
+    "en": "ZDiTM Lublin: ticket prices, buying at validators, in apps, at machines or on the Lubika card, and validating step by step. Zones, luggage and contact."
+  },
+  "websiteUrl": "https://zdtm.lublin.eu/",
+  "timetableUrl": "https://zdtm.lublin.eu/pl/rozklady/przystanki",
+  "transportModes": [
+    "bus",
+    "trolleybus"
+  ],
+  "currency": "PLN",
+  "paymentInfo": {
+    "pl": "karta płatnicza i telefon w kasowniku, BLIK, karta i przelew w aplikacji Lubika",
+    "en": "payment card and phone at the validator; BLIK, card and bank transfer in the Lubika app"
+  },
+  "hotline": "+48 81 466 96 64",
+  "servicePoint": {
+    "pl": "ul. Nałęczowska 14, pon. 7:45–17:15, wt.–pt. 7:45–15:15",
+    "en": "14 Nałęczowska St, Mon 7:45–17:15, Tue–Fri 7:45–15:15"
+  },
+  "verifiedAt": "2026-12-07",
+  "sources": {
+    "aiAssisted": true,
+    "items": [
+      {
+        "label": {
+          "pl": "Cennik",
+          "en": "Price list"
+        },
+        "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/"
+      },
+      {
+        "label": {
+          "pl": "Regulamin przewozu",
+          "en": "Conditions of carriage"
+        },
+        "url": "https://zdtm.lublin.eu/pl/przepisy-i-regulaminy/regulamin-przewozu-osob-i-rzeczy-srodkami-lokalnego-transportu-zbiorowego-wykonywanego-na-zlecenie-zarzadu-transportu-miejskiego-w-lublinie-1.html"
+      },
+      {
+        "label": {
+          "pl": "Przepisy porządkowe",
+          "en": "Public order rules"
+        },
+        "url": "https://zdtm.lublin.eu/pl/przepisy-i-regulaminy/przepisy-porzadkowe-w-gminnym-regularnym-przewozie-osob-realizowanym-w-lubelskiej-komunikacji-miejskiej.html"
+      },
+      {
+        "label": {
+          "pl": "Zasady systemu Lubika",
+          "en": "Lubika system rules"
+        },
+        "url": "https://lubika.zdtm.lublin.eu/rules/zasady-korzystania-z-systemu-lubika-2/"
+      },
+      {
+        "label": {
+          "pl": "Kasownik EMV",
+          "en": "EMV validator guide"
+        },
+        "url": "https://lubika.zdtm.lublin.eu/instrukcje/kasownik-emv/"
+      },
+      {
+        "label": {
+          "pl": "Strefy",
+          "en": "Zones"
+        },
+        "url": "https://zdtm.lublin.eu/pl/strefy-biletowe/strefy-biletowe.html"
+      },
+      {
+        "label": {
+          "pl": "Punkty sprzedaży",
+          "en": "Points of sale"
+        },
+        "url": "https://zdtm.lublin.eu/pl/punkty_sprzedazy"
+      },
+      {
+        "label": {
+          "pl": "Aplikacje na telefon",
+          "en": "Mobile apps"
+        },
+        "url": "https://zdtm.lublin.eu/pl/dla-pasazera/aplikacje-na-telefon"
+      },
+      {
+        "label": {
+          "pl": "Porozumienia z gminami",
+          "en": "Municipal agreements"
+        },
+        "url": "https://zdtm.lublin.eu/pl/aktualnosci/komunikacja-zamiejska-od-1-pazdziernika-br-nowe-strefy-biletowe-w-komunikacji-miejskiej.html"
+      },
+      {
+        "label": {
+          "pl": "Kontakt",
+          "en": "Contact"
+        },
+        "url": "https://zdtm.lublin.eu/pl/kontakt"
+      }
+    ]
+  },
+  "tariffSources": [
+    {
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/"
+    },
+    {
+      "url": "https://zdtm.lublin.eu/pl/przepisy-i-regulaminy/regulamin-przewozu-osob-i-rzeczy-srodkami-lokalnego-transportu-zbiorowego-wykonywanego-na-zlecenie-zarzadu-transportu-miejskiego-w-lublinie-1.html"
+    }
+  ],
+  "luggageSources": [
+    {
+      "url": "https://zdtm.lublin.eu/pl/przepisy-i-regulaminy/regulamin-przewozu-osob-i-rzeczy-srodkami-lokalnego-transportu-zbiorowego-wykonywanego-na-zlecenie-zarzadu-transportu-miejskiego-w-lublinie-1.html"
+    },
+    {
+      "url": "https://zdtm.lublin.eu/pl/przepisy-i-regulaminy/przepisy-porzadkowe-w-gminnym-regularnym-przewozie-osob-realizowanym-w-lubelskiej-komunikacji-miejskiej.html"
+    }
+  ],
+  "purchaseSources": [
+    {
+      "url": "https://zdtm.lublin.eu/pl/przepisy-i-regulaminy/regulamin-przewozu-osob-i-rzeczy-srodkami-lokalnego-transportu-zbiorowego-wykonywanego-na-zlecenie-zarzadu-transportu-miejskiego-w-lublinie-1.html"
+    },
+    {
+      "url": "https://lubika.zdtm.lublin.eu/rules/zasady-korzystania-z-systemu-lubika-2/"
+    },
+    {
+      "url": "https://lubika.zdtm.lublin.eu/instrukcje/kasownik-emv/"
+    },
+    {
+      "url": "https://zdtm.lublin.eu/pl/dla-pasazera/aplikacje-na-telefon"
+    },
+    {
+      "url": "https://zdtm.lublin.eu/pl/punkty_sprzedazy"
+    },
+    {
+      "url": "https://zdtm.lublin.eu/pl/bilety/punty-sprzedazy-biletow"
+    }
+  ],
+  "zoneSources": [
+    {
+      "url": "https://zdtm.lublin.eu/pl/strefy-biletowe/strefy-biletowe.html"
+    }
+  ]
+}

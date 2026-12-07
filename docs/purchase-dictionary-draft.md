@@ -217,6 +217,7 @@ Sens „przed wejściem do pojazdu”: nie pobierać aplikacji ani nie zakłada�
 | `app-operator-scan-qr` | Niektóre bilety trzeba potwierdzić w pojeździe. Po zakupie masz ograniczony czas, aby zeskanować kod QR w pojeździe i udowodnić, że jesteś na pokładzie. Dodatkowe informacje znajdziesz w liście biletów poniżej. |
 | `app-operator-confirm-in-vehicle` | Niektóre bilety trzeba potwierdzić w pojeździe, np. wpisując numer pojazdu. Sprawdź informacje w aplikacji. Po zakupie masz na to ograniczony czas. Dodatkowe informacje znajdziesz w liście biletów poniżej. |
 | `app-operator-activate-in-vehicle` (nowy, zatwierdzone) | Zaraz po wejściu do pojazdu aktywuj bilet w aplikacji. |
+| `app-operator-period` (nowy, zatwierdzone; MPK Kraków: mKKM, mKK/mKraków, EKP) | Bilet jest ważny od wybranej daty. Aplikacja/portal sprzedaje tylko bilety okresowe, więc krok 1 brzmi „Przed pierwszym przejazdem…”, a krok 2 „Kup bilet okresowy i wybierz datę, od której ma obowiązywać.” |
 
 Szczegóły (które bilety, jaki limit czasu, stop, rejestracja pakietu) to warstwa 2, na karcie biletu.
 
@@ -288,6 +289,7 @@ mówi tylko, jak skasować ten bilet na tym nośniku.
 |---|---|---|
 | `paper` | do skasowania w kasowniku | `time-single` × `paper-unvalidated` |
 | `vehicle` (nowa zakładka) | kupiony w pojeździe, skasowany od razu po zakupie | `time-single` × `vehicle-validated` |
+| `vehicle` | kupiony w pojeździe, nie wiadomo czy skasowany (np. PKM Jaworzno: u kierowcy) | `time-single` × `vehicle-check-validation` |
 | `app` | aktywny od zakupu | `time-single` × `app-active-on-purchase` |
 | `app` | skan QR w pojeździe | `time-single` × `app-scan-qr` |
 | `app` | potwierdzenie w pojeździe (np. numer pojazdu) | `time-single` × `app-confirm-in-vehicle` |
@@ -321,6 +323,14 @@ E-portmonetka (Wrocław URBANCARD EP, Opole Opolka) NIE jest kanałem w słownik
 - `steps`:
   1. Po wejściu do pojazdu od razu kup bilet.
   2. Bilet po zakupie jest już skasowany.
+
+**`time-single` × `vehicle-check-validation`** (nowy, zatwierdzone; PKM Jaworzno: operator nie podaje, czy bilet od kierowcy jest skasowany)
+- `action`: Kup bilet i sprawdź skasowanie
+- `when`: Zaraz po zakupie w pojeździe
+- `steps`:
+  1. Po wejściu do pojazdu od razu kup bilet.
+  2. Sprawdź, czy na bilecie jest data i godzina skasowania.
+  3. Jeśli ich nie ma, zapytaj kierowcę, czy bilet trzeba skasować. Jeśli tak, skasuj go w kasowniku w pojeździe.
 
 **`time-single` × `app-active-on-purchase`** (zatwierdzone, kroki użytkownika)
 - `action`: Kup bilet w aplikacji
@@ -420,7 +430,7 @@ Brak par `paper` i `vehicle` (bilet Start/Stop tam nie występuje). Start/Stop t
 
 Bilety dzienne, 24/48/72h, weekendowe itd. kasuje się raz i działają przez cały okres. Osobne klucze `-timed` dla każdej pary T1,
 kroki jak w T1 + ostatni krok (wersja b): „Jednorazowe skasowanie wystarczy: bilet działa przez cały okres ważności.”
-(jednoprzejazdowe zostają na kluczach bez `-timed`). Klucze: `paper-unvalidated-timed`, `vehicle-validated-timed`,
+(jednoprzejazdowe zostają na kluczach bez `-timed`). Klucze: `paper-unvalidated-timed`, `vehicle-validated-timed`, `vehicle-check-validation-timed`,
 `app-active-on-purchase-timed`, `app-scan-qr-timed`, `app-confirm-in-vehicle-timed`, `app-activate-in-vehicle-timed`,
 `payment-card-select-double-tap-timed`, `city-card-tap-timed`, `city-card-validate-loaded-timed`.
 Bilety imienne: bez nowego klucza papierowego imiennego; imienne są w aplikacji lub na karcie miejskiej i dostają

@@ -22,8 +22,8 @@
       "priceNormal": 4.6,
       "priceReduced": 2.3,
       "whereToBuy": {
-        "pl": "automat biletowy, punkt sprzedaży, POP",
-        "en": "ticket machine, sales point, passenger service point (POP)"
+        "pl": "automat biletowy, punkt sprzedaży, Punkt Obsługi Pasażera",
+        "en": "ticket machine, point of sale, Passenger Service Point"
       },
       "pairs": [
         "paper-unvalidated"
@@ -51,8 +51,8 @@
       "priceNormal": 5.6,
       "priceReduced": 2.8,
       "whereToBuy": {
-        "pl": "automat biletowy, punkt sprzedaży, POP",
-        "en": "ticket machine, sales point, passenger service point (POP)"
+        "pl": "automat biletowy, punkt sprzedaży, Punkt Obsługi Pasażera",
+        "en": "ticket machine, point of sale, Passenger Service Point"
       },
       "pairs": [
         "paper-unvalidated"
@@ -77,11 +77,11 @@
         "tram",
         "trolleybus"
       ],
-      "priceNormal": 7.0,
+      "priceNormal": 7,
       "priceReduced": 3.5,
       "whereToBuy": {
-        "pl": "automat biletowy, punkt sprzedaży, POP",
-        "en": "ticket machine, sales point, passenger service point (POP)"
+        "pl": "automat biletowy, punkt sprzedaży, Punkt Obsługi Pasażera",
+        "en": "ticket machine, point of sale, Passenger Service Point"
       },
       "pairs": [
         "paper-unvalidated"
@@ -114,7 +114,11 @@
       },
       "pairs": [
         "paper-unvalidated"
-      ]
+      ],
+      "notes": {
+        "pl": "Na bilecie ulgowym wszystkie osoby z grupy muszą mieć prawo do ulgi.",
+        "en": "On a reduced ticket everyone in the group must be entitled to the reduced fare."
+      }
     },
     {
       "category": "single",
@@ -138,12 +142,12 @@
       "priceNormal": 4.2,
       "priceReduced": 2.1,
       "whereToBuy": {
-        "pl": "aplikacja, kasownik (karta płatnicza, Metrokarta)",
-        "en": "app, validator (payment card, Metrokarta)"
+        "pl": "aplikacja Transport GZM, inne aplikacje, kasownik z kartą płatniczą",
+        "en": "Transport GZM app, other apps, validator with a payment card"
       },
       "pairs": [
         "app-scan-qr",
-        "payment-card-start-stop"
+        "payment-card-select-single-tap"
       ]
     },
     {
@@ -168,12 +172,12 @@
       "priceNormal": 5.2,
       "priceReduced": 2.6,
       "whereToBuy": {
-        "pl": "aplikacja, kasownik (karta płatnicza, Metrokarta)",
-        "en": "app, validator (payment card, Metrokarta)"
+        "pl": "aplikacja Transport GZM, inne aplikacje, kasownik z kartą płatniczą",
+        "en": "Transport GZM app, other apps, validator with a payment card"
       },
       "pairs": [
         "app-scan-qr",
-        "payment-card-start-stop"
+        "payment-card-select-single-tap"
       ]
     },
     {
@@ -198,12 +202,12 @@
       "priceNormal": 6.6,
       "priceReduced": 3.3,
       "whereToBuy": {
-        "pl": "aplikacja, kasownik (karta płatnicza, Metrokarta)",
-        "en": "app, validator (payment card, Metrokarta)"
+        "pl": "aplikacja Transport GZM, inne aplikacje, kasownik z kartą płatniczą",
+        "en": "Transport GZM app, other apps, validator with a payment card"
       },
       "pairs": [
         "app-scan-qr",
-        "payment-card-start-stop"
+        "payment-card-select-single-tap"
       ]
     },
     {
@@ -228,12 +232,16 @@
       "priceNormal": 12.8,
       "priceReduced": 6.4,
       "whereToBuy": {
-        "pl": "aplikacja",
-        "en": "app"
+        "pl": "aplikacja Transport GZM, inne aplikacje",
+        "en": "Transport GZM app, other apps"
       },
       "pairs": [
         "app-scan-qr"
-      ]
+      ],
+      "notes": {
+        "pl": "Na bilecie ulgowym wszystkie osoby z grupy muszą mieć prawo do ulgi.",
+        "en": "On a reduced ticket everyone in the group must be entitled to the reduced fare."
+      }
     },
     {
       "category": "single",
@@ -257,24 +265,28 @@
       "priceNormal": 2.1,
       "priceReduced": 1.05,
       "whereToBuy": {
-        "pl": "aplikacja Transport GZM, kasownik (karta płatnicza, Metrokarta)",
-        "en": "Transport GZM app, validator (payment card, Metrokarta)"
+        "pl": "aplikacja Transport GZM, kasownik z kartą płatniczą, Metrokarta",
+        "en": "Transport GZM app, validator with a payment card, Metrokarta"
       },
       "pairs": [
         "app-start-stop",
         "payment-card-start-stop",
         "city-card-start-stop"
-      ]
+      ],
+      "notes": {
+        "pl": "Suma opłat z jednego dnia nie przekroczy ceny biletu Dziennego.",
+        "en": "The fares of one day never add up to more than a Day ticket."
+      }
     },
     {
       "category": "single",
       "name": {
         "pl": "Podróż Start/Stop: powyżej 5 do 10 minut",
-        "en": "Start/Stop trip: over 5 to 10 minutes"
+        "en": "Start/Stop trip: 5 to 10 minutes"
       },
       "validity": {
-        "pl": "do 10 minut",
-        "en": "up to 10 minutes"
+        "pl": "powyżej 5 do 10 minut",
+        "en": "5 to 10 minutes"
       },
       "scope": {
         "pl": "Cała sieć",
@@ -288,24 +300,28 @@
       "priceNormal": 3.2,
       "priceReduced": 1.6,
       "whereToBuy": {
-        "pl": "aplikacja Transport GZM, kasownik (karta płatnicza, Metrokarta)",
-        "en": "Transport GZM app, validator (payment card, Metrokarta)"
+        "pl": "aplikacja Transport GZM, kasownik z kartą płatniczą, Metrokarta",
+        "en": "Transport GZM app, validator with a payment card, Metrokarta"
       },
       "pairs": [
         "app-start-stop",
         "payment-card-start-stop",
         "city-card-start-stop"
-      ]
+      ],
+      "notes": {
+        "pl": "Suma opłat z jednego dnia nie przekroczy ceny biletu Dziennego.",
+        "en": "The fares of one day never add up to more than a Day ticket."
+      }
     },
     {
       "category": "single",
       "name": {
         "pl": "Podróż Start/Stop: powyżej 10 do 15 minut",
-        "en": "Start/Stop trip: over 10 to 15 minutes"
+        "en": "Start/Stop trip: 10 to 15 minutes"
       },
       "validity": {
-        "pl": "do 15 minut",
-        "en": "up to 15 minutes"
+        "pl": "powyżej 10 do 15 minut",
+        "en": "10 to 15 minutes"
       },
       "scope": {
         "pl": "Cała sieć",
@@ -319,24 +335,28 @@
       "priceNormal": 3.7,
       "priceReduced": 1.85,
       "whereToBuy": {
-        "pl": "aplikacja Transport GZM, kasownik (karta płatnicza, Metrokarta)",
-        "en": "Transport GZM app, validator (payment card, Metrokarta)"
+        "pl": "aplikacja Transport GZM, kasownik z kartą płatniczą, Metrokarta",
+        "en": "Transport GZM app, validator with a payment card, Metrokarta"
       },
       "pairs": [
         "app-start-stop",
         "payment-card-start-stop",
         "city-card-start-stop"
-      ]
+      ],
+      "notes": {
+        "pl": "Suma opłat z jednego dnia nie przekroczy ceny biletu Dziennego.",
+        "en": "The fares of one day never add up to more than a Day ticket."
+      }
     },
     {
       "category": "single",
       "name": {
         "pl": "Podróż Start/Stop: powyżej 15 do 20 minut",
-        "en": "Start/Stop trip: over 15 to 20 minutes"
+        "en": "Start/Stop trip: 15 to 20 minutes"
       },
       "validity": {
-        "pl": "do 20 minut",
-        "en": "up to 20 minutes"
+        "pl": "powyżej 15 do 20 minut",
+        "en": "15 to 20 minutes"
       },
       "scope": {
         "pl": "Cała sieć",
@@ -350,24 +370,28 @@
       "priceNormal": 4.2,
       "priceReduced": 2.1,
       "whereToBuy": {
-        "pl": "aplikacja Transport GZM, kasownik (karta płatnicza, Metrokarta)",
-        "en": "Transport GZM app, validator (payment card, Metrokarta)"
+        "pl": "aplikacja Transport GZM, kasownik z kartą płatniczą, Metrokarta",
+        "en": "Transport GZM app, validator with a payment card, Metrokarta"
       },
       "pairs": [
         "app-start-stop",
         "payment-card-start-stop",
         "city-card-start-stop"
-      ]
+      ],
+      "notes": {
+        "pl": "Suma opłat z jednego dnia nie przekroczy ceny biletu Dziennego.",
+        "en": "The fares of one day never add up to more than a Day ticket."
+      }
     },
     {
       "category": "single",
       "name": {
         "pl": "Podróż Start/Stop: powyżej 20 do 30 minut",
-        "en": "Start/Stop trip: over 20 to 30 minutes"
+        "en": "Start/Stop trip: 20 to 30 minutes"
       },
       "validity": {
-        "pl": "do 30 minut",
-        "en": "up to 30 minutes"
+        "pl": "powyżej 20 do 30 minut",
+        "en": "20 to 30 minutes"
       },
       "scope": {
         "pl": "Cała sieć",
@@ -381,24 +405,28 @@
       "priceNormal": 4.7,
       "priceReduced": 2.35,
       "whereToBuy": {
-        "pl": "aplikacja Transport GZM, kasownik (karta płatnicza, Metrokarta)",
-        "en": "Transport GZM app, validator (payment card, Metrokarta)"
+        "pl": "aplikacja Transport GZM, kasownik z kartą płatniczą, Metrokarta",
+        "en": "Transport GZM app, validator with a payment card, Metrokarta"
       },
       "pairs": [
         "app-start-stop",
         "payment-card-start-stop",
         "city-card-start-stop"
-      ]
+      ],
+      "notes": {
+        "pl": "Suma opłat z jednego dnia nie przekroczy ceny biletu Dziennego.",
+        "en": "The fares of one day never add up to more than a Day ticket."
+      }
     },
     {
       "category": "single",
       "name": {
         "pl": "Podróż Start/Stop: powyżej 30 do 40 minut",
-        "en": "Start/Stop trip: over 30 to 40 minutes"
+        "en": "Start/Stop trip: 30 to 40 minutes"
       },
       "validity": {
-        "pl": "do 40 minut",
-        "en": "up to 40 minutes"
+        "pl": "powyżej 30 do 40 minut",
+        "en": "30 to 40 minutes"
       },
       "scope": {
         "pl": "Cała sieć",
@@ -412,24 +440,28 @@
       "priceNormal": 5.2,
       "priceReduced": 2.6,
       "whereToBuy": {
-        "pl": "aplikacja Transport GZM, kasownik (karta płatnicza, Metrokarta)",
-        "en": "Transport GZM app, validator (payment card, Metrokarta)"
+        "pl": "aplikacja Transport GZM, kasownik z kartą płatniczą, Metrokarta",
+        "en": "Transport GZM app, validator with a payment card, Metrokarta"
       },
       "pairs": [
         "app-start-stop",
         "payment-card-start-stop",
         "city-card-start-stop"
-      ]
+      ],
+      "notes": {
+        "pl": "Suma opłat z jednego dnia nie przekroczy ceny biletu Dziennego.",
+        "en": "The fares of one day never add up to more than a Day ticket."
+      }
     },
     {
       "category": "single",
       "name": {
         "pl": "Podróż Start/Stop: powyżej 40 do 60 minut",
-        "en": "Start/Stop trip: over 40 to 60 minutes"
+        "en": "Start/Stop trip: 40 to 60 minutes"
       },
       "validity": {
-        "pl": "do 60 minut",
-        "en": "up to 60 minutes"
+        "pl": "powyżej 40 do 60 minut",
+        "en": "40 to 60 minutes"
       },
       "scope": {
         "pl": "Cała sieć",
@@ -443,24 +475,28 @@
       "priceNormal": 5.7,
       "priceReduced": 2.85,
       "whereToBuy": {
-        "pl": "aplikacja Transport GZM, kasownik (karta płatnicza, Metrokarta)",
-        "en": "Transport GZM app, validator (payment card, Metrokarta)"
+        "pl": "aplikacja Transport GZM, kasownik z kartą płatniczą, Metrokarta",
+        "en": "Transport GZM app, validator with a payment card, Metrokarta"
       },
       "pairs": [
         "app-start-stop",
         "payment-card-start-stop",
         "city-card-start-stop"
-      ]
+      ],
+      "notes": {
+        "pl": "Suma opłat z jednego dnia nie przekroczy ceny biletu Dziennego.",
+        "en": "The fares of one day never add up to more than a Day ticket."
+      }
     },
     {
       "category": "single",
       "name": {
         "pl": "Podróż Start/Stop: powyżej 60 do 120 minut",
-        "en": "Start/Stop trip: over 60 to 120 minutes"
+        "en": "Start/Stop trip: 60 to 120 minutes"
       },
       "validity": {
-        "pl": "do 120 minut",
-        "en": "up to 120 minutes"
+        "pl": "powyżej 60 do 120 minut",
+        "en": "60 to 120 minutes"
       },
       "scope": {
         "pl": "Cała sieć",
@@ -474,114 +510,28 @@
       "priceNormal": 6.6,
       "priceReduced": 3.3,
       "whereToBuy": {
-        "pl": "aplikacja Transport GZM, kasownik (karta płatnicza, Metrokarta)",
-        "en": "Transport GZM app, validator (payment card, Metrokarta)"
+        "pl": "aplikacja Transport GZM, kasownik z kartą płatniczą, Metrokarta",
+        "en": "Transport GZM app, validator with a payment card, Metrokarta"
       },
       "pairs": [
         "app-start-stop",
         "payment-card-start-stop",
         "city-card-start-stop"
-      ]
-    },
-    {
-      "category": "long",
-      "name": {
-        "pl": "Pakiet 20",
-        "en": "Package 20"
-      },
-      "validity": {
-        "pl": "180 dni",
-        "en": "180 days"
-      },
-      "scope": {
-        "pl": "Cała sieć",
-        "en": "Whole network"
-      },
-      "transportModes": [
-        "bus",
-        "tram",
-        "trolleybus"
       ],
-      "priceNormal": 60.0,
-      "priceReduced": 30.0,
-      "whereToBuy": {
-        "pl": "aplikacja Transport GZM, punkt sprzedaży, POP, automat biletowy",
-        "en": "Transport GZM app, sales point, passenger service point (POP), ticket machine"
-      },
-      "pairs": [
-        "app-package-register",
-        "city-card-package-register"
-      ]
-    },
-    {
-      "category": "long",
-      "name": {
-        "pl": "Pakiet 40",
-        "en": "Package 40"
-      },
-      "validity": {
-        "pl": "180 dni",
-        "en": "180 days"
-      },
-      "scope": {
-        "pl": "Cała sieć",
-        "en": "Whole network"
-      },
-      "transportModes": [
-        "bus",
-        "tram",
-        "trolleybus"
-      ],
-      "priceNormal": 110.0,
-      "priceReduced": 55.0,
-      "whereToBuy": {
-        "pl": "aplikacja Transport GZM, punkt sprzedaży, POP, automat biletowy",
-        "en": "Transport GZM app, sales point, passenger service point (POP), ticket machine"
-      },
-      "pairs": [
-        "app-package-register",
-        "city-card-package-register"
-      ]
-    },
-    {
-      "category": "long",
-      "name": {
-        "pl": "Pakiet 80",
-        "en": "Package 80"
-      },
-      "validity": {
-        "pl": "180 dni",
-        "en": "180 days"
-      },
-      "scope": {
-        "pl": "Cała sieć",
-        "en": "Whole network"
-      },
-      "transportModes": [
-        "bus",
-        "tram",
-        "trolleybus"
-      ],
-      "priceNormal": 200.0,
-      "priceReduced": 100.0,
-      "whereToBuy": {
-        "pl": "aplikacja Transport GZM, punkt sprzedaży, POP, automat biletowy",
-        "en": "Transport GZM app, sales point, passenger service point (POP), ticket machine"
-      },
-      "pairs": [
-        "app-package-register",
-        "city-card-package-register"
-      ]
+      "notes": {
+        "pl": "Suma opłat z jednego dnia nie przekroczy ceny biletu Dziennego.",
+        "en": "The fares of one day never add up to more than a Day ticket."
+      }
     },
     {
       "category": "short",
       "name": {
         "pl": "Dzienny",
-        "en": "Daily"
+        "en": "Day ticket"
       },
       "validity": {
         "pl": "do 23:59 tego samego dnia",
-        "en": "until 23:59 on the same day"
+        "en": "until 23:59 the same day"
       },
       "scope": {
         "pl": "Cała sieć",
@@ -592,19 +542,21 @@
         "tram",
         "trolleybus"
       ],
-      "priceNormal": 13.0,
+      "priceNormal": 13,
       "priceReduced": 6.5,
       "whereToBuy": {
-        "pl": "automat biletowy, punkt sprzedaży, POP, aplikacja, kasownik (karta płatnicza, Metrokarta)",
-        "en": "ticket machine, sales point, passenger service point (POP), app, validator (payment card, Metrokarta)"
+        "pl": "automat biletowy, aplikacje, portal, punkt sprzedaży, Punkt Obsługi Pasażera, kasownik z kartą płatniczą",
+        "en": "ticket machine, apps, portal, point of sale, Passenger Service Point, validator with a payment card"
       },
-      "media": [
-        "paper",
-        "paymentCard"
-      ],
       "pairs": [
-        "app-period"
-      ]
+        "paper-unvalidated-timed",
+        "app-active-on-purchase-timed",
+        "payment-card-select-single-tap-timed"
+      ],
+      "notes": {
+        "pl": "W soboty, niedziele i święta z biletem normalnym może jechać jedna dodatkowa osoba.",
+        "en": "On Saturdays, Sundays and public holidays one extra person may travel on a full-fare ticket."
+      }
     },
     {
       "category": "short",
@@ -626,32 +578,30 @@
         "trolleybus",
         "train"
       ],
-      "priceNormal": 24.0,
-      "priceReduced": 12.0,
+      "priceNormal": 24,
+      "priceReduced": 12,
       "whereToBuy": {
-        "pl": "automat biletowy, punkt sprzedaży, POP, aplikacja, kasownik (karta płatnicza, Metrokarta)",
-        "en": "ticket machine, sales point, passenger service point (POP), app, validator (payment card, Metrokarta)"
+        "pl": "wybrane automaty biletowe, aplikacje, portal, punkt sprzedaży, Punkt Obsługi Pasażera",
+        "en": "selected ticket machines, apps, portal, point of sale, Passenger Service Point"
       },
-      "media": [
-        "paper"
-      ],
       "pairs": [
-        "app-period"
+        "app-active-on-purchase-timed",
+        "paper-period-named"
       ]
     },
     {
       "category": "long",
       "name": {
         "pl": "Metrobilet Miasto 30",
-        "en": "Metrobilet City 30"
+        "en": "Metrobilet Miasto 30"
       },
       "validity": {
         "pl": "30 dni",
         "en": "30 days"
       },
       "scope": {
-        "pl": "Jedno wybrane miasto (gmina); pociągi KŚ i POLREGIO w mieście z co najmniej dwiema stacjami",
-        "en": "One selected city (gmina); KŚ and POLREGIO trains in a city with at least two stations"
+        "pl": "Jedno wybrane miasto (gmina), także pociągi KŚ i POLREGIO w tym mieście",
+        "en": "One chosen city (municipality), also KŚ and POLREGIO trains in it"
       },
       "transportModes": [
         "bus",
@@ -659,21 +609,23 @@
         "trolleybus",
         "train"
       ],
-      "priceNormal": 119.0,
+      "priceNormal": 119,
       "priceReduced": 59.5,
       "whereToBuy": {
-        "pl": "aplikacja Transport GZM, punkt sprzedaży, POP, automat biletowy",
-        "en": "Transport GZM app, sales point, passenger service point (POP), ticket machine"
+        "pl": "aplikacja Transport GZM, portal, punkt sprzedaży, Punkt Obsługi Pasażera, wybrane automaty biletowe",
+        "en": "Transport GZM app, portal, point of sale, Passenger Service Point, selected ticket machines"
       },
       "pairs": [
-        "app-period"
+        "app-period",
+        "payment-card-period",
+        "city-card-period"
       ]
     },
     {
       "category": "long",
       "name": {
         "pl": "Miasto 90",
-        "en": "City 90"
+        "en": "Miasto 90"
       },
       "validity": {
         "pl": "90 dni",
@@ -681,36 +633,38 @@
       },
       "scope": {
         "pl": "Jedno wybrane miasto (gmina)",
-        "en": "One selected city (gmina)"
+        "en": "One chosen city (municipality)"
       },
       "transportModes": [
         "bus",
         "tram",
         "trolleybus"
       ],
-      "priceNormal": 300.0,
-      "priceReduced": 150.0,
+      "priceNormal": 300,
+      "priceReduced": 150,
       "whereToBuy": {
-        "pl": "aplikacja Transport GZM, punkt sprzedaży, POP, automat biletowy",
-        "en": "Transport GZM app, sales point, passenger service point (POP), ticket machine"
+        "pl": "aplikacja Transport GZM, portal, punkt sprzedaży, Punkt Obsługi Pasażera, wybrane automaty biletowe",
+        "en": "Transport GZM app, portal, point of sale, Passenger Service Point, selected ticket machines"
       },
       "pairs": [
-        "app-period"
+        "app-period",
+        "payment-card-period",
+        "city-card-period"
       ]
     },
     {
       "category": "long",
       "name": {
         "pl": "Metrobilet 2 Miasta 30",
-        "en": "Metrobilet 2 Cities 30"
+        "en": "Metrobilet 2 Miasta 30"
       },
       "validity": {
         "pl": "30 dni",
         "en": "30 days"
       },
       "scope": {
-        "pl": "Dwa graniczące ze sobą miasta (gminy); pociągi KŚ i POLREGIO między stacjami tych miast",
-        "en": "Two neighbouring cities (gminas); KŚ and POLREGIO trains between stations of these cities"
+        "pl": "Dwa wybrane, sąsiadujące miasta (gminy), także pociągi KŚ i POLREGIO między nimi",
+        "en": "Two chosen neighbouring cities (municipalities), also KŚ and POLREGIO trains between them"
       },
       "transportModes": [
         "bus",
@@ -718,58 +672,62 @@
         "trolleybus",
         "train"
       ],
-      "priceNormal": 149.0,
+      "priceNormal": 149,
       "priceReduced": 74.5,
       "whereToBuy": {
-        "pl": "aplikacja Transport GZM, punkt sprzedaży, POP, automat biletowy",
-        "en": "Transport GZM app, sales point, passenger service point (POP), ticket machine"
+        "pl": "aplikacja Transport GZM, portal, punkt sprzedaży, Punkt Obsługi Pasażera, wybrane automaty biletowe",
+        "en": "Transport GZM app, portal, point of sale, Passenger Service Point, selected ticket machines"
       },
       "pairs": [
-        "app-period"
+        "app-period",
+        "payment-card-period",
+        "city-card-period"
       ]
     },
     {
       "category": "long",
       "name": {
         "pl": "2 Miasta 90",
-        "en": "2 Cities 90"
+        "en": "2 Miasta 90"
       },
       "validity": {
         "pl": "90 dni",
         "en": "90 days"
       },
       "scope": {
-        "pl": "Dwa graniczące ze sobą miasta (gminy)",
-        "en": "Two neighbouring cities (gminas)"
+        "pl": "Dwa wybrane, sąsiadujące miasta (gminy)",
+        "en": "Two chosen neighbouring cities (municipalities)"
       },
       "transportModes": [
         "bus",
         "tram",
         "trolleybus"
       ],
-      "priceNormal": 380.0,
-      "priceReduced": 190.0,
+      "priceNormal": 380,
+      "priceReduced": 190,
       "whereToBuy": {
-        "pl": "aplikacja Transport GZM, punkt sprzedaży, POP, automat biletowy",
-        "en": "Transport GZM app, sales point, passenger service point (POP), ticket machine"
+        "pl": "aplikacja Transport GZM, portal, punkt sprzedaży, Punkt Obsługi Pasażera, wybrane automaty biletowe",
+        "en": "Transport GZM app, portal, point of sale, Passenger Service Point, selected ticket machines"
       },
       "pairs": [
-        "app-period"
+        "app-period",
+        "payment-card-period",
+        "city-card-period"
       ]
     },
     {
       "category": "long",
       "name": {
         "pl": "Metrobilet Obszarowy 30",
-        "en": "Metrobilet Area 30"
+        "en": "Metrobilet Obszarowy 30"
       },
       "validity": {
         "pl": "30 dni",
         "en": "30 days"
       },
       "scope": {
-        "pl": "Cała sieć; w pociągach KŚ i POLREGIO od trzech do sześciu kolejnych miast z wybranego obszaru",
-        "en": "Whole network; on KŚ and POLREGIO trains three to six consecutive cities of the chosen area"
+        "pl": "Cała sieć oraz pociągi KŚ i POLREGIO w 3–6 sąsiadujących miastach GZM",
+        "en": "Whole network and KŚ and POLREGIO trains in 3–6 neighbouring GZM cities"
       },
       "transportModes": [
         "bus",
@@ -777,21 +735,23 @@
         "trolleybus",
         "train"
       ],
-      "priceNormal": 189.0,
+      "priceNormal": 189,
       "priceReduced": 94.5,
       "whereToBuy": {
-        "pl": "aplikacja Transport GZM, punkt sprzedaży, POP, automat biletowy",
-        "en": "Transport GZM app, sales point, passenger service point (POP), ticket machine"
+        "pl": "aplikacja Transport GZM, portal, punkt sprzedaży, Punkt Obsługi Pasażera, wybrane automaty biletowe",
+        "en": "Transport GZM app, portal, point of sale, Passenger Service Point, selected ticket machines"
       },
       "pairs": [
-        "app-period"
+        "app-period",
+        "payment-card-period",
+        "city-card-period"
       ]
     },
     {
       "category": "short",
       "name": {
         "pl": "Sieć 7",
-        "en": "Network 7"
+        "en": "Sieć 7"
       },
       "validity": {
         "pl": "7 dni",
@@ -806,21 +766,23 @@
         "tram",
         "trolleybus"
       ],
-      "priceNormal": 60.0,
-      "priceReduced": 30.0,
+      "priceNormal": 60,
+      "priceReduced": 30,
       "whereToBuy": {
-        "pl": "aplikacja Transport GZM, punkt sprzedaży, POP, automat biletowy",
-        "en": "Transport GZM app, sales point, passenger service point (POP), ticket machine"
+        "pl": "aplikacja Transport GZM, portal, punkt sprzedaży, Punkt Obsługi Pasażera, wybrane automaty biletowe",
+        "en": "Transport GZM app, portal, point of sale, Passenger Service Point, selected ticket machines"
       },
       "pairs": [
-        "app-period"
+        "app-period",
+        "payment-card-period",
+        "city-card-period"
       ]
     },
     {
       "category": "long",
       "name": {
         "pl": "Metrobilet Sieć 30",
-        "en": "Metrobilet Network 30"
+        "en": "Metrobilet Sieć 30"
       },
       "validity": {
         "pl": "30 dni",
@@ -836,21 +798,23 @@
         "trolleybus",
         "train"
       ],
-      "priceNormal": 249.0,
+      "priceNormal": 249,
       "priceReduced": 124.5,
       "whereToBuy": {
-        "pl": "aplikacja Transport GZM, punkt sprzedaży, POP, automat biletowy",
-        "en": "Transport GZM app, sales point, passenger service point (POP), ticket machine"
+        "pl": "aplikacja Transport GZM, portal, punkt sprzedaży, Punkt Obsługi Pasażera, wybrane automaty biletowe",
+        "en": "Transport GZM app, portal, point of sale, Passenger Service Point, selected ticket machines"
       },
       "pairs": [
-        "app-period"
+        "app-period",
+        "payment-card-period",
+        "city-card-period"
       ]
     },
     {
       "category": "long",
       "name": {
         "pl": "Sieć 90",
-        "en": "Network 90"
+        "en": "Sieć 90"
       },
       "validity": {
         "pl": "90 dni",
@@ -865,21 +829,23 @@
         "tram",
         "trolleybus"
       ],
-      "priceNormal": 460.0,
-      "priceReduced": 230.0,
+      "priceNormal": 460,
+      "priceReduced": 230,
       "whereToBuy": {
-        "pl": "aplikacja Transport GZM, punkt sprzedaży, POP, automat biletowy",
-        "en": "Transport GZM app, sales point, passenger service point (POP), ticket machine"
+        "pl": "aplikacja Transport GZM, portal, punkt sprzedaży, Punkt Obsługi Pasażera, wybrane automaty biletowe",
+        "en": "Transport GZM app, portal, point of sale, Passenger Service Point, selected ticket machines"
       },
       "pairs": [
-        "app-period"
+        "app-period",
+        "payment-card-period",
+        "city-card-period"
       ]
     },
     {
       "category": "long",
       "name": {
         "pl": "Sieć 180",
-        "en": "Network 180"
+        "en": "Sieć 180"
       },
       "validity": {
         "pl": "180 dni",
@@ -894,21 +860,27 @@
         "tram",
         "trolleybus"
       ],
-      "priceNormal": 600.0,
-      "priceReduced": 300.0,
+      "priceNormal": 600,
+      "priceReduced": 300,
       "whereToBuy": {
-        "pl": "aplikacja Transport GZM, punkt sprzedaży, POP, automat biletowy",
-        "en": "Transport GZM app, sales point, passenger service point (POP), ticket machine"
+        "pl": "aplikacja Transport GZM, portal, punkt sprzedaży, Punkt Obsługi Pasażera, wybrane automaty biletowe",
+        "en": "Transport GZM app, portal, point of sale, Passenger Service Point, selected ticket machines"
       },
       "pairs": [
-        "app-period"
-      ]
+        "app-period",
+        "payment-card-period",
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Tego biletu nie można zwrócić.",
+        "en": "This ticket cannot be refunded."
+      }
     },
     {
       "category": "short",
       "name": {
         "pl": "Sieć 7 Okaziciel",
-        "en": "Network 7 Bearer"
+        "en": "Sieć 7 (bearer)"
       },
       "validity": {
         "pl": "7 dni",
@@ -923,11 +895,11 @@
         "tram",
         "trolleybus"
       ],
-      "priceNormal": 63.0,
+      "priceNormal": 63,
       "priceReduced": 31.5,
       "whereToBuy": {
-        "pl": "aplikacja Transport GZM, punkt sprzedaży, POP, automat biletowy",
-        "en": "Transport GZM app, sales point, passenger service point (POP), ticket machine"
+        "pl": "aplikacja Transport GZM, portal, punkt sprzedaży, Punkt Obsługi Pasażera, wybrane automaty biletowe",
+        "en": "Transport GZM app, portal, point of sale, Passenger Service Point, selected ticket machines"
       },
       "pairs": [
         "app-period"
@@ -937,7 +909,7 @@
       "category": "long",
       "name": {
         "pl": "Sieć 30 Okaziciel",
-        "en": "Network 30 Bearer"
+        "en": "Sieć 30 (bearer)"
       },
       "validity": {
         "pl": "30 dni",
@@ -952,129 +924,114 @@
         "tram",
         "trolleybus"
       ],
-      "priceNormal": 230.0,
-      "priceReduced": 115.0,
+      "priceNormal": 230,
+      "priceReduced": 115,
       "whereToBuy": {
-        "pl": "aplikacja Transport GZM, punkt sprzedaży, POP, automat biletowy",
-        "en": "Transport GZM app, sales point, passenger service point (POP), ticket machine"
+        "pl": "aplikacja Transport GZM, portal, punkt sprzedaży, Punkt Obsługi Pasażera, wybrane automaty biletowe",
+        "en": "Transport GZM app, portal, point of sale, Passenger Service Point, selected ticket machines"
       },
       "pairs": [
         "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Pakiet 20",
+        "en": "Package 20"
+      },
+      "validity": {
+        "pl": "20 przejazdów w ciągu 180 dni",
+        "en": "20 rides within 180 days"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "transportModes": [
+        "bus",
+        "tram",
+        "trolleybus"
+      ],
+      "priceNormal": 60,
+      "priceReduced": 30,
+      "whereToBuy": {
+        "pl": "aplikacja Transport GZM, portal, punkt sprzedaży, Punkt Obsługi Pasażera, wybrane automaty biletowe",
+        "en": "Transport GZM app, portal, point of sale, Passenger Service Point, selected ticket machines"
+      },
+      "pairs": [
+        "app-package-register",
+        "city-card-package-register"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Pakiet 40",
+        "en": "Package 40"
+      },
+      "validity": {
+        "pl": "40 przejazdów w ciągu 180 dni",
+        "en": "40 rides within 180 days"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "transportModes": [
+        "bus",
+        "tram",
+        "trolleybus"
+      ],
+      "priceNormal": 110,
+      "priceReduced": 55,
+      "whereToBuy": {
+        "pl": "aplikacja Transport GZM, portal, punkt sprzedaży, Punkt Obsługi Pasażera, wybrane automaty biletowe",
+        "en": "Transport GZM app, portal, point of sale, Passenger Service Point, selected ticket machines"
+      },
+      "pairs": [
+        "app-package-register",
+        "city-card-package-register"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Pakiet 80",
+        "en": "Package 80"
+      },
+      "validity": {
+        "pl": "80 przejazdów w ciągu 180 dni",
+        "en": "80 rides within 180 days"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "transportModes": [
+        "bus",
+        "tram",
+        "trolleybus"
+      ],
+      "priceNormal": 200,
+      "priceReduced": 100,
+      "whereToBuy": {
+        "pl": "aplikacja Transport GZM, portal, punkt sprzedaży, Punkt Obsługi Pasażera, wybrane automaty biletowe",
+        "en": "Transport GZM app, portal, point of sale, Passenger Service Point, selected ticket machines"
+      },
+      "pairs": [
+        "app-package-register",
+        "city-card-package-register"
       ]
     }
   ],
   "media": [
     {
-      "type": "paper",
-      "action": {
-        "pl": "Skasuj w kasowniku",
-        "en": "Validate in the validator"
-      },
-      "when": {
-        "pl": "Zaraz po wejściu do pojazdu",
-        "en": "Right after boarding"
-      },
-      "steps": [
-        {
-          "pl": "Po wejściu do pojazdu skasuj bilet w kasowniku.",
-          "en": "Validate the ticket in the validator after boarding."
-        },
-        {
-          "pl": "Zachowaj bilet przez całą podróż.",
-          "en": "Keep the ticket for the whole ride."
-        },
-        {
-          "pl": "Gdy kasownik nie zadziała, spróbuj w innym.",
-          "en": "If the validator fails, try another one."
-        },
-        {
-          "pl": "Nie oddawaj skasowanego biletu innej osobie.",
-          "en": "Do not hand a validated ticket to another person."
-        }
-      ]
-    },
-    {
-      "type": "app",
-      "action": {
-        "pl": "Pokaż bilet w aplikacji",
-        "en": "Show the ticket in the app"
-      },
-      "when": {
-        "pl": "Przy kontroli biletów",
-        "en": "At a ticket check"
-      },
-      "steps": [
-        {
-          "pl": "Jednorazowy: zeskanuj w pojeździe kod QR i kup bilet.",
-          "en": "Single: scan the QR code in the vehicle and buy the ticket."
-        },
-        {
-          "pl": "Start/Stop: zeskanuj kod QR, a przy wysiadaniu zakończ podróż w aplikacji.",
-          "en": "Start/Stop: scan the QR code and end the trip in the app when you get off."
-        },
-        {
-          "pl": "Bilet długookresowy jest ważny od daty wybranej przy zakupie.",
-          "en": "A long-term ticket is valid from the date chosen at purchase."
-        },
-        {
-          "pl": "Pakiet: zarejestruj każdy przejazd w aplikacji lub kasowniku.",
-          "en": "Package: register every ride in the app or in the validator."
-        },
-        {
-          "pl": "Podczas kontroli pokaż aktywny bilet z kodem QR.",
-          "en": "At a check, show the active ticket with the QR code."
-        }
-      ]
-    },
-    {
-      "type": "paymentCard",
-      "action": {
-        "pl": "Przyłóż kartę do kasownika",
-        "en": "Tap your card on the validator"
-      },
-      "when": {
-        "pl": "Zaraz po wejściu do pojazdu",
-        "en": "Right after boarding"
-      },
-      "steps": [
-        {
-          "pl": "Przyłóż kartę płatniczą do kasownika zaraz po wejściu.",
-          "en": "Tap your payment card on the validator right after boarding."
-        },
-        {
-          "pl": "Start/Stop: przy wysiadaniu przyłóż tę samą kartę.",
-          "en": "Start/Stop: tap the same card when you get off."
-        },
-        {
-          "pl": "W pojeździe z mobilnym biletomatem zbliż kartę płatniczą do biletomatu.",
-          "en": "In a vehicle with a mobile ticket machine, tap your card on the machine."
-        }
-      ]
-    },
-    {
       "type": "cityCard",
       "name": {
         "pl": "Metrokarta",
         "en": "Metrokarta"
-      },
-      "action": {
-        "pl": "Przyłóż Metrokartę do czytnika",
-        "en": "Tap the Metrokarta on the reader"
-      },
-      "when": {
-        "pl": "Zaraz po wejściu i przed wyjściem",
-        "en": "Right after boarding and before getting off"
-      },
-      "steps": [
-        {
-          "pl": "Przyłóż Metrokartę do czytnika zaraz po wejściu.",
-          "en": "Tap the Metrokarta on the reader right after boarding."
-        },
-        {
-          "pl": "Przyłóż ją jeszcze raz przed opuszczeniem pojazdu.",
-          "en": "Tap it again just before leaving the vehicle."
-        }
-      ]
+      }
     }
   ],
   "luggage": [
@@ -1086,11 +1043,15 @@
       },
       "note": {
         "pl": "do 3 sztuk, suma wymiarów sztuki do 200 cm",
-        "en": "up to 3 pieces, sum of dimensions of one piece up to 200 cm"
+        "en": "up to 3 pieces, each up to 200 cm in total dimensions"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
       },
       "conditions": {
-        "pl": "Nie kładź bagażu na miejscach siedzących. Plecak zdejmij na czas przejazdu.",
-        "en": "Do not put luggage on seats. Take your backpack off during the ride."
+        "pl": "Bagaż nie może utrudniać przejścia ani dostępu do kasowników i nie może leżeć na siedzeniach. Plecak zdejmij na czas jazdy.",
+        "en": "Luggage must not block the aisle or the validators and must not be put on seats. Take your backpack off while riding."
       }
     },
     {
@@ -1099,9 +1060,36 @@
         "pl": "Rower",
         "en": "Bicycle"
       },
+      "note": {
+        "pl": "w miejscu oznaczonym piktogramem roweru",
+        "en": "in the space marked with a bicycle pictogram"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
+      },
       "conditions": {
-        "pl": "W pojeździe z oznaczonym miejscem rower wolno wozić tylko tam i trzeba go unieruchomić. Gdzie indziej tylko za zgodą kierowcy.",
-        "en": "Where the vehicle has a marked space, the bicycle goes only there and must be secured. Elsewhere only with the driver's consent."
+        "pl": "Ustąp miejsca osobie na wózku inwalidzkim lub z wózkiem dziecięcym. W tłoku możesz musieć opuścić pojazd z rowerem.",
+        "en": "Give the space up to a wheelchair user or a person with a pram. In a crowded vehicle you may have to get off with the bike."
+      }
+    },
+    {
+      "type": "other",
+      "item": {
+        "pl": "Hulajnoga elektryczna, UTO",
+        "en": "E-scooter, personal transport device"
+      },
+      "note": {
+        "pl": "hulajnoga złożona i trzymana w ręku",
+        "en": "scooter folded and held in hand"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
+      },
+      "conditions": {
+        "pl": "Zabezpiecz sprzęt przed przewróceniem i przesunięciem, tak by nie przeszkadzał innym.",
+        "en": "Secure it against falling over or sliding so that it does not disturb others."
       }
     },
     {
@@ -1110,59 +1098,61 @@
         "pl": "Pies",
         "en": "Dog"
       },
+      "note": {
+        "pl": "na smyczy i w kagańcu",
+        "en": "on a lead and muzzled"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
+      },
       "conditions": {
-        "pl": "Pies musi mieć smycz i kaganiec, a Ty dokument szczepień. Pies asystujący jedzie bez kagańca i smyczy, w uprzęży.",
-        "en": "A dog needs a leash and a muzzle, and you need its vaccination document. An assistance dog travels in a harness without muzzle or leash."
+        "pl": "Miej przy sobie dokument o aktualnych szczepieniach psa. Pies asystujący może jechać bez kagańca i smyczy, w uprzęży.",
+        "en": "Carry a document of the dog’s current vaccinations. An assistance dog may ride without muzzle and lead, in a harness."
       }
     },
     {
       "type": "pet",
       "item": {
-        "pl": "Małe zwierzęta domowe",
-        "en": "Small pets"
+        "pl": "Małe zwierzę domowe",
+        "en": "Small pet"
+      },
+      "note": {
+        "pl": "w koszu, transporterze lub klatce",
+        "en": "in a basket, carrier or cage"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
       },
       "conditions": {
-        "pl": "Przewoź je w transporterze, koszu lub klatce i tak, by nie przeszkadzały innym.",
-        "en": "Carry them in a carrier, basket or cage so that they do not bother others."
+        "pl": "Zwierzę nie może być uciążliwe dla innych pasażerów.",
+        "en": "The animal must not be a nuisance to other passengers."
       }
     },
     {
       "type": "stroller",
       "item": {
         "pl": "Wózek dziecięcy",
-        "en": "Pram or stroller"
+        "en": "Pram"
+      },
+      "note": {
+        "pl": "w miejscu oznaczonym dla wózków",
+        "en": "in the space marked for prams"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
       },
       "conditions": {
-        "pl": "Zabezpiecz dziecko pasami lub szelkami i trzymaj wózek, żeby się nie przesuwał.",
-        "en": "Secure the child with straps or a harness and hold the pram so that it does not move."
-      }
-    },
-    {
-      "type": "other",
-      "item": {
-        "pl": "Wózek inwalidzki",
-        "en": "Wheelchair"
-      },
-      "conditions": {
-        "pl": "Zabezpiecz wózek, a jeśli w pojeździe są pasy, użyj ich.",
-        "en": "Secure the wheelchair and use the straps if the vehicle has them."
-      }
-    },
-    {
-      "type": "other",
-      "item": {
-        "pl": "Hulajnogi i inne urządzenia",
-        "en": "Scooters and other devices"
-      },
-      "conditions": {
-        "pl": "Złożone hulajnogi elektryczne, deskorolki elektryczne, rolki i deskorolki wolno wozić, jeśli nie przeszkadzają innym.",
-        "en": "Folded electric scooters, electric skateboards, skates and skateboards are allowed if they do not bother others."
+        "pl": "Zapnij dziecko w wózku i trzymaj wózek przez cały przejazd.",
+        "en": "Strap the child in and hold the pram for the whole ride."
       }
     }
   ],
   "rulesNote": {
-    "pl": "Za przewóz bagażu i zwierząt nie pobiera się dodatkowych opłat. Zasady przewozu opisuje regulamin przewozu.",
-    "en": "There is no extra fee for carrying luggage or animals. The rules of carriage are in the carriage regulations."
+    "pl": "Za przewóz bagażu i zwierząt nie pobiera się dodatkowych opłat. Od 1 stycznia 2026 r. kierujący nie sprzedają biletów.",
+    "en": "There is no extra charge for luggage or animals. Since 1 January 2026 drivers do not sell tickets."
   },
   "rulesUrl": "https://transportgzm.pl/documents/regulamin-przewozu"
 }

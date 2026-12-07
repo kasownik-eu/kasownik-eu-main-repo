@@ -34,9 +34,13 @@ Lowercase, digits and hyphens (no Polish letters): `<shortName or short name>-<m
 - Order: main city first, then alphabetically.
 - City slug: the Polish name without diacritics, lowercase, hyphens for spaces: `Bydgoszcz` → `bydgoszcz`,
   `Białe Błota` → `biale-blota`; `Łódź` → `lodz`; `Kędzierzyn-Koźle` → `kedzierzyn-kozle`.
-  Add the gmina/county only to tell same-named places apart, e.g. `nowa-wies-gmina-x`.
-- **Reuse**: if the city already exists in the context's `cities`, copy its `slug` and `name` exactly (the loader
-  rejects a different name for the same slug). Do not rename an existing city.
+  The slug is the city's URL: `/<lang>/<country>/<voivodeship>/<slug>`, so it only has to be unique in its voivodeship.
+  Two different places with the same name in one voivodeship (namesakes) share the slug and the later one gets a
+  number: `nowa-wies`, `nowa-wies_2`, `nowa-wies_3`. Never number a city without a namesake in its voivodeship, and
+  never give namesakes different slugs (`nowa-wies-gorna` for a place called "Nowa Wieś"): the loader rejects both.
+  Before numbering, check that the existing city with that name really is another place, not the same one.
+- **Reuse**: if the city already exists in the context's `cities` (same voivodeship), copy its `slug` and `name`
+  exactly (the loader rejects a different name for the same slug in one voivodeship). Do not rename an existing city.
 - `name`: `{ "pl": "Bydgoszcz" }`; add `en` only when the English name differs (`Warszawa` → `Warsaw`, `Kraków` →
   `Krakow`).
 - `voivodeship`: only when the city lies in a different voivodeship than the operator's folder.

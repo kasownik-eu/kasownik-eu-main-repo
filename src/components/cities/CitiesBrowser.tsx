@@ -17,6 +17,7 @@ import {
   EmptyTitle,
 } from '@/components/ui/empty'
 import { SiteSearch } from '@/components/search/SiteSearch'
+import { cityHref, type CityParams } from '@/i18n/hrefs'
 import { Link } from '@/i18n/navigation'
 import { useSearch } from '@/search/useSearch'
 
@@ -24,8 +25,10 @@ export type CityGroup = {
   id: string
   name: string
   cities: {
-    slug: string
+    // City id (unique; the slug repeats across voivodeships)
+    id: string
     name: string
+    params: CityParams
   }[]
 }
 
@@ -43,9 +46,9 @@ export function CitiesBrowser({ groups, reportUrl = REPORT_URL }: Props) {
 
   const visible = useMemo(() => {
     if (!active || !hits) return groups
-    const found = new Set(hits.flatMap((hit) => (hit.kind === 'city' ? hit.slug : [])))
+    const found = new Set(hits.flatMap((hit) => (hit.kind === 'city' ? hit.id : [])))
     return groups.flatMap((group) => {
-      const cities = group.cities.filter((city) => found.has(city.slug))
+      const cities = group.cities.filter((city) => found.has(`city:${city.id}`))
       return cities.length ? [{ ...group, cities }] : []
     })
   }, [groups, hits, active])
@@ -76,7 +79,11 @@ export function CitiesBrowser({ groups, reportUrl = REPORT_URL }: Props) {
             <Button variant="outline" size="lg" onClick={() => setQuery('')}>
               {t('clearSearch')}
             </Button>
-            <Button size="lg" nativeButton={false} render={<a href={reportUrl} target="_blank" rel="noopener noreferrer" />}>
+            <Button
+              size="lg"
+              nativeButton={false}
+              render={<a href={reportUrl} target="_blank" rel="noopener noreferrer" />}
+            >
               {t('reportMissing')}
             </Button>
           </EmptyContent>
@@ -109,9 +116,9 @@ function GroupCard({ group }: { group: CityGroup }) {
         </CardHeader>
         <ul>
           {group.cities.map((city) => (
-            <li key={city.slug} className="border-b last:border-b-0">
+            <li key={city.id} className="border-b last:border-b-0">
               <Link
-                href={{ pathname: '/city/[slug]', params: { slug: city.slug } }}
+                href={cityHref(city.params)}
                 className="group flex min-h-14 items-center justify-between gap-3 px-5 py-2 text-lg font-medium hover:bg-highlight"
               >
                 <span className="flex items-center gap-3">

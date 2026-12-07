@@ -1,0 +1,663 @@
+{
+  "verifiedAt": "2026-12-07",
+  "facts": [
+    {
+      "file": "tickets",
+      "path": "tickets[0].priceNormal",
+      "value": 4.8,
+      "url": "https://zkmgdynia.pl/taryfa/bilety-jednorazowe-zkm-w-gdyni/",
+      "quote": "1-przejazdowy Na linie zwykłe, pospieszne i nocne 4,80 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].priceReduced",
+      "value": 2.4,
+      "url": "https://zkmgdynia.pl/taryfa/bilety-jednorazowe-zkm-w-gdyni/",
+      "quote": "4,80 zł Normalny 2,40 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].priceNormal",
+      "value": 6,
+      "url": "https://zkmgdynia.pl/taryfa/bilety-jednorazowe-zkm-w-gdyni/",
+      "quote": "75-minutowy Na linie zwykłe, pospieszne i nocne 6,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].priceReduced",
+      "value": 3,
+      "url": "https://zkmgdynia.pl/taryfa/bilety-jednorazowe-zkm-w-gdyni/",
+      "quote": "6,00 zł Normalny 3,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].priceNormal",
+      "value": 22,
+      "url": "https://zkmgdynia.pl/taryfa/bilety-jednorazowe-zkm-w-gdyni/",
+      "quote": "24-godzinny Na linie zwykłe, pospieszne i nocne 22,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].priceReduced",
+      "value": 11,
+      "url": "https://zkmgdynia.pl/taryfa/bilety-jednorazowe-zkm-w-gdyni/",
+      "quote": "22,00 zł Normalny 11,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].priceNormal",
+      "value": 103,
+      "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/",
+      "quote": "Zwykłe i nocne w strefie taryfowej Gdyni1 | 103 zł | 51,50 zł | 122 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].priceReduced",
+      "value": 51.5,
+      "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/",
+      "quote": "Zwykłe i nocne w strefie taryfowej Gdyni1 | 103 zł | 51,50 zł | 122 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].priceNormal",
+      "value": 122,
+      "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/",
+      "quote": "Zwykłe i nocne w strefie taryfowej Gdyni1 | 103 zł | 51,50 zł | 122 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].priceNormal",
+      "value": 115,
+      "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/",
+      "quote": "Zwykłe, pospieszne i nocne w strefie taryfowej Gdyni1 | 115 zł | 57,50 zł | 136 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].priceReduced",
+      "value": 57.5,
+      "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/",
+      "quote": "Zwykłe, pospieszne i nocne w strefie taryfowej Gdyni1 | 115 zł | 57,50 zł | 136 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[6].priceNormal",
+      "value": 136,
+      "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/",
+      "quote": "Zwykłe, pospieszne i nocne w strefie taryfowej Gdyni1 | 115 zł | 57,50 zł | 136 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[7].priceNormal",
+      "value": 81,
+      "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/",
+      "quote": "Zwykłe, pospieszne i nocne w strefie taryfowej:Sopotu2 albo Rumi3albo gm. Kosakowoalbo gm. Żukowo albo gm. Szemudalbo gm. Wejherowo | 81 zł | 40,50 zł | 96 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[7].priceReduced",
+      "value": 40.5,
+      "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/",
+      "quote": "Zwykłe, pospieszne i nocne w strefie taryfowej:Sopotu2 albo Rumi3albo gm. Kosakowoalbo gm. Żukowo albo gm. Szemudalbo gm. Wejherowo | 81 zł | 40,50 zł | 96 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].priceNormal",
+      "value": 96,
+      "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/",
+      "quote": "Zwykłe, pospieszne i nocne w strefie taryfowej:Sopotu2 albo Rumi3albo gm. Kosakowoalbo gm. Żukowo albo gm. Szemudalbo gm. Wejherowo | 81 zł | 40,50 zł | 96 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[9].priceNormal",
+      "value": 108,
+      "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/",
+      "quote": "Zwykłe, pospieszne i nocne w strefie taryfowej:Rumi, Redy i miasta Wejherowa3albo gm. Wejherowo i Rumi3 | 108 zł | 54 zł | 128 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[9].priceReduced",
+      "value": 54,
+      "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/",
+      "quote": "Zwykłe, pospieszne i nocne w strefie taryfowej:Rumi, Redy i miasta Wejherowa3albo gm. Wejherowo i Rumi3 | 108 zł | 54 zł | 128 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[10].priceNormal",
+      "value": 128,
+      "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/",
+      "quote": "Zwykłe, pospieszne i nocne w strefie taryfowej:Rumi, Redy i miasta Wejherowa3albo gm. Wejherowo i Rumi3 | 108 zł | 54 zł | 128 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[11].priceNormal",
+      "value": 126,
+      "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/",
+      "quote": "Zwykłe, pospieszne i nocne w obrębie sieci komunikacyjnej[w tym linie N1 i 171] | 126 zł | 63 zł | 142 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[11].priceReduced",
+      "value": 63,
+      "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/",
+      "quote": "Zwykłe, pospieszne i nocne w obrębie sieci komunikacyjnej[w tym linie N1 i 171] | 126 zł | 63 zł | 142 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[12].priceNormal",
+      "value": 142,
+      "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/",
+      "quote": "Zwykłe, pospieszne i nocne w obrębie sieci komunikacyjnej[w tym linie N1 i 171] | 126 zł | 63 zł | 142 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[13].priceReduced",
+      "value": 194,
+      "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/",
+      "quote": "Zwykłe i nocne w strefie taryfowej Gdyni1 | 194 zł | 242 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[14].priceReduced",
+      "value": 217,
+      "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/",
+      "quote": "Zwykłe, pospieszne i nocne w strefie taryfowej Gdyni1 | 217 zł | 271 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[15].priceReduced",
+      "value": 152,
+      "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/",
+      "quote": "Zwykłe, pospieszne i nocne w strefie taryfowej:Sopotu2 albo Rumi3albo gm. Kosakowoalbo gm. Żukowo albo gm. Szemudalbo gm. Wejherowo | 152 zł | 190 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[16].priceReduced",
+      "value": 205,
+      "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/",
+      "quote": "Zwykłe, pospieszne i nocne w strefie taryfowej:Rumi, Redy i miasta Wejherowa3albo gm. Wejherowo i Rumi3 | 205 zł | 257 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[17].priceReduced",
+      "value": 239,
+      "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/",
+      "quote": "Zwykłe, pospieszne i nocne w obrębie sieci komunikacyjnej[w tym linie N1 i 171] | 239 zł | 299 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[18].priceReduced",
+      "value": 242,
+      "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/",
+      "quote": "Zwykłe i nocne w strefie taryfowej Gdyni1 | 194 zł | 242 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[19].priceReduced",
+      "value": 271,
+      "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/",
+      "quote": "Zwykłe, pospieszne i nocne w strefie taryfowej Gdyni1 | 217 zł | 271 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[20].priceReduced",
+      "value": 190,
+      "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/",
+      "quote": "Zwykłe, pospieszne i nocne w strefie taryfowej:Sopotu2 albo Rumi3albo gm. Kosakowoalbo gm. Żukowo albo gm. Szemudalbo gm. Wejherowo | 152 zł | 190 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[21].priceReduced",
+      "value": 257,
+      "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/",
+      "quote": "Zwykłe, pospieszne i nocne w strefie taryfowej:Rumi, Redy i miasta Wejherowa3albo gm. Wejherowo i Rumi3 | 205 zł | 257 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[22].priceReduced",
+      "value": 299,
+      "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/",
+      "quote": "Zwykłe, pospieszne i nocne w obrębie sieci komunikacyjnej[w tym linie N1 i 171] | 239 zł | 299 zł"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].type",
+      "value": "contactless",
+      "url": "https://zkmgdynia.pl/bilety-dostepne-w-pojazdach-bilety-telefoniczne/",
+      "quote": "Bezgotówkowo bilety w pojazdach można kupować za pomocą czytników i falomatów Systemu FALA."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].channels[0]",
+      "value": "contactless-select-single-tap",
+      "url": "https://zkmgdynia.pl/bilety-dostepne-w-pojazdach-bilety-telefoniczne/",
+      "quote": "biletomatem – umożliwiającym wybór na ekranie dotykowym dowolnych biletów ZKM w Gdyni: 1-przejazdowych, 75-minutowych, 24-godzinnych, miesięcznych oraz biletów metropolitalnych MZKZG: 24- i 72-godzinnych, zarówno wg taryfy normalnej jak i ulgowej, oraz zapłatę za bilet/bilety za pomocą karty płatniczej."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].type",
+      "value": "app",
+      "url": "https://zkmgdynia.pl/bilety-dostepne-w-pojazdach-bilety-telefoniczne/",
+      "quote": "1-przejazdowe, 75-minutowe, 24-godzinne, miesięczne i semestralne są dostępne w aplikacji System FALA."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].channels[0]",
+      "value": "app-operator-active-on-purchase",
+      "url": "https://zkmgdynia.pl/bilety-dostepne-w-pojazdach-bilety-telefoniczne/",
+      "quote": "1-przejazdowe, 75-minutowe, 24-godzinne, miesięczne i semestralne są dostępne w aplikacji System FALA."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].type",
+      "value": "app",
+      "url": "https://zkmgdynia.pl/taryfa/bilety-telefoniczne/",
+      "quote": "(aplikacje: System Fala, GoPay, jakdojade, moBiLET, mPay, SkyCash i zbiletem)"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].channels[0]",
+      "value": "app-third-party-activate-in-vehicle",
+      "url": "https://zkmgdynia.pl/taryfa/bilety-telefoniczne/",
+      "quote": "wymaga jednokrotnego nadania ważności (skasowania - w aplikacji mobilnej) niezwłocznie po wejściu do środka miejskiej komunikacji zbiorowej;"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].type",
+      "value": "driver",
+      "url": "https://zkmgdynia.pl/bilety-dostepne-w-pojazdach-bilety-telefoniczne/",
+      "quote": "Kierowcy w pojazdach sprzedają za gotówkę dwa rodzaje biletów czasowych ZKM w Gdyni:"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].channels[0]",
+      "value": "driver-cash-unvalidated-ticket",
+      "url": "https://zkmgdynia.pl/bilety-dostepne-w-pojazdach-bilety-telefoniczne/",
+      "quote": "Bilety wymagają skasowania w kasowniku."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].type",
+      "value": "metrokarta",
+      "url": "https://zkmgdynia.pl/kup-bilet-okresowy/",
+      "quote": "plastikową kartą FALA"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].channels[0]",
+      "value": "city-card-office",
+      "url": "https://zkmgdynia.pl/zkm/biura-obslugi-klienta/",
+      "quote": "założyć konto pasażera w systemie FALA i złożyć wniosek o wydanie Karty FALA"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].params.servicePoint.pl",
+      "value": "Biura Obsługi Klienta",
+      "url": "https://zkmgdynia.pl/zkm/biura-obslugi-klienta/",
+      "quote": "założyć konto pasażera w systemie FALA i złożyć wniosek o wydanie Karty FALA"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].params.infoUrl",
+      "value": "https://zkmgdynia.pl/kup-bilet-okresowy/",
+      "url": "https://zkmgdynia.pl/kup-bilet-okresowy/",
+      "quote": "Załóż konto w Systemie FALA i kupuj bilety okresowe ZKM w Gdyni i MZKZG:"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].params.cityCard.pl",
+      "value": "Kartę FALA",
+      "url": "https://zkmgdynia.pl/zkm/biura-obslugi-klienta/",
+      "quote": "złożyć wniosek o wydanie Karty FALA"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[5].type",
+      "value": "office",
+      "url": "https://zkmgdynia.pl/zkm/biura-obslugi-klienta/",
+      "quote": "kupić bilety jednorazowe oraz okresowe w Systemie FALA"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[5].channels[0]",
+      "value": "office",
+      "url": "https://zkmgdynia.pl/zkm/biura-obslugi-klienta/",
+      "quote": "kupić bilety jednorazowe oraz okresowe w Systemie FALA"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[5].channels[1]",
+      "value": "partner-shop",
+      "url": "https://zkmgdynia.pl/taryfa/punkty-sprzedazy-biletow-jednorazowych/",
+      "quote": "POZOSTAŁE PUNKTY SPRZEDAŻY"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[0]",
+      "value": "app-active-on-purchase",
+      "url": "https://zkmgdynia.pl/bilety-dostepne-w-pojazdach-bilety-telefoniczne/",
+      "quote": "1-przejazdowe, 75-minutowe, 24-godzinne, miesięczne i semestralne są dostępne w aplikacji System FALA."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[1]",
+      "value": "payment-card-select-single-tap",
+      "url": "https://zkmgdynia.pl/bilety-dostepne-w-pojazdach-bilety-telefoniczne/",
+      "quote": "biletomatem – umożliwiającym wybór na ekranie dotykowym dowolnych biletów ZKM w Gdyni: 1-przejazdowych, 75-minutowych, 24-godzinnych, miesięcznych oraz biletów metropolitalnych MZKZG: 24- i 72-godzinnych, zarówno wg taryfy normalnej jak i ulgowej, oraz zapłatę za bilet/bilety za pomocą karty płatniczej."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[2]",
+      "value": "city-card-tap",
+      "url": "https://zkmgdynia.pl/faq/",
+      "quote": "On w ten sposób kupuje bilet jednoprzejazdowy (ważny do końca kursu tego pojazdu), korzystając z karty płatniczej lub karty FALA."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[3]",
+      "value": "paper-unvalidated",
+      "url": "https://zkmgdynia.pl/taryfa/przepisy-taryfowe/",
+      "quote": "musi być skasowany natychmiast po wejściu do pojazdu komunikacji zbiorowej."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].pairs[0]",
+      "value": "app-active-on-purchase-timed",
+      "url": "https://zkmgdynia.pl/bilety-dostepne-w-pojazdach-bilety-telefoniczne/",
+      "quote": "1-przejazdowe, 75-minutowe, 24-godzinne, miesięczne i semestralne są dostępne w aplikacji System FALA."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].pairs[1]",
+      "value": "payment-card-select-single-tap-timed",
+      "url": "https://zkmgdynia.pl/bilety-dostepne-w-pojazdach-bilety-telefoniczne/",
+      "quote": "biletomatem – umożliwiającym wybór na ekranie dotykowym dowolnych biletów ZKM w Gdyni: 1-przejazdowych, 75-minutowych, 24-godzinnych"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].pairs[2]",
+      "value": "city-card-tap-timed",
+      "url": "https://systemfala.pl/help/trojmiasto-na-fali/jak-podrozowac-z-systemem-fala-w-trojmiescie",
+      "quote": "Jeśli chcesz kupić konkretny rodzaj biletu, na falomacie wybierz opcję „Kup bilet z kontem FALA”."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].pairs[3]",
+      "value": "paper-unvalidated-timed",
+      "url": "https://zkmgdynia.pl/taryfa/przepisy-taryfowe/",
+      "quote": "24-godzinny ze specjalnym nadrukiem 24-godzinny – w celu nadania mu ważności – musi być skasowany"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].pairs[0]",
+      "value": "app-period",
+      "url": "https://zkmgdynia.pl/kup-bilet-okresowy/",
+      "quote": "za pomocą aplikacji mobilnej System FALA"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].pairs[1]",
+      "value": "city-card-period",
+      "url": "https://zkmgdynia.pl/kup-bilet-okresowy/",
+      "quote": "Informacja o zakupionych biletach jest przechowywana na Twoim indywidualnym koncie w Systemie FALA."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].pairs[2]",
+      "value": "payment-card-period",
+      "url": "https://zkmgdynia.pl/kup-bilet-okresowy/",
+      "quote": "kartą płatniczą (o ile podepniesz ją do Twojego konta w Systemie FALA i wskażesz jako identyfikator konta"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].notes.pl",
+      "value": "Ponowne przyłożenie tej samej karty do czytnika kończy ważność kupionego biletu.",
+      "url": "https://zkmgdynia.pl/bilety-dostepne-w-pojazdach-bilety-telefoniczne/",
+      "quote": "Kolejne przyłożenie tej samej karty nie spowoduje zakupu następnego biletu, ale zakończenie ważności kupionego wcześniej biletu"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].notes.pl",
+      "value": "U kierowcy za gotówkę kupisz karnet: dwa połączone bilety ulgowe. Przy przejeździe bez ulgi skasuj oba odcinki.",
+      "url": "https://zkmgdynia.pl/bilety-dostepne-w-pojazdach-bilety-telefoniczne/",
+      "quote": "Bilety sprzedawane przez kierowców to tzw. karnety, czyli dwa połączone ze sobą bilety ulgowe."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].notes.pl",
+      "value": "U kierowcy za gotówkę kupisz karnet: dwa połączone bilety ulgowe. Przy przejeździe bez ulgi skasuj oba odcinki.",
+      "url": "https://zkmgdynia.pl/bilety-dostepne-w-pojazdach-bilety-telefoniczne/",
+      "quote": "Bilety sprzedawane przez kierowców to tzw. karnety, czyli dwa połączone ze sobą bilety ulgowe."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].notes.pl",
+      "value": "Ważny tylko razem z plastikową Kartą FALA na okaziciela.",
+      "url": "https://zkmgdynia.pl/faq/",
+      "quote": "Bilet miesięczny na okaziciela jest ważny wyłącznie wraz z plastikową kartą FALA na okaziciela."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[6].notes.pl",
+      "value": "Ważny tylko razem z plastikową Kartą FALA na okaziciela.",
+      "url": "https://zkmgdynia.pl/faq/",
+      "quote": "Bilet miesięczny na okaziciela jest ważny wyłącznie wraz z plastikową kartą FALA na okaziciela."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].notes.pl",
+      "value": "Ważny tylko razem z plastikową Kartą FALA na okaziciela.",
+      "url": "https://zkmgdynia.pl/faq/",
+      "quote": "Bilet miesięczny na okaziciela jest ważny wyłącznie wraz z plastikową kartą FALA na okaziciela."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[10].notes.pl",
+      "value": "Ważny tylko razem z plastikową Kartą FALA na okaziciela.",
+      "url": "https://zkmgdynia.pl/faq/",
+      "quote": "Bilet miesięczny na okaziciela jest ważny wyłącznie wraz z plastikową kartą FALA na okaziciela."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[12].notes.pl",
+      "value": "Ważny tylko razem z plastikową Kartą FALA na okaziciela.",
+      "url": "https://zkmgdynia.pl/faq/",
+      "quote": "Bilet miesięczny na okaziciela jest ważny wyłącznie wraz z plastikową kartą FALA na okaziciela."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[13].notes.pl",
+      "value": "Imienny bilet ulgowy dla uczniów i studentów.",
+      "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/",
+      "quote": "bilet semestralny imienny ulgowy przysługuje: uczniom szkół podstawowych, ponadpodstawowych"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[14].notes.pl",
+      "value": "Imienny bilet ulgowy dla uczniów i studentów.",
+      "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/",
+      "quote": "bilet semestralny imienny ulgowy przysługuje: uczniom szkół podstawowych, ponadpodstawowych"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[15].notes.pl",
+      "value": "Imienny bilet ulgowy dla uczniów i studentów.",
+      "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/",
+      "quote": "bilet semestralny imienny ulgowy przysługuje: uczniom szkół podstawowych, ponadpodstawowych"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[16].notes.pl",
+      "value": "Imienny bilet ulgowy dla uczniów i studentów.",
+      "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/",
+      "quote": "bilet semestralny imienny ulgowy przysługuje: uczniom szkół podstawowych, ponadpodstawowych"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[17].notes.pl",
+      "value": "Imienny bilet ulgowy dla uczniów i studentów.",
+      "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/",
+      "quote": "bilet semestralny imienny ulgowy przysługuje: uczniom szkół podstawowych, ponadpodstawowych"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[18].notes.pl",
+      "value": "Imienny bilet ulgowy dla uczniów i studentów.",
+      "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/",
+      "quote": "bilet semestralny imienny ulgowy przysługuje: uczniom szkół podstawowych, ponadpodstawowych"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[19].notes.pl",
+      "value": "Imienny bilet ulgowy dla uczniów i studentów.",
+      "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/",
+      "quote": "bilet semestralny imienny ulgowy przysługuje: uczniom szkół podstawowych, ponadpodstawowych"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[20].notes.pl",
+      "value": "Imienny bilet ulgowy dla uczniów i studentów.",
+      "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/",
+      "quote": "bilet semestralny imienny ulgowy przysługuje: uczniom szkół podstawowych, ponadpodstawowych"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[21].notes.pl",
+      "value": "Imienny bilet ulgowy dla uczniów i studentów.",
+      "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/",
+      "quote": "bilet semestralny imienny ulgowy przysługuje: uczniom szkół podstawowych, ponadpodstawowych"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[22].notes.pl",
+      "value": "Imienny bilet ulgowy dla uczniów i studentów.",
+      "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/",
+      "quote": "bilet semestralny imienny ulgowy przysługuje: uczniom szkół podstawowych, ponadpodstawowych"
+    },
+    {
+      "file": "zones",
+      "path": "items[0].name.pl",
+      "value": "Gdynia",
+      "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/",
+      "quote": "w następujących miejscowościach: Gdynia"
+    },
+    {
+      "file": "zones",
+      "path": "diagram.places[0].name.pl",
+      "value": "Gdynia",
+      "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/",
+      "quote": "w następujących miejscowościach: Gdynia"
+    },
+    {
+      "file": "zones",
+      "path": "items[1].name.pl",
+      "value": "Sopot",
+      "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/",
+      "quote": "Sopot (bez linii 117, 122, 143)"
+    },
+    {
+      "file": "zones",
+      "path": "diagram.places[1].name.pl",
+      "value": "Sopot",
+      "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/",
+      "quote": "Sopot (bez linii 117, 122, 143)"
+    },
+    {
+      "file": "zones",
+      "path": "items[2].name.pl",
+      "value": "Rumia",
+      "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/",
+      "quote": "Rumia (bez linii 8, 9, 18)"
+    },
+    {
+      "file": "zones",
+      "path": "diagram.places[2].name.pl",
+      "value": "Rumia",
+      "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/",
+      "quote": "Rumia (bez linii 8, 9, 18)"
+    },
+    {
+      "file": "zones",
+      "path": "items[3].name.pl",
+      "value": "Reda",
+      "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/",
+      "quote": "Reda i Wejherowo (linie J, 83, 84 i 87)"
+    },
+    {
+      "file": "zones",
+      "path": "diagram.places[3].name.pl",
+      "value": "Reda",
+      "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/",
+      "quote": "Reda i Wejherowo (linie J, 83, 84 i 87)"
+    },
+    {
+      "file": "zones",
+      "path": "items[4].name.pl",
+      "value": "Wejherowo",
+      "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/",
+      "quote": "Reda i Wejherowo (linie J, 83, 84 i 87)"
+    },
+    {
+      "file": "zones",
+      "path": "diagram.places[4].name.pl",
+      "value": "Wejherowo",
+      "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/",
+      "quote": "Reda i Wejherowo (linie J, 83, 84 i 87)"
+    },
+    {
+      "file": "zones",
+      "path": "items[5].name.pl",
+      "value": "Gmina Wejherowo",
+      "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/",
+      "quote": "gm. Wejherowo (linie 191 i 288): Łężyce"
+    },
+    {
+      "file": "zones",
+      "path": "diagram.places[5].name.pl",
+      "value": "Gmina Wejherowo",
+      "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/",
+      "quote": "gm. Wejherowo (linie 191 i 288): Łężyce"
+    },
+    {
+      "file": "zones",
+      "path": "items[6].name.pl",
+      "value": "Gmina Kosakowo",
+      "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/",
+      "quote": "gm. Kosakowo: Dębogórze"
+    },
+    {
+      "file": "zones",
+      "path": "diagram.places[6].name.pl",
+      "value": "Gmina Kosakowo",
+      "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/",
+      "quote": "gm. Kosakowo: Dębogórze"
+    },
+    {
+      "file": "zones",
+      "path": "items[7].name.pl",
+      "value": "Gmina Żukowo",
+      "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/",
+      "quote": "gm. Żukowo (linie Z, 171, 191 i 193): Chwaszczyno"
+    },
+    {
+      "file": "zones",
+      "path": "diagram.places[7].name.pl",
+      "value": "Gmina Żukowo",
+      "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/",
+      "quote": "gm. Żukowo (linie Z, 171, 191 i 193): Chwaszczyno"
+    },
+    {
+      "file": "zones",
+      "path": "items[8].name.pl",
+      "value": "Gmina Szemud",
+      "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/",
+      "quote": "gm. Szemud (linie 191 i 193): Bojano"
+    },
+    {
+      "file": "zones",
+      "path": "diagram.places[8].name.pl",
+      "value": "Gmina Szemud",
+      "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/",
+      "quote": "gm. Szemud (linie 191 i 193): Bojano"
+    }
+  ]
+}

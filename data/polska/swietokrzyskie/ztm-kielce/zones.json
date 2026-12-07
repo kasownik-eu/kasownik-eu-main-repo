@@ -1,0 +1,28 @@
+{
+  "enabled": true,
+  "items": [
+    {
+      "name": {
+        "pl": "Strefa 1 (miejska)",
+        "en": "Zone 1 (city)"
+      },
+      "covers": {
+        "pl": "linie miejskie",
+        "en": "city lines"
+      }
+    },
+    {
+      "name": {
+        "pl": "Strefa 2 (aglomeracyjna)",
+        "en": "Zone 2 (agglomeration)"
+      },
+      "covers": {
+        "pl": "linie podmiejskie",
+        "en": "suburban lines"
+      }
+    }
+  ],
+  "diagram": {
+    "type": "rings"
+  }
+}

@@ -1,12 +1,6 @@
 import type React from 'react'
 
-import type {
-  CityRef,
-  CityView,
-  Localized,
-  OperatorSummary,
-  OperatorView,
-} from '@/content'
+import type { CityRef, CityView, Localized, OperatorSummary, OperatorView } from '@/content'
 import type { Locale } from '@/i18n/routing'
 
 import type { BlockOf, BlockPages, BlockType, PageKind } from './schema'

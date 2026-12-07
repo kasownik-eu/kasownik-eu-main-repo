@@ -19,7 +19,11 @@ export function SiteFooter({ children, actionLabel, actionHref = REPORT_URL }: P
       <TramStrip />
       <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-4 px-4 sm:px-6">
         <div className="max-w-[70ch] flex-[1_1_20rem] text-sm">{children}</div>
-        <Button size="lg" nativeButton={false} render={<a href={actionHref} target="_blank" rel="noopener noreferrer" />}>
+        <Button
+          size="lg"
+          nativeButton={false}
+          render={<a href={actionHref} target="_blank" rel="noopener noreferrer" />}
+        >
           {actionLabel}
         </Button>
       </div>

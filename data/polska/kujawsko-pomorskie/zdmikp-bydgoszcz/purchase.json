@@ -1,0 +1,113 @@
+[
+  {
+    "type": "machine",
+    "subtitle": {
+      "pl": "automaty stacjonarne, całodobowo; bilon, banknoty i karty płatnicze",
+      "en": "stationary machines, 24/7; coins, notes and bank cards"
+    },
+    "validation": [
+      "punch"
+    ],
+    "channels": [
+      "machine-print-unvalidated-ticket"
+    ]
+  },
+  {
+    "type": "office",
+    "subtitle": {
+      "pl": "kasy ZDMiKP oraz ponad 400 kiosków i sklepów",
+      "en": "ZDMiKP ticket offices and over 400 kiosks and shops"
+    },
+    "validation": [
+      "punch"
+    ],
+    "channels": [
+      "office",
+      "partner-shop"
+    ]
+  },
+  {
+    "type": "driver",
+    "subtitle": {
+      "pl": "tylko bilety jednorazowe za odliczoną gotówkę; w dni robocze do 19:00 tylko na wybranych przystankach (nie dotyczy linii 75, 91–94, 99)",
+      "en": "single tickets only, exact cash; on weekdays until 19:00 only at selected stops (except lines 75, 91–94, 99)"
+    },
+    "validation": [
+      "punch"
+    ],
+    "channels": [
+      "driver-cash-unvalidated-ticket"
+    ],
+    "params": {
+      "commission": {
+        "pl": "Przy zakupie biletu w pojeździe nie pobiera się dopłat.",
+        "en": "There is no surcharge for buying on board."
+      }
+    }
+  },
+  {
+    "type": "contactless",
+    "subtitle": {
+      "pl": "urządzenie Open Payment System w pojeździe: jednorazowe, godzinne i dobowe",
+      "en": "Open Payment System device on board: single, 1-hour and 24-hour tickets"
+    },
+    "validation": [
+      "tap"
+    ],
+    "channels": [
+      "contactless-select-single-tap"
+    ]
+  },
+  {
+    "type": "app",
+    "subtitle": {
+      "pl": "Mint mobile, zbiletem, SkyCash, jakdojade",
+      "en": "Mint mobile, zbiletem, SkyCash, jakdojade"
+    },
+    "validation": [
+      "none"
+    ],
+    "channels": [
+      "app-third-party-confirm-in-vehicle"
+    ],
+    "noValidationText": {
+      "pl": "Bilet w telefonie jest skasowany w chwili potwierdzenia zakupu.",
+      "en": "A phone ticket is validated the moment the purchase is confirmed."
+    }
+  },
+  {
+    "type": "metrokarta",
+    "title": {
+      "pl": "Bydgoska Karta Miejska",
+      "en": "Bydgoszcz City Card"
+    },
+    "subtitle": {
+      "pl": "bilety okresowe: kasy ZDMiKP, punkty BKM, automaty biletowe i internet",
+      "en": "period tickets: ZDMiKP ticket offices, BKM points, ticket machines and online"
+    },
+    "validation": [
+      "none"
+    ],
+    "channels": [
+      "city-card-office-or-machine",
+      "app-operator-period"
+    ],
+    "params": {
+      "access": "web",
+      "webShopUrl": "https://bydgoskakartamiejska.com.pl/pl/login-page",
+      "servicePoint": {
+        "pl": "Centrum Obsługi Klienta (ul. Toruńska 174a)",
+        "en": "the Customer Service Centre (174a Toruńska St)"
+      },
+      "infoUrl": "https://zdmikp.bydgoszcz.pl/pl/transport/bydgoska-karta-miejska/jak-uzyskac-karte-bkm",
+      "cityCard": {
+        "pl": "Bydgoską Kartę Miejską",
+        "en": "a Bydgoszcz City Card"
+      }
+    },
+    "noValidationText": {
+      "pl": "Biletu okresowego na karcie nie trzeba kasować.",
+      "en": "A period ticket on the card needs no validation."
+    }
+  }
+]
