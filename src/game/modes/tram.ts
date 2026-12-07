@@ -42,7 +42,7 @@ export const tramMode: GameMode = {
     scrollBase: 70,
     scrollGain: 0.4,
     scrollMax: 230,
-    trainRatio: 2,
+    trainRatio: 4,
     coinRadius: 14,
     pickupSlack: 16,
     coinSpacing: 260,
