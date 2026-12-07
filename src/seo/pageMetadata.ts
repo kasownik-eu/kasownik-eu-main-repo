@@ -11,7 +11,7 @@ import { ogMetadata, type OgInput } from '@/og/meta'
 // og:title, og:description, og:site_name, og:locale and the picture.
 
 export type Route =
-  | { pathname: '/' | '/cities' | '/operators' }
+  | { pathname: '/' | '/cities' | '/operators' | '/game' }
   | { pathname: '/city/[slug]' | '/operator/[slug]'; params: { slug: string } }
 
 const OG_LOCALE: Record<Locale, string> = { pl: 'pl_PL', en: 'en_US' }
@@ -32,6 +32,8 @@ type Options = {
   // ISO date the content was last checked against the official pages. With it the page is an `article` (LinkedIn and
   // Facebook read the publication date from article:* tags); without it, a plain `website`
   date?: string | null
+  // Hidden pages (the game) stay out of search results
+  noindex?: boolean
 }
 
 export const pageMetadata = async ({
@@ -41,6 +43,7 @@ export const pageMetadata = async ({
   description,
   picture,
   date,
+  noindex,
 }: Options): Promise<Metadata> => {
   const og = await getTranslations({ locale, namespace: 'Og' })
   const slogan = og('slogan')
@@ -55,6 +58,7 @@ export const pageMetadata = async ({
   return {
     title,
     description,
+    ...(noindex ? { robots: { index: false, follow: false } } : {}),
     authors: [{ name: SITE_AUTHOR, url: SITE_URL }],
     alternates: {
       canonical: url,

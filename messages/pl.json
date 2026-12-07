@@ -11,7 +11,9 @@
     "operatorDescriptionWithPlaces": "{operator} ({places}): ceny biletów, gdzie je kupić i jak skasować bilet krok po kroku. Dane sprawdzone w oficjalnych źródłach przewoźnika.",
     "cityDescription": "{city}: ile kosztuje bilet komunikacji miejskiej, gdzie go kupić i jak skasować. Ceny, strefy i kontakt — {operators}.",
     "citiesDescription": "Miasta, w których sprawdzisz ceny biletów komunikacji miejskiej, miejsca ich zakupu i sposób kasowania. Wybierz miasto i kup bilet krok po kroku.",
-    "operatorsDescription": "Przewoźnicy komunikacji miejskiej: ceny biletów, sposoby kupna i kasowania oraz strefy. Wybierz przewoźnika i sprawdź bilet krok po kroku."
+    "operatorsDescription": "Przewoźnicy komunikacji miejskiej: ceny biletów, sposoby kupna i kasowania oraz strefy. Wybierz przewoźnika i sprawdź bilet krok po kroku.",
+    "gameTitle": "Kasownik — gra: narysuj tor",
+    "gameDescription": "Mała gra ukryta w Kasowniku: narysuj tor palcem lub myszką, a po nim pojedzie tramwaj. Zbieraj bilety i monety, ale uważaj na kanarów w pojazdach."
   },
   "Og": {
     "slogan": "Bilety krok po kroku",
@@ -327,5 +329,12 @@
   },
   "SiteFooter": {
     "reportError": "Zgłoś błąd"
+  },
+  "Game": {
+    "title": "Narysuj tor",
+    "intro": "Rysuj palcem lub myszką. Tramwaj pojedzie po torze, który narysujesz.",
+    "hint": "Narysuj tor, przeciągając palcem lub myszką",
+    "clear": "Wyczyść",
+    "canvasLabel": "Pole gry: narysuj tor dla tramwaju"
   }
 }

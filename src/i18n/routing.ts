@@ -14,6 +14,10 @@ export const routing = defineRouting({
       pl: '/miasto/[slug]',
       en: '/city/[slug]',
     },
+    '/game': {
+      pl: '/gra',
+      en: '/game',
+    },
     '/operators': {
       pl: '/przewoznicy',
       en: '/operators',

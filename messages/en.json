@@ -11,7 +11,9 @@
     "operatorDescriptionWithPlaces": "{operator} ({places}): ticket prices, where to buy a ticket and how to validate it, step by step. Data checked against the carrier’s official sources.",
     "cityDescription": "{city}: how much a public transport ticket costs, where to buy it and how to validate it. Prices, zones and contact — {operators}.",
     "citiesDescription": "Cities where you can check public transport ticket prices, where to buy them and how to validate them. Pick a city and get your ticket step by step.",
-    "operatorsDescription": "Public transport carriers: ticket prices, how to buy and validate a ticket, and fare zones. Pick a carrier and check your ticket step by step."
+    "operatorsDescription": "Public transport carriers: ticket prices, how to buy and validate a ticket, and fare zones. Pick a carrier and check your ticket step by step.",
+    "gameTitle": "Kasownik — game: draw a track",
+    "gameDescription": "A small game hidden in Kasownik: draw a track with your finger or mouse and a tram rides along it. Collect tickets and coins, and watch out for fare inspectors."
   },
   "Og": {
     "slogan": "Tickets step by step",
@@ -327,5 +329,12 @@
   },
   "SiteFooter": {
     "reportError": "Report an error"
+  },
+  "Game": {
+    "title": "Draw a track",
+    "intro": "Draw with your finger or mouse. The tram rides on the track you draw.",
+    "hint": "Draw a track by dragging your finger or mouse",
+    "clear": "Clear",
+    "canvasLabel": "Game area: draw a track for the tram"
   }
 }
