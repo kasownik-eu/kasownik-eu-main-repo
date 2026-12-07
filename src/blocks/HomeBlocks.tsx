@@ -11,7 +11,6 @@ import { REPORT_URL } from '@/lib/links'
 
 import type { BlockProps } from './types'
 
-
 // Yellow band: what the site answers, the search, and a ticket being stamped (desktop only)
 export async function HomeHeroBlock({ id }: BlockProps<'homeHero'>) {
   const t = await getTranslations('HomeHero')
@@ -86,7 +85,10 @@ export async function OperatorTourBlock({ id }: BlockProps<'operatorTour'>) {
             </li>
           ))}
           <li className="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-3.5 md:gap-x-5 lg:grid-cols-[2.75rem_minmax(0,4fr)_minmax(0,5fr)]">
-            <span aria-hidden="true" className={`${stopMarker} border-0 bg-foreground text-primary`}>
+            <span
+              aria-hidden="true"
+              className={`${stopMarker} border-0 bg-foreground text-primary`}
+            >
               <CheckIcon className="size-[22px]" strokeWidth={3} />
             </span>
             <div>
@@ -126,7 +128,10 @@ export async function AiSourcesBlock({ id }: BlockProps<'aiSources'>) {
       <ol className="grid grid-cols-[repeat(auto-fit,minmax(min(15rem,100%),1fr))] gap-x-7 gap-y-5">
         {items.map(({ key, Icon }) => (
           <li key={key} className="grid grid-cols-[2.75rem_1fr] items-start gap-3.5">
-            <span aria-hidden="true" className="grid size-11 place-items-center rounded-[10px] bg-primary text-primary-foreground">
+            <span
+              aria-hidden="true"
+              className="grid size-11 place-items-center rounded-[10px] bg-primary text-primary-foreground"
+            >
               <Icon className="size-[22px]" />
             </span>
             <div>

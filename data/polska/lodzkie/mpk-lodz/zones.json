@@ -1,0 +1,36 @@
+{
+  "enabled": true,
+  "items": [
+    {
+      "name": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "covers": {
+        "pl": "Łódź, w granicach miasta",
+        "en": "Łódź, within the city limits"
+      }
+    },
+    {
+      "name": {
+        "pl": "Strefa 2",
+        "en": "Zone 2"
+      },
+      "covers": {
+        "pl": "gminy poza Łodzią, z którymi Łódź ma porozumienia międzygminne",
+        "en": "municipalities outside Łódź that have agreements with the city"
+      }
+    }
+  ],
+  "diagram": {
+    "type": "rings"
+  },
+  "noteTitle": {
+    "pl": "Bilety czasowe w obu strefach",
+    "en": "Time tickets in both zones"
+  },
+  "note": {
+    "pl": "Bilety 20-, 40-, 80-minutowe i 24-godzinne są ważne w obu strefach. Przystanki na granicy stref mają w rozkładzie znak #.",
+    "en": "20-, 40-, 80-minute and 24-hour tickets are valid in both zones. Stops on the zone border are marked # in the timetable."
+  }
+}

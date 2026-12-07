@@ -9,8 +9,8 @@ import { Link, usePathname } from '@/i18n/navigation'
 
 // A list page stays marked while one of its detail pages is open
 const links = [
-  { href: '/cities', label: 'cities', matches: ['/cities', '/city/[slug]'] },
-  { href: '/operators', label: 'operators', matches: ['/operators', '/operator/[slug]'] },
+  { href: '/cities', label: 'cities', matches: ['/cities', '/[country]/[voivodeship]/[city]'] },
+  { href: '/operators', label: 'operators', matches: ['/operators', '/[country]/operator/[slug]'] },
 ] as const
 
 export function MainNav({ className }: { className?: string }) {

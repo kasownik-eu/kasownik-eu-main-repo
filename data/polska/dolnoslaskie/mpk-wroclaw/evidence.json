@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-11-30",
+  "verifiedAt": "2026-12-05",
   "facts": [
     {
       "file": "tickets",
@@ -242,58 +242,58 @@
     {
       "file": "tickets",
       "path": "tickets[17].priceNormal",
-      "value": 400,
-      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
-      "quote": "Bilet 4-miesięczny – na wszystkie linie – Normalny – 400,00 PLN"
-    },
-    {
-      "file": "tickets",
-      "path": "tickets[17].priceReduced",
-      "value": 200,
-      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
-      "quote": "Bilet 4-miesięczny – na wszystkie linie – Ulgowy – 200,00 PLN"
-    },
-    {
-      "file": "tickets",
-      "path": "tickets[18].priceNormal",
       "value": 260,
       "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
       "quote": "Bilet 4-miesięczny – na dwie dowolne linie – Normalny – 260,00 PLN"
     },
     {
       "file": "tickets",
-      "path": "tickets[18].priceReduced",
+      "path": "tickets[17].priceReduced",
       "value": 130,
       "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
       "quote": "Bilet 4-miesięczny – na dwie dowolne linie – Ulgowy – 130,00 PLN"
     },
     {
       "file": "tickets",
+      "path": "tickets[18].priceNormal",
+      "value": 400,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 4-miesięczny – na wszystkie linie – Normalny – 400,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[18].priceReduced",
+      "value": 200,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 4-miesięczny – na wszystkie linie – Ulgowy – 200,00 PLN"
+    },
+    {
+      "file": "tickets",
       "path": "tickets[19].priceNormal",
-      "value": 490,
-      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
-      "quote": "Bilet 5-miesięczny – na wszystkie linie – Normalny – 490,00 PLN"
-    },
-    {
-      "file": "tickets",
-      "path": "tickets[19].priceReduced",
-      "value": 245,
-      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
-      "quote": "Bilet 5-miesięczny – na wszystkie linie – Ulgowy – 245,00 PLN"
-    },
-    {
-      "file": "tickets",
-      "path": "tickets[20].priceNormal",
       "value": 304,
       "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
       "quote": "Bilet 5-miesięczny – na dwie dowolne linie – Normalny – 304,00 PLN"
     },
     {
       "file": "tickets",
-      "path": "tickets[20].priceReduced",
+      "path": "tickets[19].priceReduced",
       "value": 152,
       "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
       "quote": "Bilet 5-miesięczny – na dwie dowolne linie – Ulgowy – 152,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[20].priceNormal",
+      "value": 490,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 5-miesięczny – na wszystkie linie – Normalny – 490,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[20].priceReduced",
+      "value": 245,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 5-miesięczny – na wszystkie linie – Ulgowy – 245,00 PLN"
     },
     {
       "file": "tickets",
@@ -410,58 +410,58 @@
     {
       "file": "tickets",
       "path": "tickets[29].priceNormal",
-      "value": 300,
-      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
-      "quote": "Bilet 4-miesięczny „Nasz Wrocław” – na wszystkie linie – Normalny – 300,00 PLN"
-    },
-    {
-      "file": "tickets",
-      "path": "tickets[29].priceReduced",
-      "value": 150,
-      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
-      "quote": "Bilet 4-miesięczny „Nasz Wrocław” – na wszystkie linie – Ulgowy – 150,00 PLN"
-    },
-    {
-      "file": "tickets",
-      "path": "tickets[30].priceNormal",
       "value": 194,
       "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
       "quote": "Bilet 4-miesięczny „Nasz Wrocław” – na dwie dowolne linie – Normalny – 194,00 PLN"
     },
     {
       "file": "tickets",
-      "path": "tickets[30].priceReduced",
+      "path": "tickets[29].priceReduced",
       "value": 97,
       "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
       "quote": "Bilet 4-miesięczny „Nasz Wrocław” – na dwie dowolne linie – Ulgowy – 97,00 PLN"
     },
     {
       "file": "tickets",
+      "path": "tickets[30].priceNormal",
+      "value": 300,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 4-miesięczny „Nasz Wrocław” – na wszystkie linie – Normalny – 300,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[30].priceReduced",
+      "value": 150,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 4-miesięczny „Nasz Wrocław” – na wszystkie linie – Ulgowy – 150,00 PLN"
+    },
+    {
+      "file": "tickets",
       "path": "tickets[31].priceNormal",
-      "value": 370,
-      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
-      "quote": "Bilet 5-miesięczny „Nasz Wrocław” – na wszystkie linie – Normalny – 370,00 PLN"
-    },
-    {
-      "file": "tickets",
-      "path": "tickets[31].priceReduced",
-      "value": 185,
-      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
-      "quote": "Bilet 5-miesięczny „Nasz Wrocław” – na wszystkie linie – Ulgowy – 185,00 PLN"
-    },
-    {
-      "file": "tickets",
-      "path": "tickets[32].priceNormal",
       "value": 230,
       "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
       "quote": "Bilet 5-miesięczny „Nasz Wrocław” – na dwie dowolne linie – Normalny – 230,00 PLN"
     },
     {
       "file": "tickets",
-      "path": "tickets[32].priceReduced",
+      "path": "tickets[31].priceReduced",
       "value": 115,
       "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
       "quote": "Bilet 5-miesięczny „Nasz Wrocław” – na dwie dowolne linie – Ulgowy – 115,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[32].priceNormal",
+      "value": 370,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 5-miesięczny „Nasz Wrocław” – na wszystkie linie – Normalny – 370,00 PLN"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[32].priceReduced",
+      "value": 185,
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet 5-miesięczny „Nasz Wrocław” – na wszystkie linie – Ulgowy – 185,00 PLN"
     },
     {
       "file": "tickets",
@@ -507,227 +507,276 @@
     },
     {
       "file": "tickets",
-      "path": "media[0].action.pl",
-      "value": "Skasuj w kasowniku",
+      "path": "tickets[21].notes.pl",
+      "value": "Dla uczestników programu „Nasz Wrocław”, którzy mają miesięczny bilet kolejowy.",
+      "url": "https://www.wroclaw.pl/komunikacja/mpk-wroclaw-ceny-biletow",
+      "quote": "Jeżeli będziesz miał bilet miesięczny na przejazdy pociągiem, korzystanie z wrocławskich tramwajów i autobusów kosztować będzie 1 zł miesięcznie (normalny) lub 0,5 zł (ulgowy)."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[22].notes.pl",
+      "value": "Tylko dla mieszkańców Wrocławia, którzy rozliczają podatek dochodowy we Wrocławiu i mają aktywny status w programie „Nasz Wrocław”.",
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Do korzystania z biletu imiennego „Nasz Wrocław”, uprawnione są osoby zamieszkałe we Wrocławiu i rozliczające podatek dochodowy od osób fizycznych we właściwym miejscowo urzędzie skarbowym we Wrocławiu, które posiadają aktywny status w programie „Nasz Wrocław”."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[23].notes.pl",
+      "value": "Tylko dla mieszkańców Wrocławia, którzy rozliczają podatek dochodowy we Wrocławiu i mają aktywny status w programie „Nasz Wrocław”.",
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Do korzystania z biletu imiennego „Nasz Wrocław”, uprawnione są osoby zamieszkałe we Wrocławiu i rozliczające podatek dochodowy od osób fizycznych we właściwym miejscowo urzędzie skarbowym we Wrocławiu, które posiadają aktywny status w programie „Nasz Wrocław”."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[24].notes.pl",
+      "value": "Tylko dla mieszkańców Wrocławia, którzy rozliczają podatek dochodowy we Wrocławiu i mają aktywny status w programie „Nasz Wrocław”.",
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Do korzystania z biletu imiennego „Nasz Wrocław”, uprawnione są osoby zamieszkałe we Wrocławiu i rozliczające podatek dochodowy od osób fizycznych we właściwym miejscowo urzędzie skarbowym we Wrocławiu, które posiadają aktywny status w programie „Nasz Wrocław”."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[25].notes.pl",
+      "value": "Tylko dla mieszkańców Wrocławia, którzy rozliczają podatek dochodowy we Wrocławiu i mają aktywny status w programie „Nasz Wrocław”.",
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Do korzystania z biletu imiennego „Nasz Wrocław”, uprawnione są osoby zamieszkałe we Wrocławiu i rozliczające podatek dochodowy od osób fizycznych we właściwym miejscowo urzędzie skarbowym we Wrocławiu, które posiadają aktywny status w programie „Nasz Wrocław”."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[26].notes.pl",
+      "value": "Tylko dla mieszkańców Wrocławia, którzy rozliczają podatek dochodowy we Wrocławiu i mają aktywny status w programie „Nasz Wrocław”.",
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Do korzystania z biletu imiennego „Nasz Wrocław”, uprawnione są osoby zamieszkałe we Wrocławiu i rozliczające podatek dochodowy od osób fizycznych we właściwym miejscowo urzędzie skarbowym we Wrocławiu, które posiadają aktywny status w programie „Nasz Wrocław”."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[27].notes.pl",
+      "value": "Tylko dla mieszkańców Wrocławia, którzy rozliczają podatek dochodowy we Wrocławiu i mają aktywny status w programie „Nasz Wrocław”.",
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Do korzystania z biletu imiennego „Nasz Wrocław”, uprawnione są osoby zamieszkałe we Wrocławiu i rozliczające podatek dochodowy od osób fizycznych we właściwym miejscowo urzędzie skarbowym we Wrocławiu, które posiadają aktywny status w programie „Nasz Wrocław”."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[28].notes.pl",
+      "value": "Tylko dla mieszkańców Wrocławia, którzy rozliczają podatek dochodowy we Wrocławiu i mają aktywny status w programie „Nasz Wrocław”.",
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Do korzystania z biletu imiennego „Nasz Wrocław”, uprawnione są osoby zamieszkałe we Wrocławiu i rozliczające podatek dochodowy od osób fizycznych we właściwym miejscowo urzędzie skarbowym we Wrocławiu, które posiadają aktywny status w programie „Nasz Wrocław”."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[29].notes.pl",
+      "value": "Tylko dla mieszkańców Wrocławia, którzy rozliczają podatek dochodowy we Wrocławiu i mają aktywny status w programie „Nasz Wrocław”.",
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Do korzystania z biletu imiennego „Nasz Wrocław”, uprawnione są osoby zamieszkałe we Wrocławiu i rozliczające podatek dochodowy od osób fizycznych we właściwym miejscowo urzędzie skarbowym we Wrocławiu, które posiadają aktywny status w programie „Nasz Wrocław”."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[30].notes.pl",
+      "value": "Tylko dla mieszkańców Wrocławia, którzy rozliczają podatek dochodowy we Wrocławiu i mają aktywny status w programie „Nasz Wrocław”.",
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Do korzystania z biletu imiennego „Nasz Wrocław”, uprawnione są osoby zamieszkałe we Wrocławiu i rozliczające podatek dochodowy od osób fizycznych we właściwym miejscowo urzędzie skarbowym we Wrocławiu, które posiadają aktywny status w programie „Nasz Wrocław”."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[31].notes.pl",
+      "value": "Tylko dla mieszkańców Wrocławia, którzy rozliczają podatek dochodowy we Wrocławiu i mają aktywny status w programie „Nasz Wrocław”.",
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Do korzystania z biletu imiennego „Nasz Wrocław”, uprawnione są osoby zamieszkałe we Wrocławiu i rozliczające podatek dochodowy od osób fizycznych we właściwym miejscowo urzędzie skarbowym we Wrocławiu, które posiadają aktywny status w programie „Nasz Wrocław”."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[32].notes.pl",
+      "value": "Tylko dla mieszkańców Wrocławia, którzy rozliczają podatek dochodowy we Wrocławiu i mają aktywny status w programie „Nasz Wrocław”.",
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Do korzystania z biletu imiennego „Nasz Wrocław”, uprawnione są osoby zamieszkałe we Wrocławiu i rozliczające podatek dochodowy od osób fizycznych we właściwym miejscowo urzędzie skarbowym we Wrocławiu, które posiadają aktywny status w programie „Nasz Wrocław”."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[0]",
+      "value": "payment-card-select-single-tap",
+      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
+      "quote": "Po wybraniu biletu (lub biletów) naciśnij przycisk „KUPUJĘ I PŁACĘ” i przyłóż kartę URBANCARD EP lub kartę płatniczą do czytnika kart znajdującego się bezpośrednio pod ekranem dotykowym kasownika"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[1]",
+      "value": "paper-unvalidated",
       "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
       "quote": "skasowanie tradycyjnych biletów papierowych (zakupionych w punktach sprzedaży lub stacjonarnych automatach biletowych)"
     },
     {
       "file": "tickets",
-      "path": "media[0].steps[0].pl",
-      "value": "Włóż papierowy bilet do kasownika w pojeździe.",
-      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
-      "quote": "skasowanie tradycyjnych biletów papierowych (zakupionych w punktach sprzedaży lub stacjonarnych automatach biletowych)"
-    },
-    {
-      "file": "tickets",
-      "path": "media[1].action.pl",
-      "value": "Pokaż kod QR",
-      "url": "https://www.urbancard.pl/aplikacja-mobilna-urbancard",
-      "quote": "W przypadku kontroli biletowej należy okazać ekran aplikacji z kodem QR."
-    },
-    {
-      "file": "tickets",
-      "path": "media[1].when.pl",
-      "value": "Bilet ważny od zakupu",
+      "path": "tickets[0].pairs[2]",
+      "value": "app-active-on-purchase",
       "url": "https://www.urbancard.pl/aplikacja-mobilna-urbancard",
       "quote": "Bilety zakupione w aplikacji są ważne od momentu ich zakupu."
     },
     {
       "file": "tickets",
-      "path": "media[1].steps[0].pl",
-      "value": "Podczas kontroli pokaż ekran aplikacji z kodem QR.",
+      "path": "tickets[0].pairs[3]",
+      "value": "city-card-tap",
+      "url": "https://www.wroclaw.pl/komunikacja/urbancard",
+      "quote": "Elektroniczna Portmonetka pozwala na zakup biletów jednorazowych, czasowych i grupowych bezpośrednio w kasownikach umieszczonych w pojazdach komunikacji miejskiej we Wrocławiu."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].pairs[0]",
+      "value": "payment-card-select-single-tap-timed",
+      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
+      "quote": "Za pomocą karty płatniczej lub karty URBANCARD EP można kupić w kasowniku bilety czasowe, jednorazowe i grupowe."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].pairs[1]",
+      "value": "paper-unvalidated-timed",
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet czasowy przeznaczony jest do jednorazowego kasowania i zachowuje swoją ważność od momentu skasowania go przez okres"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].pairs[2]",
+      "value": "app-active-on-purchase-timed",
       "url": "https://www.urbancard.pl/aplikacja-mobilna-urbancard",
-      "quote": "W przypadku kontroli biletowej należy okazać ekran aplikacji z kodem QR."
+      "quote": "Bilety zakupione w aplikacji są ważne od momentu ich zakupu."
     },
     {
       "file": "tickets",
-      "path": "media[2].action.pl",
-      "value": "Zbliż kartę do kasownika",
+      "path": "tickets[5].pairs[3]",
+      "value": "city-card-tap-timed",
       "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
-      "quote": "przyłóż kartę URBANCARD EP lub kartę płatniczą do czytnika kart"
+      "quote": "Za pomocą karty płatniczej lub karty URBANCARD EP można kupić w kasowniku bilety czasowe, jednorazowe i grupowe."
     },
     {
       "file": "tickets",
-      "path": "media[2].when.pl",
-      "value": "Kasownik w pojeździe",
-      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
-      "quote": "Bilet w kasowniku w pojeździe można kupić za pomocą karty URBANCARD EP"
+      "path": "tickets[10].pairs[0]",
+      "value": "city-card-period",
+      "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje",
+      "quote": "Bilet imienny kodowany jest na spersonalizowanych (z nadrukowanym zdjęciem oraz imieniem i nazwiskiem użytkownika) Wrocławskich Kartach Miejskich URBANCARD."
     },
     {
       "file": "tickets",
-      "path": "media[2].steps[0].pl",
-      "value": "Wybierz bilet na ekranie kasownika.",
-      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
-      "quote": "Wybierz na ekranie dotykowym kasownika bilet (lub bilety) który chcesz kupić"
-    },
-    {
-      "file": "tickets",
-      "path": "media[2].steps[1].pl",
-      "value": "Przyłóż kartę do czytnika i poczekaj na akceptację.",
-      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
-      "quote": "Po zakupie biletu (lub biletów) kasownik wyświetla informację o akceptacji płatności."
-    },
-    {
-      "file": "tickets",
-      "path": "media[3].action.pl",
-      "value": "Miej kartę przy sobie",
-      "url": "https://www.wroclaw.pl/komunikacja/urbancard",
-      "quote": "należy mieć przy sobie w czasie korzystania z przejazdów wrocławską komunikacją zbiorową i okazywać do kontroli osobom uprawnionym"
-    },
-    {
-      "file": "tickets",
-      "path": "media[3].when.pl",
-      "value": "Podczas kontroli biletów",
-      "url": "https://www.wroclaw.pl/komunikacja/urbancard",
-      "quote": "okazywać do kontroli osobom uprawnionym"
-    },
-    {
-      "file": "tickets",
-      "path": "media[3].steps[0].pl",
-      "value": "Zabierz kartę URBANCARD w podróż.",
-      "url": "https://www.wroclaw.pl/komunikacja/urbancard",
-      "quote": "Kartę URBANCARD lub URBANCARD EP, do której przypisany został zakupiony bilet należy mieć przy sobie"
-    },
-    {
-      "file": "tickets",
-      "path": "media[3].steps[1].pl",
-      "value": "Okaż kartę kontrolerowi.",
-      "url": "https://www.wroclaw.pl/komunikacja/urbancard",
-      "quote": "okazywać do kontroli osobom uprawnionym"
+      "path": "tickets[10].pairs[1]",
+      "value": "app-period",
+      "url": "https://www.urbancard.pl/aplikacja-mobilna-urbancard",
+      "quote": "W aplikacji mobilnej Urbancard można szybko i wygodnie kupić bilet jednorazowy, czasowy jak również okresowy."
     },
     {
       "file": "purchase",
       "path": "purchase[0].type",
       "value": "machine",
-      "url": "https://www.wroclaw.pl/rodzaje-i-ceny-biletow",
+      "url": "https://www.wroclaw.pl/komunikacja/mpk-wroclaw-ceny-biletow",
       "quote": "Bilety MPK Wrocław można zakupić w automatach stojących na wielu przystankach tramwajowych i autobusowych."
     },
     {
       "file": "purchase",
-      "path": "purchase[0].steps[0].text.pl",
-      "value": "Kup bilet w automacie na przystanku.",
-      "url": "https://www.wroclaw.pl/rodzaje-i-ceny-biletow",
-      "quote": "Bilety MPK Wrocław można zakupić w automatach stojących na wielu przystankach tramwajowych i autobusowych."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[0].steps[1].text.pl",
-      "value": "Zapłać kartą płatniczą lub gotówką.",
-      "url": "https://www.wroclaw.pl/rodzaje-i-ceny-biletow",
-      "quote": "Za bilety możesz zapłacić kartą płatniczą lub gotówką."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[0].steps[2].text.pl",
-      "value": "Skasuj papierowy bilet w kasowniku w pojeździe.",
-      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
-      "quote": "skasowanie tradycyjnych biletów papierowych (zakupionych w punktach sprzedaży lub stacjonarnych automatach biletowych)"
+      "path": "purchase[0].channels[0]",
+      "value": "machine-print-unvalidated-ticket",
+      "url": "https://www.wroclaw.pl/komunikacja/mpk-wroclaw-ceny-biletow",
+      "quote": "Bilety można wydrukować w wersji papierowej, ale tylko poza komunikacją miejską (kioski, automaty na przystankach)."
     },
     {
       "file": "purchase",
       "path": "purchase[1].type",
-      "value": "office",
-      "url": "https://www.wroclaw.pl/rodzaje-i-ceny-biletow",
-      "quote": "Istnieje również możliwość zakupienia ich w wybranych kioskach."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[1].steps[0].text.pl",
-      "value": "Kup bilet w wybranym kiosku lub punkcie sprzedaży.",
-      "url": "https://www.wroclaw.pl/rodzaje-i-ceny-biletow",
-      "quote": "Istnieje również możliwość zakupienia ich w wybranych kioskach."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[1].steps[1].text.pl",
-      "value": "Skasuj papierowy bilet w kasowniku w pojeździe.",
+      "value": "contactless",
       "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
-      "quote": "skasowanie tradycyjnych biletów papierowych (zakupionych w punktach sprzedaży lub stacjonarnych automatach biletowych)"
+      "quote": "Bilet w kasowniku w pojeździe można kupić za pomocą karty URBANCARD EP (na Elektronicznej Portmonetce) lub karty płatniczej z funkcją zbliżeniową."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].channels[0]",
+      "value": "contactless-select-single-tap",
+      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
+      "quote": "Po wybraniu biletu (lub biletów) naciśnij przycisk „KUPUJĘ I PŁACĘ” i przyłóż kartę URBANCARD EP lub kartę płatniczą do czytnika kart znajdującego się bezpośrednio pod ekranem dotykowym kasownika"
     },
     {
       "file": "purchase",
       "path": "purchase[2].type",
       "value": "app",
       "url": "https://www.urbancard.pl/aplikacja-mobilna-urbancard",
-      "quote": "W aplikacji mobilnej Urbancard można szybko i wygodnie kupić bilet jednorazowy, czasowy jak również okresowy."
+      "quote": "Aplikacja mobilna Urbancard ułatwia korzystanie z komunikacji miejskiej."
     },
     {
       "file": "purchase",
-      "path": "purchase[2].steps[0].text.pl",
-      "value": "Wybierz bilet w aplikacji Urbancard i zapłać.",
-      "url": "https://www.urbancard.pl/aplikacja-mobilna-urbancard",
-      "quote": "W aplikacji mobilnej Urbancard można szybko i wygodnie kupić bilet jednorazowy, czasowy jak również okresowy."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[2].steps[1].text.pl",
-      "value": "Bilet jest ważny od momentu zakupu.",
+      "path": "purchase[2].channels[0]",
+      "value": "app-operator-active-on-purchase",
       "url": "https://www.urbancard.pl/aplikacja-mobilna-urbancard",
       "quote": "Bilety zakupione w aplikacji są ważne od momentu ich zakupu."
     },
     {
       "file": "purchase",
-      "path": "purchase[2].steps[2].text.pl",
-      "value": "Podczas kontroli pokaż ekran aplikacji z kodem QR.",
+      "path": "purchase[2].params.access",
+      "value": "app",
       "url": "https://www.urbancard.pl/aplikacja-mobilna-urbancard",
-      "quote": "W przypadku kontroli biletowej należy okazać ekran aplikacji z kodem QR."
+      "quote": "Aplikacja jest dostępna bezpłatnie na platformę Android OS oraz IOS."
     },
     {
       "file": "purchase",
       "path": "purchase[3].type",
-      "value": "contactless",
-      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
-      "quote": "Wybierz na ekranie dotykowym kasownika bilet (lub bilety) który chcesz kupić"
+      "value": "app",
+      "url": "https://www.wroclaw.pl/komunikacja/z-aplikacja-jak-dojade-kupisz-bilet-mpk-wroclaw",
+      "quote": "Przede wszystkim URBANCARD, ale również SkyCash, mPay i Mobil SolidSolution."
     },
     {
       "file": "purchase",
-      "path": "purchase[3].steps[0].text.pl",
-      "value": "Wybierz bilet na ekranie kasownika w pojeździe.",
-      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
-      "quote": "Wybierz na ekranie dotykowym kasownika bilet (lub bilety) który chcesz kupić"
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[3].steps[1].text.pl",
-      "value": "Naciśnij „KUPUJĘ I PŁACĘ” i przyłóż kartę do czytnika.",
-      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
-      "quote": "naciśnij przycisk „KUPUJĘ I PŁACĘ” i przyłóż kartę URBANCARD EP lub kartę płatniczą do czytnika kart"
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[3].steps[2].text.pl",
-      "value": "Poczekaj na informację o akceptacji płatności.",
-      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
-      "quote": "Po zakupie biletu (lub biletów) kasownik wyświetla informację o akceptacji płatności."
+      "path": "purchase[3].channels[0]",
+      "value": "app-third-party-active-on-purchase",
+      "url": "https://www.wroclaw.pl/komunikacja/mpk-wroclaw-ceny-biletow",
+      "quote": "W przypadku biletów w formie elektronicznej bilet rozpoczyna ważność z chwilą nabycia."
     },
     {
       "file": "purchase",
       "path": "purchase[4].type",
+      "value": "office",
+      "url": "https://www.urbancard.pl/punktysprzedazy",
+      "quote": "Tu kupisz bilety wrocławskiej komunikacji miejskiej"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].channels[0]",
+      "value": "partner-shop",
+      "url": "https://www.wroclaw.pl/komunikacja/mpk-wroclaw-ceny-biletow",
+      "quote": "Istnieje również możliwość zakupienia ich w wybranych kioskach."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].channels[1]",
+      "value": "office",
+      "url": "https://www.wroclaw.pl/komunikacja/urbancard",
+      "quote": "W każdym z ww. biur można złożyć wniosek o wydanie URBANCARD, odebrać kartę, a także kupić bilety, zgłosić reklamację oraz zagubienie lub kradzież karty."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[5].type",
       "value": "metrokarta",
       "url": "https://www.wroclaw.pl/komunikacja/urbancard",
-      "quote": "Elektroniczną Portmonetkę można doładować w stacjonarnych automatach biletowych, Punktach Sprzedaży i na stronie www.urbancard.pl."
+      "quote": "Zakupu elektronicznego biletu okresowego, przypisanego do danej URBANCARD EP można dokonać w automatach biletowych, Punktach Sprzedaży i w sklepie internetowym www.urbancard.pl."
     },
     {
       "file": "purchase",
-      "path": "purchase[4].steps[0].text.pl",
-      "value": "Doładuj Elektroniczną Portmonetkę w automacie, punkcie sprzedaży lub na urbancard.pl.",
+      "path": "purchase[5].channels[0]",
+      "value": "city-card-office-or-machine",
       "url": "https://www.wroclaw.pl/komunikacja/urbancard",
-      "quote": "Elektroniczną Portmonetkę można doładować w stacjonarnych automatach biletowych, Punktach Sprzedaży i na stronie www.urbancard.pl."
+      "quote": "Zakupu elektronicznego biletu okresowego, przypisanego do danej URBANCARD EP można dokonać w automatach biletowych, Punktach Sprzedaży i w sklepie internetowym www.urbancard.pl."
     },
     {
       "file": "purchase",
-      "path": "purchase[4].steps[1].text.pl",
-      "value": "W kasowniku wybierz bilet i przyłóż kartę URBANCARD EP.",
-      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
-      "quote": "naciśnij przycisk „KUPUJĘ I PŁACĘ” i przyłóż kartę URBANCARD EP lub kartę płatniczą do czytnika kart"
+      "path": "purchase[5].params.servicePoint.pl",
+      "value": "Biura Obsługi Klienta URBANCARD",
+      "url": "https://www.wroclaw.pl/komunikacja/urbancard",
+      "quote": "Aby otrzymać URBANCARD EP należy złożyć wniosek o wydanie karty osobiście w jednym z 5 Biur Obsługi Klienta URBANCARD lub poprzez stronę internetową www.urbancard.pl."
     },
     {
       "file": "purchase",
-      "path": "purchase[4].steps[2].text.pl",
-      "value": "Poczekaj na informację o akceptacji płatności.",
-      "url": "https://www.urbancard.pl/jak-obslugiwac-automat-i-kasownik",
-      "quote": "Po zakupie biletu (lub biletów) kasownik wyświetla informację o akceptacji płatności."
+      "path": "purchase[5].params.infoUrl",
+      "value": "https://www.wroclaw.pl/komunikacja/urbancard",
+      "url": "https://www.wroclaw.pl/komunikacja/urbancard",
+      "quote": "Jak i gdzie wyrobić URBANCARD EP?"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[5].params.cityCard.pl",
+      "value": "kartę URBANCARD",
+      "url": "https://www.wroclaw.pl/komunikacja/urbancard",
+      "quote": "Od maja 2010 działa we Wrocławiu system dystrybucji biletów z elektroniczną Wrocławską Kartą Miejską URBANCARD."
     }
   ]
 }

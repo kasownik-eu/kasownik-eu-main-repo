@@ -3,5 +3,8 @@
   "name": {
     "pl": "Wielkopolskie",
     "en": "Greater Poland"
+  },
+  "slugs": {
+    "en": "greater-poland"
   }
 }

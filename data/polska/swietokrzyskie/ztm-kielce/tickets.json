@@ -1,0 +1,966 @@
+{
+  "tickets": [
+    {
+      "category": "single",
+      "name": {
+        "pl": "Jednorazowy 60-minutowy (strefa 1)",
+        "en": "Single 60-minute (zone 1)"
+      },
+      "validity": {
+        "pl": "60 minut",
+        "en": "60 minutes"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "priceNormal": 4,
+      "priceReduced": 2,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, aplikacja, karta płatnicza (autobusy elektryczne), kierowca (gdy automat nie działa)",
+        "en": "ticket machine, point of sale, app, payment card (electric buses), driver (if the machine is broken)"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "app-active-on-purchase",
+        "payment-card-select-single-tap",
+        "vehicle-check-validation"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Jednorazowy 60-minutowy (strefa 1 i 2)",
+        "en": "Single 60-minute (zones 1 and 2)"
+      },
+      "validity": {
+        "pl": "60 minut",
+        "en": "60 minutes"
+      },
+      "scope": {
+        "pl": "Strefa 1 i 2",
+        "en": "Zones 1 and 2"
+      },
+      "priceNormal": 5,
+      "priceReduced": 2.5,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, aplikacja, karta płatnicza (autobusy elektryczne), kierowca (gdy automat nie działa)",
+        "en": "ticket machine, point of sale, app, payment card (electric buses), driver (if the machine is broken)"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "app-active-on-purchase",
+        "payment-card-select-single-tap",
+        "vehicle-check-validation"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "Dobowy (strefa 1)",
+        "en": "24-hour (zone 1)"
+      },
+      "validity": {
+        "pl": "24 godziny",
+        "en": "24 hours"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "priceNormal": 14,
+      "priceReduced": 7,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, aplikacja",
+        "en": "ticket machine, point of sale, app"
+      },
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-active-on-purchase-timed"
+      ],
+      "notes": {
+        "pl": "Skasowany od piątku od 20:00 do soboty do 24:00 jest ważny do niedzieli do 24:00.",
+        "en": "Validated between Friday 20:00 and Saturday 24:00, it is valid until Sunday 24:00."
+      }
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "Dobowy (strefa 1 i 2)",
+        "en": "24-hour (zones 1 and 2)"
+      },
+      "validity": {
+        "pl": "24 godziny",
+        "en": "24 hours"
+      },
+      "scope": {
+        "pl": "Strefa 1 i 2",
+        "en": "Zones 1 and 2"
+      },
+      "priceNormal": 16,
+      "priceReduced": 8,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, aplikacja",
+        "en": "ticket machine, point of sale, app"
+      },
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-active-on-purchase-timed"
+      ],
+      "notes": {
+        "pl": "Skasowany od piątku od 20:00 do soboty do 24:00 jest ważny do niedzieli do 24:00.",
+        "en": "Validated between Friday 20:00 and Saturday 24:00, it is valid until Sunday 24:00."
+      }
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "Elektroniczna portmonetka: do 3 przystanków",
+        "en": "E-purse: up to 3 stops"
+      },
+      "validity": {
+        "pl": "do 3 przystanków",
+        "en": "up to 3 stops"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 3.2,
+      "priceReduced": 1.6,
+      "whereToBuy": {
+        "pl": "Kielecka Karta Miejska",
+        "en": "Kielce City Card"
+      },
+      "pairs": [
+        "city-card-start-stop"
+      ],
+      "notes": {
+        "pl": "Jedna przesiadka w ciągu 15 minut: płacisz za łączną liczbę przystanków, a po przejechaniu ponad 12 przystanków nic nie dopłacasz.",
+        "en": "One transfer within 15 minutes: you pay for the total number of stops, and nothing more after riding over 12 stops."
+      }
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "Elektroniczna portmonetka: 4–8 przystanków",
+        "en": "E-purse: 4–8 stops"
+      },
+      "validity": {
+        "pl": "4–8 przystanków",
+        "en": "4–8 stops"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 3.4,
+      "priceReduced": 1.7,
+      "whereToBuy": {
+        "pl": "Kielecka Karta Miejska",
+        "en": "Kielce City Card"
+      },
+      "pairs": [
+        "city-card-start-stop"
+      ],
+      "notes": {
+        "pl": "Jedna przesiadka w ciągu 15 minut: płacisz za łączną liczbę przystanków, a po przejechaniu ponad 12 przystanków nic nie dopłacasz.",
+        "en": "One transfer within 15 minutes: you pay for the total number of stops, and nothing more after riding over 12 stops."
+      }
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "Elektroniczna portmonetka: 9–12 przystanków",
+        "en": "E-purse: 9–12 stops"
+      },
+      "validity": {
+        "pl": "9–12 przystanków",
+        "en": "9–12 stops"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 3.6,
+      "priceReduced": 1.8,
+      "whereToBuy": {
+        "pl": "Kielecka Karta Miejska",
+        "en": "Kielce City Card"
+      },
+      "pairs": [
+        "city-card-start-stop"
+      ],
+      "notes": {
+        "pl": "Jedna przesiadka w ciągu 15 minut: płacisz za łączną liczbę przystanków, a po przejechaniu ponad 12 przystanków nic nie dopłacasz.",
+        "en": "One transfer within 15 minutes: you pay for the total number of stops, and nothing more after riding over 12 stops."
+      }
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "Elektroniczna portmonetka: powyżej 12 przystanków",
+        "en": "E-purse: more than 12 stops"
+      },
+      "validity": {
+        "pl": "powyżej 12 przystanków",
+        "en": "more than 12 stops"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 3.8,
+      "priceReduced": 1.9,
+      "whereToBuy": {
+        "pl": "Kielecka Karta Miejska",
+        "en": "Kielce City Card"
+      },
+      "pairs": [
+        "city-card-start-stop"
+      ],
+      "notes": {
+        "pl": "Jedna przesiadka w ciągu 15 minut: płacisz za łączną liczbę przystanków, a po przejechaniu ponad 12 przystanków nic nie dopłacasz.",
+        "en": "One transfer within 15 minutes: you pay for the total number of stops, and nothing more after riding over 12 stops."
+      }
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "Imienny na 14 dni (strefa 1)",
+        "en": "14-day named (zone 1)"
+      },
+      "validity": {
+        "pl": "14 dni",
+        "en": "14 days"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "priceNormal": 68,
+      "priceReduced": 34,
+      "whereToBuy": {
+        "pl": "Kielecka Karta Miejska: punkt sprzedaży, automat stacjonarny, strona KKM",
+        "en": "Kielce City Card: point of sale, stationary machine, KKM website"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+        "en": "Stored on the city card, it is also valid on REGIO trains between stations with “Kielce” in their name."
+      }
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "Imienny na 14 dni (strefa 1 i 2)",
+        "en": "14-day named (zones 1 and 2)"
+      },
+      "validity": {
+        "pl": "14 dni",
+        "en": "14 days"
+      },
+      "scope": {
+        "pl": "Strefa 1 i 2",
+        "en": "Zones 1 and 2"
+      },
+      "priceNormal": 76,
+      "priceReduced": 38,
+      "whereToBuy": {
+        "pl": "Kielecka Karta Miejska: punkt sprzedaży, automat stacjonarny, strona KKM",
+        "en": "Kielce City Card: point of sale, stationary machine, KKM website"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+        "en": "Stored on the city card, it is also valid on REGIO trains between stations with “Kielce” in their name."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Imienny na 30 dni (strefa 1)",
+        "en": "30-day named (zone 1)"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "priceNormal": 120,
+      "priceReduced": 60,
+      "whereToBuy": {
+        "pl": "Kielecka Karta Miejska: punkt sprzedaży, automat stacjonarny, strona KKM",
+        "en": "Kielce City Card: point of sale, stationary machine, KKM website"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+        "en": "Stored on the city card, it is also valid on REGIO trains between stations with “Kielce” in their name."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Imienny na 30 dni (strefa 1 i 2)",
+        "en": "30-day named (zones 1 and 2)"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefa 1 i 2",
+        "en": "Zones 1 and 2"
+      },
+      "priceNormal": 132,
+      "priceReduced": 66,
+      "whereToBuy": {
+        "pl": "Kielecka Karta Miejska: punkt sprzedaży, automat stacjonarny, strona KKM",
+        "en": "Kielce City Card: point of sale, stationary machine, KKM website"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+        "en": "Stored on the city card, it is also valid on REGIO trains between stations with “Kielce” in their name."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Imienny na 60 dni (strefa 1)",
+        "en": "60-day named (zone 1)"
+      },
+      "validity": {
+        "pl": "60 dni",
+        "en": "60 days"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "priceNormal": 206,
+      "priceReduced": 103,
+      "whereToBuy": {
+        "pl": "Kielecka Karta Miejska: punkt sprzedaży, automat stacjonarny, strona KKM",
+        "en": "Kielce City Card: point of sale, stationary machine, KKM website"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+        "en": "Stored on the city card, it is also valid on REGIO trains between stations with “Kielce” in their name."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Imienny na 60 dni (strefa 1 i 2)",
+        "en": "60-day named (zones 1 and 2)"
+      },
+      "validity": {
+        "pl": "60 dni",
+        "en": "60 days"
+      },
+      "scope": {
+        "pl": "Strefa 1 i 2",
+        "en": "Zones 1 and 2"
+      },
+      "priceNormal": 224,
+      "priceReduced": 112,
+      "whereToBuy": {
+        "pl": "Kielecka Karta Miejska: punkt sprzedaży, automat stacjonarny, strona KKM",
+        "en": "Kielce City Card: point of sale, stationary machine, KKM website"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+        "en": "Stored on the city card, it is also valid on REGIO trains between stations with “Kielce” in their name."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Imienny na 90 dni (strefa 1)",
+        "en": "90-day named (zone 1)"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "priceNormal": 288,
+      "priceReduced": 144,
+      "whereToBuy": {
+        "pl": "Kielecka Karta Miejska: punkt sprzedaży, automat stacjonarny, strona KKM",
+        "en": "Kielce City Card: point of sale, stationary machine, KKM website"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+        "en": "Stored on the city card, it is also valid on REGIO trains between stations with “Kielce” in their name."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Imienny na 90 dni (strefa 1 i 2)",
+        "en": "90-day named (zones 1 and 2)"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefa 1 i 2",
+        "en": "Zones 1 and 2"
+      },
+      "priceNormal": 312,
+      "priceReduced": 156,
+      "whereToBuy": {
+        "pl": "Kielecka Karta Miejska: punkt sprzedaży, automat stacjonarny, strona KKM",
+        "en": "Kielce City Card: point of sale, stationary machine, KKM website"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+        "en": "Stored on the city card, it is also valid on REGIO trains between stations with “Kielce” in their name."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny uczniowski (strefa 1)",
+        "en": "School pupil semester (zone 1)"
+      },
+      "validity": {
+        "pl": "semestr szkolny (1.09–31.01 lub 1.02–30.06)",
+        "en": "school semester (1 Sep–31 Jan or 1 Feb–30 Jun)"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "priceReduced": 220,
+      "whereToBuy": {
+        "pl": "Kielecka Karta Miejska: punkt sprzedaży, automat stacjonarny, strona KKM",
+        "en": "Kielce City Card: point of sale, stationary machine, KKM website"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+        "en": "Stored on the city card, it is also valid on REGIO trains between stations with “Kielce” in their name."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny uczniowski (strefa 1 i 2)",
+        "en": "School pupil semester (zones 1 and 2)"
+      },
+      "validity": {
+        "pl": "semestr szkolny (1.09–31.01 lub 1.02–30.06)",
+        "en": "school semester (1 Sep–31 Jan or 1 Feb–30 Jun)"
+      },
+      "scope": {
+        "pl": "Strefa 1 i 2",
+        "en": "Zones 1 and 2"
+      },
+      "priceReduced": 240,
+      "whereToBuy": {
+        "pl": "Kielecka Karta Miejska: punkt sprzedaży, automat stacjonarny, strona KKM",
+        "en": "Kielce City Card: point of sale, stationary machine, KKM website"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+        "en": "Stored on the city card, it is also valid on REGIO trains between stations with “Kielce” in their name."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny studencki (strefa 1)",
+        "en": "Student semester (zone 1)"
+      },
+      "validity": {
+        "pl": "semestr akademicki (1.10–15.02 lub 16.02–30.06)",
+        "en": "academic semester (1 Oct–15 Feb or 16 Feb–30 Jun)"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "priceReduced": 200,
+      "whereToBuy": {
+        "pl": "Kielecka Karta Miejska: punkt sprzedaży, automat stacjonarny, strona KKM",
+        "en": "Kielce City Card: point of sale, stationary machine, KKM website"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+        "en": "Stored on the city card, it is also valid on REGIO trains between stations with “Kielce” in their name."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny studencki (strefa 1 i 2)",
+        "en": "Student semester (zones 1 and 2)"
+      },
+      "validity": {
+        "pl": "semestr akademicki (1.10–15.02 lub 16.02–30.06)",
+        "en": "academic semester (1 Oct–15 Feb or 16 Feb–30 Jun)"
+      },
+      "scope": {
+        "pl": "Strefa 1 i 2",
+        "en": "Zones 1 and 2"
+      },
+      "priceReduced": 220,
+      "whereToBuy": {
+        "pl": "Kielecka Karta Miejska: punkt sprzedaży, automat stacjonarny, strona KKM",
+        "en": "Kielce City Card: point of sale, stationary machine, KKM website"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+        "en": "Stored on the city card, it is also valid on REGIO trains between stations with “Kielce” in their name."
+      }
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "Imienny na 14 dni (mieszkańcy Kielc, strefa 1)",
+        "en": "14-day named (Kielce residents, zone 1)"
+      },
+      "validity": {
+        "pl": "14 dni",
+        "en": "14 days"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "priceNormal": 61.2,
+      "priceReduced": 30.6,
+      "whereToBuy": {
+        "pl": "Kielecka Karta Miejska: punkt sprzedaży, automat stacjonarny, strona KKM",
+        "en": "Kielce City Card: point of sale, stationary machine, KKM website"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+        "en": "Stored on the city card, it is also valid on REGIO trains between stations with “Kielce” in their name."
+      }
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "Imienny na 14 dni (mieszkańcy Kielc, strefa 1 i 2)",
+        "en": "14-day named (Kielce residents, zones 1 and 2)"
+      },
+      "validity": {
+        "pl": "14 dni",
+        "en": "14 days"
+      },
+      "scope": {
+        "pl": "Strefa 1 i 2",
+        "en": "Zones 1 and 2"
+      },
+      "priceNormal": 68.4,
+      "priceReduced": 34.2,
+      "whereToBuy": {
+        "pl": "Kielecka Karta Miejska: punkt sprzedaży, automat stacjonarny, strona KKM",
+        "en": "Kielce City Card: point of sale, stationary machine, KKM website"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+        "en": "Stored on the city card, it is also valid on REGIO trains between stations with “Kielce” in their name."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Imienny na 30 dni (mieszkańcy Kielc, strefa 1)",
+        "en": "30-day named (Kielce residents, zone 1)"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "priceNormal": 108,
+      "priceReduced": 54,
+      "whereToBuy": {
+        "pl": "Kielecka Karta Miejska: punkt sprzedaży, automat stacjonarny, strona KKM",
+        "en": "Kielce City Card: point of sale, stationary machine, KKM website"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+        "en": "Stored on the city card, it is also valid on REGIO trains between stations with “Kielce” in their name."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Imienny na 30 dni (mieszkańcy Kielc, strefa 1 i 2)",
+        "en": "30-day named (Kielce residents, zones 1 and 2)"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefa 1 i 2",
+        "en": "Zones 1 and 2"
+      },
+      "priceNormal": 118.8,
+      "priceReduced": 59.4,
+      "whereToBuy": {
+        "pl": "Kielecka Karta Miejska: punkt sprzedaży, automat stacjonarny, strona KKM",
+        "en": "Kielce City Card: point of sale, stationary machine, KKM website"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+        "en": "Stored on the city card, it is also valid on REGIO trains between stations with “Kielce” in their name."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Imienny na 60 dni (mieszkańcy Kielc, strefa 1)",
+        "en": "60-day named (Kielce residents, zone 1)"
+      },
+      "validity": {
+        "pl": "60 dni",
+        "en": "60 days"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "priceNormal": 185.4,
+      "priceReduced": 92.7,
+      "whereToBuy": {
+        "pl": "Kielecka Karta Miejska: punkt sprzedaży, automat stacjonarny, strona KKM",
+        "en": "Kielce City Card: point of sale, stationary machine, KKM website"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+        "en": "Stored on the city card, it is also valid on REGIO trains between stations with “Kielce” in their name."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Imienny na 60 dni (mieszkańcy Kielc, strefa 1 i 2)",
+        "en": "60-day named (Kielce residents, zones 1 and 2)"
+      },
+      "validity": {
+        "pl": "60 dni",
+        "en": "60 days"
+      },
+      "scope": {
+        "pl": "Strefa 1 i 2",
+        "en": "Zones 1 and 2"
+      },
+      "priceNormal": 201.6,
+      "priceReduced": 100.8,
+      "whereToBuy": {
+        "pl": "Kielecka Karta Miejska: punkt sprzedaży, automat stacjonarny, strona KKM",
+        "en": "Kielce City Card: point of sale, stationary machine, KKM website"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+        "en": "Stored on the city card, it is also valid on REGIO trains between stations with “Kielce” in their name."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Imienny na 90 dni (mieszkańcy Kielc, strefa 1)",
+        "en": "90-day named (Kielce residents, zone 1)"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "priceNormal": 259.2,
+      "priceReduced": 129.6,
+      "whereToBuy": {
+        "pl": "Kielecka Karta Miejska: punkt sprzedaży, automat stacjonarny, strona KKM",
+        "en": "Kielce City Card: point of sale, stationary machine, KKM website"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+        "en": "Stored on the city card, it is also valid on REGIO trains between stations with “Kielce” in their name."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Imienny na 90 dni (mieszkańcy Kielc, strefa 1 i 2)",
+        "en": "90-day named (Kielce residents, zones 1 and 2)"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefa 1 i 2",
+        "en": "Zones 1 and 2"
+      },
+      "priceNormal": 280.8,
+      "priceReduced": 140.4,
+      "whereToBuy": {
+        "pl": "Kielecka Karta Miejska: punkt sprzedaży, automat stacjonarny, strona KKM",
+        "en": "Kielce City Card: point of sale, stationary machine, KKM website"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+        "en": "Stored on the city card, it is also valid on REGIO trains between stations with “Kielce” in their name."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny uczniowski (mieszkańcy Kielc, strefa 1)",
+        "en": "School pupil semester (Kielce residents, zone 1)"
+      },
+      "validity": {
+        "pl": "semestr szkolny (1.09–31.01 lub 1.02–30.06)",
+        "en": "school semester (1 Sep–31 Jan or 1 Feb–30 Jun)"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "priceReduced": 198,
+      "whereToBuy": {
+        "pl": "Kielecka Karta Miejska: punkt sprzedaży, automat stacjonarny, strona KKM",
+        "en": "Kielce City Card: point of sale, stationary machine, KKM website"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+        "en": "Stored on the city card, it is also valid on REGIO trains between stations with “Kielce” in their name."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny uczniowski (mieszkańcy Kielc, strefa 1 i 2)",
+        "en": "School pupil semester (Kielce residents, zones 1 and 2)"
+      },
+      "validity": {
+        "pl": "semestr szkolny (1.09–31.01 lub 1.02–30.06)",
+        "en": "school semester (1 Sep–31 Jan or 1 Feb–30 Jun)"
+      },
+      "scope": {
+        "pl": "Strefa 1 i 2",
+        "en": "Zones 1 and 2"
+      },
+      "priceReduced": 216,
+      "whereToBuy": {
+        "pl": "Kielecka Karta Miejska: punkt sprzedaży, automat stacjonarny, strona KKM",
+        "en": "Kielce City Card: point of sale, stationary machine, KKM website"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+        "en": "Stored on the city card, it is also valid on REGIO trains between stations with “Kielce” in their name."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny studencki (mieszkańcy Kielc, strefa 1)",
+        "en": "Student semester (Kielce residents, zone 1)"
+      },
+      "validity": {
+        "pl": "semestr akademicki (1.10–15.02 lub 16.02–30.06)",
+        "en": "academic semester (1 Oct–15 Feb or 16 Feb–30 Jun)"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "priceReduced": 180,
+      "whereToBuy": {
+        "pl": "Kielecka Karta Miejska: punkt sprzedaży, automat stacjonarny, strona KKM",
+        "en": "Kielce City Card: point of sale, stationary machine, KKM website"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+        "en": "Stored on the city card, it is also valid on REGIO trains between stations with “Kielce” in their name."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny studencki (mieszkańcy Kielc, strefa 1 i 2)",
+        "en": "Student semester (Kielce residents, zones 1 and 2)"
+      },
+      "validity": {
+        "pl": "semestr akademicki (1.10–15.02 lub 16.02–30.06)",
+        "en": "academic semester (1 Oct–15 Feb or 16 Feb–30 Jun)"
+      },
+      "scope": {
+        "pl": "Strefa 1 i 2",
+        "en": "Zones 1 and 2"
+      },
+      "priceReduced": 198,
+      "whereToBuy": {
+        "pl": "Kielecka Karta Miejska: punkt sprzedaży, automat stacjonarny, strona KKM",
+        "en": "Kielce City Card: point of sale, stationary machine, KKM website"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Zapisany na karcie miejskiej uprawnia też do przejazdów pociągami REGIO w obrębie przystanków z „Kielce” w nazwie.",
+        "en": "Stored on the city card, it is also valid on REGIO trains between stations with “Kielce” in their name."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Imienny za 1 zł (działacze opozycji i osoby represjonowane)",
+        "en": "Named 1 PLN ticket (anti-communist activists and the persecuted)"
+      },
+      "validity": {
+        "pl": "365 dni",
+        "en": "365 days"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceReduced": 1,
+      "whereToBuy": {
+        "pl": "Kielecka Karta Miejska: punkt sprzedaży",
+        "en": "Kielce City Card: point of sale"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    }
+  ],
+  "luggage": [
+    {
+      "type": "luggage",
+      "item": {
+        "pl": "Bagaż podręczny",
+        "en": "Hand luggage"
+      },
+      "conditions": {
+        "pl": "Nie może utrudniać przejścia, brudzić innych, ograniczać widoczności kierowcy ani zagrażać bezpieczeństwu. Nie kładź go na siedzeniach.",
+        "en": "It must not block the aisle, soil others, limit the driver’s view or endanger safety. Do not put it on seats."
+      }
+    },
+    {
+      "type": "bike",
+      "item": {
+        "pl": "Rower",
+        "en": "Bicycle"
+      },
+      "conditions": {
+        "pl": "Gdy da się go swobodnie wprowadzić i ustawić. Ustąp miejsca wózkom, a jeśli nie ma gdzie bezpiecznie stanąć, wysiądź.",
+        "en": "If it can be brought in and parked freely. Give way to wheelchairs and prams, and get off if there is no safe place."
+      }
+    },
+    {
+      "type": "pet",
+      "item": {
+        "pl": "Zwierzęta",
+        "en": "Animals"
+      },
+      "conditions": {
+        "pl": "Pies w kagańcu i na smyczy, z zaświadczeniem o szczepieniu przeciw wściekliźnie. Inne zwierzęta w koszu lub klatce.",
+        "en": "Dogs muzzled and leashed, with a rabies vaccination certificate. Other animals in a basket or cage."
+      }
+    },
+    {
+      "type": "stroller",
+      "item": {
+        "pl": "Wózek dziecięcy",
+        "en": "Pram"
+      },
+      "conditions": {
+        "pl": "Dziecko w wózku musi być zabezpieczone szelkami, inaczej trzeba je wyjąć.",
+        "en": "A child in a pram must be secured with a harness, otherwise take the child out."
+      }
+    }
+  ],
+  "rulesNote": {
+    "pl": "Przy dużym tłoku kierowca może odmówić przewozu bagażu, którego nie wniesiesz samodzielnie (nie dotyczy wózków).",
+    "en": "When the bus is crowded the driver may refuse luggage you cannot carry alone (prams and wheelchairs excepted)."
+  },
+  "rulesUrl": "https://ztm.kielce.pl/regulamin-przewozu/przepisy-porzadkowe.html"
+}

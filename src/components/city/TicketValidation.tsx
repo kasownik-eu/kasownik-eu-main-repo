@@ -9,6 +9,7 @@ import {
   type LucideIcon,
   SmartphoneIcon,
   TicketIcon,
+  BusIcon,
 } from 'lucide-react'
 import React, { useState } from 'react'
 
@@ -58,6 +59,7 @@ const icons: Record<TicketMediaType, LucideIcon> = {
   app: SmartphoneIcon,
   paymentCard: CreditCardIcon,
   cityCard: IdCardIcon,
+  vehicle: BusIcon,
 }
 
 // "How to validate?" under a ticket: pick the form of the ticket you have, see the action, open the steps
@@ -264,7 +266,11 @@ export function TicketValidation({ ticketName, options, labels, summary, childre
             {open ? labels.hideSteps : labels.showSteps}
             <ChevronDownIcon
               aria-hidden="true"
-              className={open ? 'rotate-180 motion-safe:transition-transform' : 'motion-safe:transition-transform'}
+              className={
+                open
+                  ? 'rotate-180 motion-safe:transition-transform'
+                  : 'motion-safe:transition-transform'
+              }
             />
           </CollapsibleTrigger>
           <CollapsibleContent>

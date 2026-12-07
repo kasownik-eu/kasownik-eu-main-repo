@@ -1,4 +1,4 @@
-import { cp, mkdtemp, readFile, rm, unlink, writeFile } from 'fs/promises'
+import { cp, mkdir, mkdtemp, readFile, rm, unlink, writeFile } from 'fs/promises'
 import { tmpdir } from 'os'
 import path from 'path'
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest'
@@ -8,6 +8,7 @@ import { pageKinds, type Template } from '@/blocks/schema'
 import {
   getCities,
   getCity,
+  getCityParams,
   getOperator,
   getOperatorSummaries,
   getSearchData,
@@ -18,6 +19,8 @@ import { jsonSchemas } from '@/content/jsonSchemas'
 import { ContentError, loadCatalog } from '@/content/load'
 
 const FIXTURE = path.resolve('tests/fixtures/content')
+const city = (slug: string) => ({ country: 'polska', voivodeship: 'slaskie', city: slug })
+const cityEn = (slug: string) => ({ country: 'poland', voivodeship: 'silesia', city: slug })
 
 describe('the real data folder', () => {
   it('is valid', () => {
@@ -36,14 +39,17 @@ describe('content views', () => {
       b: 'Tylko PL',
       n: 1,
     })
-    expect(getCity('wspolne', 'en')?.name).toBe('Wspólne')
+    expect(getCity(cityEn('wspolne'), 'en')?.name).toBe('Wspólne')
   })
 
   it('resolves an operator for one locale', () => {
     const operator = getOperator('testowy', 'en')!
     expect(operator.logo).toEqual({ url: '/media/testowy/map.svg', alt: null, background: 'light' })
-    expect(operator.zones?.map).toEqual({ url: '/media/testowy/map.svg', alt: 'Mapa stref' })
-    expect(operator.zones?.items).toEqual([{ name: 'Zone A' }])
+    expect(operator.zones).toEqual({
+      enabled: true,
+      items: [{ name: 'Zone A' }, { name: 'Zone B' }],
+      diagram: { type: 'rings' },
+    })
     expect(operator.tickets[0]).toMatchObject({ name: 'Bilet jednorazowy', priceNormal: 4 })
     expect(operator.sources?.items?.[0].label).toBe('Website')
     expect(operator.related[0].operator).toMatchObject({ slug: 'inny', name: 'Inny Przewoźnik' })
@@ -53,13 +59,32 @@ describe('content views', () => {
 
   it('builds cities from the operators that list them, primary operator first', () => {
     expect(getCities('pl').map((city) => city.slug)).toEqual(['testowo', 'wspolne'])
-    expect(getCity('wspolne', 'pl')?.operators).toEqual(['inny', 'testowy'])
-    expect(getCity('testowo', 'pl')).toMatchObject({
+    expect(getCity(city('wspolne'), 'pl')?.operators).toEqual(['inny', 'testowy'])
+    expect(getCity(city('testowo'), 'pl')).toMatchObject({
+      id: 'polska/slaskie/testowo',
+      params: city('testowo'),
       name: 'Testowo',
       region: 'Śląskie',
       operators: ['testowy'],
     })
     expect(getOperatorSummaries('pl').map((operator) => operator.slug)).toEqual(['inny', 'testowy'])
+    expect(getOperator('testowy', 'pl')?.params).toEqual({ country: 'polska', slug: 'testowy' })
+  })
+
+  it('translates the country and voivodeship in URLs, not the city or operator', () => {
+    expect(getCity(cityEn('testowo'), 'en')).toMatchObject({
+      id: 'polska/slaskie/testowo',
+      params: cityEn('testowo'),
+    })
+    expect(getCityParams('en')).toContainEqual(cityEn('testowo'))
+    expect(getOperator('testowy', 'en', 'poland')?.params).toEqual({
+      country: 'poland',
+      slug: 'testowy',
+    })
+    // The segments of one language do not work in another
+    expect(getCity(city('testowo'), 'en')).toBeNull()
+    expect(getCity(cityEn('testowo'), 'pl')).toBeNull()
+    expect(getOperator('testowy', 'en', 'polska')).toBeNull()
   })
 
   it('builds the site search data for every city and operator, versioned by content', () => {
@@ -70,10 +95,11 @@ describe('content views', () => {
     expect(data.docs.filter((doc) => doc.kind === 'operator')).toHaveLength(
       getOperatorSummaries('en').length,
     )
-    expect(data.docs.find((doc) => doc.id === 'city:testowo')).toEqual({
-      id: 'city:testowo',
+    expect(data.docs.find((doc) => doc.id === 'city:polska/slaskie/testowo')).toEqual({
+      id: 'city:polska/slaskie/testowo',
       kind: 'city',
       slug: 'testowo',
+      params: cityEn('testowo'),
       name: 'Testville',
       country: 'Poland',
       region: 'Silesian',
@@ -82,7 +108,7 @@ describe('content views', () => {
     // Operators are found by the cities they serve
     expect(data.docs.find((doc) => doc.id === 'operator:testowy')?.keywords).toContain('Testville')
     // The city most operators serve comes first among the popular ones
-    expect(data.popular[0]).toBe('city:wspolne')
+    expect(data.popular[0]).toBe('city:polska/slaskie/wspolne')
     expect(data.version).toMatch(/^[0-9a-f]{16}$/)
     expect(getSearchData('en').version).toBe(data.version)
     expect(getSearchData('pl').version).not.toBe(data.version)
@@ -95,7 +121,10 @@ describe('content views', () => {
 
   it('returns null for unknown slugs', () => {
     expect(getOperator('nope', 'pl')).toBeNull()
-    expect(getCity('nope', 'pl')).toBeNull()
+    expect(getCity(city('nope'), 'pl')).toBeNull()
+    expect(getCity({ ...city('wspolne'), voivodeship: 'mazowieckie' }, 'pl')).toBeNull()
+    // An operator page exists only under its own country
+    expect(getOperator('testowy', 'pl', 'czechy')).toBeNull()
   })
 })
 
@@ -167,8 +196,10 @@ describe('content validation', () => {
     expect(problems()).toEqual(
       expect.arrayContaining([
         expect.stringMatching(/related operator "ghost" does not exist/),
-        expect.stringMatching(/city "wspolne" has a different name/),
-        expect.stringMatching(/city "wspolne" is marked primary by several operators/),
+        expect.stringMatching(/city "wspolne" \(slaskie\) has a different name/),
+        expect.stringMatching(
+          /city "polska\/slaskie\/wspolne" is marked primary by several operators/,
+        ),
         expect.stringMatching(/city "gdzies" points to unknown voivodeship "mazowieckie"/),
       ]),
     )
@@ -188,6 +219,82 @@ describe('content validation', () => {
         expect.stringMatching(/tickets\.json: media "paper" is described twice/),
         expect.stringMatching(/tickets\.json at tickets\.0: media "app" is not described/),
         expect.stringMatching(/tickets\.json at tickets\.0: a media type is listed twice/),
+      ]),
+    )
+  })
+
+  it('numbers namesakes in one voivodeship with _2, _3… and nothing else', async () => {
+    const nowaWies = { pl: 'Nowa Wieś' }
+    await write('cities.json', [
+      { slug: 'nowa-wies', name: nowaWies },
+      { slug: 'nowa-wies_2', name: nowaWies },
+    ])
+    expect(problems()).toEqual([])
+    expect(loadCatalog(dir).cities.has('polska/slaskie/nowa-wies_2')).toBe(true)
+
+    await write('cities.json', [
+      { slug: 'nowa-wies', name: nowaWies },
+      { slug: 'nowa-wies-gorna', name: nowaWies },
+      { slug: 'testowo_2', name: { pl: 'Testowo' } },
+    ])
+    expect(problems()).toEqual(
+      expect.arrayContaining([
+        expect.stringMatching(
+          /slaskie: city "Nowa Wieś" has slugs "nowa-wies", "nowa-wies-gorna"; namesakes use one slug/,
+        ),
+        expect.stringMatching(/slaskie: city "Testowo" has slug "testowo_2", but _N is only for/),
+      ]),
+    )
+  })
+
+  it('numbers from 2 up', async () => {
+    await write('cities.json', [{ slug: 'zle_1', name: { pl: 'Złe' } }])
+    expect(problems()).toEqual([expect.stringMatching(/testowy\/cities\.json at 0\.slug: /)])
+  })
+
+  it('treats the same slug in two voivodeships as two cities', async () => {
+    await mkdir(path.join(dir, 'polska', 'opolskie'))
+    await writeFile(
+      path.join(dir, 'polska', 'opolskie', 'voivodeship.json'),
+      JSON.stringify({ code: 'PL-16', name: { pl: 'Opolskie' } }),
+    )
+    await write('cities.json', [
+      { slug: 'wspolne', name: { pl: 'Wspólne' } },
+      { slug: 'wspolne', name: { pl: 'Wspólne Opolskie' }, voivodeship: 'opolskie' },
+    ])
+    expect(problems()).toEqual([])
+    const { cities } = loadCatalog(dir)
+    expect(cities.get('polska/opolskie/wspolne')?.operators).toEqual(['testowy'])
+    expect(cities.get('polska/slaskie/wspolne')?.operators).toEqual(['inny', 'testowy'])
+  })
+
+  it('rejects folders named like the fixed parts of the URLs', async () => {
+    await cp(path.join(dir, 'polska', 'slaskie'), path.join(dir, 'polska', 'operator'), {
+      recursive: true,
+    })
+    await cp(path.join(dir, 'polska', 'country.json'), path.join(dir, 'miasta', 'country.json'))
+    expect(problems()).toEqual(
+      expect.arrayContaining([
+        expect.stringMatching(/polska\/operator: "operator" is a fixed part of the site's URLs/),
+        expect.stringMatching(/^miasta: "miasta" is a fixed part of the site's URLs/),
+      ]),
+    )
+  })
+
+  it('keeps translated URL segments unique and clear of the fixed ones', async () => {
+    const voivodeship = (folder: string, en: string) =>
+      writeFile(
+        path.join(dir, 'polska', folder, 'voivodeship.json'),
+        JSON.stringify({ code: 'PL-16', name: { pl: folder }, slugs: { en } }),
+      )
+    await mkdir(path.join(dir, 'polska', 'opolskie'))
+    await mkdir(path.join(dir, 'polska', 'lubuskie'))
+    await voivodeship('opolskie', 'silesia')
+    await voivodeship('lubuskie', 'operator')
+    expect(problems()).toEqual(
+      expect.arrayContaining([
+        expect.stringMatching(/has the "en" slug "silesia", already used by/),
+        expect.stringMatching(/has the "en" slug "operator", which is a fixed part/),
       ]),
     )
   })

@@ -53,7 +53,9 @@ function BuyPreview({ t }: { t: T }) {
       <ol className="relative m-4 grid gap-3.5 before:absolute before:inset-y-0 before:left-3.5 before:w-1 before:bg-foreground">
         {steps.map((step, index) => (
           <li key={index} className="relative grid grid-cols-[2rem_1fr] items-start gap-3">
-            <span className={cn(stepDot, index === steps.length - 1 ? 'bg-primary' : 'bg-background')}>
+            <span
+              className={cn(stepDot, index === steps.length - 1 ? 'bg-primary' : 'bg-background')}
+            >
               {index + 1}
             </span>
             <span>{step}</span>
@@ -101,13 +103,37 @@ function ZonesPreview({ t }: { t: T }) {
     <>
       <div className="border-b-2 bg-muted">
         <svg viewBox="0 0 400 190" className="block h-auto w-full">
-          <circle cx="200" cy="95" r="88" strokeWidth="2" strokeDasharray="6 6" className="fill-muted stroke-rail" />
-          <circle cx="200" cy="95" r="58" strokeWidth="2" className="fill-highlight stroke-muted-foreground" />
+          <circle
+            cx="200"
+            cy="95"
+            r="88"
+            strokeWidth="2"
+            strokeDasharray="6 6"
+            className="fill-muted stroke-rail"
+          />
+          <circle
+            cx="200"
+            cy="95"
+            r="58"
+            strokeWidth="2"
+            className="fill-highlight stroke-muted-foreground"
+          />
           <circle cx="200" cy="95" r="28" className="fill-primary" />
-          <g fontWeight="600" fontSize="15" textAnchor="middle" className="fill-foreground font-sans">
-            <text x="200" y="100">1</text>
-            <text x="200" y="58">2</text>
-            <text x="200" y="26">3</text>
+          <g
+            fontWeight="600"
+            fontSize="15"
+            textAnchor="middle"
+            className="fill-foreground font-sans"
+          >
+            <text x="200" y="100">
+              1
+            </text>
+            <text x="200" y="58">
+              2
+            </text>
+            <text x="200" y="26">
+              3
+            </text>
           </g>
         </svg>
       </div>

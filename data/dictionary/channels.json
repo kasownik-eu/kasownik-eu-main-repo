@@ -1,0 +1,1351 @@
+[
+  {
+    "key": "machine-print-unvalidated-ticket",
+    "channel": "machine",
+    "title": {
+      "pl": "Automat biletowy poza pojazdem, bilet do skasowania",
+      "en": "Ticket machine outside the vehicle, ticket to validate"
+    },
+    "useWhen": {
+      "pl": "Operator ma automaty poza pojazdami (przystanek, dworzec), a bilet z automatu trzeba skasować w kasowniku.",
+      "en": "The operator has machines outside vehicles (stop, station) and the machine ticket must be validated in a validator."
+    },
+    "doNotUseWhen": {
+      "pl": "Automat stoi w pojeździe; bilet z automatu jest już skasowany; automat koduje bilet na karcie miejskiej.",
+      "en": "The machine is on board; the machine ticket is already validated; the machine writes the ticket onto a city card."
+    },
+    "context": "Step 2 is a validation step: after boarding the passenger validates the paper ticket in the on-board validator. The machine stands outside the vehicle (stop, station).",
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Kup bilet w automacie biletowym.",
+          "en": "Buy a ticket at a ticket machine."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Po wejściu do pojazdu skasuj bilet i zachowaj do końca podróży.",
+          "en": "After boarding, validate the ticket and keep it until the end of your journey."
+        }
+      }
+    ]
+  },
+  {
+    "key": "machine-vehicle-print-validated-ticket",
+    "channel": "machine-vehicle",
+    "title": {
+      "pl": "Automat w pojeździe, bilet skasowany od razu",
+      "en": "Machine on board, ticket validated at purchase"
+    },
+    "useWhen": {
+      "pl": "Automat w pojeździe drukuje bilet, który jest skasowany w chwili zakupu.",
+      "en": "The on-board machine prints a ticket that is validated at the moment of purchase."
+    },
+    "doNotUseWhen": {
+      "pl": "Bilet z automatu w pojeździe trzeba jeszcze skasować (użyj klucza machine-vehicle-print-unvalidated-ticket).",
+      "en": "The ticket from the on-board machine still has to be validated (use machine-vehicle-print-unvalidated-ticket)."
+    },
+    "context": "\"Automat\" = a ticket machine installed inside the vehicle, not at a stop. The last step says whether the ticket still has to be validated.",
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Poszukaj automatu wewnątrz pojazdu.",
+          "en": "Look for a ticket machine inside the vehicle."
+        }
+      },
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Kup bilet w automacie biletowym.",
+          "en": "Buy a ticket at the ticket machine."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Bilet z automatu biletowego jest skasowany od razu po zakupie – nic więcej nie rób.",
+          "en": "A ticket from the machine is validated as soon as you buy it – do nothing more."
+        }
+      }
+    ]
+  },
+  {
+    "key": "machine-vehicle-print-unvalidated-ticket",
+    "channel": "machine-vehicle",
+    "title": {
+      "pl": "Automat w pojeździe, bilet do skasowania",
+      "en": "Machine on board, ticket to validate"
+    },
+    "useWhen": {
+      "pl": "Automat w pojeździe drukuje bilet, który trzeba skasować w kasowniku.",
+      "en": "The on-board machine prints a ticket that must be validated in the validator."
+    },
+    "doNotUseWhen": {
+      "pl": "Bilet z automatu jest skasowany od razu po zakupie.",
+      "en": "The machine ticket is validated at the moment of purchase."
+    },
+    "context": "\"Automat\" = a ticket machine installed inside the vehicle, not at a stop. The last step says whether the ticket still has to be validated.",
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Poszukaj automatu wewnątrz pojazdu.",
+          "en": "Look for a ticket machine inside the vehicle."
+        }
+      },
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Kup bilet w automacie biletowym.",
+          "en": "Buy a ticket at the ticket machine."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Skasuj bilet w kasowniku w pojeździe.",
+          "en": "Validate the ticket in the validator on board."
+        }
+      }
+    ]
+  },
+  {
+    "key": "machine-vehicle-print-check-validation-ticket",
+    "channel": "machine-vehicle",
+    "title": {
+      "pl": "Automat w pojeździe, sprawdź skasowanie",
+      "en": "Machine on board, check validation"
+    },
+    "useWhen": {
+      "pl": "Automat w pojeździe drukuje bilet, a operator nie podaje, czy jest on skasowany od razu.",
+      "en": "The on-board machine prints a ticket and the operator does not say whether it is already validated."
+    },
+    "doNotUseWhen": {
+      "pl": "Operator podaje, że bilet jest skasowany od razu (użyj machine-vehicle-print-validated-ticket) albo że trzeba go skasować (użyj machine-vehicle-print-unvalidated-ticket).",
+      "en": "The operator says the ticket is validated at purchase (use machine-vehicle-print-validated-ticket) or that it must be validated (use machine-vehicle-print-unvalidated-ticket)."
+    },
+    "context": "The ticket machine is on board and it is unknown whether its printed ticket is already validated. The passenger looks for a printed validation date and time; if missing, they ask the driver and validate in the on-board validator if needed.",
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Poszukaj automatu wewnątrz pojazdu.",
+          "en": "Look for a ticket machine inside the vehicle."
+        }
+      },
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Kup bilet w automacie biletowym.",
+          "en": "Buy a ticket at the ticket machine."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Sprawdź, czy na bilecie jest data i godzina skasowania. Jeśli ich nie ma, zapytaj kierowcę, czy bilet trzeba skasować. Jeśli tak, skasuj go w kasowniku w pojeździe.",
+          "en": "Check that the ticket shows the validation date and time. If not, ask the driver whether you need to validate it. If so, validate it in the on-board validator."
+        }
+      }
+    ]
+  },
+  {
+    "key": "office",
+    "channel": "office",
+    "title": {
+      "pl": "Punkt obsługi pasażera lub kasa biletowa operatora",
+      "en": "Operator's passenger service point or ticket office"
+    },
+    "useWhen": {
+      "pl": "Bilet kupuje się w punkcie operatora (POP, kasa, biuro).",
+      "en": "The ticket is bought at the operator's own point (service point, ticket office)."
+    },
+    "doNotUseWhen": {
+      "pl": "Punkt sprzedaży należy do partnera (kiosk, sklep) - użyj klucza partner-shop.",
+      "en": "The point of sale belongs to a partner (kiosk, shop) - use partner-shop."
+    },
+    "context": "\"Punkt sprzedaży\" = a point of sale. \"Bilety i cennik\" is the name of the ticket-list card on the same page and stays a quoted section name.",
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Kup bilet w punkcie sprzedaży. W razie potrzeby dopytaj czy ten bilet wymaga kasowania.",
+          "en": "Buy a ticket at a sales point. If needed, ask whether the ticket has to be validated."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Skasuj bilet jeśli tego wymaga (więcej informacji w części „Bilety i cennik”).",
+          "en": "Validate the ticket if it requires it (more information in the “Tickets and prices” section)."
+        },
+        "context": "„Bilety i cennik” is the name of the ticket-list card on the same page; keep it as a quoted section name."
+      }
+    ]
+  },
+  {
+    "key": "partner-shop",
+    "channel": "partner-shop",
+    "title": {
+      "pl": "Punkt sprzedaży partnera (kiosk, sklep)",
+      "en": "Partner point of sale (kiosk, shop)"
+    },
+    "useWhen": {
+      "pl": "Bilet kupuje się u partnera operatora (kiosk, sklep, poczta).",
+      "en": "The ticket is bought from an operator's partner (kiosk, shop, post office)."
+    },
+    "doNotUseWhen": {
+      "pl": "Punkt prowadzi sam operator - użyj klucza office.",
+      "en": "The point is run by the operator itself - use office."
+    },
+    "context": "\"Punkt sprzedaży\" = a point of sale. \"Bilety i cennik\" is the name of the ticket-list card on the same page and stays a quoted section name.",
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Kup bilet w punkcie sprzedaży. W razie potrzeby dopytaj czy ten bilet wymaga kasowania.",
+          "en": "Buy a ticket at a sales point. If needed, ask whether the ticket has to be validated."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Skasuj bilet jeśli tego wymaga (więcej informacji w części „Bilety i cennik”).",
+          "en": "Validate the ticket if it requires it (more information in the “Tickets and prices” section)."
+        },
+        "context": "„Bilety i cennik” is the name of the ticket-list card on the same page; keep it as a quoted section name."
+      }
+    ]
+  },
+  {
+    "key": "driver-cash-unvalidated-ticket",
+    "channel": "driver",
+    "title": {
+      "pl": "Kierowca, gotówką, bilet do skasowania",
+      "en": "Driver, cash, ticket to validate"
+    },
+    "useWhen": {
+      "pl": "Kierowca sprzedaje bilety i przyjmuje płatność gotówką; bilet od kierowcy trzeba skasować.",
+      "en": "The driver sells tickets and accepts payment by cash; the driver ticket must be validated in the validator."
+    },
+    "doNotUseWhen": {
+      "pl": "Inna forma płatności lub inny sposób kasowania - wybierz właściwy z 9 kluczy driver-*. Przy konduktorze (kolej) osobny wariant.",
+      "en": "A different payment form or validation - pick the right one of the 9 driver-* keys. For a conductor (rail) a separate variant applies."
+    },
+    "context": "Driver = the bus or tram driver, not a conductor. Step 2 says how to pay (an operator-specific commission note may be appended by code). Step 3 says whether the ticket must be validated.",
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Zaraz po wejściu do pojazdu podejdź do kierowcy i poproś o bilet.",
+          "en": "Right after boarding, go to the driver and ask for a ticket."
+        }
+      },
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Zapłać kierowcy gotówką. Przygotuj odliczoną kwotę, bo kierowca zwykle nie wyda reszty.",
+          "en": "Pay the driver in cash. Have the exact amount ready, because the driver usually cannot give change."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Skasuj bilet w kasowniku w pojeździe.",
+          "en": "Validate the ticket in the validator on board."
+        }
+      }
+    ]
+  },
+  {
+    "key": "driver-cash-validated-ticket",
+    "channel": "driver",
+    "title": {
+      "pl": "Kierowca, gotówką, bilet skasowany od razu",
+      "en": "Driver, cash, ticket validated at purchase"
+    },
+    "useWhen": {
+      "pl": "Kierowca sprzedaje bilety i przyjmuje płatność gotówką; bilet od kierowcy jest skasowany od razu.",
+      "en": "The driver sells tickets and accepts payment by cash; the driver ticket is validated at purchase."
+    },
+    "doNotUseWhen": {
+      "pl": "Inna forma płatności lub inny sposób kasowania - wybierz właściwy z 9 kluczy driver-*. Przy konduktorze (kolej) osobny wariant.",
+      "en": "A different payment form or validation - pick the right one of the 9 driver-* keys. For a conductor (rail) a separate variant applies."
+    },
+    "context": "Driver = the bus or tram driver, not a conductor. Step 2 says how to pay (an operator-specific commission note may be appended by code). Step 3 says whether the ticket must be validated.",
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Zaraz po wejściu do pojazdu podejdź do kierowcy i poproś o bilet.",
+          "en": "Right after boarding, go to the driver and ask for a ticket."
+        }
+      },
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Zapłać kierowcy gotówką. Przygotuj odliczoną kwotę, bo kierowca zwykle nie wyda reszty.",
+          "en": "Pay the driver in cash. Have the exact amount ready, because the driver usually cannot give change."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Bilet od kierowcy jest skasowany od razu po zakupie – nic więcej nie rób.",
+          "en": "A ticket from the driver is validated as soon as you buy it – do nothing more."
+        }
+      }
+    ]
+  },
+  {
+    "key": "driver-cash-check-validation-ticket",
+    "channel": "driver",
+    "title": {
+      "pl": "Kierowca, gotówką, zapytaj o kasowanie",
+      "en": "Driver, cash, ask about validation"
+    },
+    "useWhen": {
+      "pl": "Kierowca sprzedaje bilety i przyjmuje płatność gotówką; operator nie podaje, czy bilet od kierowcy wymaga kasowania.",
+      "en": "The driver sells tickets and accepts payment by cash; the operator does not say whether the driver ticket needs validating."
+    },
+    "doNotUseWhen": {
+      "pl": "Inna forma płatności lub inny sposób kasowania - wybierz właściwy z 9 kluczy driver-*. Przy konduktorze (kolej) osobny wariant.",
+      "en": "A different payment form or validation - pick the right one of the 9 driver-* keys. For a conductor (rail) a separate variant applies."
+    },
+    "context": "Driver = the bus or tram driver, not a conductor. Step 2 says how to pay (an operator-specific commission note may be appended by code). Step 3 says whether the ticket must be validated.",
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Zaraz po wejściu do pojazdu podejdź do kierowcy i poproś o bilet.",
+          "en": "Right after boarding, go to the driver and ask for a ticket."
+        }
+      },
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Zapłać kierowcy gotówką. Przygotuj odliczoną kwotę, bo kierowca zwykle nie wyda reszty.",
+          "en": "Pay the driver in cash. Have the exact amount ready, because the driver usually cannot give change."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Zapytaj kierowcę, czy bilet trzeba skasować. Jeśli tak, skasuj go w kasowniku w pojeździe.",
+          "en": "Ask the driver whether the ticket has to be validated. If so, validate it in the validator on board."
+        }
+      }
+    ]
+  },
+  {
+    "key": "driver-card-unvalidated-ticket",
+    "channel": "driver",
+    "title": {
+      "pl": "Kierowca, kartą, bilet do skasowania",
+      "en": "Driver, card, ticket to validate"
+    },
+    "useWhen": {
+      "pl": "Kierowca sprzedaje bilety i przyjmuje płatność kartą; bilet od kierowcy trzeba skasować.",
+      "en": "The driver sells tickets and accepts payment by card; the driver ticket must be validated in the validator."
+    },
+    "doNotUseWhen": {
+      "pl": "Inna forma płatności lub inny sposób kasowania - wybierz właściwy z 9 kluczy driver-*. Przy konduktorze (kolej) osobny wariant.",
+      "en": "A different payment form or validation - pick the right one of the 9 driver-* keys. For a conductor (rail) a separate variant applies."
+    },
+    "context": "Driver = the bus or tram driver, not a conductor. Step 2 says how to pay (an operator-specific commission note may be appended by code). Step 3 says whether the ticket must be validated.",
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Zaraz po wejściu do pojazdu podejdź do kierowcy i poproś o bilet.",
+          "en": "Right after boarding, go to the driver and ask for a ticket."
+        }
+      },
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Zapłać kierowcy kartą. Kierowca nie przyjmuje gotówki.",
+          "en": "Pay the driver by card. The driver does not accept cash."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Skasuj bilet w kasowniku w pojeździe.",
+          "en": "Validate the ticket in the validator on board."
+        }
+      }
+    ]
+  },
+  {
+    "key": "driver-card-validated-ticket",
+    "channel": "driver",
+    "title": {
+      "pl": "Kierowca, kartą, bilet skasowany od razu",
+      "en": "Driver, card, ticket validated at purchase"
+    },
+    "useWhen": {
+      "pl": "Kierowca sprzedaje bilety i przyjmuje płatność kartą; bilet od kierowcy jest skasowany od razu.",
+      "en": "The driver sells tickets and accepts payment by card; the driver ticket is validated at purchase."
+    },
+    "doNotUseWhen": {
+      "pl": "Inna forma płatności lub inny sposób kasowania - wybierz właściwy z 9 kluczy driver-*. Przy konduktorze (kolej) osobny wariant.",
+      "en": "A different payment form or validation - pick the right one of the 9 driver-* keys. For a conductor (rail) a separate variant applies."
+    },
+    "context": "Driver = the bus or tram driver, not a conductor. Step 2 says how to pay (an operator-specific commission note may be appended by code). Step 3 says whether the ticket must be validated.",
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Zaraz po wejściu do pojazdu podejdź do kierowcy i poproś o bilet.",
+          "en": "Right after boarding, go to the driver and ask for a ticket."
+        }
+      },
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Zapłać kierowcy kartą. Kierowca nie przyjmuje gotówki.",
+          "en": "Pay the driver by card. The driver does not accept cash."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Bilet od kierowcy jest skasowany od razu po zakupie – nic więcej nie rób.",
+          "en": "A ticket from the driver is validated as soon as you buy it – do nothing more."
+        }
+      }
+    ]
+  },
+  {
+    "key": "driver-card-check-validation-ticket",
+    "channel": "driver",
+    "title": {
+      "pl": "Kierowca, kartą, zapytaj o kasowanie",
+      "en": "Driver, card, ask about validation"
+    },
+    "useWhen": {
+      "pl": "Kierowca sprzedaje bilety i przyjmuje płatność kartą; operator nie podaje, czy bilet od kierowcy wymaga kasowania.",
+      "en": "The driver sells tickets and accepts payment by card; the operator does not say whether the driver ticket needs validating."
+    },
+    "doNotUseWhen": {
+      "pl": "Inna forma płatności lub inny sposób kasowania - wybierz właściwy z 9 kluczy driver-*. Przy konduktorze (kolej) osobny wariant.",
+      "en": "A different payment form or validation - pick the right one of the 9 driver-* keys. For a conductor (rail) a separate variant applies."
+    },
+    "context": "Driver = the bus or tram driver, not a conductor. Step 2 says how to pay (an operator-specific commission note may be appended by code). Step 3 says whether the ticket must be validated.",
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Zaraz po wejściu do pojazdu podejdź do kierowcy i poproś o bilet.",
+          "en": "Right after boarding, go to the driver and ask for a ticket."
+        }
+      },
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Zapłać kierowcy kartą. Kierowca nie przyjmuje gotówki.",
+          "en": "Pay the driver by card. The driver does not accept cash."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Zapytaj kierowcę, czy bilet trzeba skasować. Jeśli tak, skasuj go w kasowniku w pojeździe.",
+          "en": "Ask the driver whether the ticket has to be validated. If so, validate it in the validator on board."
+        }
+      }
+    ]
+  },
+  {
+    "key": "driver-cash-card-unvalidated-ticket",
+    "channel": "driver",
+    "title": {
+      "pl": "Kierowca, gotówką lub kartą, bilet do skasowania",
+      "en": "Driver, cash or card, ticket to validate"
+    },
+    "useWhen": {
+      "pl": "Kierowca sprzedaje bilety i przyjmuje płatność gotówką lub kartą; bilet od kierowcy trzeba skasować.",
+      "en": "The driver sells tickets and accepts payment by cash or card; the driver ticket must be validated in the validator."
+    },
+    "doNotUseWhen": {
+      "pl": "Inna forma płatności lub inny sposób kasowania - wybierz właściwy z 9 kluczy driver-*. Przy konduktorze (kolej) osobny wariant.",
+      "en": "A different payment form or validation - pick the right one of the 9 driver-* keys. For a conductor (rail) a separate variant applies."
+    },
+    "context": "Driver = the bus or tram driver, not a conductor. Step 2 says how to pay (an operator-specific commission note may be appended by code). Step 3 says whether the ticket must be validated.",
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Zaraz po wejściu do pojazdu podejdź do kierowcy i poproś o bilet.",
+          "en": "Right after boarding, go to the driver and ask for a ticket."
+        }
+      },
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Zapłać kierowcy gotówką lub kartą. Przy gotówce przygotuj odliczoną kwotę, bo kierowca zwykle nie wyda reszty.",
+          "en": "Pay the driver in cash or by card. If paying in cash, have the exact amount ready, because the driver usually cannot give change."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Skasuj bilet w kasowniku w pojeździe.",
+          "en": "Validate the ticket in the validator on board."
+        }
+      }
+    ]
+  },
+  {
+    "key": "driver-cash-card-validated-ticket",
+    "channel": "driver",
+    "title": {
+      "pl": "Kierowca, gotówką lub kartą, bilet skasowany od razu",
+      "en": "Driver, cash or card, ticket validated at purchase"
+    },
+    "useWhen": {
+      "pl": "Kierowca sprzedaje bilety i przyjmuje płatność gotówką lub kartą; bilet od kierowcy jest skasowany od razu.",
+      "en": "The driver sells tickets and accepts payment by cash or card; the driver ticket is validated at purchase."
+    },
+    "doNotUseWhen": {
+      "pl": "Inna forma płatności lub inny sposób kasowania - wybierz właściwy z 9 kluczy driver-*. Przy konduktorze (kolej) osobny wariant.",
+      "en": "A different payment form or validation - pick the right one of the 9 driver-* keys. For a conductor (rail) a separate variant applies."
+    },
+    "context": "Driver = the bus or tram driver, not a conductor. Step 2 says how to pay (an operator-specific commission note may be appended by code). Step 3 says whether the ticket must be validated.",
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Zaraz po wejściu do pojazdu podejdź do kierowcy i poproś o bilet.",
+          "en": "Right after boarding, go to the driver and ask for a ticket."
+        }
+      },
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Zapłać kierowcy gotówką lub kartą. Przy gotówce przygotuj odliczoną kwotę, bo kierowca zwykle nie wyda reszty.",
+          "en": "Pay the driver in cash or by card. If paying in cash, have the exact amount ready, because the driver usually cannot give change."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Bilet od kierowcy jest skasowany od razu po zakupie – nic więcej nie rób.",
+          "en": "A ticket from the driver is validated as soon as you buy it – do nothing more."
+        }
+      }
+    ]
+  },
+  {
+    "key": "driver-cash-card-check-validation-ticket",
+    "channel": "driver",
+    "title": {
+      "pl": "Kierowca, gotówką lub kartą, zapytaj o kasowanie",
+      "en": "Driver, cash or card, ask about validation"
+    },
+    "useWhen": {
+      "pl": "Kierowca sprzedaje bilety i przyjmuje płatność gotówką lub kartą; operator nie podaje, czy bilet od kierowcy wymaga kasowania.",
+      "en": "The driver sells tickets and accepts payment by cash or card; the operator does not say whether the driver ticket needs validating."
+    },
+    "doNotUseWhen": {
+      "pl": "Inna forma płatności lub inny sposób kasowania - wybierz właściwy z 9 kluczy driver-*. Przy konduktorze (kolej) osobny wariant.",
+      "en": "A different payment form or validation - pick the right one of the 9 driver-* keys. For a conductor (rail) a separate variant applies."
+    },
+    "context": "Driver = the bus or tram driver, not a conductor. Step 2 says how to pay (an operator-specific commission note may be appended by code). Step 3 says whether the ticket must be validated.",
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Zaraz po wejściu do pojazdu podejdź do kierowcy i poproś o bilet.",
+          "en": "Right after boarding, go to the driver and ask for a ticket."
+        }
+      },
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Zapłać kierowcy gotówką lub kartą. Przy gotówce przygotuj odliczoną kwotę, bo kierowca zwykle nie wyda reszty.",
+          "en": "Pay the driver in cash or by card. If paying in cash, have the exact amount ready, because the driver usually cannot give change."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Zapytaj kierowcę, czy bilet trzeba skasować. Jeśli tak, skasuj go w kasowniku w pojeździe.",
+          "en": "Ask the driver whether the ticket has to be validated. If so, validate it in the validator on board."
+        }
+      }
+    ]
+  },
+  {
+    "key": "app-operator-active-on-purchase",
+    "channel": "app-operator",
+    "title": {
+      "pl": "Aplikacja operatora: aktywny od zakupu",
+      "en": "Operator's app: active from purchase"
+    },
+    "useWhen": {
+      "pl": "Bilet działa od razu po zakupie, bez potwierdzenia w pojeździe.",
+      "en": "The ticket works right after purchase, no confirmation in the vehicle."
+    },
+    "doNotUseWhen": {
+      "pl": "Bilet trzeba potwierdzić lub aktywować w pojeździe.",
+      "en": "The ticket has to be confirmed or activated in the vehicle."
+    },
+    "context": "Placeholders are filled from data, keep them unchanged: <webShopUrl> is a URL; <accessPlace> becomes \"w aplikacji\" / \"w aplikacji lub na stronie\" / \"na stronie\" (EN: in the app / in the app or on the website / on the website) and must fit the sentence. Step 1 has variants for an operator with only the app or only a website. The order of buying and confirming is deliberately neutral.",
+    "params": [
+      "webShopUrl"
+    ],
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Przed wejściem do pojazdu pobierz aplikację albo wejdź na stronę <webShopUrl> i zaloguj się lub załóż konto.",
+          "en": "Before boarding, download the app or go to <webShopUrl> and log in or create an account."
+        },
+        "variants": [
+          {
+            "only": "app",
+            "text": {
+              "pl": "Przed wejściem do pojazdu pobierz aplikację i zaloguj się lub załóż konto.",
+              "en": "Before boarding, download the app and log in or create an account."
+            }
+          },
+          {
+            "only": "web",
+            "text": {
+              "pl": "Przed wejściem do pojazdu wejdź na stronę <webShopUrl> i zaloguj się lub załóż konto.",
+              "en": "Before boarding, go to <webShopUrl> and log in or create an account."
+            }
+          }
+        ],
+        "context": "Default text is for an operator offering both the app and a website; variants apply when only one is offered."
+      },
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Kup bilet, podążając za instrukcjami na ekranie.",
+          "en": "Buy a ticket by following the on-screen instructions."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Bilet jest aktywny zaraz po zakupie.",
+          "en": "The ticket is active right after purchase."
+        }
+      }
+    ]
+  },
+  {
+    "key": "app-operator-scan-qr",
+    "channel": "app-operator",
+    "title": {
+      "pl": "Aplikacja operatora: skan kodu QR w pojeździe",
+      "en": "Operator's app: scanning a QR code in the vehicle"
+    },
+    "useWhen": {
+      "pl": "Podczas zakupu w aplikacji operatora trzeba zeskanować kod QR umieszczony w pojeździe; po skanie jest ograniczony czas na potwierdzenie zakupu.",
+      "en": "During a purchase in the operator's app you have to scan a QR code placed in the vehicle; after scanning there is a limited time to confirm the purchase."
+    },
+    "doNotUseWhen": {
+      "pl": "Inny sposób potwierdzenia (numer pojazdu, aktywacja).",
+      "en": "A different way of confirming (vehicle number, activation)."
+    },
+    "context": "Placeholders are filled from data, keep them unchanged: <webShopUrl> is a URL; <accessPlace> becomes \"w aplikacji\" / \"w aplikacji lub na stronie\" / \"na stronie\" (EN: in the app / in the app or on the website / on the website) and must fit the sentence. Step 1 has variants for an operator with only the app or only a website. The order of buying and confirming is deliberately neutral. The limited time to confirm the purchase after scanning always applies to this flow, even when the operator's page does not mention it: keep that sentence.",
+    "params": [
+      "webShopUrl"
+    ],
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Przed wejściem do pojazdu pobierz aplikację albo wejdź na stronę <webShopUrl> i zaloguj się lub załóż konto.",
+          "en": "Before boarding, download the app or go to <webShopUrl> and log in or create an account."
+        },
+        "variants": [
+          {
+            "only": "app",
+            "text": {
+              "pl": "Przed wejściem do pojazdu pobierz aplikację i zaloguj się lub załóż konto.",
+              "en": "Before boarding, download the app and log in or create an account."
+            }
+          },
+          {
+            "only": "web",
+            "text": {
+              "pl": "Przed wejściem do pojazdu wejdź na stronę <webShopUrl> i zaloguj się lub załóż konto.",
+              "en": "Before boarding, go to <webShopUrl> and log in or create an account."
+            }
+          }
+        ],
+        "context": "Default text is for an operator offering both the app and a website; variants apply when only one is offered."
+      },
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Kup bilet, podążając za instrukcjami na ekranie.",
+          "en": "Buy a ticket by following the on-screen instructions."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "W trakcie zakupu zeskanuj kod QR umieszczony w pojeździe, aby potwierdzić, że jesteś na pokładzie. Po zeskanowaniu masz ograniczony czas na potwierdzenie zakupu. Dodatkowe informacje znajdziesz w liście biletów poniżej.",
+          "en": "During the purchase, scan the QR code placed in the vehicle to confirm that you are on board. After scanning, you have a limited time to confirm the purchase. You will find more information in the ticket list below."
+        }
+      }
+    ]
+  },
+  {
+    "key": "app-operator-confirm-in-vehicle",
+    "channel": "app-operator",
+    "title": {
+      "pl": "Aplikacja operatora: potwierdzenie w pojeździe (np. numer pojazdu)",
+      "en": "Operator's app: confirmation in the vehicle (e.g. vehicle number)"
+    },
+    "useWhen": {
+      "pl": "Aplikacja operatora prosi o potwierdzenie obecności w pojeździe, np. wpisanie numeru pojazdu, w ograniczonym czasie po zakupie.",
+      "en": "The operator's app asks to confirm presence in the vehicle, e.g. by entering the vehicle number, within a limited time after purchase."
+    },
+    "doNotUseWhen": {
+      "pl": "Potwierdzenie wyłącznie kodem QR.",
+      "en": "Confirmation by QR code only."
+    },
+    "context": "Placeholders are filled from data, keep them unchanged: <webShopUrl> is a URL; <accessPlace> becomes \"w aplikacji\" / \"w aplikacji lub na stronie\" / \"na stronie\" (EN: in the app / in the app or on the website / on the website) and must fit the sentence. Step 1 has variants for an operator with only the app or only a website. The order of buying and confirming is deliberately neutral.",
+    "params": [
+      "webShopUrl",
+      "accessPlace"
+    ],
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Przed wejściem do pojazdu pobierz aplikację albo wejdź na stronę <webShopUrl> i zaloguj się lub załóż konto.",
+          "en": "Before boarding, download the app or go to <webShopUrl> and log in or create an account."
+        },
+        "variants": [
+          {
+            "only": "app",
+            "text": {
+              "pl": "Przed wejściem do pojazdu pobierz aplikację i zaloguj się lub załóż konto.",
+              "en": "Before boarding, download the app and log in or create an account."
+            }
+          },
+          {
+            "only": "web",
+            "text": {
+              "pl": "Przed wejściem do pojazdu wejdź na stronę <webShopUrl> i zaloguj się lub załóż konto.",
+              "en": "Before boarding, go to <webShopUrl> and log in or create an account."
+            }
+          }
+        ],
+        "context": "Default text is for an operator offering both the app and a website; variants apply when only one is offered."
+      },
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Kup bilet, podążając za instrukcjami na ekranie.",
+          "en": "Buy a ticket by following the on-screen instructions."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Niektóre bilety trzeba potwierdzić w pojeździe, np. wpisując numer pojazdu. Sprawdź informacje <accessPlace>. Po zakupie masz na to ograniczony czas. Dodatkowe informacje znajdziesz w liście biletów poniżej.",
+          "en": "Some tickets have to be confirmed in the vehicle, e.g. by entering the vehicle number. Check the information <accessPlace>. After purchase you have a limited time to do so. You will find more information in the ticket list below."
+        }
+      }
+    ]
+  },
+  {
+    "key": "app-operator-activate-in-vehicle",
+    "channel": "app-operator",
+    "title": {
+      "pl": "Aplikacja operatora: aktywacja po wejściu do pojazdu",
+      "en": "Operator's app: activation after boarding"
+    },
+    "useWhen": {
+      "pl": "Bilet kupuje się wcześniej, a aktywuje po wejściu do pojazdu.",
+      "en": "The ticket is bought earlier and activated after boarding."
+    },
+    "doNotUseWhen": {
+      "pl": "Bilet jest aktywny od zakupu.",
+      "en": "The ticket is active from purchase."
+    },
+    "context": "Placeholders are filled from data, keep them unchanged: <webShopUrl> is a URL; <accessPlace> becomes \"w aplikacji\" / \"w aplikacji lub na stronie\" / \"na stronie\" (EN: in the app / in the app or on the website / on the website) and must fit the sentence. Step 1 has variants for an operator with only the app or only a website. The order of buying and confirming is deliberately neutral.",
+    "params": [
+      "webShopUrl",
+      "accessPlace"
+    ],
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Przed wejściem do pojazdu pobierz aplikację albo wejdź na stronę <webShopUrl> i zaloguj się lub załóż konto.",
+          "en": "Before boarding, download the app or go to <webShopUrl> and log in or create an account."
+        },
+        "variants": [
+          {
+            "only": "app",
+            "text": {
+              "pl": "Przed wejściem do pojazdu pobierz aplikację i zaloguj się lub załóż konto.",
+              "en": "Before boarding, download the app and log in or create an account."
+            }
+          },
+          {
+            "only": "web",
+            "text": {
+              "pl": "Przed wejściem do pojazdu wejdź na stronę <webShopUrl> i zaloguj się lub załóż konto.",
+              "en": "Before boarding, go to <webShopUrl> and log in or create an account."
+            }
+          }
+        ],
+        "context": "Default text is for an operator offering both the app and a website; variants apply when only one is offered."
+      },
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Kup bilet, podążając za instrukcjami na ekranie.",
+          "en": "Buy a ticket by following the on-screen instructions."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Zaraz po wejściu do pojazdu aktywuj bilet <accessPlace>.",
+          "en": "Activate the ticket <accessPlace> right after boarding."
+        }
+      }
+    ]
+  },
+  {
+    "key": "app-operator-period",
+    "channel": "app-operator",
+    "title": {
+      "pl": "Aplikacja operatora: bilety okresowe",
+      "en": "Operator's app: period tickets"
+    },
+    "useWhen": {
+      "pl": "Aplikacja lub portal operatora sprzedaje tylko bilety okresowe, ważne od daty wybranej przy zakupie.",
+      "en": "The operator's app or portal sells only period tickets, valid from a date chosen at purchase."
+    },
+    "doNotUseWhen": {
+      "pl": "Aplikacja sprzedaje też bilety jednorazowe lub czasowe (wybierz inny klucz app-operator-*).",
+      "en": "The app also sells single or time tickets (pick another app-operator-* key)."
+    },
+    "context": "Placeholders are filled from data, keep them unchanged: <webShopUrl> is a URL. Step 1 has variants for an operator with only the app or only a website. Period tickets need no validation on board; the ticket card (app-period pair) gives the details.",
+    "params": [
+      "webShopUrl"
+    ],
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Przed pierwszym przejazdem pobierz aplikację albo wejdź na stronę <webShopUrl> i zaloguj się lub załóż konto.",
+          "en": "Before your first ride, download the app or go to <webShopUrl> and log in or create an account."
+        },
+        "variants": [
+          {
+            "only": "app",
+            "text": {
+              "pl": "Przed pierwszym przejazdem pobierz aplikację i zaloguj się lub załóż konto.",
+              "en": "Before your first ride, download the app and log in or create an account."
+            }
+          },
+          {
+            "only": "web",
+            "text": {
+              "pl": "Przed pierwszym przejazdem wejdź na stronę <webShopUrl> i zaloguj się lub załóż konto.",
+              "en": "Before your first ride, go to <webShopUrl> and log in or create an account."
+            }
+          }
+        ],
+        "context": "Default text is for an operator offering both the app and a website; variants apply when only one is offered."
+      },
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Kup bilet okresowy i wybierz datę, od której ma obowiązywać.",
+          "en": "Buy a period ticket and choose the date it should start on."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Bilet jest ważny od wybranej daty.",
+          "en": "The ticket is valid from the chosen date."
+        }
+      }
+    ]
+  },
+  {
+    "key": "app-operator-start-stop",
+    "channel": "app-operator",
+    "title": {
+      "pl": "Aplikacja operatora: Start/Stop",
+      "en": "Operator's app: Start/Stop"
+    },
+    "useWhen": {
+      "pl": "Aplikacja operatora ma przejazd Start/Stop (check-in/check-out): rozpoczęcie w pojeździe i zakończenie w aplikacji, a opłata jest naliczana automatycznie.",
+      "en": "The operator's app offers a Start/Stop (check-in/check-out) ride: started in the vehicle and ended in the app, with the fare calculated automatically."
+    },
+    "doNotUseWhen": {
+      "pl": "Zwykły bilet kupowany w aplikacji (wybierz inny klucz app-operator-*) albo Start/Stop kartą lub telefonem w kasowniku (użyj contactless-start-stop).",
+      "en": "A regular ticket bought in the app (pick another app-operator-* key) or Start/Stop by card or phone on the validator (use contactless-start-stop)."
+    },
+    "context": "Placeholders are filled from data, keep them unchanged: <webShopUrl> is a URL. Step 1 has variants for an operator with only the app or only a website. Highest fare = the most expensive fare for the ride (e.g. to the end of the line), worded neutrally, charged when the passenger does not end the ride.",
+    "params": [
+      "webShopUrl"
+    ],
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Przed wejściem do pojazdu pobierz aplikację albo wejdź na stronę <webShopUrl> i zaloguj się lub załóż konto.",
+          "en": "Before boarding, download the app or go to <webShopUrl> and log in or create an account."
+        },
+        "variants": [
+          {
+            "only": "app",
+            "text": {
+              "pl": "Przed wejściem do pojazdu pobierz aplikację i zaloguj się lub załóż konto.",
+              "en": "Before boarding, download the app and log in or create an account."
+            }
+          },
+          {
+            "only": "web",
+            "text": {
+              "pl": "Przed wejściem do pojazdu wejdź na stronę <webShopUrl> i zaloguj się lub załóż konto.",
+              "en": "Before boarding, go to <webShopUrl> and log in or create an account."
+            }
+          }
+        ],
+        "context": "Default text is for an operator offering both the app and a website; variants apply when only one is offered."
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Po wejściu do pojazdu rozpocznij przejazd w aplikacji i zeskanuj kod QR w pojeździe.",
+          "en": "After boarding, start the ride in the app and scan the QR code in the vehicle."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Przy wysiadaniu zakończ przejazd w aplikacji. Opłata zostanie naliczona automatycznie. Jeśli nie zakończysz przejazdu, zostanie pobrana najwyższa opłata za przejazd.",
+          "en": "When you get off, end the ride in the app. The fare is calculated automatically. If you do not end the ride, the highest fare will be charged."
+        }
+      }
+    ]
+  },
+  {
+    "key": "app-third-party-active-on-purchase",
+    "channel": "app-third-party",
+    "title": {
+      "pl": "Aplikacja zewnętrzna: aktywny od zakupu",
+      "en": "Third-party app: active from purchase"
+    },
+    "useWhen": {
+      "pl": "Bilet z aplikacji zewnętrznej działa od razu po zakupie.",
+      "en": "The ticket from a third-party app works right after purchase."
+    },
+    "doNotUseWhen": {
+      "pl": "Bilet trzeba potwierdzić lub aktywować w pojeździe.",
+      "en": "The ticket has to be confirmed or activated in the vehicle."
+    },
+    "context": "Third-party app = an app selling tickets of many operators (SkyCash, moBiLET, bank apps). The order of buying and confirming is deliberately neutral.",
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Przed wejściem do pojazdu pobierz aplikację i zaloguj się lub załóż konto.",
+          "en": "Before boarding, download the app and log in or create an account."
+        }
+      },
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Kup bilet, podążając za instrukcjami na ekranie.",
+          "en": "Buy a ticket by following the on-screen instructions."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Bilet jest aktywny zaraz po zakupie.",
+          "en": "The ticket is active right after purchase."
+        }
+      }
+    ]
+  },
+  {
+    "key": "app-third-party-scan-qr",
+    "channel": "app-third-party",
+    "title": {
+      "pl": "Aplikacja zewnętrzna: potwierdzenie kodem QR",
+      "en": "Third-party app: confirmation by QR code"
+    },
+    "useWhen": {
+      "pl": "Aplikacja zewnętrzna prosi o zeskanowanie kodu QR w pojeździe.",
+      "en": "The third-party app asks to scan a QR code in the vehicle."
+    },
+    "doNotUseWhen": {
+      "pl": "Inny sposób potwierdzenia.",
+      "en": "A different way of confirming."
+    },
+    "context": "Third-party app = an app selling tickets of many operators (SkyCash, moBiLET, bank apps). The order of buying and confirming is deliberately neutral.",
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Przed wejściem do pojazdu pobierz aplikację i zaloguj się lub załóż konto.",
+          "en": "Before boarding, download the app and log in or create an account."
+        }
+      },
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Kup bilet, podążając za instrukcjami na ekranie.",
+          "en": "Buy a ticket by following the on-screen instructions."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Zeskanuj kod QR i potwierdź zakup.",
+          "en": "Scan the QR code and confirm the purchase."
+        }
+      }
+    ]
+  },
+  {
+    "key": "app-third-party-confirm-in-vehicle",
+    "channel": "app-third-party",
+    "title": {
+      "pl": "Aplikacja zewnętrzna: potwierdzenie w pojeździe (np. numer pojazdu)",
+      "en": "Third-party app: confirmation in the vehicle (e.g. vehicle number)"
+    },
+    "useWhen": {
+      "pl": "Aplikacja zewnętrzna prosi o potwierdzenie obecności w pojeździe, np. wpisanie numeru pojazdu.",
+      "en": "The third-party app asks to confirm presence in the vehicle, e.g. by entering the vehicle number."
+    },
+    "doNotUseWhen": {
+      "pl": "Potwierdzenie wyłącznie kodem QR.",
+      "en": "Confirmation by QR code only."
+    },
+    "context": "Third-party app = an app selling tickets of many operators (SkyCash, moBiLET, bank apps). The order of buying and confirming is deliberately neutral.",
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Przed wejściem do pojazdu pobierz aplikację i zaloguj się lub załóż konto.",
+          "en": "Before boarding, download the app and log in or create an account."
+        }
+      },
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Kup bilet, podążając za instrukcjami na ekranie.",
+          "en": "Buy a ticket by following the on-screen instructions."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Niektóre bilety trzeba potwierdzić w pojeździe, np. wpisując numer pojazdu. Sprawdź informacje w aplikacji. Masz na to ograniczony czas.",
+          "en": "Some tickets have to be confirmed in the vehicle, e.g. by entering the vehicle number. Check the information in the app. You have a limited time to do so."
+        }
+      }
+    ]
+  },
+  {
+    "key": "app-third-party-activate-in-vehicle",
+    "channel": "app-third-party",
+    "title": {
+      "pl": "Aplikacja zewnętrzna: aktywacja po wejściu do pojazdu",
+      "en": "Third-party app: activation after boarding"
+    },
+    "useWhen": {
+      "pl": "Bilet kupuje się wcześniej, a aktywuje po wejściu do pojazdu.",
+      "en": "The ticket is bought earlier and activated after boarding."
+    },
+    "doNotUseWhen": {
+      "pl": "Bilet jest aktywny od zakupu.",
+      "en": "The ticket is active from purchase."
+    },
+    "context": "Third-party app = an app selling tickets of many operators (SkyCash, moBiLET, bank apps). The order of buying and confirming is deliberately neutral.",
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Przed wejściem do pojazdu pobierz aplikację i zaloguj się lub załóż konto.",
+          "en": "Before boarding, download the app and log in or create an account."
+        }
+      },
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Kup bilet, podążając za instrukcjami na ekranie.",
+          "en": "Buy a ticket by following the on-screen instructions."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Zaraz po wejściu do pojazdu aktywuj bilet w aplikacji.",
+          "en": "Activate the ticket in the app right after boarding."
+        }
+      }
+    ]
+  },
+  {
+    "key": "contactless-select-double-tap",
+    "channel": "contactless",
+    "title": {
+      "pl": "Karta lub telefon: wybierz bilet i potwierdź",
+      "en": "Card or phone: choose a ticket and confirm"
+    },
+    "useWhen": {
+      "pl": "Pasażer zbliża kartę lub telefon do kasownika, wybiera bilet i potwierdza zakup ponownym zbliżeniem (dwa zbliżenia).",
+      "en": "The passenger taps a card or phone, chooses a ticket and confirms the purchase by tapping again (two taps)."
+    },
+    "doNotUseWhen": {
+      "pl": "Płatność zbliżeniowa działa jako Start/Stop (użyj contactless-start-stop) albo zakup wymaga jednego zbliżenia po wyborze biletu (użyj contactless-select-single-tap).",
+      "en": "Contactless works as Start/Stop (use contactless-start-stop) or the purchase needs a single tap after choosing the ticket (use contactless-select-single-tap)."
+    },
+    "context": "\"Terminal kasownika\" = the card reader on the validator. Steps 1-3 are the passenger's actions, step 4 states the result; buy and validate steps are mixed on purpose.",
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "W pojeździe zbliż kartę lub telefon do terminala kasownika.",
+          "en": "In the vehicle, tap your card or phone on the validator terminal."
+        }
+      },
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Wybierz bilet.",
+          "en": "Choose a ticket."
+        }
+      },
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Zbliż kartę lub telefon ponownie, by potwierdzić zakup.",
+          "en": "Tap your card or phone again to confirm the purchase."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Skasowany bilet jest powiązany z kartą lub telefonem.",
+          "en": "The validated ticket is linked to your card or phone."
+        }
+      }
+    ]
+  },
+  {
+    "key": "contactless-select-single-tap",
+    "channel": "contactless",
+    "title": {
+      "pl": "Karta lub telefon: wybierz bilet i zbliż raz",
+      "en": "Card or phone: choose a ticket and tap once"
+    },
+    "useWhen": {
+      "pl": "Pasażer najpierw wybiera bilet na ekranie kasownika, a zakup i płatność kończy jednym zbliżeniem karty lub telefonu.",
+      "en": "The passenger first chooses a ticket on the validator screen and completes the purchase and payment with a single tap of a card or phone."
+    },
+    "doNotUseWhen": {
+      "pl": "Zbliżenie jest potrzebne dwa razy (użyj contactless-select-double-tap) albo działa Start/Stop (użyj contactless-start-stop).",
+      "en": "Two taps are needed (use contactless-select-double-tap) or Start/Stop applies (use contactless-start-stop)."
+    },
+    "context": "\"Terminal kasownika\" = the card reader on the validator. The ticket is chosen on the screen first; the only tap is the one that pays. Step 3 states the result (validation step); buy and validate steps are mixed on purpose.",
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "W pojeździe wybierz bilet na ekranie kasownika.",
+          "en": "In the vehicle, choose a ticket on the validator screen."
+        }
+      },
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Zatwierdź zakup i zbliż kartę lub telefon do czytnika kasownika.",
+          "en": "Confirm the purchase and tap your card or phone on the validator reader."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Po akceptacji płatności bilet jest skasowany i powiązany z kartą lub telefonem.",
+          "en": "Once the payment is accepted, the ticket is validated and linked to your card or phone."
+        }
+      }
+    ]
+  },
+  {
+    "key": "contactless-start-stop",
+    "channel": "contactless",
+    "title": {
+      "pl": "Karta lub telefon: Start/Stop",
+      "en": "Card or phone: Start/Stop"
+    },
+    "useWhen": {
+      "pl": "Pasażer zbliża kartę lub telefon przy wejściu i przy wyjściu, a bilet jest dobierany automatycznie.",
+      "en": "The passenger taps a card or phone when boarding and when leaving; the ticket is chosen automatically."
+    },
+    "doNotUseWhen": {
+      "pl": "Pasażer sam wybiera bilet na ekranie - użyj contactless-select-double-tap.",
+      "en": "The passenger chooses the ticket on the screen - use contactless-select-double-tap."
+    },
+    "context": "Buy and validate steps are interleaved on purpose: the first tap buys and starts the ticket, the second ends it. Highest fare = the most expensive fare for a ride, worded neutrally (operators define it differently, e.g. per direction or as a 120-minute trip), charged when the passenger does not tap out.",
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "W pojeździe zbliż kartę lub telefon do terminala kasownika.",
+          "en": "In the vehicle, tap your card or phone on the validator terminal."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Bilet jest aktywny, pamiętaj, by zbliżyć kartę lub telefon przy wyjściu.",
+          "en": "The ticket is active; remember to tap your card or phone when you leave."
+        }
+      },
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Przed wyjściem ponownie zbliż kartę lub telefon.",
+          "en": "Tap your card or phone again before leaving."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Bilet zostanie dobrany automatycznie. Jeśli nie zbliżysz karty lub telefonu do kasownika przy wyjściu, zostanie pobrana najwyższa opłata za przejazd.",
+          "en": "The ticket will be chosen automatically. If you did not tap your card or phone on the validator when leaving, the highest fare will be charged."
+        }
+      }
+    ]
+  },
+  {
+    "key": "city-card-office",
+    "channel": "city-card",
+    "title": {
+      "pl": "Karta miejska: punkt obsługi lub strona",
+      "en": "City card: service point or website"
+    },
+    "useWhen": {
+      "pl": "Kartę miejską i bilety na niej uzyskuje się w punkcie obsługi pasażera lub przez stronę operatora.",
+      "en": "The city card and tickets on it are obtained at a passenger service point or on the operator website."
+    },
+    "doNotUseWhen": {
+      "pl": "Kartę lub bilet można też zakodować w automacie - użyj city-card-office-or-machine.",
+      "en": "The card or ticket can also be written at a machine - use city-card-office-or-machine."
+    },
+    "context": "Placeholders are filled from data and keep the grammatical case Polish needs: <servicePoint> in the genitive after \"do\" (e.g. \"Punktu Obsługi Pasażera\"), <cityCard> in the accusative (e.g. \"Metrokartę\"), <infoUrl> is a URL. In English they are plain names. The last step is a validation step.",
+    "params": [
+      "servicePoint",
+      "infoUrl",
+      "cityCard"
+    ],
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Udaj się do <servicePoint> bądź wejdź na stronę <infoUrl>, by sprawdzić, jak pozyskać <cityCard>.",
+          "en": "Go to <servicePoint> or visit <infoUrl> to find out how to get <cityCard>."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Wchodząc do pojazdu zweryfikuj bilet, szczegółowe informacje znajdziesz w opisie konkretnego biletu.",
+          "en": "When boarding, verify your ticket; you will find details in the description of the specific ticket."
+        }
+      }
+    ]
+  },
+  {
+    "key": "city-card-office-or-machine",
+    "channel": "city-card",
+    "title": {
+      "pl": "Karta miejska: punkt obsługi, automat lub strona",
+      "en": "City card: service point, machine or website"
+    },
+    "useWhen": {
+      "pl": "Bilet na kartę miejską można zakodować też w automacie biletowym.",
+      "en": "A ticket can also be written onto the city card at a ticket machine."
+    },
+    "doNotUseWhen": {
+      "pl": "Automat nie obsługuje karty miejskiej - użyj city-card-office.",
+      "en": "The machine does not handle the city card - use city-card-office."
+    },
+    "context": "Placeholders are filled from data and keep the grammatical case Polish needs: <servicePoint> in the genitive after \"do\" (e.g. \"Punktu Obsługi Pasażera\"), <cityCard> in the accusative (e.g. \"Metrokartę\"), <infoUrl> is a URL. In English they are plain names. The last step is a validation step.",
+    "params": [
+      "servicePoint",
+      "infoUrl",
+      "cityCard"
+    ],
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Udaj się do <servicePoint>, podejdź do automatu biletowego bądź wejdź na stronę <infoUrl>, by sprawdzić, jak pozyskać <cityCard>.",
+          "en": "Go to <servicePoint>, use a ticket machine or visit <infoUrl> to find out how to get <cityCard>."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Wchodząc do pojazdu zweryfikuj bilet, szczegółowe informacje znajdziesz w opisie konkretnego biletu.",
+          "en": "When boarding, verify your ticket; you will find details in the description of the specific ticket."
+        }
+      }
+    ]
+  },
+  {
+    "key": "city-card-machine-load",
+    "channel": "city-card",
+    "title": {
+      "pl": "Karta miejska: bilet z automatu zapisany na karcie",
+      "en": "City card: machine ticket written onto the card"
+    },
+    "useWhen": {
+      "pl": "Bilet okresowy kupuje się w automacie biletowym i zapisuje na karcie miejskiej, którą pasażer już ma.",
+      "en": "A period ticket is bought at a ticket machine and written onto a city card the passenger already has."
+    },
+    "doNotUseWhen": {
+      "pl": "Karta miejska jest dopiero wydawana lub odbierana w punkcie (użyj klucza city-card-office lub city-card-office-or-machine).",
+      "en": "The city card is only issued or collected at a service point (use city-card-office or city-card-office-or-machine)."
+    },
+    "context": "Placeholder filled from data, keep it unchanged: <cityCard> is the city card in the accusative after \"na\" in Polish (e.g. \"Krakowską Kartę Miejską\"); in English it is a plain name. The last step is a validation step, identical to the other city-card keys.",
+    "params": [
+      "cityCard"
+    ],
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Kup bilet w automacie biletowym i zapisz go na <cityCard>.",
+          "en": "Buy a ticket at a ticket machine and write it onto <cityCard>."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Wchodząc do pojazdu zweryfikuj bilet, szczegółowe informacje znajdziesz w opisie konkretnego biletu.",
+          "en": "When boarding, verify your ticket; you will find details in the description of the specific ticket."
+        }
+      }
+    ]
+  }
+]

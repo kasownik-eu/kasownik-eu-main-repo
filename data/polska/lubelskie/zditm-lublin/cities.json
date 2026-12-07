@@ -1,0 +1,75 @@
+[
+  {
+    "slug": "lublin",
+    "name": {
+      "pl": "Lublin"
+    },
+    "primary": true
+  },
+  {
+    "slug": "glusk",
+    "name": {
+      "pl": "Głusk"
+    }
+  },
+  {
+    "slug": "jablonna",
+    "name": {
+      "pl": "Jabłonna"
+    }
+  },
+  {
+    "slug": "jastkow",
+    "name": {
+      "pl": "Jastków"
+    }
+  },
+  {
+    "slug": "konopnica",
+    "name": {
+      "pl": "Konopnica"
+    }
+  },
+  {
+    "slug": "melgiew",
+    "name": {
+      "pl": "Mełgiew"
+    }
+  },
+  {
+    "slug": "niedrzwica-duza",
+    "name": {
+      "pl": "Niedrzwica Duża"
+    }
+  },
+  {
+    "slug": "niemce",
+    "name": {
+      "pl": "Niemce"
+    }
+  },
+  {
+    "slug": "spiczyn",
+    "name": {
+      "pl": "Spiczyn"
+    }
+  },
+  {
+    "slug": "strzyzewice",
+    "name": {
+      "pl": "Strzyżewice"
+    }
+  },
+  {
+    "slug": "swidnik",
+    "name": {
+      "pl": "Świdnik"
+    }
+  },
+  {
+    "slug": "wolka",
+    "name": {
+      "pl": "Wólka"
+    }
+  }
+]

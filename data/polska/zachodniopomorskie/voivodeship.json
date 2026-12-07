@@ -3,5 +3,8 @@
   "name": {
     "pl": "Zachodniopomorskie",
     "en": "West Pomeranian"
+  },
+  "slugs": {
+    "en": "west-pomerania"
   }
 }

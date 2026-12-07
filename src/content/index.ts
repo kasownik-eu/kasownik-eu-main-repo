@@ -8,10 +8,19 @@ import {
   type SearchSource,
 } from '@/search/config'
 
-import { defaultLocale, type locales, type LogoBackground, type TransportMode } from './enums'
+import {
+  defaultLocale,
+  type locales,
+  type LogoBackground,
+  type TicketMediaType,
+  type TransportMode,
+} from './enums'
 import type { Block, PageKind, Template } from '@/blocks/schema'
+import { type CityParams, cityId, type OperatorParams } from '@/i18n/hrefs'
+import { type RegionSlugs, translateParams } from '@/i18n/regionSlugs'
 
-import { DEFAULT_TEMPLATE, getCatalog, type RawCity, type RawOperator } from './load'
+import { type ChannelStep, resolveChannel, resolvePair } from './dictionary'
+import { DEFAULT_TEMPLATE, getCatalog, type RawCity, type RawOperator, regionSlug } from './load'
 import type {
   ImageRef,
   LocalizedText,
@@ -54,10 +63,20 @@ export const localize = <T>(value: T, locale: Locale): Localized<T> => {
 
 export type MediaView = { url: string; alt: string | null }
 export type LogoView = MediaView & { background: LogoBackground }
-export type CityRef = { slug: string; name: string; region: string | null }
+export type CityRef = {
+  // "<country>/<voivodeship>/<slug>", unique (the slug alone is not)
+  id: string
+  slug: string
+  name: string
+  region: string | null
+  // Route params of its page (cityHref)
+  params: CityParams
+}
 
 export type OperatorSummary = {
   slug: string
+  // Route params of its page (operatorHref)
+  params: OperatorParams
   name: string
   displayName: string
   shortName: string | null
@@ -68,10 +87,21 @@ export type OperatorSummary = {
   cities: CityRef[]
 }
 
-export type PurchaseMethodView = Omit<Localized<PurchaseFile[number]>, 'photos'> & {
+export type PurchaseMethodView = Omit<Localized<PurchaseFile[number]>, 'photos' | 'steps'> & {
+  // Own steps or the dictionary channels' steps (these may carry `links`)
+  steps?: ChannelStep[] | null
   photos: { image: MediaView; caption: string; alt: string | null }[]
 }
-export type TicketView = Localized<TicketsFile['tickets'][number]>
+// How a ride is started with a ticket on one form of it, from the dictionary pair the ticket names
+export type TicketValidationView = {
+  type: TicketMediaType
+  action: string
+  when: string | null
+  steps: string[]
+}
+export type TicketView = Localized<TicketsFile['tickets'][number]> & {
+  validation: TicketValidationView[]
+}
 export type TicketMediaView = Omit<
   Localized<NonNullable<TicketsFile['media']>[number]>,
   'photo'
@@ -79,7 +109,8 @@ export type TicketMediaView = Omit<
   photo: { image: MediaView; caption: string; alt: string | null } | null
 }
 export type LuggageView = Localized<NonNullable<TicketsFile['luggage']>[number]>
-export type ZonesView = Omit<Localized<ZonesFile>, 'map'> & { map: MediaView | null }
+export type ZonesView = Localized<ZonesFile>
+export type ZonesEnabledView = Extract<ZonesView, { enabled: true }>
 export type RelatedView = Omit<
   Localized<NonNullable<OperatorFile['related']>[number]>,
   'operator'
@@ -118,10 +149,7 @@ export type OperatorView = OperatorSummary & {
   blocks: Block[]
 }
 
-export type CityView = {
-  slug: string
-  name: string
-  region: string | null
+export type CityView = CityRef & {
   // Primary operator first
   operators: string[]
   // The latest `verifiedAt` of its operators (the date the data was last checked against the official pages)
@@ -155,31 +183,51 @@ const regionName = (voivodeship: string, locale: Locale) => {
   return region ? pickLocale(region.name, locale) : null
 }
 
+export const getRegionSlugs = (): RegionSlugs => {
+  const { countries, voivodeships } = getCatalog()
+  const table = (regions: Parameters<typeof regionSlug>[0][]) =>
+    regions.map((region) => ({ pl: regionSlug(region, 'pl'), en: regionSlug(region, 'en') }))
+  return { country: table(countries), voivodeship: table([...voivodeships.values()]) }
+}
+
+// Folder names (the default language) to the URL segments of `locale`; the loader knows every folder
+const localParams = <P extends object>(params: P, locale: Locale): P =>
+  translateParams(params, getRegionSlugs(), defaultLocale, locale)!
+
+const cityParams = (city: RawCity, locale: Locale): CityParams =>
+  localParams({ country: city.country, voivodeship: city.voivodeship, city: city.slug }, locale)
+
+const operatorParams = (operator: RawOperator, locale: Locale): OperatorParams =>
+  localParams({ country: operator.country, slug: operator.slug }, locale)
+
 const cityRef = (city: RawCity, locale: Locale): CityRef => ({
+  id: city.id,
   slug: city.slug,
   name: pickLocale(city.name, locale),
   region: regionName(city.voivodeship, locale),
+  params: cityParams(city, locale),
 })
 
 const summary = (operator: RawOperator, locale: Locale): OperatorSummary => {
   const { cities } = getCatalog()
   return {
     slug: operator.slug,
+    params: operatorParams(operator, locale),
     name: operator.info.name,
     displayName: pickLocale(operator.info.displayName, locale),
     shortName: operator.info.shortName ?? null,
     logo: logoOf(operator, locale),
     transportModes: operator.info.transportModes ?? [],
     region: regionName(operator.voivodeship, locale),
-    cities: operator.cities
-      .map((entry) => cityRef(cities.get(entry.slug)!, locale))
-      .sort(byName(locale)),
+    cities: operator.cityIds.map((id) => cityRef(cities.get(id)!, locale)).sort(byName(locale)),
   }
 }
 
 const view = (operator: RawOperator, locale: Locale): OperatorView => {
   const { info, tickets, zones } = operator
-  const { operators } = getCatalog()
+  const { operators, dictionary } = getCatalog()
+  const channels = new Map(dictionary.channels.map((entry) => [entry.key, entry]))
+  const pairs = new Map(dictionary.pairs.map((entry) => [entry.key, entry]))
 
   return {
     ...summary(operator, locale),
@@ -197,13 +245,31 @@ const view = (operator: RawOperator, locale: Locale): OperatorView => {
     verifiedAt: info.verifiedAt ?? null,
     purchaseMethods: operator.purchase.map(({ photos, ...method }) => ({
       ...localize(method, locale),
+      // Dictionary channels give the steps; a method with its own `steps` keeps them
+      ...(method.channels?.length
+        ? {
+            steps: method.channels.flatMap((key) => {
+              const channel = channels.get(key)
+              return channel
+                ? resolveChannel(channel, method.params, dictionary.glossary, locale)
+                : []
+            }),
+          }
+        : {}),
       photos: (photos ?? []).map((photo) => ({
         image: media(operator, photo.image, locale)!,
         caption: pickLocale(photo.caption, locale),
         alt: text(photo.alt, locale),
       })),
     })),
-    tickets: localize(tickets?.tickets ?? [], locale),
+    tickets: (tickets?.tickets ?? []).map((ticket) => ({
+      ...localize(ticket, locale),
+      validation: (ticket.pairs ?? []).flatMap((key) => {
+        const pair = pairs.get(key)
+        const resolved = pair && resolvePair(pair, pairs, locale)
+        return pair && resolved ? [{ type: pair.medium, ...resolved }] : []
+      }),
+    })),
     ticketMedia: (tickets?.media ?? []).map(({ photo, ...item }) => ({
       ...localize(item, locale),
       photo: photo
@@ -217,12 +283,7 @@ const view = (operator: RawOperator, locale: Locale): OperatorView => {
     luggage: localize(tickets?.luggage ?? [], locale),
     rulesNote: text(tickets?.rulesNote, locale),
     rulesUrl: tickets?.rulesUrl ?? null,
-    zones: zones
-      ? {
-          ...localize({ ...zones, map: undefined }, locale),
-          map: media(operator, zones.map, locale),
-        }
-      : null,
+    zones: zones ? localize(zones, locale) : null,
     related: (info.related ?? []).map((row) => ({
       ...localize(row, locale),
       operator: summary(operators.get(row.operator)!, locale),
@@ -238,9 +299,18 @@ const view = (operator: RawOperator, locale: Locale): OperatorView => {
 
 export const getOperatorSlugs = () => [...getCatalog().operators.keys()]
 
-export const getOperator = (slug: string, locale: Locale): OperatorView | null => {
+export const getOperatorParams = (locale: Locale): OperatorParams[] =>
+  [...getCatalog().operators.values()].map((operator) => operatorParams(operator, locale))
+
+// With `country` (a page's params) the operator must live in that country; without it, any operator of that slug
+export const getOperator = (
+  slug: string,
+  locale: Locale,
+  country?: string,
+): OperatorView | null => {
   const operator = getCatalog().operators.get(slug)
-  return operator ? view(operator, locale) : null
+  if (!operator || (country && operatorParams(operator, locale).country !== country)) return null
+  return view(operator, locale)
 }
 
 export const getOperatorSummaries = (locale: Locale): OperatorSummary[] =>
@@ -248,11 +318,14 @@ export const getOperatorSummaries = (locale: Locale): OperatorSummary[] =>
     .map((operator) => summary(operator, locale))
     .sort(byName(locale))
 
-export const getCitySlugs = () => [...getCatalog().cities.keys()]
+export const getCityParams = (locale: Locale): CityParams[] =>
+  [...getCatalog().cities.values()].map((city) => cityParams(city, locale))
 
-export const getCity = (slug: string, locale: Locale): CityView | null => {
+export const getCity = (params: CityParams, locale: Locale): CityView | null => {
   const { cities, operators } = getCatalog()
-  const city = cities.get(slug)
+  // `params` are the URL segments of `locale`
+  const folders = translateParams(params, getRegionSlugs(), locale, defaultLocale)
+  const city = folders && cities.get(cityId(folders))
   if (!city) return null
   const dates = city.operators.flatMap((id) => operators.get(id)?.info.verifiedAt ?? [])
   return {
@@ -287,9 +360,10 @@ export const getSearchData = (locale: Locale): SearchData => {
   const cityList = [...cities.values()]
   const docs: SearchDocument[] = [
     ...cityList.map((city) => ({
-      id: `city:${city.slug}`,
+      id: `city:${city.id}`,
       kind: 'city' as const,
       slug: city.slug,
+      params: cityParams(city, locale),
       name: pickLocale(city.name, locale),
       country: countryName(city.country),
       region: regionName(city.voivodeship, locale),
@@ -299,12 +373,13 @@ export const getSearchData = (locale: Locale): SearchData => {
       id: `operator:${operator.slug}`,
       kind: 'operator' as const,
       slug: operator.slug,
+      params: operatorParams(operator, locale),
       name: operator.info.name,
       country: countryName(operator.country),
       region: null,
       keywords: [
         operator.info.shortName,
-        ...operator.cities.map((entry) => pickLocale(cities.get(entry.slug)!.name, locale)),
+        ...operator.cityIds.map((id) => pickLocale(cities.get(id)!.name, locale)),
       ]
         .filter(Boolean)
         .join(' '),
@@ -319,7 +394,7 @@ export const getSearchData = (locale: Locale): SearchData => {
         pickLocale(a.name, locale).localeCompare(pickLocale(b.name, locale), locale),
     )
     .slice(0, POPULAR_COUNT)
-    .map((city) => `city:${city.slug}`)
+    .map((city) => `city:${city.id}`)
 
   // The version changes with the content and with the format, so browsers replace their stored copy
   const version = createHash('sha256')

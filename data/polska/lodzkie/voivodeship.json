@@ -3,5 +3,8 @@
   "name": {
     "pl": "Łódzkie",
     "en": "Łódź"
+  },
+  "slugs": {
+    "en": "lodz"
   }
 }

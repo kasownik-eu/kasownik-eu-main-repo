@@ -2,7 +2,9 @@
 name: operator-research
 description: Research a public transport operator from its website URL and create or verify ALL its data in data/ (operator.json header with logo, transport modes and description; cities.json; tickets.json with how each ticket form is validated; purchase.json; zones.json; evidence.json with a quote for every fact). Use when the user asks to add, research, check or update an operator, or runs /operator-research <url>.
 argument-hint: <operator website URL> [--fresh]
-allowed-tools: WebSearch, WebFetch, Read, Write, Edit, Glob, Grep, Bash(npm run research:context:*), Bash(npm run -s research:context:*), Bash(npm run research:check-source:*), Bash(npm run -s research:check-source:*), Bash(npm run check:operators:*), Bash(npm run -s check:operators:*), Bash(npm run validate:data), Bash(npm run -s validate:data), Bash(curl:*), Bash(file:*), Bash(mkdir:*)
+model: sonnet
+effort: medium
+allowed-tools: mcp__claude-in-chrome, WebSearch, WebFetch, Read, Write, Edit, Glob, Grep, Bash(npm run research:context:*), Bash(npm run -s research:context:*), Bash(npm run research:check-source:*), Bash(npm run -s research:check-source:*), Bash(npm run check:operators:*), Bash(npm run -s check:operators:*), Bash(npm run validate:data), Bash(npm run -s validate:data), Bash(curl:*), Bash(file:*), Bash(mkdir:*)
 ---
 
 # Operator research
@@ -20,7 +22,8 @@ facts whose quote is gone; a stale operator is researched again with this skill.
 Field-by-field rules: [reference.md](reference.md). Read it before writing anything.
 Schema (source of truth, strict: unknown keys fail): `src/content/schema.ts` (`operatorFile`, `citiesFile`, `ticketsFile`,
 `purchaseFile`, `zonesFile`, `evidenceFile`).
-Complete example: `data/polska/slaskie/ztm-gzm/`.
+
+Shared dictionary of buying and starting a ride: `data/dictionary/` (`channels.json`, `ticket-pairs.json`, `glossary.json`); read it before steps 4 and 6 and follow "Dictionary and mismatches" below.
 
 ## 1. Context
 
@@ -38,7 +41,12 @@ Prints JSON:
 
 ## 2. Research
 
-Use WebFetch/WebSearch.
+Browse with **Claude in Chrome** (`mcp__claude-in-chrome__*` tools; read the `chrome-browser` skill first). At the start
+open a new tab with the operator's URL and use it to explore the site: menus, footers, JavaScript-rendered pages, PDFs
+and photos (validators, ticket machines) a plain fetch cannot see. If Chrome is not connected, tell the user once and
+continue with WebFetch/WebSearch. Use WebSearch to find pages outside the site.
+Chrome only finds the sources: the text you quote still comes from `research:check-source` (below), because that is
+what the checker re-reads. A page that only renders in Chrome is not a source: list it in the report.
 
 **Always start from the official documents**, before news, marketing pages or aggregators. On the operator's website
 find the section named "Regulaminy", "Dokumenty", "Dokumenty do pobrania", "Taryfa", "Cennik", "Regulations",
@@ -66,20 +74,29 @@ Work **in this order**, because later steps depend on earlier ones (tickets need
    `pageDescription` (the page's meta/og description, 100–200 characters, advertising everything the page offers) is the exception to this
    order: write it **after step 6**, when you know what the page contains (see reference.md).
    A phone number or address published on the operator's official contact page is trusted: it needs no evidence quote.
+   **The operator's own numbers come first** for `hotline`: when the contact page lists both the operator's own line
+   (customer information, traffic control / dispatch such as "Centrala Ruchu") and a general city or municipal contact
+   centre, take the operator's, even if the city line is the one advertised for ticket questions. Use the city line only
+   when the operator has no phone number of its own, and say so in the report.
    Logo: download the official logo into `<operator dir>/images/` with `curl -fsSL -o`, then check it with `file`
    (must be SVG/PNG/WebP/JPEG, not an HTML error page). Name it `logo.<ext>`. Prefer SVG, then the largest PNG/WebP.
    If none is found, leave `logo` unset and report it.
 2. **Cities list**: `cities.json` (reuse existing slugs and names exactly, `primary` rules; see reference.md).
-3. **Zones in detail, if the operator has any**: `zones.json` with every zone, what it covers and the zone rules. No
-   fare zones (one fare area, time-based or flat fares) means `{ "enabled": false }`; say so in the report.
-4. **Purchase methods**: `purchase.json` (methods, each with ONE ordered `steps` list: buy steps first, then the steps
-   that start the ride). These decide what `whereToBuy` of a ticket may say.
+3. **Zones in detail, if the operator has any**: `zones.json` with every zone, what it covers, the zone rules and the
+   `diagram` design that fits (`rings`, `line` or `cluster`, see reference.md). No fare zones (one fare area,
+   time-based or flat fares) means `{ "enabled": false }`; say so in the report. Zones the page cannot support with a
+   design: no `zones.json`, and say so in the report.
+4. **Purchase methods**: `purchase.json`. Each method names the dictionary `channels` (keys from
+   `data/dictionary/channels.json`, picked with `useWhen` / `doNotUseWhen`) and the `params` the chosen keys need. The
+   step texts come from the dictionary, never write your own `steps` for a way the dictionary covers. These decide
+   what `whereToBuy` of a ticket may say.
 5. **Tickets list**: `tickets.json` (tickets, luggage, rules note), using the zones from step 3 for `scope` and the
    methods from step 4 for `whereToBuy` (reference.md has the rules).
-6. **How each ticket is validated**: the file-level `media` list of `tickets.json` (one entry per ticket form: paper,
-   app, payment card, city card, each with a short `action`, `when` and the steps that start the ride) and every
-   ticket's `media` (the forms it comes in, most common first). The page shows them on every ticket card as "Jak
-   skasować? Masz bilet:", so they must agree with the `validate` steps of step 4.
+6. **How each ticket is validated**: every ticket's `pairs` (keys from `data/dictionary/ticket-pairs.json`: ticket type
+   x medium, one pair per medium the ticket comes in, most common first). The page shows them on every ticket card as
+   "Jak skasować? Masz bilet:", so they must agree with the channels of step 4. A form with no fitting pair stays in
+   the ticket's `media` with an own entry in the file-level `media` list (see reference.md) and goes into the report.
+   File-level `media` entries are otherwise only for the operator's name of a form (`Metrokarta`) and a photo.
 
 Around the steps:
 - **Source pages** the content comes from: `tariffSources`, `luggageSources`, `purchaseSources` (buying **and**
@@ -104,8 +121,8 @@ Around the steps:
   once the checker can fetch that PDF.
 - **Provenance**: `sources.items` = the official pages you actually used (with `{ pl, en }` labels),
   `sources.aiAssisted: true`, `verifiedAt` = `today` from the context.
-- **Evidence** (after step 6): `evidence.json` with one fact per price, luggage fee, purchase method, purchase step,
-  ticket form (`action`, `when`, steps) and zone, each with the page `url` (+ `xpath`) it was read on and a verbatim `quote` (reference.md).
+- **Evidence** (after step 6): `evidence.json` with one fact per price, luggage fee, purchase method, dictionary key
+  (`purchase[i].channels[k]`, `tickets[n].pairs[k]`), param, own ticket form (`action`, `when`, steps) and zone, each with the page `url` (+ `xpath`) it was read on and a verbatim `quote` (reference.md).
 - Never touch `sampleData`, `related`, `templates`, `blocks`, `zoneCount`, `validationPhotos`/`photos` (photos are
   added by hand), `templates/` or another operator's folder.
 
@@ -124,9 +141,10 @@ For testing approaches: the existing data is treated as wrong and is **not** the
   discover mode.
 - Overwrite the researched files with the new result: `operator.json` header and source lists, `cities.json`,
   `tickets.json`, `zones.json`, `purchase.json` and `evidence.json`. A file with nothing found gets its empty form
-  (`tickets.json` `{ "tickets": [] }`, `zones.json` `{ "enabled": false }`, `purchase.json` `[]`), never the old content.
+  (`tickets.json` `{ "tickets": [] }`, `zones.json` `{ "enabled": false }` only for an operator with no fare zones,
+  `purchase.json` `[]`), never the old content.
 - Keep only what is not research and cannot be rebuilt: `sampleData`, `related`, `templates`, `blocks`, `zoneCount`,
-  `zones.json` `map`, the logo file and `images/`, and the hand-added `photos` and `noValidationText` of a method (re-attach
+  the logo file and `images/`, and the hand-added `photos` and `noValidationText` of a method (re-attach
   them to the new method of the same `type`; list any that no longer match in the report).
 - Do not delete files or folders. In discover mode, `--fresh` changes nothing.
 - The report says "fresh" and lists what the old data had that the new research did not find (counts per file), so the
@@ -142,6 +160,42 @@ For testing approaches: the existing data is treated as wrong and is **not** the
   longer apply. Keep values you could not check.
 - Remember each change (field, old → new, source URL) for the report.
 
+## Dictionary and mismatches
+
+The dictionary is the one wording of buying and starting a ride. Operator data points at it; it is never edited
+silently. For every method and every ticket form check two things:
+
+1. **Does the key exist?** Does the dictionary have a channel / pair that describes what the operator's page says?
+2. **Do its steps agree with the page?** Read the dictionary steps next to the operator's sentences (order, who acts,
+   what is needed, what happens when something is skipped). A key whose steps contradict the page is a mismatch,
+   not a match.
+   **About 70% agreement is enough.** A key fits when its steps match the page in about 70%: a different order of
+   steps, other wording, a detail the page does not state (e.g. the confirmation time limit of the `*-scan-qr` keys,
+   which always applies) or a ticket type that is close but not exact (a `period` pair for a 24-hour ticket that
+   behaves the same way) is not a mismatch. Use the key and do not report it. Report only a step that contradicts
+   the page or a form no key covers to that degree.
+
+When there is a match, write the key and quote the sentence that justifies it (evidence, see reference.md). When
+something is missing or differs, **stop guessing and report each case to the user** (in the final report and, for
+anything that blocks a ticket card, right away) in this shape:
+- what is wrong (the dictionary entry key and the exact step or the missing option);
+- the source URL (and XPath) with the operator's sentence;
+- your own proposal: the new channel or pair (key, `channel`/`ticketType`, `medium`, `useWhen`, `doNotUseWhen`, steps
+  in Polish with `[zakup]` / `[kasowanie]` kinds for a channel, `action` / `when` / steps for a pair) or the change to
+  the existing one. Follow the glossary and the conventions in `CLAUDE.md` ("Shared dictionary").
+- Until the user confirms, leave the dictionary untouched and keep the nearest key only if its steps are not wrong;
+  otherwise keep the form out of `pairs` (a ticket form in `media`) and the method without `channels` (own `steps`).
+After the user confirms, add the entry to `data/dictionary/` (Polish text, English translation written by you, a
+translator `context`, `useWhen` / `doNotUseWhen`), run `npm run -s generate:schemas` and `npm run -s validate:data`,
+then use the new key in the operator data.
+
+There is no inspection step: never write what to show at a ticket check.
+
+Known gaps (see README "Purchase dictionary: known gaps"): do NOT report these as mismatches and do not propose keys for them yet.
+- Top-up: registering and topping up an account or city-card wallet before buying (apps, URBANCARD EP, KKM) is ignored for now; the user will add it to the city-card keys later.
+- A source that names both the operator's app and other apps (moBiLET, SkyCash, jakdojade, zbiletem.pl...) is always two methods: operator app (`app-operator-*`) and other apps (`app-third-party-*`), never one method per app name.
+- If a source gives alternatives inside one key's idea (e.g. vehicle number or QR code), keep the existing key (`confirm-in-vehicle`) unless the user says otherwise.
+
 ## 4. Write and validate
 
 - Write JSON as `JSON.stringify(value, null, 2) + '\n'` (2-space indent, trailing newline, key order as in the schema).
@@ -155,8 +209,10 @@ For testing approaches: the existing data is treated as wrong and is **not** the
 - Mode and operator folder.
 - Table of header fields: new / corrected (`old → new`, source URL) / unchanged / not found.
 - Cities: added, removed, `primary` set or skipped (and why).
-- Content: number of tickets, luggage rows, purchase methods, ticket forms (`media`, and tickets without one) and zones
-  written; what changed in verify mode.
+- Content: number of tickets, luggage rows, purchase methods (with their channel keys), ticket forms (`pairs`, and
+  forms left in `media`) and zones written; what changed in verify mode.
+- Dictionary: every mismatch or missing key in the shape above (what is wrong, URL, your proposal), waiting for the
+  user's decision.
 - Evidence: number of facts, and which data has none (and why).
 - Source pages per list (`tariffSources`, `luggageSources`, `purchaseSources`, `zoneSources`), with XPath, and pages
   rejected by `check-source` with the reason.

@@ -1,0 +1,167 @@
+{
+  "name": "Zarząd Komunikacji Miejskiej w Gdyni",
+  "displayName": {
+    "pl": "ZKM Gdynia"
+  },
+  "shortName": "ZKM",
+  "label": {
+    "pl": "Organizator transportu · Gdynia",
+    "en": "Transport authority · Gdynia"
+  },
+  "logo": {
+    "file": "logo.svg",
+    "alt": {
+      "pl": "Logo ZKM Gdynia",
+      "en": "ZKM Gdynia logo"
+    }
+  },
+  "description": {
+    "pl": "Zarząd Komunikacji Miejskiej w Gdyni organizuje komunikację autobusową i trolejbusową w Gdyni, Sopocie, Rumi i sąsiednich gminach. Układa rozkłady jazdy i prowadzi sprzedaż biletów.",
+    "en": "ZKM Gdynia organises bus and trolleybus transport in Gdynia, Sopot, Rumia and the neighbouring municipalities. It sets timetables and sells tickets."
+  },
+  "pageDescription": {
+    "pl": "ZKM Gdynia: ceny biletów, zakup w pojeździe, aplikacji i punktach sprzedaży oraz kasowanie krok po kroku. Strefy, bagaż i kontakt.",
+    "en": "ZKM Gdynia: ticket prices, how to buy on board, in apps and at sales points, and how to validate step by step. Zones, luggage and contact."
+  },
+  "websiteUrl": "https://zkmgdynia.pl/",
+  "timetableUrl": "https://zkmgdynia.pl/trasy-linii/",
+  "transportModes": [
+    "bus",
+    "trolleybus"
+  ],
+  "currency": "PLN",
+  "paymentInfo": {
+    "pl": "gotówka, karta płatnicza, Karta FALA, aplikacja",
+    "en": "cash, payment card, FALA Card, app"
+  },
+  "hotline": "+48 695 174 194",
+  "servicePoint": {
+    "pl": "ul. Kilińskiego 16, pon.–pt. 10:00–18:00, sob. 9:00–15:00",
+    "en": "16 Kilińskiego St, Mon–Fri 10:00–18:00, Sat 9:00–15:00"
+  },
+  "verifiedAt": "2026-12-07",
+  "sources": {
+    "items": [
+      {
+        "label": {
+          "pl": "Oficjalna strona",
+          "en": "Official website"
+        },
+        "url": "https://zkmgdynia.pl/"
+      },
+      {
+        "label": {
+          "pl": "Cennik biletów jednorazowych",
+          "en": "Single ticket prices"
+        },
+        "url": "https://zkmgdynia.pl/taryfa/bilety-jednorazowe-zkm-w-gdyni/"
+      },
+      {
+        "label": {
+          "pl": "Cennik biletów okresowych",
+          "en": "Period ticket prices"
+        },
+        "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/"
+      },
+      {
+        "label": {
+          "pl": "Zakup biletów w pojazdach i telefonem",
+          "en": "Buying on board and by phone"
+        },
+        "url": "https://zkmgdynia.pl/bilety-dostepne-w-pojazdach-bilety-telefoniczne/"
+      },
+      {
+        "label": {
+          "pl": "Przepisy taryfowe",
+          "en": "Fare rules"
+        },
+        "url": "https://zkmgdynia.pl/taryfa/przepisy-taryfowe/"
+      },
+      {
+        "label": {
+          "pl": "Regulamin przewozów",
+          "en": "Carriage rules"
+        },
+        "url": "https://zkmgdynia.pl/taryfa/przepisy-porzadkowe-regulamin-przewozow/"
+      },
+      {
+        "label": {
+          "pl": "Obsługiwane gminy",
+          "en": "Area served"
+        },
+        "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/"
+      },
+      {
+        "label": {
+          "pl": "Biura Obsługi Klienta",
+          "en": "Customer Service Offices"
+        },
+        "url": "https://zkmgdynia.pl/zkm/biura-obslugi-klienta/"
+      },
+      {
+        "label": {
+          "pl": "Kontakt",
+          "en": "Contact"
+        },
+        "url": "https://zkmgdynia.pl/kontakt/"
+      }
+    ],
+    "aiAssisted": true
+  },
+  "tariffSources": [
+    {
+      "url": "https://zkmgdynia.pl/taryfa/bilety-jednorazowe-zkm-w-gdyni/"
+    },
+    {
+      "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/"
+    },
+    {
+      "url": "https://zkmgdynia.pl/taryfa/przepisy-taryfowe/"
+    }
+  ],
+  "luggageSources": [
+    {
+      "url": "https://zkmgdynia.pl/taryfa/przepisy-porzadkowe-regulamin-przewozow/"
+    },
+    {
+      "url": "https://zkmgdynia.pl/taryfa/bilety-jednorazowe-zkm-w-gdyni/"
+    }
+  ],
+  "purchaseSources": [
+    {
+      "url": "https://zkmgdynia.pl/bilety-dostepne-w-pojazdach-bilety-telefoniczne/"
+    },
+    {
+      "url": "https://zkmgdynia.pl/taryfa/bilety-telefoniczne/"
+    },
+    {
+      "url": "https://zkmgdynia.pl/kup-bilet-okresowy/"
+    },
+    {
+      "url": "https://zkmgdynia.pl/faq/"
+    },
+    {
+      "url": "https://zkmgdynia.pl/zkm/biura-obslugi-klienta/"
+    },
+    {
+      "url": "https://zkmgdynia.pl/taryfa/punkty-sprzedazy-biletow-jednorazowych/"
+    },
+    {
+      "url": "https://zkmgdynia.pl/taryfa/przepisy-taryfowe/"
+    },
+    {
+      "url": "https://systemfala.pl/help/trojmiasto-na-fali/jak-podrozowac-z-systemem-fala-w-trojmiescie"
+    }
+  ],
+  "zoneSources": [
+    {
+      "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/"
+    },
+    {
+      "url": "https://zkmgdynia.pl/taryfa/granice-stref-taryfowych/"
+    },
+    {
+      "url": "https://zkmgdynia.pl/taryfa/bilety-okresowe/"
+    }
+  ]
+}

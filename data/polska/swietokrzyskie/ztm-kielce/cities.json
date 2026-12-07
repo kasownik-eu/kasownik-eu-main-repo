@@ -1,0 +1,69 @@
+[
+  {
+    "slug": "kielce",
+    "name": {
+      "pl": "Kielce"
+    },
+    "primary": true
+  },
+  {
+    "slug": "checiny",
+    "name": {
+      "pl": "Chęciny"
+    }
+  },
+  {
+    "slug": "daleszyce",
+    "name": {
+      "pl": "Daleszyce"
+    }
+  },
+  {
+    "slug": "gorno",
+    "name": {
+      "pl": "Górno"
+    }
+  },
+  {
+    "slug": "laczna",
+    "name": {
+      "pl": "Łączna"
+    }
+  },
+  {
+    "slug": "maslow",
+    "name": {
+      "pl": "Masłów"
+    }
+  },
+  {
+    "slug": "miedziana-gora",
+    "name": {
+      "pl": "Miedziana Góra"
+    }
+  },
+  {
+    "slug": "morawica",
+    "name": {
+      "pl": "Morawica"
+    }
+  },
+  {
+    "slug": "nowiny",
+    "name": {
+      "pl": "Nowiny"
+    }
+  },
+  {
+    "slug": "piekoszow",
+    "name": {
+      "pl": "Piekoszów"
+    }
+  },
+  {
+    "slug": "zagnansk",
+    "name": {
+      "pl": "Zagnańsk"
+    }
+  }
+]

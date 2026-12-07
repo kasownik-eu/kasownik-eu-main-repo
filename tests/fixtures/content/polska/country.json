@@ -1,4 +1,10 @@
 {
   "code": "PL",
-  "name": { "pl": "Polska", "en": "Poland" }
+  "name": {
+    "pl": "Polska",
+    "en": "Poland"
+  },
+  "slugs": {
+    "en": "poland"
+  }
 }

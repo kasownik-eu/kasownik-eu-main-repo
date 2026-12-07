@@ -3,5 +3,8 @@
   "name": {
     "pl": "Lubuskie",
     "en": "Lubusz"
+  },
+  "slugs": {
+    "en": "lubusz"
   }
 }

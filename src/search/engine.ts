@@ -7,6 +7,7 @@ import {
   type SearchData,
   type SearchDocument,
   type SearchKind,
+  type SearchParams,
   type SearchSource,
 } from './config'
 import { readStored, writeStored } from './storage'
@@ -15,6 +16,7 @@ export type SearchHit = {
   id: string
   kind: SearchKind
   slug: string
+  params: SearchParams
   name: string
   country: string | null
   // [start, end) ranges of `name` to highlight
@@ -38,7 +40,9 @@ const engines = new Map<string, Promise<SearchEngine>>()
 
 // Parts of the name that start with one of the typed words; same normalization as the index
 export function highlight(name: string, query: string): [number, number][] {
-  const words = normalize(query).split(/[\s\p{P}]+/u).filter(Boolean)
+  const words = normalize(query)
+    .split(/[\s\p{P}]+/u)
+    .filter(Boolean)
   if (!words.length) return []
   const haystack = normalize(name)
   const marks: [number, number][] = []
@@ -51,10 +55,14 @@ export function highlight(name: string, query: string): [number, number][] {
   return marks
 }
 
-const toHit = (doc: Pick<SearchDocument, 'id' | 'kind' | 'slug' | 'name' | 'country'>, query: string): SearchHit => ({
+const toHit = (
+  doc: Pick<SearchDocument, 'id' | 'kind' | 'slug' | 'params' | 'name' | 'country'>,
+  query: string,
+): SearchHit => ({
   id: doc.id,
   kind: doc.kind,
   slug: doc.slug,
+  params: doc.params,
   name: doc.name,
   country: doc.country,
   marks: highlight(doc.name, query),
@@ -62,7 +70,8 @@ const toHit = (doc: Pick<SearchDocument, 'id' | 'kind' | 'slug' | 'name' | 'coun
 
 export async function buildEngine(data: SearchData): Promise<SearchEngine> {
   const index = new MiniSearch<SearchDocument>(miniSearchOptions)
-  if (data.docs.length > ASYNC_INDEX_THRESHOLD) await index.addAllAsync(data.docs, { chunkSize: 500 })
+  if (data.docs.length > ASYNC_INDEX_THRESHOLD)
+    await index.addAllAsync(data.docs, { chunkSize: 500 })
   else index.addAll(data.docs)
 
   const byId = new Map(data.docs.map((doc) => [doc.id, doc]))

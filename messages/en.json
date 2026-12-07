@@ -79,7 +79,7 @@
     "timetables": "Timetables",
     "facts": "Key facts",
     "factModes": "Transport modes",
-    "zonesUnknown": "No zones defined",
+    "zonesUnknown": "No zones",
     "factZones": "Number of zones",
     "factPayment": "Payment",
     "factVerified": "Verified",
@@ -119,7 +119,6 @@
     "hotline": "{operator} hotline",
     "servicePoint": "{operator} customer service point",
     "helpDisclaimer": "The hotline and service points belong to the transport operator, not to our site.",
-    "print": "Print these instructions",
     "photoAlt": "Validation photo {index} of {count}"
   },
   "TicketTabs": {
@@ -167,7 +166,8 @@
       "paper": "Paper",
       "app": "App",
       "paymentCard": "Payment card",
-      "cityCard": "City card"
+      "cityCard": "City card",
+      "vehicle": "Bought on board"
     },
     "empty": "No tickets in this category.",
     "rules": "Discounts and rules",
@@ -176,12 +176,14 @@
   "ZoneInfo": {
     "title": "Zones",
     "lead": "The ticket price depends on the zones you travel through.",
-    "map": "Zone map",
-    "mapAlt": "Zone map",
     "noteTitle": "Good to know",
     "zone": "Zone",
     "covers": "Covers",
-    "none": "No zones defined",
+    "diagramAlt": "Diagram of the zones",
+    "diagramCaption": "Schematic, not to scale.",
+    "hub": "Centre",
+    "outsideRoutes": "Outside the routes",
+    "none": "No zones",
     "noneText": "We have no zone description for this operator yet."
   },
   "SourceFooter": {
@@ -223,7 +225,7 @@
     "ferry": "ferry"
   },
   "HomeHero": {
-    "title": "Find out how to buy and validate a ticket",
+    "title": "Tickets step by step",
     "point1": "how and where to buy a ticket",
     "point2": "how to validate a ticket",
     "point3": "which zones a ticket covers",
@@ -324,5 +326,14 @@
   },
   "SiteFooter": {
     "reportError": "Report an error"
+  },
+  "NotFound": {
+    "metaTitle": "Page not found",
+    "kicker": "Error 404 · End of the line",
+    "title": "The tracks end here",
+    "lead": "This page doesn't exist or has moved. The tram has stopped and the driver is shrugging. Pick another direction:",
+    "depotTitle": "Since we're stuck in the depot anyway…",
+    "playButton": "Play a game",
+    "playPlaceholder": "The game (an easter egg) will start here."
   }
 }

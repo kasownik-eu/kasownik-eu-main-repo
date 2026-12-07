@@ -34,6 +34,18 @@ New rows that appear on a page (a new ticket) are not facts it knows about; the 
 that are too short (a bare number) match anywhere and hide changes; quotes that are too long break on a typo fix. The skill
 rules in `reference.md` say how to choose them.
 
+### TODO: discounts and entitlements
+
+Texts in an operator's `blocks` (operator.json) have no evidence, so a rule change there is never reported. Discounts that
+depend on who travels (family cards, free rides on some days) also have no place in the data: a ticket only holds
+`priceNormal` / `priceReduced`.
+
+First case: `zdmikp-bydgoszcz`, the "Bydgoska Rodzina 3+" `notice` (free rides, 50% / 75% off monthly tickets), a temporary
+solution. Until this is solved, check it by hand against
+<https://zdmikp.bydgoszcz.pl/pl/transport/przepisy/uprawnienia-duzej-rodziny> and the tariff resolution XI/117/2024
+(annex 2) whenever the operator is researched again. To decide: a structured field for entitlements with its own evidence,
+or evidence for block texts.
+
 ## Guidelines kept from the extraction experiments
 
 - Facts from the model, decisions in code. Accept a verdict only if its evidence (a quote) is verifiable.

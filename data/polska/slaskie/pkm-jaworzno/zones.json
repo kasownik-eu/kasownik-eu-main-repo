@@ -1,3 +1,82 @@
 {
-  "enabled": false
+  "enabled": true,
+  "items": [
+    {
+      "name": {
+        "pl": "Jaworzno"
+      },
+      "covers": {
+        "pl": "Jaworzno"
+      }
+    },
+    {
+      "name": {
+        "pl": "Mysłowice i Sosnowiec",
+        "en": "Mysłowice and Sosnowiec"
+      },
+      "covers": {
+        "pl": "Mysłowice i Sosnowiec liczone jako jedno miasto (gmina)",
+        "en": "Mysłowice and Sosnowiec, counted as one city (municipality)"
+      }
+    },
+    {
+      "name": {
+        "pl": "Katowice"
+      },
+      "covers": {
+        "pl": "Katowice"
+      }
+    },
+    {
+      "name": {
+        "pl": "Chrzanów"
+      },
+      "covers": {
+        "pl": "Chrzanów"
+      }
+    }
+  ],
+  "diagram": {
+    "type": "cluster",
+    "places": [
+      {
+        "name": {
+          "pl": "Jaworzno"
+        },
+        "zone": 0
+      },
+      {
+        "name": {
+          "pl": "Mysłowice"
+        },
+        "zone": 1
+      },
+      {
+        "name": {
+          "pl": "Sosnowiec"
+        },
+        "zone": 1
+      },
+      {
+        "name": {
+          "pl": "Katowice"
+        },
+        "zone": 2
+      },
+      {
+        "name": {
+          "pl": "Chrzanów"
+        },
+        "zone": 3
+      }
+    ]
+  },
+  "noteTitle": {
+    "pl": "Bilet strefowy",
+    "en": "Zonal ticket"
+  },
+  "note": {
+    "pl": "Cena biletu jednorazowego zależy od liczby miast (gmin) na trasie przejazdu: jedno, dwa sąsiadujące albo trzy i więcej.",
+    "en": "The price of a single ticket depends on how many cities (municipalities) the ride crosses: one, two neighbouring, or three or more."
+  }
 }

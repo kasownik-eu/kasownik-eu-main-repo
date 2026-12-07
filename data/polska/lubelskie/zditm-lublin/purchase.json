@@ -1,0 +1,97 @@
+[
+  {
+    "type": "contactless",
+    "subtitle": {
+      "pl": "kasownik EMV w pojeździe, bilet jednoprzejazdowy",
+      "en": "EMV validator on board, single-ride ticket"
+    },
+    "validation": [
+      "tap"
+    ],
+    "channels": [
+      "contactless-select-single-tap"
+    ]
+  },
+  {
+    "type": "app",
+    "subtitle": {
+      "pl": "aplikacja mobilna Lubika",
+      "en": "Lubika mobile app"
+    },
+    "validation": [
+      "qr"
+    ],
+    "channels": [
+      "app-operator-confirm-in-vehicle",
+      "app-operator-start-stop"
+    ],
+    "params": {
+      "access": "app"
+    }
+  },
+  {
+    "type": "app",
+    "subtitle": {
+      "pl": "moBILET, mPay, SkyCash, zbiletem.pl, Jakdojade, GoPay, myBus",
+      "en": "moBILET, mPay, SkyCash, zbiletem.pl, Jakdojade, GoPay, myBus"
+    },
+    "validation": [
+      "qr"
+    ],
+    "channels": [
+      "app-third-party-confirm-in-vehicle"
+    ]
+  },
+  {
+    "type": "machine",
+    "subtitle": {
+      "pl": "automaty stacjonarne Lubika, bilety czasowe papierowe",
+      "en": "Lubika stationary machines, paper time tickets"
+    },
+    "validation": [
+      "punch"
+    ],
+    "channels": [
+      "machine-print-unvalidated-ticket"
+    ]
+  },
+  {
+    "type": "metrokarta",
+    "title": {
+      "pl": "Karta Lubika",
+      "en": "Lubika card"
+    },
+    "subtitle": {
+      "pl": "bilety okresowe: automaty, sklep internetowy, punkty sprzedaży",
+      "en": "period passes: machines, online shop, sales points"
+    },
+    "validation": [
+      "none"
+    ],
+    "channels": [
+      "city-card-office-or-machine"
+    ],
+    "params": {
+      "servicePoint": {
+        "pl": "Punktu Sprzedaży Biletów",
+        "en": "a Ticket Sales Point"
+      },
+      "infoUrl": "https://lubika.zdtm.lublin.eu/rules/zasady-korzystania-z-systemu-lubika-2/",
+      "cityCard": {
+        "pl": "Kartę Lubika",
+        "en": "a Lubika card"
+      }
+    }
+  },
+  {
+    "type": "office",
+    "subtitle": {
+      "pl": "Punkty Sprzedaży Biletów ZDiTM i punkty partnerów",
+      "en": "ZDiTM Ticket Sales Points and partner outlets"
+    },
+    "channels": [
+      "office",
+      "partner-shop"
+    ]
+  }
+]

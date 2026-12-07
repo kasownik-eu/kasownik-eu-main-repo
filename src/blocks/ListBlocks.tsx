@@ -11,7 +11,6 @@ import { REPORT_URL } from '@/lib/links'
 
 import type { BlockProps, PageContext } from './types'
 
-
 const messagesOf = (ctx: PageContext<'cities' | 'operators'>) =>
   getTranslations(ctx.page === 'cities' ? 'CitiesList' : 'OperatorsList')
 
@@ -40,7 +39,7 @@ export async function CitiesBrowserBlock({ ctx }: BlockProps<'citiesBrowser'>) {
   for (const city of ctx.cities) {
     const name = city.region || otherRegion
     if (!byRegion.has(name)) byRegion.set(name, { id: `region-${byRegion.size}`, name, cities: [] })
-    byRegion.get(name)!.cities.push({ name: city.name, slug: city.slug })
+    byRegion.get(name)!.cities.push({ id: city.id, name: city.name, params: city.params })
   }
   const groups = [...byRegion.values()].sort((a, b) =>
     a.name === otherRegion
@@ -62,6 +61,7 @@ export async function OperatorsBrowserBlock({ ctx }: BlockProps<'operatorsBrowse
   const operators: OperatorItem[] = ctx.operators.map((operator) => ({
     name: operator.name,
     slug: operator.slug,
+    params: operator.params,
     fallback: operator.shortName || initials(operator.name),
     logo: operator.logo,
     modes: operator.transportModes,
@@ -70,7 +70,7 @@ export async function OperatorsBrowserBlock({ ctx }: BlockProps<'operatorsBrowse
       [...new Set(operator.cities.flatMap((city) => city.region || []))].join(', ') ||
       operator.region ||
       '',
-    cities: operator.cities.map(({ slug, name }) => ({ slug, name })),
+    cities: operator.cities.map(({ id, name }) => ({ id, name })),
   }))
 
   return operators.length === 0 ? (

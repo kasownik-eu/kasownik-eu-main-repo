@@ -1,0 +1,39 @@
+[
+  {
+    "slug": "gorzow-wielkopolski",
+    "name": {
+      "pl": "Gorzów Wielkopolski"
+    },
+    "primary": true
+  },
+  {
+    "slug": "bogdaniec",
+    "name": {
+      "pl": "Bogdaniec"
+    }
+  },
+  {
+    "slug": "deszczno",
+    "name": {
+      "pl": "Deszczno"
+    }
+  },
+  {
+    "slug": "klodawa",
+    "name": {
+      "pl": "Kłodawa"
+    }
+  },
+  {
+    "slug": "lubiszyn",
+    "name": {
+      "pl": "Lubiszyn"
+    }
+  },
+  {
+    "slug": "santok",
+    "name": {
+      "pl": "Santok"
+    }
+  }
+]

@@ -1,0 +1,288 @@
+{
+  "tickets": [
+    {
+      "category": "single",
+      "name": {
+        "pl": "Jednorazowy (strefa miejska)",
+        "en": "Single (city zone)"
+      },
+      "validity": {
+        "pl": "1 linia lub 45 minut",
+        "en": "1 line or 45 minutes"
+      },
+      "scope": {
+        "pl": "Strefa miejska",
+        "en": "City zone"
+      },
+      "priceNormal": 5,
+      "priceReduced": 2.5,
+      "whereToBuy": {
+        "pl": "automat biletowy w pojeździe, aplikacja moBILET",
+        "en": "on-board ticket machine, moBILET app"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "vehicle-validated",
+        "app-activate-in-vehicle"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Jednorazowy (strefa pozamiejska)",
+        "en": "Single (suburban zone)"
+      },
+      "validity": {
+        "pl": "1 linia lub 45 minut",
+        "en": "1 line or 45 minutes"
+      },
+      "scope": {
+        "pl": "Strefa pozamiejska, linie normalne",
+        "en": "Suburban zone, regular lines"
+      },
+      "priceNormal": 10,
+      "priceReduced": 5,
+      "whereToBuy": {
+        "pl": "automat biletowy w pojeździe, aplikacja moBILET",
+        "en": "on-board ticket machine, moBILET app"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "vehicle-validated",
+        "app-activate-in-vehicle"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Jednorazowy (linie specjalne)",
+        "en": "Single (special lines)"
+      },
+      "validity": {
+        "pl": "1 linia lub 45 minut",
+        "en": "1 line or 45 minutes"
+      },
+      "scope": {
+        "pl": "Linie specjalne",
+        "en": "Special lines"
+      },
+      "priceNormal": 10,
+      "priceReduced": 5,
+      "whereToBuy": {
+        "pl": "automat biletowy w pojeździe, aplikacja moBILET",
+        "en": "on-board ticket machine, moBILET app"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "vehicle-validated",
+        "app-activate-in-vehicle"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "Siedmiodniowy",
+        "en": "7-day"
+      },
+      "validity": {
+        "pl": "7 dni",
+        "en": "7 days"
+      },
+      "scope": {
+        "pl": "Strefa miejska",
+        "en": "City zone"
+      },
+      "priceNormal": 46,
+      "priceReduced": 23,
+      "whereToBuy": {
+        "pl": "aplikacja moBILET",
+        "en": "moBILET app"
+      },
+      "pairs": [
+        "app-period"
+      ]
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "Czternastodniowy (strefa miejska)",
+        "en": "14-day (city zone)"
+      },
+      "validity": {
+        "pl": "14 dni",
+        "en": "14 days"
+      },
+      "scope": {
+        "pl": "Strefa miejska",
+        "en": "City zone"
+      },
+      "priceNormal": 90,
+      "priceReduced": 45,
+      "whereToBuy": {
+        "pl": "aplikacja moBILET",
+        "en": "moBILET app"
+      },
+      "pairs": [
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny imienny (strefa miejska)",
+        "en": "Monthly personal (city zone)"
+      },
+      "validity": {
+        "pl": "miesiąc",
+        "en": "1 month"
+      },
+      "scope": {
+        "pl": "Strefa miejska",
+        "en": "City zone"
+      },
+      "priceNormal": 154,
+      "priceReduced": 77,
+      "whereToBuy": {
+        "pl": "aplikacja moBILET",
+        "en": "moBILET app"
+      },
+      "pairs": [
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Trzymiesięczny",
+        "en": "3-month"
+      },
+      "validity": {
+        "pl": "3 miesiące",
+        "en": "3 months"
+      },
+      "scope": {
+        "pl": "Strefa miejska",
+        "en": "City zone"
+      },
+      "priceNormal": 434,
+      "priceReduced": 217,
+      "whereToBuy": {
+        "pl": "aplikacja moBILET",
+        "en": "moBILET app"
+      },
+      "pairs": [
+        "app-period"
+      ]
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "Czternastodniowy imienny (strefa pozamiejska)",
+        "en": "14-day personal (suburban zone)"
+      },
+      "validity": {
+        "pl": "14 dni",
+        "en": "14 days"
+      },
+      "scope": {
+        "pl": "Strefa pozamiejska, linie normalne",
+        "en": "Suburban zone, regular lines"
+      },
+      "priceNormal": 164,
+      "priceReduced": 82,
+      "whereToBuy": {
+        "pl": "aplikacja moBILET",
+        "en": "moBILET app"
+      },
+      "pairs": [
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny imienny (strefa pozamiejska)",
+        "en": "Monthly personal (suburban zone)"
+      },
+      "validity": {
+        "pl": "miesiąc",
+        "en": "1 month"
+      },
+      "scope": {
+        "pl": "Strefa pozamiejska, linie normalne",
+        "en": "Suburban zone, regular lines"
+      },
+      "priceNormal": 306,
+      "priceReduced": 153,
+      "whereToBuy": {
+        "pl": "aplikacja moBILET",
+        "en": "moBILET app"
+      },
+      "pairs": [
+        "app-period"
+      ]
+    }
+  ],
+  "luggage": [
+    {
+      "type": "luggage",
+      "item": {
+        "pl": "Bagaż ręczny",
+        "en": "Hand luggage"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free of charge"
+      }
+    },
+    {
+      "type": "bike",
+      "item": {
+        "pl": "Rower",
+        "en": "Bicycle"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free of charge"
+      }
+    },
+    {
+      "type": "pet",
+      "item": {
+        "pl": "Pies",
+        "en": "Dog"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free of charge"
+      }
+    },
+    {
+      "type": "stroller",
+      "item": {
+        "pl": "Wózek dziecięcy",
+        "en": "Pushchair"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free of charge"
+      }
+    },
+    {
+      "type": "other",
+      "item": {
+        "pl": "Wózek inwalidzki",
+        "en": "Wheelchair"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free of charge"
+      }
+    }
+  ],
+  "rulesNote": {
+    "pl": "Mieszkańcy z Kartą Miejską GORZÓW #StądJestem lub Gorzowską Kartą Mieszkańca jeżdżą bezpłatnie. Przy kontroli pokaż kartę i dokument ze zdjęciem.",
+    "en": "Residents with the GORZÓW #StądJestem city card or the Gorzów Resident Card ride free. At an inspection, show the card and a photo ID."
+  },
+  "rulesUrl": "https://mzk-gorzow.com.pl/obowiazujace-przepisy.html"
+}

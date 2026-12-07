@@ -1,0 +1,60 @@
+[
+  {
+    "slug": "gdynia",
+    "name": {
+      "pl": "Gdynia"
+    },
+    "primary": true
+  },
+  {
+    "slug": "gdansk",
+    "name": {
+      "pl": "Gdańsk",
+      "en": "Gdansk"
+    }
+  },
+  {
+    "slug": "kosakowo",
+    "name": {
+      "pl": "Kosakowo"
+    },
+    "primary": true
+  },
+  {
+    "slug": "reda",
+    "name": {
+      "pl": "Reda"
+    }
+  },
+  {
+    "slug": "rumia",
+    "name": {
+      "pl": "Rumia"
+    },
+    "primary": true
+  },
+  {
+    "slug": "sopot",
+    "name": {
+      "pl": "Sopot"
+    }
+  },
+  {
+    "slug": "szemud",
+    "name": {
+      "pl": "Szemud"
+    }
+  },
+  {
+    "slug": "wejherowo",
+    "name": {
+      "pl": "Wejherowo"
+    }
+  },
+  {
+    "slug": "zukowo",
+    "name": {
+      "pl": "Żukowo"
+    }
+  }
+]

@@ -16,7 +16,7 @@ const MAX_SPEED = 4
 const MIN_SPEED = 0.02
 const SAMPLE_MS = 100
 
-function Tram({
+export function Tram({
   className,
   style,
   main,

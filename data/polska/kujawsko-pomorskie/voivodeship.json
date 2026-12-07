@@ -3,5 +3,8 @@
   "name": {
     "pl": "Kujawsko-pomorskie",
     "en": "Kuyavian-Pomeranian"
+  },
+  "slugs": {
+    "en": "kuyavia-pomerania"
   }
 }

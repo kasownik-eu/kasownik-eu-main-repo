@@ -70,11 +70,31 @@ export async function TicketTabs({
     have: t('validation.have'),
     close: t('validation.close'),
   }
-  // The ticket's forms in its own order, each with the operator-wide way of validating it
-  const optionsOf = (ticket: Ticket): ValidationOption[] =>
-    (ticket.media ?? []).flatMap((type) => {
+  // The ticket's forms in its own order. Dictionary pairs give the action and steps of each form; a form's own name and
+  // photo come from the operator's `media` entry. Without pairs the operator-wide `media` entry gives everything
+  const photoOf = (entry: TicketMediaView | undefined) =>
+    entry?.photo
+      ? {
+          src: entry.photo.image.url,
+          alt: entry.photo.alt || entry.photo.image.alt || entry.photo.caption,
+          caption: entry.photo.caption,
+        }
+      : null
+  const optionsOf = (ticket: Ticket): ValidationOption[] => [
+    ...ticket.validation.map((pair) => {
+      const entry = media.find((item) => item.type === pair.type)
+      return {
+        type: pair.type,
+        label: entry?.name || t(`media.${pair.type}`),
+        action: pair.action,
+        when: pair.when,
+        steps: pair.steps,
+        photo: photoOf(entry),
+      }
+    }),
+    ...(ticket.media ?? []).flatMap((type) => {
       const entry = media.find((item) => item.type === type)
-      return entry
+      return entry?.action
         ? [
             {
               type,
@@ -82,17 +102,12 @@ export async function TicketTabs({
               action: entry.action,
               when: entry.when ?? null,
               steps: entry.steps ?? [],
-              photo: entry.photo
-                ? {
-                    src: entry.photo.image.url,
-                    alt: entry.photo.alt || entry.photo.image.alt || entry.photo.caption,
-                    caption: entry.photo.caption,
-                  }
-                : null,
+              photo: photoOf(entry),
             },
           ]
         : []
-    })
+    }),
+  ]
 
   const whereToBuy = (ticket: Ticket) =>
     ticket.whereToBuy && (

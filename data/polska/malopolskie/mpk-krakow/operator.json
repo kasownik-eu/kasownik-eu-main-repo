@@ -6,23 +6,23 @@
   "shortName": "MPK",
   "label": {
     "pl": "Przewoźnik miejski · Kraków",
-    "en": "City carrier · Krakow"
+    "en": "City carrier · Kraków"
   },
   "logo": {
     "file": "logo.svg",
     "alt": {
-      "pl": "Logo MPK Kraków",
-      "en": "MPK Krakow logo"
+      "pl": "Logo MPK w Krakowie",
+      "en": "MPK Kraków logo"
     },
     "background": "dark"
   },
   "description": {
-    "pl": "Miejski przewoźnik, który obsługuje tramwaje i autobusy komunikacji miejskiej w Krakowie i części okolicznych gmin. Przewozi pasażerów na zlecenie Gminy Miejskiej Kraków i prowadzi dystrybucję biletów w systemie Krakowskiej Karty Miejskiej. Za organizację transportu, rozkłady i kontrolę biletów odpowiada Zarząd Transportu Publicznego (ZTP).",
-    "en": "City carrier running trams and buses of public transport in Krakow and some surrounding municipalities. It carries passengers under a contract with the City of Krakow and distributes tickets in the Krakow City Card system. Transport organisation, timetables and ticket inspection are handled by the Public Transport Authority (ZTP)."
+    "pl": "MPK S.A. w Krakowie to miejski przewoźnik, który obsługuje tramwaje i autobusy Komunikacji Miejskiej w Krakowie (KMK), także na liniach aglomeracyjnych do okolicznych gmin; część linii autobusowych obsługuje firma Mobilis. Prowadzi sprzedaż biletów w systemie Krakowskiej Karty Miejskiej: automaty na przystankach i w pojazdach, aplikację mKKM i Elektroniczne Konto Pasażera. Linie, rozkłady i kontrolę biletów organizuje Zarząd Transportu Publicznego w Krakowie, a ceny ustala Rada Miasta Krakowa.",
+    "en": "MPK S.A. in Kraków is the city carrier that runs the trams and buses of Kraków public transport (KMK), including the agglomeration lines to neighbouring municipalities; some bus lines are run by Mobilis. It sells tickets through the Kraków City Card (KKM) system: machines at stops and on board, the mKKM app and the Electronic Passenger Account. Routes, timetables and ticket inspection are organised by the Public Transport Authority in Kraków (ZTP), and fares are set by the Kraków City Council."
   },
   "pageDescription": {
-    "pl": "MPK Kraków: ceny biletów tramwajowych i autobusowych, strefy, zakup w automacie, aplikacji lub punkcie obsługi oraz skasowanie biletu krok po kroku. Bagaż i kontakt.",
-    "en": "MPK Kraków: tram and bus ticket prices, fare zones, buying at a machine, in the app or at a service point, and how to validate your ticket step by step. Luggage and contact."
+    "pl": "MPK Kraków: ceny biletów KMK, zakup w automacie, aplikacji, kiosku i na Krakowską Kartę Miejską oraz skasowanie biletu krok po kroku. Strefy I–III, zasady przewozu bagażu i kontakt.",
+    "en": "MPK Kraków: KMK ticket prices, buying at machines, in apps, at kiosks or on the Kraków City Card, and how to validate step by step. Zones I–III, luggage rules and contact."
   },
   "websiteUrl": "https://mpk.krakow.pl/",
   "timetableUrl": "https://mpk.krakow.pl/rozklady-jazdy",
@@ -32,15 +32,15 @@
   ],
   "currency": "PLN",
   "paymentInfo": {
-    "pl": "gotówka i karta płatnicza (automaty w pojazdach), aplikacje mobilne",
-    "en": "cash and card (machines on vehicles), mobile apps"
+    "pl": "gotówka lub karta płatnicza w automatach (w pojazdach według piktogramu na drzwiach), płatność w aplikacjach i na Elektronicznym Koncie Pasażera",
+    "en": "cash or payment card at machines (on board as shown on the door pictogram), payment in apps and on the Electronic Passenger Account"
   },
   "hotline": "607 600 070",
   "servicePoint": {
-    "pl": "Punkt Obsługi Pasażerów KMK, ul. Wielopole 1, pon.–pt. 8:00–15:30",
-    "en": "KMK Passenger Service Point, 1 Wielopole St, Mon–Fri 8:00–15:30"
+    "pl": "Punkt Obsługi Pasażerów KMK, ul. Wielopole 1 (wejście od ul. Starowiślnej), pon.–pt. 8:00–15:30",
+    "en": "KMK Passenger Service Point, 1 Wielopole St (entrance from Starowiślna St), Mon–Fri 8:00–15:30"
   },
-  "verifiedAt": "2026-11-24",
+  "verifiedAt": "2026-12-05",
   "sources": {
     "items": [
       {
@@ -52,31 +52,59 @@
       },
       {
         "label": {
-          "pl": "Cennik i rodzaje biletów",
-          "en": "Price list and ticket types"
+          "pl": "Przewodnik po biletach KMK (cennik)",
+          "en": "KMK ticket guide (price list)"
         },
         "url": "https://mpk.krakow.pl/bilety-kmk"
       },
       {
         "label": {
-          "pl": "Jak kupić bilet",
+          "pl": "Jak kupić bilet?",
           "en": "How to buy a ticket"
         },
         "url": "https://mpk.krakow.pl/bilety"
       },
       {
         "label": {
-          "pl": "Kontakt",
-          "en": "Contact"
+          "pl": "Bilety do kasowania",
+          "en": "Tickets to validate"
         },
-        "url": "https://mpk.krakow.pl/kontakt"
+        "url": "https://mpk.krakow.pl/bilety-do-kasowania"
       },
       {
         "label": {
-          "pl": "Zakres działania MPK",
-          "en": "Scope of MPK activity"
+          "pl": "Karty plastikowe",
+          "en": "Plastic cards"
         },
-        "url": "https://mpk.krakow.pl/zakres-dzialania"
+        "url": "https://mpk.krakow.pl/karty-plastikowe"
+      },
+      {
+        "label": {
+          "pl": "Elektroniczne Konto Pasażera",
+          "en": "Electronic Passenger Account"
+        },
+        "url": "https://mpk.krakow.pl/elektroniczne-konto-pasazera-ekp"
+      },
+      {
+        "label": {
+          "pl": "Aplikacja mKKM",
+          "en": "mKKM app"
+        },
+        "url": "https://mpk.krakow.pl/mobilna-krakowska-karta-miejska-mkkm"
+      },
+      {
+        "label": {
+          "pl": "Kup bilet KMK (ZTP Kraków)",
+          "en": "Buy a KMK ticket (ZTP Kraków)"
+        },
+        "url": "https://ztp.krakow.pl/kmk/kup-bilet-kmk"
+      },
+      {
+        "label": {
+          "pl": "Punkty Obsługi Pasażerów KMK (ZTP Kraków)",
+          "en": "KMK Passenger Service Points (ZTP Kraków)"
+        },
+        "url": "https://ztp.krakow.pl/kmk/punkty-obslugi-pasazerow-kmk"
       },
       {
         "label": {
@@ -87,66 +115,38 @@
       },
       {
         "label": {
-          "pl": "Kup bilet KMK (ZTP)",
-          "en": "Buy a KMK ticket (ZTP)"
+          "pl": "Schemat stref biletowych (ZTP Kraków)",
+          "en": "Fare zone map (ZTP Kraków)"
         },
-        "url": "https://ztp.krakow.pl/kmk/kup-bilet-kmk"
+        "url": "https://ztp.krakow.pl/wp-content/uploads/2025/01/taryfy20250115.png"
       },
       {
         "label": {
-          "pl": "Kontrola biletów KMK (ZTP)",
-          "en": "KMK ticket inspection (ZTP)"
-        },
-        "url": "https://ztp.krakow.pl/kmk/kontrola-biletow-kmk"
-      },
-      {
-        "label": {
-          "pl": "Punkty Obsługi Pasażerów KMK (ZTP)",
-          "en": "KMK passenger service points (ZTP)"
-        },
-        "url": "https://ztp.krakow.pl/kmk/punkty-obslugi-pasazerow-kmk"
-      },
-      {
-        "label": {
-          "pl": "Jak przewozić rowery i hulajnogi",
-          "en": "How to carry bicycles and scooters"
-        },
-        "url": "https://krakow.pl/aktualnosci/292445,1912,komunikat,jak_przewozic_rowery_i_hulajnogi_w_pojazdach_komunikacji_miejskiej_.html"
-      },
-      {
-        "label": {
-          "pl": "Taryfa – uchwała XXI/231/11, tekst jednolity od 2.03.2026 (PDF, strefy: zał. 4)",
-          "en": "Tariff – resolution XXI/231/11, consolidated text from 2 Mar 2026 (PDF, zones: annex 4)"
+          "pl": "Taryfa KMK, uchwała nr XXI/231/11 (PDF)",
+          "en": "KMK tariff, resolution XXI/231/11 (PDF)"
         },
         "url": "https://mpk.krakow.pl/media/pdf/9046.pdf"
       },
       {
         "label": {
-          "pl": "Ceny biletów – zarządzenie 129/2021, od 1.11.2026 (PDF)",
-          "en": "Ticket prices – ordinance 129/2021, from 1 Nov 2026 (PDF)"
+          "pl": "Ceny biletów, zarządzenie nr 129/2021 (PDF)",
+          "en": "Ticket prices, ordinance 129/2021 (PDF)"
         },
         "url": "https://mpk.krakow.pl/media/pdf/9899.pdf"
       },
       {
         "label": {
-          "pl": "Przepisy porządkowe – uchwała CXXIII/3355/23 (PDF, bagaż i zwierzęta: § 9)",
-          "en": "Carriage rules – resolution CXXIII/3355/23 (PDF, luggage and animals: § 9)"
+          "pl": "Przepisy porządkowe, uchwała nr CXXIII/3355/23 (PDF)",
+          "en": "Carriage rules, resolution CXXIII/3355/23 (PDF)"
         },
         "url": "https://mpk.krakow.pl/media/pdf/6922.pdf"
       },
       {
         "label": {
-          "pl": "Przepisy porządkowe – uchwała XLIV/910/25, zmiana (PDF)",
-          "en": "Carriage rules – resolution XLIV/910/25, amendment (PDF)"
+          "pl": "Kontakt",
+          "en": "Contact"
         },
-        "url": "https://mpk.krakow.pl/media/pdf/8918.pdf"
-      },
-      {
-        "label": {
-          "pl": "Przepisy porządkowe – uchwała XCII/2519/22, tekst jednolity (PDF)",
-          "en": "Carriage rules – resolution XCII/2519/22, consolidated text (PDF)"
-        },
-        "url": "https://mpk.krakow.pl/media/pdf/6921.pdf"
+        "url": "https://mpk.krakow.pl/kontakt"
       }
     ],
     "aiAssisted": true
@@ -154,14 +154,26 @@
   "tariffSources": [
     {
       "url": "https://mpk.krakow.pl/bilety-kmk"
+    },
+    {
+      "url": "https://mpk.krakow.pl/media/pdf/9899.pdf"
+    },
+    {
+      "url": "https://mpk.krakow.pl/media/pdf/9046.pdf"
     }
   ],
   "luggageSources": [
     {
-      "url": "https://krakow.pl/aktualnosci/292445,1912,komunikat,jak_przewozic_rowery_i_hulajnogi_w_pojazdach_komunikacji_miejskiej_.html"
+      "url": "https://mpk.krakow.pl/media/pdf/6922.pdf"
+    },
+    {
+      "url": "https://mpk.krakow.pl/media/pdf/9899.pdf"
     }
   ],
   "purchaseSources": [
+    {
+      "url": "https://mpk.krakow.pl/bilety"
+    },
     {
       "url": "https://mpk.krakow.pl/bilety-do-kasowania"
     },
@@ -178,15 +190,18 @@
       "url": "https://ztp.krakow.pl/kmk/kup-bilet-kmk"
     },
     {
-      "url": "https://ztp.krakow.pl/kmk/kontrola-biletow-kmk"
+      "url": "https://ztp.krakow.pl/kmk/punkty-obslugi-pasazerow-kmk"
     },
     {
-      "url": "https://ztp.krakow.pl/kmk/punkty-obslugi-pasazerow-kmk"
+      "url": "https://mpk.krakow.pl/bilety-kmk"
+    },
+    {
+      "url": "https://mpk.krakow.pl/media/pdf/9046.pdf"
     }
   ],
   "zoneSources": [
     {
-      "url": "https://mpk.krakow.pl/bilety-kmk"
+      "url": "https://mpk.krakow.pl/media/pdf/9046.pdf"
     }
   ]
 }

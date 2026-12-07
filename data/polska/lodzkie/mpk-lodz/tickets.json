@@ -1,0 +1,1051 @@
+{
+  "tickets": [
+    {
+      "category": "single",
+      "name": {
+        "pl": "Bilet czasowy do 20 minut",
+        "en": "Time ticket up to 20 minutes"
+      },
+      "validity": {
+        "pl": "20 minut",
+        "en": "20 minutes"
+      },
+      "scope": {
+        "pl": "Strefy 1 i 2 (cała sieć)",
+        "en": "Zones 1 and 2 (whole network)"
+      },
+      "priceNormal": 4.4,
+      "priceReduced": 2.2,
+      "whereToBuy": {
+        "pl": "automat biletowy (na przystanku i w pojeździe), Punkt Sprzedaży Biletów MPK-Łódź, kiosk lub sklep, MigAppka i inne aplikacje",
+        "en": "ticket machine (at the stop and on board), MPK-Łódź ticket sales point, kiosk or shop, MigAppka and other apps"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "app-activate-in-vehicle",
+        "vehicle-validated"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Bilet czasowy do 40 minut",
+        "en": "Time ticket up to 40 minutes"
+      },
+      "validity": {
+        "pl": "40 minut",
+        "en": "40 minutes"
+      },
+      "scope": {
+        "pl": "Strefy 1 i 2 (cała sieć)",
+        "en": "Zones 1 and 2 (whole network)"
+      },
+      "priceNormal": 5.6,
+      "priceReduced": 2.8,
+      "whereToBuy": {
+        "pl": "automat biletowy (na przystanku i w pojeździe), Punkt Sprzedaży Biletów MPK-Łódź, kiosk lub sklep, MigAppka i inne aplikacje",
+        "en": "ticket machine (at the stop and on board), MPK-Łódź ticket sales point, kiosk or shop, MigAppka and other apps"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "app-activate-in-vehicle",
+        "vehicle-validated"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Bilet czasowy do 80 minut",
+        "en": "Time ticket up to 80 minutes"
+      },
+      "validity": {
+        "pl": "80 minut",
+        "en": "80 minutes"
+      },
+      "scope": {
+        "pl": "Strefy 1 i 2 (cała sieć)",
+        "en": "Zones 1 and 2 (whole network)"
+      },
+      "priceNormal": 6.8,
+      "priceReduced": 3.4,
+      "whereToBuy": {
+        "pl": "automat biletowy (na przystanku i w pojeździe), Punkt Sprzedaży Biletów MPK-Łódź, kiosk lub sklep, MigAppka i inne aplikacje",
+        "en": "ticket machine (at the stop and on board), MPK-Łódź ticket sales point, kiosk or shop, MigAppka and other apps"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "app-activate-in-vehicle",
+        "vehicle-validated"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "Bilet 24-godzinny",
+        "en": "24-hour ticket"
+      },
+      "validity": {
+        "pl": "24 godziny",
+        "en": "24 hours"
+      },
+      "scope": {
+        "pl": "Strefy 1 i 2 (cała sieć)",
+        "en": "Zones 1 and 2 (whole network)"
+      },
+      "priceNormal": 18,
+      "priceReduced": 9,
+      "whereToBuy": {
+        "pl": "automat biletowy (na przystanku i w pojeździe), Punkt Sprzedaży Biletów MPK-Łódź, kiosk lub sklep, MigAppka i inne aplikacje",
+        "en": "ticket machine (at the stop and on board), MPK-Łódź ticket sales point, kiosk or shop, MigAppka and other apps"
+      },
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-activate-in-vehicle-timed",
+        "vehicle-validated-timed"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Bilet przystankowy",
+        "en": "Pay-per-stop ticket"
+      },
+      "validity": {
+        "pl": "1 przejazd",
+        "en": "1 ride"
+      },
+      "scope": {
+        "pl": "Strefy 1 i 2 (cała sieć)",
+        "en": "Zones 1 and 2 (whole network)"
+      },
+      "whereToBuy": {
+        "pl": "MigAppka (z podpiętą kartą płatniczą)",
+        "en": "MigAppka (with a payment card linked)"
+      },
+      "pairs": [
+        "app-start-stop"
+      ],
+      "notes": {
+        "pl": "Opłata normalna: 1 zł za pierwszy przystanek i 0,50 zł za każdy kolejny do 19. przystanku, dalsze przystanki bezpłatnie. Bez zakończenia podróży w aplikacji opłata rośnie do końca trasy, najwyżej 10 zł (ulgowy 5 zł). Każda przesiadka to nowy przejazd.",
+        "en": "Full fare: 1 zł for the first stop and 0.50 zł for each further stop up to the 19th, stops after that are free. If you do not end the trip in the app you pay up to the end of the route, at most 10 zł (reduced 5 zł). Every change is a new ride."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Bilet 30-dniowy imienny, strefa 1",
+        "en": "30-day named ticket, zone 1"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefa 1 (Łódź)",
+        "en": "Zone 1 (Łódź)"
+      },
+      "priceNormal": 168,
+      "priceReduced": 84,
+      "whereToBuy": {
+        "pl": "MIGAWKA: Punkt Sprzedaży Biletów, automat biletowy lub sklep internetowy migawka.lodz.pl; MigAppka",
+        "en": "MIGAWKA: ticket sales point, ticket machine or the migawka.lodz.pl online shop; MigAppka"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Bilet 30-dniowy imienny z Kartą Łodzianina, strefa 1",
+        "en": "30-day named ticket with the Łódź Resident Card, zone 1"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefa 1 (Łódź)",
+        "en": "Zone 1 (Łódź)"
+      },
+      "priceNormal": 140,
+      "priceReduced": 70,
+      "whereToBuy": {
+        "pl": "MIGAWKA: Punkt Sprzedaży Biletów, automat biletowy lub sklep internetowy migawka.lodz.pl; MigAppka",
+        "en": "MIGAWKA: ticket sales point, ticket machine or the migawka.lodz.pl online shop; MigAppka"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Bilet 30-dniowy imienny, strefa 2",
+        "en": "30-day named ticket, zone 2"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefa 2 (poza Łodzią)",
+        "en": "Zone 2 (outside Łódź)"
+      },
+      "priceNormal": 114,
+      "priceReduced": 57,
+      "whereToBuy": {
+        "pl": "MIGAWKA: Punkt Sprzedaży Biletów, automat biletowy lub sklep internetowy migawka.lodz.pl; MigAppka",
+        "en": "MIGAWKA: ticket sales point, ticket machine or the migawka.lodz.pl online shop; MigAppka"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Bilet 30-dniowy imienny z Kartą Łodzianina, strefa 2",
+        "en": "30-day named ticket with the Łódź Resident Card, zone 2"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefa 2 (poza Łodzią)",
+        "en": "Zone 2 (outside Łódź)"
+      },
+      "priceNormal": 94,
+      "priceReduced": 47,
+      "whereToBuy": {
+        "pl": "MIGAWKA: Punkt Sprzedaży Biletów, automat biletowy lub sklep internetowy migawka.lodz.pl; MigAppka",
+        "en": "MIGAWKA: ticket sales point, ticket machine or the migawka.lodz.pl online shop; MigAppka"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Bilet 30-dniowy imienny, strefy 1+2",
+        "en": "30-day named ticket, zones 1+2"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefy 1+2",
+        "en": "Zones 1+2"
+      },
+      "priceNormal": 202,
+      "priceReduced": 101,
+      "whereToBuy": {
+        "pl": "MIGAWKA: Punkt Sprzedaży Biletów, automat biletowy lub sklep internetowy migawka.lodz.pl; MigAppka",
+        "en": "MIGAWKA: ticket sales point, ticket machine or the migawka.lodz.pl online shop; MigAppka"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Bilet 30-dniowy imienny z Kartą Łodzianina, strefy 1+2",
+        "en": "30-day named ticket with the Łódź Resident Card, zones 1+2"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefy 1+2",
+        "en": "Zones 1+2"
+      },
+      "priceNormal": 168,
+      "priceReduced": 84,
+      "whereToBuy": {
+        "pl": "MIGAWKA: Punkt Sprzedaży Biletów, automat biletowy lub sklep internetowy migawka.lodz.pl; MigAppka",
+        "en": "MIGAWKA: ticket sales point, ticket machine or the migawka.lodz.pl online shop; MigAppka"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Bilet 30-dniowy na okaziciela, strefa 1",
+        "en": "30-day bearer ticket, zone 1"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefa 1 (Łódź)",
+        "en": "Zone 1 (Łódź)"
+      },
+      "priceNormal": 252,
+      "priceReduced": 126,
+      "whereToBuy": {
+        "pl": "MIGAWKA: Punkt Sprzedaży Biletów, automat biletowy lub sklep internetowy migawka.lodz.pl",
+        "en": "MIGAWKA: ticket sales point, ticket machine or the migawka.lodz.pl online shop"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Bilet 30-dniowy na okaziciela, strefy 1+2",
+        "en": "30-day bearer ticket, zones 1+2"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefy 1+2",
+        "en": "Zones 1+2"
+      },
+      "priceNormal": 300,
+      "priceReduced": 150,
+      "whereToBuy": {
+        "pl": "MIGAWKA: Punkt Sprzedaży Biletów, automat biletowy lub sklep internetowy migawka.lodz.pl",
+        "en": "MIGAWKA: ticket sales point, ticket machine or the migawka.lodz.pl online shop"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Bilet Juniora 30-dniowy, strefa 1",
+        "en": "30-day Junior ticket, zone 1"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefa 1 (Łódź)",
+        "en": "Zone 1 (Łódź)"
+      },
+      "priceNormal": 15,
+      "whereToBuy": {
+        "pl": "MIGAWKA: Punkt Sprzedaży Biletów, automat biletowy lub sklep internetowy migawka.lodz.pl",
+        "en": "MIGAWKA: ticket sales point, ticket machine or the migawka.lodz.pl online shop"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Dla dziecka od 4 lat do rozpoczęcia nauki i ucznia szkoły podstawowej z ważną Kartą Łodzianina.",
+        "en": "For a child from 4 until school starts and a primary school pupil with a valid Łódź Resident Card."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Bilet Juniora 30-dniowy, strefy 1+2",
+        "en": "30-day Junior ticket, zones 1+2"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefy 1+2",
+        "en": "Zones 1+2"
+      },
+      "priceNormal": 22,
+      "whereToBuy": {
+        "pl": "MIGAWKA: Punkt Sprzedaży Biletów, automat biletowy lub sklep internetowy migawka.lodz.pl",
+        "en": "MIGAWKA: ticket sales point, ticket machine or the migawka.lodz.pl online shop"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Dla dziecka od 4 lat do rozpoczęcia nauki i ucznia szkoły podstawowej z ważną Kartą Łodzianina.",
+        "en": "For a child from 4 until school starts and a primary school pupil with a valid Łódź Resident Card."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Bilet Seniora 30-dniowy, strefa 1",
+        "en": "30-day Senior ticket, zone 1"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefa 1 (Łódź)",
+        "en": "Zone 1 (Łódź)"
+      },
+      "priceNormal": 38,
+      "whereToBuy": {
+        "pl": "MIGAWKA: Punkt Sprzedaży Biletów, automat biletowy lub sklep internetowy migawka.lodz.pl",
+        "en": "MIGAWKA: ticket sales point, ticket machine or the migawka.lodz.pl online shop"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Dla osoby, która ukończyła 65 lat i ma ważną Kartę Łodzianina.",
+        "en": "For a person aged 65 or over with a valid Łódź Resident Card."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Bilet Seniora 30-dniowy, strefy 1+2",
+        "en": "30-day Senior ticket, zones 1+2"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefy 1+2",
+        "en": "Zones 1+2"
+      },
+      "priceNormal": 51,
+      "whereToBuy": {
+        "pl": "MIGAWKA: Punkt Sprzedaży Biletów, automat biletowy lub sklep internetowy migawka.lodz.pl",
+        "en": "MIGAWKA: ticket sales point, ticket machine or the migawka.lodz.pl online shop"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Dla osoby, która ukończyła 65 lat i ma ważną Kartę Łodzianina.",
+        "en": "For a person aged 65 or over with a valid Łódź Resident Card."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Bilet 90-dniowy imienny, strefa 1",
+        "en": "90-day named ticket, zone 1"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefa 1 (Łódź)",
+        "en": "Zone 1 (Łódź)"
+      },
+      "priceNormal": 414,
+      "priceReduced": 207,
+      "whereToBuy": {
+        "pl": "MIGAWKA: Punkt Sprzedaży Biletów, automat biletowy lub sklep internetowy migawka.lodz.pl; MigAppka",
+        "en": "MIGAWKA: ticket sales point, ticket machine or the migawka.lodz.pl online shop; MigAppka"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Bilet 90-dniowy imienny z Kartą Łodzianina, strefa 1",
+        "en": "90-day named ticket with the Łódź Resident Card, zone 1"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefa 1 (Łódź)",
+        "en": "Zone 1 (Łódź)"
+      },
+      "priceNormal": 344,
+      "priceReduced": 172,
+      "whereToBuy": {
+        "pl": "MIGAWKA: Punkt Sprzedaży Biletów, automat biletowy lub sklep internetowy migawka.lodz.pl; MigAppka",
+        "en": "MIGAWKA: ticket sales point, ticket machine or the migawka.lodz.pl online shop; MigAppka"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Bilet 90-dniowy imienny, strefy 1+2",
+        "en": "90-day named ticket, zones 1+2"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefy 1+2",
+        "en": "Zones 1+2"
+      },
+      "priceNormal": 496,
+      "priceReduced": 248,
+      "whereToBuy": {
+        "pl": "MIGAWKA: Punkt Sprzedaży Biletów, automat biletowy lub sklep internetowy migawka.lodz.pl; MigAppka",
+        "en": "MIGAWKA: ticket sales point, ticket machine or the migawka.lodz.pl online shop; MigAppka"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Bilet 90-dniowy imienny z Kartą Łodzianina, strefy 1+2",
+        "en": "90-day named ticket with the Łódź Resident Card, zones 1+2"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefy 1+2",
+        "en": "Zones 1+2"
+      },
+      "priceNormal": 414,
+      "priceReduced": 207,
+      "whereToBuy": {
+        "pl": "MIGAWKA: Punkt Sprzedaży Biletów, automat biletowy lub sklep internetowy migawka.lodz.pl; MigAppka",
+        "en": "MIGAWKA: ticket sales point, ticket machine or the migawka.lodz.pl online shop; MigAppka"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Bilet 90-dniowy na okaziciela, strefa 1",
+        "en": "90-day bearer ticket, zone 1"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefa 1 (Łódź)",
+        "en": "Zone 1 (Łódź)"
+      },
+      "priceNormal": 620,
+      "priceReduced": 310,
+      "whereToBuy": {
+        "pl": "MIGAWKA: Punkt Sprzedaży Biletów, automat biletowy lub sklep internetowy migawka.lodz.pl",
+        "en": "MIGAWKA: ticket sales point, ticket machine or the migawka.lodz.pl online shop"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Bilet 90-dniowy na okaziciela, strefy 1+2",
+        "en": "90-day bearer ticket, zones 1+2"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefy 1+2",
+        "en": "Zones 1+2"
+      },
+      "priceNormal": 744,
+      "priceReduced": 372,
+      "whereToBuy": {
+        "pl": "MIGAWKA: Punkt Sprzedaży Biletów, automat biletowy lub sklep internetowy migawka.lodz.pl",
+        "en": "MIGAWKA: ticket sales point, ticket machine or the migawka.lodz.pl online shop"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Bilet 12-miesięczny imienny, strefa 1",
+        "en": "12-month named ticket, zone 1"
+      },
+      "validity": {
+        "pl": "12 miesięcy",
+        "en": "12 months"
+      },
+      "scope": {
+        "pl": "Strefa 1 (Łódź)",
+        "en": "Zone 1 (Łódź)"
+      },
+      "priceNormal": 1490,
+      "priceReduced": 745,
+      "whereToBuy": {
+        "pl": "MIGAWKA: Punkt Sprzedaży Biletów, automat biletowy lub sklep internetowy migawka.lodz.pl; MigAppka",
+        "en": "MIGAWKA: ticket sales point, ticket machine or the migawka.lodz.pl online shop; MigAppka"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Bilet 12-miesięczny imienny z Kartą Łodzianina, strefa 1",
+        "en": "12-month named ticket with the Łódź Resident Card, zone 1"
+      },
+      "validity": {
+        "pl": "12 miesięcy",
+        "en": "12 months"
+      },
+      "scope": {
+        "pl": "Strefa 1 (Łódź)",
+        "en": "Zone 1 (Łódź)"
+      },
+      "priceNormal": 1110,
+      "priceReduced": 555,
+      "whereToBuy": {
+        "pl": "MIGAWKA: Punkt Sprzedaży Biletów, automat biletowy lub sklep internetowy migawka.lodz.pl; MigAppka",
+        "en": "MIGAWKA: ticket sales point, ticket machine or the migawka.lodz.pl online shop; MigAppka"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Bilet 12-miesięczny imienny, strefy 1+2",
+        "en": "12-month named ticket, zones 1+2"
+      },
+      "validity": {
+        "pl": "12 miesięcy",
+        "en": "12 months"
+      },
+      "scope": {
+        "pl": "Strefy 1+2",
+        "en": "Zones 1+2"
+      },
+      "priceNormal": 1786,
+      "priceReduced": 893,
+      "whereToBuy": {
+        "pl": "MIGAWKA: Punkt Sprzedaży Biletów, automat biletowy lub sklep internetowy migawka.lodz.pl; MigAppka",
+        "en": "MIGAWKA: ticket sales point, ticket machine or the migawka.lodz.pl online shop; MigAppka"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Bilet 12-miesięczny imienny z Kartą Łodzianina, strefy 1+2",
+        "en": "12-month named ticket with the Łódź Resident Card, zones 1+2"
+      },
+      "validity": {
+        "pl": "12 miesięcy",
+        "en": "12 months"
+      },
+      "scope": {
+        "pl": "Strefy 1+2",
+        "en": "Zones 1+2"
+      },
+      "priceNormal": 1332,
+      "priceReduced": 666,
+      "whereToBuy": {
+        "pl": "MIGAWKA: Punkt Sprzedaży Biletów, automat biletowy lub sklep internetowy migawka.lodz.pl; MigAppka",
+        "en": "MIGAWKA: ticket sales point, ticket machine or the migawka.lodz.pl online shop; MigAppka"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Bilet Juniora 12-miesięczny, strefa 1",
+        "en": "12-month Junior ticket, zone 1"
+      },
+      "validity": {
+        "pl": "12 miesięcy",
+        "en": "12 months"
+      },
+      "scope": {
+        "pl": "Strefa 1 (Łódź)",
+        "en": "Zone 1 (Łódź)"
+      },
+      "priceNormal": 144,
+      "whereToBuy": {
+        "pl": "MIGAWKA: Punkt Sprzedaży Biletów, automat biletowy lub sklep internetowy migawka.lodz.pl",
+        "en": "MIGAWKA: ticket sales point, ticket machine or the migawka.lodz.pl online shop"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Dla dziecka od 4 lat do rozpoczęcia nauki i ucznia szkoły podstawowej z ważną Kartą Łodzianina.",
+        "en": "For a child from 4 until school starts and a primary school pupil with a valid Łódź Resident Card."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Bilet Juniora 12-miesięczny, strefy 1+2",
+        "en": "12-month Junior ticket, zones 1+2"
+      },
+      "validity": {
+        "pl": "12 miesięcy",
+        "en": "12 months"
+      },
+      "scope": {
+        "pl": "Strefy 1+2",
+        "en": "Zones 1+2"
+      },
+      "priceNormal": 216,
+      "whereToBuy": {
+        "pl": "MIGAWKA: Punkt Sprzedaży Biletów, automat biletowy lub sklep internetowy migawka.lodz.pl",
+        "en": "MIGAWKA: ticket sales point, ticket machine or the migawka.lodz.pl online shop"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Dla dziecka od 4 lat do rozpoczęcia nauki i ucznia szkoły podstawowej z ważną Kartą Łodzianina.",
+        "en": "For a child from 4 until school starts and a primary school pupil with a valid Łódź Resident Card."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Bilet Seniora 12-miesięczny, strefa 1",
+        "en": "12-month Senior ticket, zone 1"
+      },
+      "validity": {
+        "pl": "12 miesięcy",
+        "en": "12 months"
+      },
+      "scope": {
+        "pl": "Strefa 1 (Łódź)",
+        "en": "Zone 1 (Łódź)"
+      },
+      "priceNormal": 360,
+      "whereToBuy": {
+        "pl": "MIGAWKA: Punkt Sprzedaży Biletów, automat biletowy lub sklep internetowy migawka.lodz.pl",
+        "en": "MIGAWKA: ticket sales point, ticket machine or the migawka.lodz.pl online shop"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Dla osoby, która ukończyła 65 lat i ma ważną Kartę Łodzianina.",
+        "en": "For a person aged 65 or over with a valid Łódź Resident Card."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Bilet Seniora 12-miesięczny, strefy 1+2",
+        "en": "12-month Senior ticket, zones 1+2"
+      },
+      "validity": {
+        "pl": "12 miesięcy",
+        "en": "12 months"
+      },
+      "scope": {
+        "pl": "Strefy 1+2",
+        "en": "Zones 1+2"
+      },
+      "priceNormal": 502,
+      "whereToBuy": {
+        "pl": "MIGAWKA: Punkt Sprzedaży Biletów, automat biletowy lub sklep internetowy migawka.lodz.pl",
+        "en": "MIGAWKA: ticket sales point, ticket machine or the migawka.lodz.pl online shop"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Dla osoby, która ukończyła 65 lat i ma ważną Kartę Łodzianina.",
+        "en": "For a person aged 65 or over with a valid Łódź Resident Card."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Wspólny Bilet Łódzko-Zgierski (WBŁZ) 30-dniowy imienny z Kartą Łodzianina",
+        "en": "Łódź–Zgierz joint ticket (WBŁZ) 30-day named with the Łódź Resident Card"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Łódź i Zgierz",
+        "en": "Łódź and Zgierz"
+      },
+      "priceNormal": 216,
+      "priceReduced": 108,
+      "whereToBuy": {
+        "pl": "MIGAWKA: Punkt Sprzedaży Biletów, automat biletowy lub sklep internetowy migawka.lodz.pl",
+        "en": "MIGAWKA: ticket sales point, ticket machine or the migawka.lodz.pl online shop"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Wspólny Bilet Łódzko-Zgierski (WBŁZ) 90-dniowy imienny z Kartą Łodzianina",
+        "en": "Łódź–Zgierz joint ticket (WBŁZ) 90-day named with the Łódź Resident Card"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Łódź i Zgierz",
+        "en": "Łódź and Zgierz"
+      },
+      "priceNormal": 568,
+      "priceReduced": 284.5,
+      "whereToBuy": {
+        "pl": "MIGAWKA: Punkt Sprzedaży Biletów, automat biletowy lub sklep internetowy migawka.lodz.pl",
+        "en": "MIGAWKA: ticket sales point, ticket machine or the migawka.lodz.pl online shop"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Wspólny Bilet Łódzko-Zgierski (WBŁZ) 30-dniowy imienny",
+        "en": "Łódź–Zgierz joint ticket (WBŁZ) 30-day named"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Łódź i Zgierz",
+        "en": "Łódź and Zgierz"
+      },
+      "priceNormal": 247,
+      "priceReduced": 123.5,
+      "whereToBuy": {
+        "pl": "MIGAWKA: Punkt Sprzedaży Biletów, automat biletowy lub sklep internetowy migawka.lodz.pl",
+        "en": "MIGAWKA: ticket sales point, ticket machine or the migawka.lodz.pl online shop"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Wspólny Bilet Łódzko-Zgierski (WBŁZ) 90-dniowy imienny",
+        "en": "Łódź–Zgierz joint ticket (WBŁZ) 90-day named"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Łódź i Zgierz",
+        "en": "Łódź and Zgierz"
+      },
+      "priceNormal": 609,
+      "priceReduced": 304.5,
+      "whereToBuy": {
+        "pl": "MIGAWKA: Punkt Sprzedaży Biletów, automat biletowy lub sklep internetowy migawka.lodz.pl",
+        "en": "MIGAWKA: ticket sales point, ticket machine or the migawka.lodz.pl online shop"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Wspólny Bilet Łódzko-Pabianicki (WBŁP) 30-dniowy imienny z Kartą Łodzianina i Kartą Pabianiczanina",
+        "en": "Łódź–Pabianice joint ticket (WBŁP) 30-day named with the Łódź and Pabianice Resident Cards"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Łódź i Pabianice",
+        "en": "Łódź and Pabianice"
+      },
+      "priceNormal": 206,
+      "priceReduced": 103,
+      "whereToBuy": {
+        "pl": "MIGAWKA: Punkt Sprzedaży Biletów, automat biletowy lub sklep internetowy migawka.lodz.pl",
+        "en": "MIGAWKA: ticket sales point, ticket machine or the migawka.lodz.pl online shop"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Wspólny Bilet Łódzko-Pabianicki (WBŁP) 90-dniowy imienny z Kartą Łodzianina i Kartą Pabianiczanina",
+        "en": "Łódź–Pabianice joint ticket (WBŁP) 90-day named with the Łódź and Pabianice Resident Cards"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Łódź i Pabianice",
+        "en": "Łódź and Pabianice"
+      },
+      "priceNormal": 540,
+      "priceReduced": 270,
+      "whereToBuy": {
+        "pl": "MIGAWKA: Punkt Sprzedaży Biletów, automat biletowy lub sklep internetowy migawka.lodz.pl",
+        "en": "MIGAWKA: ticket sales point, ticket machine or the migawka.lodz.pl online shop"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Wspólny Bilet Łódzko-Pabianicki (WBŁP) 30-dniowy imienny",
+        "en": "Łódź–Pabianice joint ticket (WBŁP) 30-day named"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Łódź i Pabianice",
+        "en": "Łódź and Pabianice"
+      },
+      "priceNormal": 230,
+      "priceReduced": 115,
+      "whereToBuy": {
+        "pl": "MIGAWKA: Punkt Sprzedaży Biletów, automat biletowy lub sklep internetowy migawka.lodz.pl",
+        "en": "MIGAWKA: ticket sales point, ticket machine or the migawka.lodz.pl online shop"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Wspólny Bilet Łódzko-Pabianicki (WBŁP) 90-dniowy imienny",
+        "en": "Łódź–Pabianice joint ticket (WBŁP) 90-day named"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Łódź i Pabianice",
+        "en": "Łódź and Pabianice"
+      },
+      "priceNormal": 599.2,
+      "priceReduced": 299.6,
+      "whereToBuy": {
+        "pl": "MIGAWKA: Punkt Sprzedaży Biletów, automat biletowy lub sklep internetowy migawka.lodz.pl",
+        "en": "MIGAWKA: ticket sales point, ticket machine or the migawka.lodz.pl online shop"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    }
+  ],
+  "media": [
+    {
+      "type": "cityCard",
+      "name": {
+        "pl": "MIGAWKA"
+      }
+    }
+  ],
+  "luggage": [
+    {
+      "type": "luggage",
+      "item": {
+        "pl": "Bagaż podręczny",
+        "en": "Hand luggage"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
+      },
+      "conditions": {
+        "pl": "Przewoź bagaż, zwierzęta i rowery tak, by nie utrudniały przejścia, nie zasłaniały widoku kierowcy i nie zagrażały innym pasażerom.",
+        "en": "Carry luggage, animals and bikes so they do not block the aisle, block the driver’s view or endanger other passengers."
+      }
+    },
+    {
+      "type": "bike",
+      "item": {
+        "pl": "Rower",
+        "en": "Bike"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
+      }
+    },
+    {
+      "type": "pet",
+      "item": {
+        "pl": "Zwierzę",
+        "en": "Animal"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
+      }
+    },
+    {
+      "type": "stroller",
+      "item": {
+        "pl": "Wózek dziecięcy",
+        "en": "Pram"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
+      }
+    }
+  ],
+  "rulesNote": {
+    "pl": "Bilet papierowy skasuj zaraz po wejściu do pojazdu, także ten z automatu; bilet z aplikacji skasuj kodem QR naprzeciwko drzwi. Bilety czasowe można dowolnie łączyć, by uzyskać opłatę za wybrany czas.",
+    "en": "Validate a paper ticket right after boarding, also one from a machine; validate an app ticket with the QR code opposite the doors. Time tickets can be combined freely to make up the fare for the time you need."
+  },
+  "rulesUrl": "https://www.mpk.lodz.pl/showarticle.action?article=18800"
+}

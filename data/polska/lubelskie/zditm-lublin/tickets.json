@@ -1,0 +1,1373 @@
+{
+  "tickets": [
+    {
+      "category": "single",
+      "name": {
+        "pl": "Jednoprzejazdowy (kasownik EMV)",
+        "en": "Single ride (EMV validator)"
+      },
+      "validity": {
+        "pl": "jeden przejazd, bez przesiadek",
+        "en": "one ride, no transfers"
+      },
+      "scope": {
+        "pl": "Strefa 1 i 2 (cała sieć)",
+        "en": "Zones 1 and 2 (whole network)"
+      },
+      "priceNormal": 5,
+      "priceReduced": 2.5,
+      "whereToBuy": {
+        "pl": "karta płatnicza lub telefon w kasowniku",
+        "en": "payment card or phone at the validator"
+      },
+      "pairs": [
+        "payment-card-select-single-tap"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Czasowy 15-minutowy",
+        "en": "15-minute ticket"
+      },
+      "validity": {
+        "pl": "15 minut",
+        "en": "15 minutes"
+      },
+      "scope": {
+        "pl": "Strefa 1 i 2 (cała sieć)",
+        "en": "Zones 1 and 2 (whole network)"
+      },
+      "priceNormal": 3.4,
+      "priceReduced": 1.7,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, aplikacja Lubika i inne aplikacje",
+        "en": "ticket machine, point of sale, Lubika app and other apps"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "app-confirm-in-vehicle"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Czasowy 40-minutowy",
+        "en": "40-minute ticket"
+      },
+      "validity": {
+        "pl": "40 minut",
+        "en": "40 minutes"
+      },
+      "scope": {
+        "pl": "Strefa 1 i 2 (cała sieć)",
+        "en": "Zones 1 and 2 (whole network)"
+      },
+      "priceNormal": 4.6,
+      "priceReduced": 2.3,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, aplikacja Lubika i inne aplikacje",
+        "en": "ticket machine, point of sale, Lubika app and other apps"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "app-confirm-in-vehicle"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Czasowy 90-minutowy",
+        "en": "90-minute ticket"
+      },
+      "validity": {
+        "pl": "90 minut",
+        "en": "90 minutes"
+      },
+      "scope": {
+        "pl": "Strefa 1 i 2 (cała sieć)",
+        "en": "Zones 1 and 2 (whole network)"
+      },
+      "priceNormal": 5.2,
+      "priceReduced": 2.6,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, aplikacja Lubika i inne aplikacje",
+        "en": "ticket machine, point of sale, Lubika app and other apps"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "app-confirm-in-vehicle"
+      ]
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "Czasowy 6-godzinny",
+        "en": "6-hour ticket"
+      },
+      "validity": {
+        "pl": "6 godzin",
+        "en": "6 hours"
+      },
+      "scope": {
+        "pl": "Strefa 1 i 2 (cała sieć)",
+        "en": "Zones 1 and 2 (whole network)"
+      },
+      "priceNormal": 9,
+      "priceReduced": 4.5,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, aplikacja Lubika i inne aplikacje",
+        "en": "ticket machine, point of sale, Lubika app and other apps"
+      },
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-confirm-in-vehicle-timed"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "Czasowy 24-godzinny",
+        "en": "24-hour ticket"
+      },
+      "validity": {
+        "pl": "24 godziny",
+        "en": "24 hours"
+      },
+      "scope": {
+        "pl": "Strefa 1 i 2 (cała sieć)",
+        "en": "Zones 1 and 2 (whole network)"
+      },
+      "priceNormal": 14.2,
+      "priceReduced": 7.1,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, aplikacja Lubika i inne aplikacje",
+        "en": "ticket machine, point of sale, Lubika app and other apps"
+      },
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-confirm-in-vehicle-timed"
+      ]
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "Przystankowy (check-in/out)",
+        "en": "Stop-based fare (check-in/out)"
+      },
+      "validity": {
+        "pl": "jeden przejazd, bez przesiadek",
+        "en": "one ride, no transfers"
+      },
+      "scope": {
+        "pl": "Strefa 1 i 2 (cała sieć)",
+        "en": "Zones 1 and 2 (whole network)"
+      },
+      "whereToBuy": {
+        "pl": "aplikacja Lubika",
+        "en": "Lubika app"
+      },
+      "pairs": [
+        "app-start-stop"
+      ],
+      "notes": {
+        "pl": "Opłata normalna: 0,96 zł za pierwszy przystanek, 0,68 zł za drugi, 0,60 zł za trzeci, dalej coraz mniej; od 30. przystanku bez opłat. Ulgowa to połowa. Bez check-out opłata jest liczona do końca trasy.",
+        "en": "Full fare: PLN 0.96 for the first stop, 0.68 for the second, 0.60 for the third, then less and less; free from the 30th stop. Reduced is half. Without check-out you pay to the end of the line."
+      }
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "Okresowy 10-dniowy, wszystkie linie (z LKM)",
+        "en": "10-day pass, all lines (with LKM)"
+      },
+      "validity": {
+        "pl": "10 dni",
+        "en": "10 days"
+      },
+      "scope": {
+        "pl": "Strefa 1 i 2",
+        "en": "Zones 1 and 2"
+      },
+      "priceNormal": 44,
+      "priceReduced": 22,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, sklep internetowy, aplikacja Lubika",
+        "en": "ticket machine, point of sale, online shop, Lubika app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Tylko dla posiadaczy Lubelskiej Karty Miejskiej. Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+        "en": "Only for holders of the Lublin City Card (Lubelska Karta Miejska). A pass for any number of days from 10 to 300 is also available."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy 30-dniowy, wszystkie linie (z LKM)",
+        "en": "30-day pass, all lines (with LKM)"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefa 1 i 2",
+        "en": "Zones 1 and 2"
+      },
+      "priceNormal": 96,
+      "priceReduced": 48,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, sklep internetowy, aplikacja Lubika",
+        "en": "ticket machine, point of sale, online shop, Lubika app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Tylko dla posiadaczy Lubelskiej Karty Miejskiej. Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+        "en": "Only for holders of the Lublin City Card (Lubelska Karta Miejska). A pass for any number of days from 10 to 300 is also available."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy 90-dniowy, wszystkie linie (z LKM)",
+        "en": "90-day pass, all lines (with LKM)"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefa 1 i 2",
+        "en": "Zones 1 and 2"
+      },
+      "priceNormal": 244,
+      "priceReduced": 122,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, sklep internetowy, aplikacja Lubika",
+        "en": "ticket machine, point of sale, online shop, Lubika app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Tylko dla posiadaczy Lubelskiej Karty Miejskiej. Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+        "en": "Only for holders of the Lublin City Card (Lubelska Karta Miejska). A pass for any number of days from 10 to 300 is also available."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy 150-dniowy, wszystkie linie (z LKM)",
+        "en": "150-day pass, all lines (with LKM)"
+      },
+      "validity": {
+        "pl": "150 dni",
+        "en": "150 days"
+      },
+      "scope": {
+        "pl": "Strefa 1 i 2",
+        "en": "Zones 1 and 2"
+      },
+      "priceNormal": 378,
+      "priceReduced": 189,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, sklep internetowy, aplikacja Lubika",
+        "en": "ticket machine, point of sale, online shop, Lubika app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Tylko dla posiadaczy Lubelskiej Karty Miejskiej. Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+        "en": "Only for holders of the Lublin City Card (Lubelska Karta Miejska). A pass for any number of days from 10 to 300 is also available."
+      }
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "Okresowy 10-dniowy, jedna linia (z LKM)",
+        "en": "10-day pass, one line (with LKM)"
+      },
+      "validity": {
+        "pl": "10 dni",
+        "en": "10 days"
+      },
+      "scope": {
+        "pl": "Jedna linia, strefa 1 i 2",
+        "en": "One line, zones 1 and 2"
+      },
+      "priceNormal": 31,
+      "priceReduced": 15.5,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, sklep internetowy, aplikacja Lubika",
+        "en": "ticket machine, point of sale, online shop, Lubika app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Tylko dla posiadaczy Lubelskiej Karty Miejskiej. Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+        "en": "Only for holders of the Lublin City Card (Lubelska Karta Miejska). A pass for any number of days from 10 to 300 is also available."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy 30-dniowy, jedna linia (z LKM)",
+        "en": "30-day pass, one line (with LKM)"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Jedna linia, strefa 1 i 2",
+        "en": "One line, zones 1 and 2"
+      },
+      "priceNormal": 71,
+      "priceReduced": 35.5,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, sklep internetowy, aplikacja Lubika",
+        "en": "ticket machine, point of sale, online shop, Lubika app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Tylko dla posiadaczy Lubelskiej Karty Miejskiej. Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+        "en": "Only for holders of the Lublin City Card (Lubelska Karta Miejska). A pass for any number of days from 10 to 300 is also available."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy 90-dniowy, jedna linia (z LKM)",
+        "en": "90-day pass, one line (with LKM)"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Jedna linia, strefa 1 i 2",
+        "en": "One line, zones 1 and 2"
+      },
+      "priceNormal": 175,
+      "priceReduced": 87.5,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, sklep internetowy, aplikacja Lubika",
+        "en": "ticket machine, point of sale, online shop, Lubika app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Tylko dla posiadaczy Lubelskiej Karty Miejskiej. Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+        "en": "Only for holders of the Lublin City Card (Lubelska Karta Miejska). A pass for any number of days from 10 to 300 is also available."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy 150-dniowy, jedna linia (z LKM)",
+        "en": "150-day pass, one line (with LKM)"
+      },
+      "validity": {
+        "pl": "150 dni",
+        "en": "150 days"
+      },
+      "scope": {
+        "pl": "Jedna linia, strefa 1 i 2",
+        "en": "One line, zones 1 and 2"
+      },
+      "priceNormal": 251,
+      "priceReduced": 125.5,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, sklep internetowy, aplikacja Lubika",
+        "en": "ticket machine, point of sale, online shop, Lubika app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Tylko dla posiadaczy Lubelskiej Karty Miejskiej. Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+        "en": "Only for holders of the Lublin City Card (Lubelska Karta Miejska). A pass for any number of days from 10 to 300 is also available."
+      }
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "Okresowy 10-dniowy, wszystkie linie (strefa 1+2)",
+        "en": "10-day pass, all lines (zones 1+2)"
+      },
+      "validity": {
+        "pl": "10 dni",
+        "en": "10 days"
+      },
+      "scope": {
+        "pl": "Strefa 1 i 2",
+        "en": "Zones 1 and 2"
+      },
+      "priceNormal": 92,
+      "priceReduced": 46,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, sklep internetowy, aplikacja Lubika",
+        "en": "ticket machine, point of sale, online shop, Lubika app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+        "en": "A pass for any number of days from 10 to 300 is also available."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy 30-dniowy, wszystkie linie (strefa 1+2)",
+        "en": "30-day pass, all lines (zones 1+2)"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefa 1 i 2",
+        "en": "Zones 1 and 2"
+      },
+      "priceNormal": 208,
+      "priceReduced": 104,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, sklep internetowy, aplikacja Lubika",
+        "en": "ticket machine, point of sale, online shop, Lubika app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+        "en": "A pass for any number of days from 10 to 300 is also available."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy 90-dniowy, wszystkie linie (strefa 1+2)",
+        "en": "90-day pass, all lines (zones 1+2)"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefa 1 i 2",
+        "en": "Zones 1 and 2"
+      },
+      "priceNormal": 548,
+      "priceReduced": 274,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, sklep internetowy, aplikacja Lubika",
+        "en": "ticket machine, point of sale, online shop, Lubika app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+        "en": "A pass for any number of days from 10 to 300 is also available."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy 150-dniowy, wszystkie linie (strefa 1+2)",
+        "en": "150-day pass, all lines (zones 1+2)"
+      },
+      "validity": {
+        "pl": "150 dni",
+        "en": "150 days"
+      },
+      "scope": {
+        "pl": "Strefa 1 i 2",
+        "en": "Zones 1 and 2"
+      },
+      "priceNormal": 864,
+      "priceReduced": 432,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, sklep internetowy, aplikacja Lubika",
+        "en": "ticket machine, point of sale, online shop, Lubika app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+        "en": "A pass for any number of days from 10 to 300 is also available."
+      }
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "Okresowy 10-dniowy, wszystkie linie (strefa 1)",
+        "en": "10-day pass, all lines (zone 1)"
+      },
+      "validity": {
+        "pl": "10 dni",
+        "en": "10 days"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "priceNormal": 62,
+      "priceReduced": 31,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, sklep internetowy, aplikacja Lubika",
+        "en": "ticket machine, point of sale, online shop, Lubika app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+        "en": "A pass for any number of days from 10 to 300 is also available."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy 30-dniowy, wszystkie linie (strefa 1)",
+        "en": "30-day pass, all lines (zone 1)"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "priceNormal": 142,
+      "priceReduced": 71,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, sklep internetowy, aplikacja Lubika",
+        "en": "ticket machine, point of sale, online shop, Lubika app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+        "en": "A pass for any number of days from 10 to 300 is also available."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy 90-dniowy, wszystkie linie (strefa 1)",
+        "en": "90-day pass, all lines (zone 1)"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "priceNormal": 374,
+      "priceReduced": 187,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, sklep internetowy, aplikacja Lubika",
+        "en": "ticket machine, point of sale, online shop, Lubika app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+        "en": "A pass for any number of days from 10 to 300 is also available."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy 150-dniowy, wszystkie linie (strefa 1)",
+        "en": "150-day pass, all lines (zone 1)"
+      },
+      "validity": {
+        "pl": "150 dni",
+        "en": "150 days"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "priceNormal": 592,
+      "priceReduced": 296,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, sklep internetowy, aplikacja Lubika",
+        "en": "ticket machine, point of sale, online shop, Lubika app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+        "en": "A pass for any number of days from 10 to 300 is also available."
+      }
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "Okresowy 10-dniowy, wszystkie linie (strefa 2)",
+        "en": "10-day pass, all lines (zone 2)"
+      },
+      "validity": {
+        "pl": "10 dni",
+        "en": "10 days"
+      },
+      "scope": {
+        "pl": "Strefa 2",
+        "en": "Zone 2"
+      },
+      "priceNormal": 38,
+      "priceReduced": 19,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, sklep internetowy, aplikacja Lubika",
+        "en": "ticket machine, point of sale, online shop, Lubika app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+        "en": "A pass for any number of days from 10 to 300 is also available."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy 30-dniowy, wszystkie linie (strefa 2)",
+        "en": "30-day pass, all lines (zone 2)"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefa 2",
+        "en": "Zone 2"
+      },
+      "priceNormal": 86,
+      "priceReduced": 43,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, sklep internetowy, aplikacja Lubika",
+        "en": "ticket machine, point of sale, online shop, Lubika app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+        "en": "A pass for any number of days from 10 to 300 is also available."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy 90-dniowy, wszystkie linie (strefa 2)",
+        "en": "90-day pass, all lines (zone 2)"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefa 2",
+        "en": "Zone 2"
+      },
+      "priceNormal": 222,
+      "priceReduced": 111,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, sklep internetowy, aplikacja Lubika",
+        "en": "ticket machine, point of sale, online shop, Lubika app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+        "en": "A pass for any number of days from 10 to 300 is also available."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy 150-dniowy, wszystkie linie (strefa 2)",
+        "en": "150-day pass, all lines (zone 2)"
+      },
+      "validity": {
+        "pl": "150 dni",
+        "en": "150 days"
+      },
+      "scope": {
+        "pl": "Strefa 2",
+        "en": "Zone 2"
+      },
+      "priceNormal": 344,
+      "priceReduced": 172,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, sklep internetowy, aplikacja Lubika",
+        "en": "ticket machine, point of sale, online shop, Lubika app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+        "en": "A pass for any number of days from 10 to 300 is also available."
+      }
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "Okresowy 10-dniowy na okaziciela (strefa 1)",
+        "en": "10-day bearer pass (zone 1)"
+      },
+      "validity": {
+        "pl": "10 dni",
+        "en": "10 days"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "priceNormal": 85,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, sklep internetowy, aplikacja Lubika",
+        "en": "ticket machine, point of sale, online shop, Lubika app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+        "en": "A pass for any number of days from 10 to 300 is also available."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy 30-dniowy na okaziciela (strefa 1)",
+        "en": "30-day bearer pass (zone 1)"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "priceNormal": 181,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, sklep internetowy, aplikacja Lubika",
+        "en": "ticket machine, point of sale, online shop, Lubika app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+        "en": "A pass for any number of days from 10 to 300 is also available."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy 90-dniowy na okaziciela (strefa 1)",
+        "en": "90-day bearer pass (zone 1)"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "priceNormal": 437,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, sklep internetowy, aplikacja Lubika",
+        "en": "ticket machine, point of sale, online shop, Lubika app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+        "en": "A pass for any number of days from 10 to 300 is also available."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy 150-dniowy na okaziciela (strefa 1)",
+        "en": "150-day bearer pass (zone 1)"
+      },
+      "validity": {
+        "pl": "150 dni",
+        "en": "150 days"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "priceNormal": 667,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, sklep internetowy, aplikacja Lubika",
+        "en": "ticket machine, point of sale, online shop, Lubika app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+        "en": "A pass for any number of days from 10 to 300 is also available."
+      }
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "Okresowy 10-dniowy, jedna linia (strefa 1+2)",
+        "en": "10-day pass, one line (zones 1+2)"
+      },
+      "validity": {
+        "pl": "10 dni",
+        "en": "10 days"
+      },
+      "scope": {
+        "pl": "Jedna linia, strefa 1 i 2",
+        "en": "One line, zones 1 and 2"
+      },
+      "priceNormal": 67,
+      "priceReduced": 33.5,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, sklep internetowy, aplikacja Lubika",
+        "en": "ticket machine, point of sale, online shop, Lubika app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+        "en": "A pass for any number of days from 10 to 300 is also available."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy 30-dniowy, jedna linia (strefa 1+2)",
+        "en": "30-day pass, one line (zones 1+2)"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Jedna linia, strefa 1 i 2",
+        "en": "One line, zones 1 and 2"
+      },
+      "priceNormal": 155,
+      "priceReduced": 77.5,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, sklep internetowy, aplikacja Lubika",
+        "en": "ticket machine, point of sale, online shop, Lubika app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+        "en": "A pass for any number of days from 10 to 300 is also available."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy 90-dniowy, jedna linia (strefa 1+2)",
+        "en": "90-day pass, one line (zones 1+2)"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Jedna linia, strefa 1 i 2",
+        "en": "One line, zones 1 and 2"
+      },
+      "priceNormal": 387,
+      "priceReduced": 193.5,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, sklep internetowy, aplikacja Lubika",
+        "en": "ticket machine, point of sale, online shop, Lubika app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+        "en": "A pass for any number of days from 10 to 300 is also available."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy 150-dniowy, jedna linia (strefa 1+2)",
+        "en": "150-day pass, one line (zones 1+2)"
+      },
+      "validity": {
+        "pl": "150 dni",
+        "en": "150 days"
+      },
+      "scope": {
+        "pl": "Jedna linia, strefa 1 i 2",
+        "en": "One line, zones 1 and 2"
+      },
+      "priceNormal": 583,
+      "priceReduced": 291.5,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, sklep internetowy, aplikacja Lubika",
+        "en": "ticket machine, point of sale, online shop, Lubika app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+        "en": "A pass for any number of days from 10 to 300 is also available."
+      }
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "Okresowy 10-dniowy, jedna linia (strefa 1)",
+        "en": "10-day pass, one line (zone 1)"
+      },
+      "validity": {
+        "pl": "10 dni",
+        "en": "10 days"
+      },
+      "scope": {
+        "pl": "Jedna linia, strefa 1",
+        "en": "One line, zone 1"
+      },
+      "priceNormal": 43,
+      "priceReduced": 21.5,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, sklep internetowy, aplikacja Lubika",
+        "en": "ticket machine, point of sale, online shop, Lubika app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+        "en": "A pass for any number of days from 10 to 300 is also available."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy 30-dniowy, jedna linia (strefa 1)",
+        "en": "30-day pass, one line (zone 1)"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Jedna linia, strefa 1",
+        "en": "One line, zone 1"
+      },
+      "priceNormal": 107,
+      "priceReduced": 53.5,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, sklep internetowy, aplikacja Lubika",
+        "en": "ticket machine, point of sale, online shop, Lubika app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+        "en": "A pass for any number of days from 10 to 300 is also available."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy 90-dniowy, jedna linia (strefa 1)",
+        "en": "90-day pass, one line (zone 1)"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Jedna linia, strefa 1",
+        "en": "One line, zone 1"
+      },
+      "priceNormal": 259,
+      "priceReduced": 129.5,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, sklep internetowy, aplikacja Lubika",
+        "en": "ticket machine, point of sale, online shop, Lubika app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+        "en": "A pass for any number of days from 10 to 300 is also available."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy 150-dniowy, jedna linia (strefa 1)",
+        "en": "150-day pass, one line (zone 1)"
+      },
+      "validity": {
+        "pl": "150 dni",
+        "en": "150 days"
+      },
+      "scope": {
+        "pl": "Jedna linia, strefa 1",
+        "en": "One line, zone 1"
+      },
+      "priceNormal": 371,
+      "priceReduced": 185.5,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, sklep internetowy, aplikacja Lubika",
+        "en": "ticket machine, point of sale, online shop, Lubika app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+        "en": "A pass for any number of days from 10 to 300 is also available."
+      }
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "Okresowy 10-dniowy, jedna linia (strefa 2)",
+        "en": "10-day pass, one line (zone 2)"
+      },
+      "validity": {
+        "pl": "10 dni",
+        "en": "10 days"
+      },
+      "scope": {
+        "pl": "Jedna linia, strefa 2",
+        "en": "One line, zone 2"
+      },
+      "priceNormal": 30,
+      "priceReduced": 15,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, sklep internetowy, aplikacja Lubika",
+        "en": "ticket machine, point of sale, online shop, Lubika app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+        "en": "A pass for any number of days from 10 to 300 is also available."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy 30-dniowy, jedna linia (strefa 2)",
+        "en": "30-day pass, one line (zone 2)"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Jedna linia, strefa 2",
+        "en": "One line, zone 2"
+      },
+      "priceNormal": 74,
+      "priceReduced": 37,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, sklep internetowy, aplikacja Lubika",
+        "en": "ticket machine, point of sale, online shop, Lubika app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+        "en": "A pass for any number of days from 10 to 300 is also available."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy 90-dniowy, jedna linia (strefa 2)",
+        "en": "90-day pass, one line (zone 2)"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Jedna linia, strefa 2",
+        "en": "One line, zone 2"
+      },
+      "priceNormal": 190,
+      "priceReduced": 95,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, sklep internetowy, aplikacja Lubika",
+        "en": "ticket machine, point of sale, online shop, Lubika app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+        "en": "A pass for any number of days from 10 to 300 is also available."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy 150-dniowy, jedna linia (strefa 2)",
+        "en": "150-day pass, one line (zone 2)"
+      },
+      "validity": {
+        "pl": "150 dni",
+        "en": "150 days"
+      },
+      "scope": {
+        "pl": "Jedna linia, strefa 2",
+        "en": "One line, zone 2"
+      },
+      "priceNormal": 288,
+      "priceReduced": 144,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, sklep internetowy, aplikacja Lubika",
+        "en": "ticket machine, point of sale, online shop, Lubika app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+        "en": "A pass for any number of days from 10 to 300 is also available."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Rodzinny",
+        "en": "Family pass"
+      },
+      "validity": {
+        "pl": "365 dni",
+        "en": "365 days"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "priceNormal": 10,
+      "whereToBuy": {
+        "pl": "punkt sprzedaży",
+        "en": "point of sale"
+      },
+      "pairs": [
+        "city-card-period"
+      ],
+      "notes": {
+        "pl": "Dla członków rodzin z co najmniej czworgiem dzieci, mieszkających w Lublinie. Wymaga wniosku w Punkcie Sprzedaży Biletów i imiennej Karty Lubika.",
+        "en": "For members of families with at least four children living in Lublin. Requires an application at a Ticket Sales Point and a personal Lubika card."
+      }
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "Bilet turysty 24-godzinny",
+        "en": "24-hour tourist ticket"
+      },
+      "validity": {
+        "pl": "24 godziny",
+        "en": "24 hours"
+      },
+      "scope": {
+        "pl": "Strefa 1 i 2 (cała sieć)",
+        "en": "Zones 1 and 2 (whole network)"
+      },
+      "priceNormal": 11,
+      "priceReduced": 5.5,
+      "notes": {
+        "pl": "Sprzedawany tylko w pakiecie Karty Turysty (Lokalna Organizacja Turystyczna Metropolia Lublin, ul. Jezuicka 1/3).",
+        "en": "Sold only as part of the Tourist Card package (Metropolia Lublin tourist organisation, 1/3 Jezuicka St)."
+      }
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "Bilet turysty 48-godzinny",
+        "en": "48-hour tourist ticket"
+      },
+      "validity": {
+        "pl": "48 godzin",
+        "en": "48 hours"
+      },
+      "scope": {
+        "pl": "Strefa 1 i 2 (cała sieć)",
+        "en": "Zones 1 and 2 (whole network)"
+      },
+      "priceNormal": 18,
+      "priceReduced": 9,
+      "notes": {
+        "pl": "Sprzedawany tylko w pakiecie Karty Turysty (Lokalna Organizacja Turystyczna Metropolia Lublin, ul. Jezuicka 1/3).",
+        "en": "Sold only as part of the Tourist Card package (Metropolia Lublin tourist organisation, 1/3 Jezuicka St)."
+      }
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "Bilet turysty 120-godzinny",
+        "en": "120-hour tourist ticket"
+      },
+      "validity": {
+        "pl": "120 godzin",
+        "en": "120 hours"
+      },
+      "scope": {
+        "pl": "Strefa 1 i 2 (cała sieć)",
+        "en": "Zones 1 and 2 (whole network)"
+      },
+      "priceNormal": 45,
+      "priceReduced": 22.5,
+      "notes": {
+        "pl": "Sprzedawany tylko w pakiecie Karty Turysty (Lokalna Organizacja Turystyczna Metropolia Lublin, ul. Jezuicka 1/3).",
+        "en": "Sold only as part of the Tourist Card package (Metropolia Lublin tourist organisation, 1/3 Jezuicka St)."
+      }
+    }
+  ],
+  "media": [
+    {
+      "type": "cityCard",
+      "name": {
+        "pl": "Karta Lubika",
+        "en": "Lubika card"
+      }
+    }
+  ],
+  "luggage": [
+    {
+      "type": "luggage",
+      "item": {
+        "pl": "Bagaż",
+        "en": "Luggage"
+      },
+      "note": {
+        "pl": "do 2 m długości",
+        "en": "up to 2 m long"
+      },
+      "conditions": {
+        "pl": "Bagaż nie może utrudniać przejścia ani brudzić innych i nie może leżeć na siedzeniach. Duży plecak zdejmij z ramion.",
+        "en": "Luggage must not block the way, dirty others or be put on seats. Take a large backpack off your shoulders."
+      }
+    },
+    {
+      "type": "bike",
+      "item": {
+        "pl": "Rower",
+        "en": "Bicycle"
+      },
+      "conditions": {
+        "pl": "Ustaw rower tak, by nie zagrażał innym i nie uszkodził pojazdu. Odpowiadasz za szkody i zabrudzenia.",
+        "en": "Place the bike so it endangers no one and does not damage the vehicle. You are liable for damage and dirt."
+      }
+    },
+    {
+      "type": "pet",
+      "item": {
+        "pl": "Zwierzęta",
+        "en": "Animals"
+      },
+      "conditions": {
+        "pl": "Pies w kagańcu i na krótkiej smyczy, małe zwierzęta w pojemniku. Miej przy sobie wymagane świadectwo szczepienia.",
+        "en": "Dogs muzzled and on a short lead, small animals in a carrier. Carry the required vaccination certificate."
+      }
+    },
+    {
+      "type": "stroller",
+      "item": {
+        "pl": "Wózek dziecięcy lub inwalidzki",
+        "en": "Pushchair or wheelchair"
+      },
+      "conditions": {
+        "pl": "Ustaw wózek w wyznaczonym miejscu.",
+        "en": "Use the designated space."
+      }
+    }
+  ],
+  "rulesNote": {
+    "pl": "Rzeczy i zwierzęta przewozisz bezpłatnie. Nie wolno przewozić przedmiotów niebezpiecznych ani zwierząt niebezpiecznych.",
+    "en": "Items and animals travel free. Dangerous items and dangerous animals are not allowed."
+  },
+  "rulesUrl": "https://zdtm.lublin.eu/pl/przepisy-i-regulaminy/regulamin-przewozu-osob-i-rzeczy-srodkami-lokalnego-transportu-zbiorowego-wykonywanego-na-zlecenie-zarzadu-transportu-miejskiego-w-lublinie-1.html"
+}

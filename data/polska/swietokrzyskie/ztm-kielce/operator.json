@@ -1,0 +1,154 @@
+{
+  "name": "Zarząd Transportu Miejskiego w Kielcach",
+  "displayName": {
+    "pl": "ZTM Kielce"
+  },
+  "shortName": "ZTM",
+  "label": {
+    "pl": "Organizator transportu · Kielce",
+    "en": "Transport authority · Kielce"
+  },
+  "logo": {
+    "file": "logo.png",
+    "alt": {
+      "pl": "Logo ZTM Kielce",
+      "en": "ZTM Kielce logo"
+    },
+    "background": "light"
+  },
+  "description": {
+    "pl": "Zarząd Transportu Miejskiego w Kielcach organizuje komunikację autobusową w Kielcach i w gminach, które zawarły z miastem porozumienie. Układa rozkłady jazdy, ustala trasy, sprzedaje i kontroluje bilety, a przejazdy wykonują przewoźnicy na jego zlecenie.",
+    "en": "Zarząd Transportu Miejskiego in Kielce organises bus transport in Kielce and in the municipalities that have an agreement with the city. It plans routes and timetables, sells and inspects tickets, and contracted carriers run the buses."
+  },
+  "pageDescription": {
+    "pl": "ZTM Kielce: ceny biletów, zakup w automacie, aplikacji, kartą płatniczą i na Kieleckiej Karcie Miejskiej oraz kasowanie krok po kroku. Strefy, bagaż i kontakt.",
+    "en": "ZTM Kielce: ticket prices, buying at machines, in apps, by payment or city card, and validating step by step. Zones, luggage and contact."
+  },
+  "websiteUrl": "https://ztm.kielce.pl/",
+  "timetableUrl": "https://ztm.kielce.pl/rozkad-jazdy-sp-429094646.html",
+  "transportModes": [
+    "bus"
+  ],
+  "currency": "PLN",
+  "paymentInfo": {
+    "pl": "Kielecka Karta Miejska, aplikacje; karta płatnicza i telefon w autobusach elektrycznych; gotówka u kierowcy tylko przy awarii automatu",
+    "en": "Kielce City Card, apps; payment card and phone on electric buses; cash to the driver only if the machine is broken"
+  },
+  "hotline": "+48 41 361 49 38",
+  "servicePoint": {
+    "pl": "Plac Niepodległości 1 (dworzec PKP, 1. piętro), pon.–pt. 7:00–17:00",
+    "en": "1 Niepodległości Square (railway station, 1st floor), Mon–Fri 7:00–17:00"
+  },
+  "verifiedAt": "2026-12-07",
+  "sources": {
+    "aiAssisted": true,
+    "items": [
+      {
+        "label": {
+          "pl": "Cennik opłat (PDF)",
+          "en": "Price list (PDF)"
+        },
+        "url": "https://ztm.kielce.pl/Cennik/cennik%20biletow%20obecny.pdf"
+      },
+      {
+        "label": {
+          "pl": "Regulamin przewozu",
+          "en": "Conditions of carriage"
+        },
+        "url": "https://ztm.kielce.pl/regulamin-przewozu/regulamin-przewozu-2020.html"
+      },
+      {
+        "label": {
+          "pl": "Przepisy porządkowe",
+          "en": "Public order rules"
+        },
+        "url": "https://ztm.kielce.pl/regulamin-przewozu/przepisy-porzadkowe.html"
+      },
+      {
+        "label": {
+          "pl": "Punkty sprzedaży",
+          "en": "Points of sale"
+        },
+        "url": "https://ztm.kielce.pl/punkty-sprzedazy.html"
+      },
+      {
+        "label": {
+          "pl": "Kielecka Karta Miejska",
+          "en": "Kielce City Card"
+        },
+        "url": "https://kkm.ztm.kielce.pl/Info"
+      },
+      {
+        "label": {
+          "pl": "Sprzedaż biletów w autobusach elektrycznych",
+          "en": "Ticket sales on electric buses"
+        },
+        "url": "https://ztm.kielce.pl/aktualnosci/2671-nowy-system-sprzedazy-biletow-w-autobusach-elektrycznych.html"
+      },
+      {
+        "label": {
+          "pl": "O firmie i gminy",
+          "en": "About and municipalities"
+        },
+        "url": "https://ztm.kielce.pl/?view=article&id=49:informacje-o-firmie&catid=51:informacje-o-firmie"
+      },
+      {
+        "label": {
+          "pl": "Kontakt",
+          "en": "Contact"
+        },
+        "url": "https://ztm.kielce.pl/kontakt-sp-1636204710.html"
+      }
+    ]
+  },
+  "tariffSources": [
+    {
+      "url": "https://ztm.kielce.pl/Cennik/cennik%20biletow%20obecny.pdf"
+    },
+    {
+      "url": "https://kkm.ztm.kielce.pl/Info/FAQ"
+    },
+    {
+      "url": "https://ztm.kielce.pl/aktualnosci/2472-wzajemne-swiadczenie-uslug-pomiedzy-polregio-i-ztm-zintegrowany-bilet-swietokrzyski.html"
+    }
+  ],
+  "luggageSources": [
+    {
+      "url": "https://ztm.kielce.pl/regulamin-przewozu/przepisy-porzadkowe.html"
+    }
+  ],
+  "purchaseSources": [
+    {
+      "url": "https://ztm.kielce.pl/regulamin-przewozu/regulamin-przewozu-2020.html"
+    },
+    {
+      "url": "https://ztm.kielce.pl/aktualnosci/2671-nowy-system-sprzedazy-biletow-w-autobusach-elektrycznych.html"
+    },
+    {
+      "url": "https://ztm.kielce.pl/punkty-sprzedazy.html"
+    },
+    {
+      "url": "https://ztm.kielce.pl/aktualnosci/991-bilety-ze-skycash-w-kielcach.html"
+    },
+    {
+      "url": "https://ztm.kielce.pl/aktualnosci/1087-bilety-z-mobilet-w-kielcach.html"
+    },
+    {
+      "url": "https://ztm.kielce.pl/aktualnosci/2136-z-biletem-2.html"
+    },
+    {
+      "url": "https://kkm.ztm.kielce.pl/Info/Doladowanie"
+    },
+    {
+      "url": "https://kkm.ztm.kielce.pl/Info/JakUzyskac"
+    },
+    {
+      "url": "https://kkm.ztm.kielce.pl/Info/Kasowniki"
+    }
+  ],
+  "zoneSources": [
+    {
+      "url": "https://ztm.kielce.pl/aktualnosci/2472-wzajemne-swiadczenie-uslug-pomiedzy-polregio-i-ztm-zintegrowany-bilet-swietokrzyski.html"
+    }
+  ]
+}
