@@ -7,6 +7,7 @@ import type { cityHref, operatorHref } from '@/i18n/hrefs'
 import { getPathname } from '@/i18n/navigation'
 import { translateParams } from '@/i18n/regionSlugs'
 import { routing, type Locale } from '@/i18n/routing'
+import { MARKDOWN_FILE, MARKDOWN_TYPE } from '@/llm/files'
 import { ogMetadata, type OgInput } from '@/og/meta'
 
 // One place that builds the metadata of every page, so none of them forgets a tag. A page's `openGraph` replaces the
@@ -36,6 +37,8 @@ type Options = {
   // ISO date the content was last checked against the official pages. With it the page is an `article` (LinkedIn and
   // Facebook read the publication date from article:* tags); without it, a plain `website`
   date?: string | null
+  // The page has a Markdown twin (<URL>index.html.md) for language models: advertised as <link rel="alternate">
+  markdown?: boolean
 }
 
 export const pageMetadata = async ({
@@ -45,6 +48,7 @@ export const pageMetadata = async ({
   description,
   picture,
   date,
+  markdown,
 }: Options): Promise<Metadata> => {
   const og = await getTranslations({ locale, namespace: 'Og' })
   const slogan = og('slogan')
@@ -71,6 +75,7 @@ export const pageMetadata = async ({
     alternates: {
       canonical: url,
       languages: Object.fromEntries(routing.locales.map((l) => [l, pageUrl(routeIn(l), l)])),
+      ...(markdown ? { types: { [MARKDOWN_TYPE]: `${url}${MARKDOWN_FILE}` } } : {}),
     },
     openGraph: {
       ...(date

@@ -32,6 +32,7 @@ export const cityPage = (locale: Locale) => ({
       description: t('cityDescription', { city: city.name, operators }),
       picture: { type: 'city', slug: city.id, name: city.name },
       date: city.verifiedAt,
+      markdown: true,
     })
   },
 

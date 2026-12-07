@@ -37,6 +37,7 @@ export const operatorPage = (locale: Locale) => ({
           : t('operatorDescription', { operator: operator.displayName })),
       picture: { type: 'operator', slug: operator.slug, name: operator.displayName },
       date: operator.verifiedAt,
+      markdown: true,
     })
   },
 
