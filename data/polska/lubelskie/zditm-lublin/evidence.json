@@ -1,0 +1,845 @@
+{
+  "verifiedAt": "2026-12-07",
+  "facts": [
+    {
+      "file": "tickets",
+      "path": "tickets[0].priceNormal",
+      "value": 5,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "zakup w kasowniku EMV | 5,00 zł | 2,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].priceReduced",
+      "value": 2.5,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "zakup w kasowniku EMV | 5,00 zł | 2,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[0]",
+      "value": "payment-card-select-single-tap",
+      "url": "https://lubika.zdtm.lublin.eu/instrukcje/kasownik-emv/",
+      "quote": "zostanie wyświetlony ekran z kwotą do zapłaty za wybrane bilety oraz informacją, że należy przyłożyć kartę płatnicza do kasownika aby dokonać płatności."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].priceNormal",
+      "value": 3.4,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "15-minutowy | 3,40 zł | 1,70 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].priceReduced",
+      "value": 1.7,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "15-minutowy | 3,40 zł | 1,70 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].pairs[0]",
+      "value": "paper-unvalidated",
+      "url": "https://zdtm.lublin.eu/pl/przepisy-i-regulaminy/regulamin-przewozu-osob-i-rzeczy-srodkami-lokalnego-transportu-zbiorowego-wykonywanego-na-zlecenie-zarzadu-transportu-miejskiego-w-lublinie-1.html",
+      "quote": "należy skasować poprzez umieszczenie w kasowniku natychmiast po wejściu do pojazdu (bilet nieskasowany nie uprawnia do przejazdu)"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].pairs[1]",
+      "value": "app-confirm-in-vehicle",
+      "url": "https://zdtm.lublin.eu/pl/przepisy-i-regulaminy/regulamin-przewozu-osob-i-rzeczy-srodkami-lokalnego-transportu-zbiorowego-wykonywanego-na-zlecenie-zarzadu-transportu-miejskiego-w-lublinie-1.html",
+      "quote": "wymagają wprowadzenia identyfikatora pojazdu przez zeskanowanie QR kodu z kasownika lub skorzystanie z naklejki z numerem inwentarzowym pojazdu"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].priceNormal",
+      "value": 4.6,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "40-minutowy | 4,60 zł | 2,30 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].priceReduced",
+      "value": 2.3,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "40-minutowy | 4,60 zł | 2,30 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].priceNormal",
+      "value": 5.2,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "90-minutowy | 5,20 zł | 2,60 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].priceReduced",
+      "value": 2.6,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "90-minutowy | 5,20 zł | 2,60 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].priceNormal",
+      "value": 9,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "6-godzinny | 9,00 zł | 4,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].priceReduced",
+      "value": 4.5,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "6-godzinny | 9,00 zł | 4,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].pairs[0]",
+      "value": "paper-unvalidated-timed",
+      "url": "https://zdtm.lublin.eu/pl/przepisy-i-regulaminy/regulamin-przewozu-osob-i-rzeczy-srodkami-lokalnego-transportu-zbiorowego-wykonywanego-na-zlecenie-zarzadu-transportu-miejskiego-w-lublinie-1.html",
+      "quote": "w czasie określonym na bilecie liczonym od momentu jego skasowania"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].pairs[1]",
+      "value": "app-confirm-in-vehicle-timed",
+      "url": "https://zdtm.lublin.eu/pl/przepisy-i-regulaminy/regulamin-przewozu-osob-i-rzeczy-srodkami-lokalnego-transportu-zbiorowego-wykonywanego-na-zlecenie-zarzadu-transportu-miejskiego-w-lublinie-1.html",
+      "quote": "poprzez zakup lub aktywację w aplikacji mobilnej LUBIKA lub innych aplikacjach mobilnych zewnętrznych operatorów zaakceptowanych przez ZTM"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].priceNormal",
+      "value": 14.2,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "24-godzinny | 14,20 zł | 7,10 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].priceReduced",
+      "value": 7.1,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "24-godzinny | 14,20 zł | 7,10 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[6].pairs[0]",
+      "value": "app-start-stop",
+      "url": "https://zdtm.lublin.eu/pl/przepisy-i-regulaminy/regulamin-przewozu-osob-i-rzeczy-srodkami-lokalnego-transportu-zbiorowego-wykonywanego-na-zlecenie-zarzadu-transportu-miejskiego-w-lublinie-1.html",
+      "quote": "wymagają potwierdzenia zakończenia podróży przez dokonanie operacji check-out w aplikacji mobilnej LUBIKA"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[7].priceNormal",
+      "value": 44,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "NA WSZYSTKIE LINIE | 10-dniowy | 44,00 zł | 22,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[7].priceReduced",
+      "value": 22,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "NA WSZYSTKIE LINIE | 10-dniowy | 44,00 zł | 22,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[7].pairs[0]",
+      "value": "city-card-period",
+      "url": "https://zdtm.lublin.eu/pl/przepisy-i-regulaminy/regulamin-przewozu-osob-i-rzeczy-srodkami-lokalnego-transportu-zbiorowego-wykonywanego-na-zlecenie-zarzadu-transportu-miejskiego-w-lublinie-1.html",
+      "quote": "bilety okresowe imienne i na okaziciela występują wyłącznie w formie elektronicznej i są weryfikowane za pośrednictwem Nośników"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[7].pairs[1]",
+      "value": "app-period",
+      "url": "https://lubika.zdtm.lublin.eu/rules/zasady-korzystania-z-systemu-lubika-2/",
+      "quote": "Użytkownik aplikacji Lubika może dokonać zakupu biletów okresowych oraz doładowania EP w aplikacji mobilnej Lubika"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].priceNormal",
+      "value": 96,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "30-dniowy | 96,00 zł | 48,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].priceReduced",
+      "value": 48,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "30-dniowy | 96,00 zł | 48,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[9].priceNormal",
+      "value": 244,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "90-dniowy | 244,00 zł | 122,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[9].priceReduced",
+      "value": 122,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "90-dniowy | 244,00 zł | 122,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[10].priceNormal",
+      "value": 378,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "150-dniowy | 378,00 zł | 189,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[10].priceReduced",
+      "value": 189,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "150-dniowy | 378,00 zł | 189,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[11].priceNormal",
+      "value": 31,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "NA JEDNĄ LINIĘ | 10-dniowy | 31,00 zł | 15,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[11].priceReduced",
+      "value": 15.5,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "NA JEDNĄ LINIĘ | 10-dniowy | 31,00 zł | 15,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[12].priceNormal",
+      "value": 71,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "30-dniowy | 71,00 zł | 35,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[12].priceReduced",
+      "value": 35.5,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "30-dniowy | 71,00 zł | 35,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[13].priceNormal",
+      "value": 175,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "90-dniowy | 175,00 zł | 87,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[13].priceReduced",
+      "value": 87.5,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "90-dniowy | 175,00 zł | 87,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[14].priceNormal",
+      "value": 251,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "150-dniowy | 251,00 zł | 125,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[14].priceReduced",
+      "value": 125.5,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "150-dniowy | 251,00 zł | 125,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[15].priceNormal",
+      "value": 92,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "NA WSZYSTKIE LINIE | 10-dniowy | 92,00 zł | 46,00 zł | 62,00 zł | 31,00 zł | 38,00 zł | 19,00 zł | 85,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[15].priceReduced",
+      "value": 46,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "NA WSZYSTKIE LINIE | 10-dniowy | 92,00 zł | 46,00 zł | 62,00 zł | 31,00 zł | 38,00 zł | 19,00 zł | 85,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[16].priceNormal",
+      "value": 208,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "30-dniowy | 208,00 zł | 104,00 zł | 142,00 zł | 71,00 zł | 86,00 zł | 43,00 zł | 181,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[16].priceReduced",
+      "value": 104,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "30-dniowy | 208,00 zł | 104,00 zł | 142,00 zł | 71,00 zł | 86,00 zł | 43,00 zł | 181,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[17].priceNormal",
+      "value": 548,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "90-dniowy | 548,00 zł | 274,00 zł | 374,00 zł | 187,00 zł | 222,00 zł | 111,00 zł | 437,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[17].priceReduced",
+      "value": 274,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "90-dniowy | 548,00 zł | 274,00 zł | 374,00 zł | 187,00 zł | 222,00 zł | 111,00 zł | 437,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[18].priceNormal",
+      "value": 864,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "150-dniowy | 864,00 zł | 432,00 zł | 592,00 zł | 296,00 zł | 344,00 zł | 172,00 zł | 667,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[18].priceReduced",
+      "value": 432,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "150-dniowy | 864,00 zł | 432,00 zł | 592,00 zł | 296,00 zł | 344,00 zł | 172,00 zł | 667,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[19].priceNormal",
+      "value": 62,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "NA WSZYSTKIE LINIE | 10-dniowy | 92,00 zł | 46,00 zł | 62,00 zł | 31,00 zł | 38,00 zł | 19,00 zł | 85,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[19].priceReduced",
+      "value": 31,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "NA WSZYSTKIE LINIE | 10-dniowy | 92,00 zł | 46,00 zł | 62,00 zł | 31,00 zł | 38,00 zł | 19,00 zł | 85,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[20].priceNormal",
+      "value": 142,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "30-dniowy | 208,00 zł | 104,00 zł | 142,00 zł | 71,00 zł | 86,00 zł | 43,00 zł | 181,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[20].priceReduced",
+      "value": 71,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "30-dniowy | 208,00 zł | 104,00 zł | 142,00 zł | 71,00 zł | 86,00 zł | 43,00 zł | 181,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[21].priceNormal",
+      "value": 374,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "90-dniowy | 548,00 zł | 274,00 zł | 374,00 zł | 187,00 zł | 222,00 zł | 111,00 zł | 437,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[21].priceReduced",
+      "value": 187,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "90-dniowy | 548,00 zł | 274,00 zł | 374,00 zł | 187,00 zł | 222,00 zł | 111,00 zł | 437,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[22].priceNormal",
+      "value": 592,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "150-dniowy | 864,00 zł | 432,00 zł | 592,00 zł | 296,00 zł | 344,00 zł | 172,00 zł | 667,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[22].priceReduced",
+      "value": 296,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "150-dniowy | 864,00 zł | 432,00 zł | 592,00 zł | 296,00 zł | 344,00 zł | 172,00 zł | 667,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[23].priceNormal",
+      "value": 38,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "NA WSZYSTKIE LINIE | 10-dniowy | 92,00 zł | 46,00 zł | 62,00 zł | 31,00 zł | 38,00 zł | 19,00 zł | 85,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[23].priceReduced",
+      "value": 19,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "NA WSZYSTKIE LINIE | 10-dniowy | 92,00 zł | 46,00 zł | 62,00 zł | 31,00 zł | 38,00 zł | 19,00 zł | 85,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[24].priceNormal",
+      "value": 86,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "30-dniowy | 208,00 zł | 104,00 zł | 142,00 zł | 71,00 zł | 86,00 zł | 43,00 zł | 181,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[24].priceReduced",
+      "value": 43,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "30-dniowy | 208,00 zł | 104,00 zł | 142,00 zł | 71,00 zł | 86,00 zł | 43,00 zł | 181,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[25].priceNormal",
+      "value": 222,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "90-dniowy | 548,00 zł | 274,00 zł | 374,00 zł | 187,00 zł | 222,00 zł | 111,00 zł | 437,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[25].priceReduced",
+      "value": 111,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "90-dniowy | 548,00 zł | 274,00 zł | 374,00 zł | 187,00 zł | 222,00 zł | 111,00 zł | 437,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[26].priceNormal",
+      "value": 344,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "150-dniowy | 864,00 zł | 432,00 zł | 592,00 zł | 296,00 zł | 344,00 zł | 172,00 zł | 667,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[26].priceReduced",
+      "value": 172,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "150-dniowy | 864,00 zł | 432,00 zł | 592,00 zł | 296,00 zł | 344,00 zł | 172,00 zł | 667,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[27].priceNormal",
+      "value": 85,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "NA WSZYSTKIE LINIE | 10-dniowy | 92,00 zł | 46,00 zł | 62,00 zł | 31,00 zł | 38,00 zł | 19,00 zł | 85,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[28].priceNormal",
+      "value": 181,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "30-dniowy | 208,00 zł | 104,00 zł | 142,00 zł | 71,00 zł | 86,00 zł | 43,00 zł | 181,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[29].priceNormal",
+      "value": 437,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "90-dniowy | 548,00 zł | 274,00 zł | 374,00 zł | 187,00 zł | 222,00 zł | 111,00 zł | 437,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[30].priceNormal",
+      "value": 667,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "150-dniowy | 864,00 zł | 432,00 zł | 592,00 zł | 296,00 zł | 344,00 zł | 172,00 zł | 667,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[31].priceNormal",
+      "value": 67,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "NA JEDNĄ LINIĘ | 10-dniowy | 67,00 zł | 33,50 zł | 43,00 zł | 21,50 zł | 30,00 zł | 15,00 zł |"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[31].priceReduced",
+      "value": 33.5,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "NA JEDNĄ LINIĘ | 10-dniowy | 67,00 zł | 33,50 zł | 43,00 zł | 21,50 zł | 30,00 zł | 15,00 zł |"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[32].priceNormal",
+      "value": 155,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "30-dniowy | 155,00 zł | 77,50 zł | 107,00 zł | 53,50 zł | 74,00 zł | 37,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[32].priceReduced",
+      "value": 77.5,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "30-dniowy | 155,00 zł | 77,50 zł | 107,00 zł | 53,50 zł | 74,00 zł | 37,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[33].priceNormal",
+      "value": 387,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "90-dniowy | 387,00 zł | 193,50 zł | 259,00 zł | 129,50 zł | 190,00 zł | 95,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[33].priceReduced",
+      "value": 193.5,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "90-dniowy | 387,00 zł | 193,50 zł | 259,00 zł | 129,50 zł | 190,00 zł | 95,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[34].priceNormal",
+      "value": 583,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "150-dniowy | 583,00 zł | 291,50 zł | 371,00 zł | 185,50 zł | 288,00 zł | 144,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[34].priceReduced",
+      "value": 291.5,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "150-dniowy | 583,00 zł | 291,50 zł | 371,00 zł | 185,50 zł | 288,00 zł | 144,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[35].priceNormal",
+      "value": 43,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "NA JEDNĄ LINIĘ | 10-dniowy | 67,00 zł | 33,50 zł | 43,00 zł | 21,50 zł | 30,00 zł | 15,00 zł |"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[35].priceReduced",
+      "value": 21.5,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "NA JEDNĄ LINIĘ | 10-dniowy | 67,00 zł | 33,50 zł | 43,00 zł | 21,50 zł | 30,00 zł | 15,00 zł |"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[36].priceNormal",
+      "value": 107,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "30-dniowy | 155,00 zł | 77,50 zł | 107,00 zł | 53,50 zł | 74,00 zł | 37,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[36].priceReduced",
+      "value": 53.5,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "30-dniowy | 155,00 zł | 77,50 zł | 107,00 zł | 53,50 zł | 74,00 zł | 37,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[37].priceNormal",
+      "value": 259,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "90-dniowy | 387,00 zł | 193,50 zł | 259,00 zł | 129,50 zł | 190,00 zł | 95,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[37].priceReduced",
+      "value": 129.5,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "90-dniowy | 387,00 zł | 193,50 zł | 259,00 zł | 129,50 zł | 190,00 zł | 95,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[38].priceNormal",
+      "value": 371,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "150-dniowy | 583,00 zł | 291,50 zł | 371,00 zł | 185,50 zł | 288,00 zł | 144,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[38].priceReduced",
+      "value": 185.5,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "150-dniowy | 583,00 zł | 291,50 zł | 371,00 zł | 185,50 zł | 288,00 zł | 144,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[39].priceNormal",
+      "value": 30,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "NA JEDNĄ LINIĘ | 10-dniowy | 67,00 zł | 33,50 zł | 43,00 zł | 21,50 zł | 30,00 zł | 15,00 zł |"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[39].priceReduced",
+      "value": 15,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "NA JEDNĄ LINIĘ | 10-dniowy | 67,00 zł | 33,50 zł | 43,00 zł | 21,50 zł | 30,00 zł | 15,00 zł |"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[40].priceNormal",
+      "value": 74,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "30-dniowy | 155,00 zł | 77,50 zł | 107,00 zł | 53,50 zł | 74,00 zł | 37,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[40].priceReduced",
+      "value": 37,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "30-dniowy | 155,00 zł | 77,50 zł | 107,00 zł | 53,50 zł | 74,00 zł | 37,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[41].priceNormal",
+      "value": 190,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "90-dniowy | 387,00 zł | 193,50 zł | 259,00 zł | 129,50 zł | 190,00 zł | 95,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[41].priceReduced",
+      "value": 95,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "90-dniowy | 387,00 zł | 193,50 zł | 259,00 zł | 129,50 zł | 190,00 zł | 95,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[42].priceNormal",
+      "value": 288,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "150-dniowy | 583,00 zł | 291,50 zł | 371,00 zł | 185,50 zł | 288,00 zł | 144,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[42].priceReduced",
+      "value": 144,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "150-dniowy | 583,00 zł | 291,50 zł | 371,00 zł | 185,50 zł | 288,00 zł | 144,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[43].priceNormal",
+      "value": 10,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "BILETY RODZINNE NA WSZYSTKIE LINIE (365–DNI) STREFA 11) | 10,00 zł |"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[44].priceNormal",
+      "value": 11,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "1 dzień (24 godz.) | 11,00 zł | 5,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[44].priceReduced",
+      "value": 5.5,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "1 dzień (24 godz.) | 11,00 zł | 5,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[45].priceNormal",
+      "value": 18,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "2 dni (48 godz.) | 18,00 zł | 9,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[45].priceReduced",
+      "value": 9,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "2 dni (48 godz.) | 18,00 zł | 9,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[46].priceNormal",
+      "value": 45,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "5 dni (120 godz.) | 45,00 zł | 22,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[46].priceReduced",
+      "value": 22.5,
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "5 dni (120 godz.) | 45,00 zł | 22,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[6].notes.pl",
+      "value": "Opłata normalna: 0,96 zł za pierwszy przystanek, 0,68 zł za drugi, 0,60 zł za trzeci, dalej coraz mniej; od 30. przystanku bez opłat. Ulgowa to połowa. Bez check-out opłata jest liczona do końca trasy.",
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "za pierwszy | 0,96 zł | 0,48 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[7].notes.pl",
+      "value": "Tylko dla posiadaczy Lubelskiej Karty Miejskiej. Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "BILETY OKRESOWEdla posiadaczy LKM"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[15].notes.pl",
+      "value": "Można też kupić bilet na dowolną liczbę dni od 10 do 300.",
+      "url": "https://lubika.zdtm.lublin.eu/rules/zasady-korzystania-z-systemu-lubika-2/",
+      "quote": "Użytkownik może samodzielnie sprawdzić cenę biletu okresowego na dowolną liczbę dni"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[43].notes.pl",
+      "value": "Dla członków rodzin z co najmniej czworgiem dzieci, mieszkających w Lublinie. Wymaga wniosku w Punkcie Sprzedaży Biletów i imiennej Karty Lubika.",
+      "url": "https://lubika.zdtm.lublin.eu/rules/zasady-korzystania-z-systemu-lubika-2/",
+      "quote": "Zakupu biletu rodzinnego można dokonać wyłącznie w PSB."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[44].notes.pl",
+      "value": "Sprzedawany tylko w pakiecie Karty Turysty (Lokalna Organizacja Turystyczna Metropolia Lublin, ul. Jezuicka 1/3).",
+      "url": "https://lubika.zdtm.lublin.eu/cennik-wazny-od-16-lutego-2026/",
+      "quote": "Sprzedawany jest wyłącznie w ramach pakietu ulg bądź usług oferowanych dla Kart Turysty."
+    },
+    {
+      "file": "zones",
+      "path": "items[0].name.pl",
+      "value": "Strefa 1",
+      "url": "https://zdtm.lublin.eu/pl/strefy-biletowe/strefy-biletowe.html",
+      "quote": "Pierwsza Strefa Biletowa obejmie tylko Lublin."
+    },
+    {
+      "file": "zones",
+      "path": "items[1].name.pl",
+      "value": "Strefa 2",
+      "url": "https://zdtm.lublin.eu/pl/strefy-biletowe/strefy-biletowe.html",
+      "quote": "Poza granicami administracyjnymi miasta, we wszystkich gminach ościennych, obowiązuje Druga Strefa Biletowa."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].type",
+      "value": "contactless",
+      "url": "https://lubika.zdtm.lublin.eu/rules/zasady-korzystania-z-systemu-lubika-2/",
+      "quote": "w Kasownikach EMV Lubika realizowane są zakupy biletów jednoprzejazdowych w formie płatności zbliżeniowych"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].channels[0]",
+      "value": "contactless-select-single-tap",
+      "url": "https://lubika.zdtm.lublin.eu/instrukcje/kasownik-emv/",
+      "quote": "Po wybraniu biletów i zatwierdzeniu przyciskiem „Dalej” zostanie wyświetlony ekran z kwotą do zapłaty"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].type",
+      "value": "app",
+      "url": "https://zdtm.lublin.eu/pl/dla-pasazera/aplikacje-na-telefon",
+      "quote": "Aplikacja mobilna Lubika"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].channels[0]",
+      "value": "app-operator-confirm-in-vehicle",
+      "url": "https://zdtm.lublin.eu/pl/przepisy-i-regulaminy/regulamin-przewozu-osob-i-rzeczy-srodkami-lokalnego-transportu-zbiorowego-wykonywanego-na-zlecenie-zarzadu-transportu-miejskiego-w-lublinie-1.html",
+      "quote": "wymagają wprowadzenia identyfikatora pojazdu przez zeskanowanie QR kodu z kasownika"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].params.access",
+      "value": "app",
+      "url": "https://zdtm.lublin.eu/pl/dla-pasazera/aplikacje-na-telefon",
+      "quote": "Aplikacja mobilna Lubika"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].channels[1]",
+      "value": "app-operator-start-stop",
+      "url": "https://zdtm.lublin.eu/pl/przepisy-i-regulaminy/regulamin-przewozu-osob-i-rzeczy-srodkami-lokalnego-transportu-zbiorowego-wykonywanego-na-zlecenie-zarzadu-transportu-miejskiego-w-lublinie-1.html",
+      "quote": "wymagają potwierdzenia zakończenia podróży przez dokonanie operacji check-out w aplikacji mobilnej LUBIKA"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].type",
+      "value": "app",
+      "url": "https://zdtm.lublin.eu/pl/dla-pasazera/aplikacje-na-telefon",
+      "quote": "pozostałe aplikacje na telefon:"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].channels[0]",
+      "value": "app-third-party-confirm-in-vehicle",
+      "url": "https://zdtm.lublin.eu/pl/przepisy-i-regulaminy/regulamin-przewozu-osob-i-rzeczy-srodkami-lokalnego-transportu-zbiorowego-wykonywanego-na-zlecenie-zarzadu-transportu-miejskiego-w-lublinie-1.html",
+      "quote": "za pośrednictwem aplikacji mobilnych zewnętrznych operatorów zaakceptowanych przez ZTM, zgodnie z instrukcjami użytkownika"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].type",
+      "value": "machine",
+      "url": "https://lubika.zdtm.lublin.eu/rules/zasady-korzystania-z-systemu-lubika-2/",
+      "quote": "samoobsługowe urządzenia, będące własnością ZDTM, służące do sprzedaży biletów papierowych"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].channels[0]",
+      "value": "machine-print-unvalidated-ticket",
+      "url": "https://zdtm.lublin.eu/pl/punkty_sprzedazy",
+      "quote": "Rodzaje biletów: czasowe papierowe, bilety okresowe, doładowanie EP"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].type",
+      "value": "metrokarta",
+      "url": "https://lubika.zdtm.lublin.eu/rules/zasady-korzystania-z-systemu-lubika-2/",
+      "quote": "Użytkownik Karty Lubika może dokonać zakupu biletów okresowych w automatach stacjonarnych Lubika, sklepie internetowym Lubika, POK i PSB."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].channels[0]",
+      "value": "city-card-office-or-machine",
+      "url": "https://lubika.zdtm.lublin.eu/rules/zasady-korzystania-z-systemu-lubika-2/",
+      "quote": "Użytkownik Karty Lubika może dokonać zakupu biletów okresowych w automatach stacjonarnych Lubika"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].params.servicePoint.pl",
+      "value": "Punktu Sprzedaży Biletów",
+      "url": "https://lubika.zdtm.lublin.eu/rules/zasady-korzystania-z-systemu-lubika-2/",
+      "quote": "Karta Lubika na okaziciela wydawana jest w PSB"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].params.infoUrl",
+      "value": "https://lubika.zdtm.lublin.eu/rules/zasady-korzystania-z-systemu-lubika-2/",
+      "url": "https://lubika.zdtm.lublin.eu/rules/zasady-korzystania-z-systemu-lubika-2/",
+      "quote": "W celu korzystania z elektronicznych usług dostępnych za pośrednictwem systemu Lubika należy dokonać rejestracji w systemie"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].params.cityCard.pl",
+      "value": "Kartę Lubika",
+      "url": "https://lubika.zdtm.lublin.eu/rules/zasady-korzystania-z-systemu-lubika-2/",
+      "quote": "Wydanie karty Lubika"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[5].type",
+      "value": "office",
+      "url": "https://zdtm.lublin.eu/pl/bilety/punty-sprzedazy-biletow",
+      "quote": "Punkt Sprzedaży Biletów ZDiTM w Lublinie, ul. Nałęczowska 14"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[5].channels[0]",
+      "value": "office",
+      "url": "https://zdtm.lublin.eu/pl/bilety/punty-sprzedazy-biletow",
+      "quote": "Punkt Sprzedaży Biletów ZDiTM w Lublinie, ul. Dworcowa 2"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[5].channels[1]",
+      "value": "partner-shop",
+      "url": "https://zdtm.lublin.eu/pl/punkty_sprzedazy",
+      "quote": "Operator: Mennica Polska S.A."
+    }
+  ]
+}

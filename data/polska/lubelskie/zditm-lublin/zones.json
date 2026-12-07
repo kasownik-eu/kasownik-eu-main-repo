@@ -1,0 +1,36 @@
+{
+  "enabled": true,
+  "items": [
+    {
+      "name": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "covers": {
+        "pl": "Lublin",
+        "en": "Lublin"
+      }
+    },
+    {
+      "name": {
+        "pl": "Strefa 2",
+        "en": "Zone 2"
+      },
+      "covers": {
+        "pl": "gminy ościenne poza granicami Lublina",
+        "en": "neighbouring municipalities outside Lublin"
+      }
+    }
+  ],
+  "diagram": {
+    "type": "rings"
+  },
+  "noteTitle": {
+    "pl": "Linie 16, 73, 78 i 79",
+    "en": "Lines 16, 73, 78 and 79"
+  },
+  "note": {
+    "pl": "Jeśli zaczynasz i kończysz podróż w strefie 1, wystarczy bilet na strefę 1, nawet gdy po drodze przejeżdżasz przez strefę 2.",
+    "en": "If your trip starts and ends in zone 1, a zone 1 ticket is enough even if you pass through zone 2."
+  }
+}
