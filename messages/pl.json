@@ -327,5 +327,14 @@
   },
   "SiteFooter": {
     "reportError": "Zgłoś błąd"
+  },
+  "NotFound": {
+    "metaTitle": "Nie ma takiej strony",
+    "kicker": "Błąd 404 · Koniec torów",
+    "title": "Dalej tory nie prowadzą",
+    "lead": "Ta strona nie istnieje albo została przeniesiona. Tramwaj stoi, motorniczy rozkłada ręce. Wybierz inny kierunek:",
+    "depotTitle": "Skoro i tak stoimy w zajezdni…",
+    "playButton": "Zagraj w grę",
+    "playPlaceholder": "Tu uruchomi się gra (easter egg)."
   }
 }
