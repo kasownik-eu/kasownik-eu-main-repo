@@ -24,7 +24,7 @@ npm run dev     # http://localhost:3000
 `public/og/` (Open Graph images). The first start draws all of them (about a minute for ~340 files), later starts take
 a second because only new or changed images are drawn. Then open `/pl/miasta/`.
 
-Before a PR (the same as CI): `npm run validate:data && npm run lint && npm run test:int && npm run build && npm run check:og`.
+Before a PR (the same as CI): `npm run validate:data && npm run lint && npm run test:int && npm run build && npm run check:og && npm run check:llm`.
 
 ## Content
 
@@ -119,6 +119,15 @@ Each city and operator page has its own 1200×630 `og:image` and 1200×600 `twit
 (`npm run prebuild`, cached by content hash in `public/og/`; `npm run check:og` checks `out/`). A name or slogan that
 does not fit stops the build with `OG image generation failed for <locale>/<type>/<slug>`: shorten the operator's
 `displayName` (required in `operator.json`) or the text it names. Rules, spec and troubleshooting: [og/README.md](og/README.md).
+
+## For language models (LLM output)
+
+The site is readable by agents without scraping HTML: `/llms.txt` (index, <https://llmstxt.org>), a Markdown twin of every
+city and operator page at `<page URL>index.md`, `/pl/llms-full.txt` and `/en/llms-full.txt` (all operators in one file),
+`/robots.txt` (everything allowed, AI crawlers included) and `/sitemap.xml` (with hreflang). All of it is generated at
+build time from `data/` by route handlers and metadata files in `src/app/` (code in `src/llm/`), so it never drifts from
+the pages; `npm run check:llm` verifies `out/`. The host must serve `.md` as `text/markdown; charset=utf-8` (the
+`Dockerfile` does).
 
 ## Operator research (Claude Code)
 
