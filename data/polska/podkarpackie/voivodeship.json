@@ -3,5 +3,8 @@
   "name": {
     "pl": "Podkarpackie",
     "en": "Subcarpathian"
+  },
+  "slugs": {
+    "en": "subcarpathia"
   }
 }

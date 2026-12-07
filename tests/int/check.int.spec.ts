@@ -81,6 +81,22 @@ describe('operator check', () => {
     expect(result.status).toBe('stale')
   })
 
+  it('decodes a page in its declared charset (ISO-8859-2)', async () => {
+    // "Łódź 3,40 zł" in ISO-8859-2, charset only in <meta>
+    const text = Buffer.from([0xa3, 0xf3, 0x64, 0xbc, 0x20, 0x33, 0x2c, 0x34, 0x30, 0x20, 0x7a, 0xb3])
+    const html = Buffer.concat([
+      Buffer.from('<html><head><meta http-equiv="Content-Type" content="text/html; charset=iso-8859-2"></head><body><main><p>'),
+      text,
+      Buffer.from('</p></main></body></html>'),
+    ])
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response(html, { headers: { 'Content-Type': 'text/html' } })),
+    )
+    const { fetchPage } = await import('@/check/fetchPage')
+    expect(await fetchPage(URL_)).toContain('Łódź 3,40 zł')
+  })
+
   it('reports data edited away from the evidence', async () => {
     serve(page(row('Bilet 20-minutowy', '3,40 zł')))
     const result = await checkOperator(operator(4), { llm: false })

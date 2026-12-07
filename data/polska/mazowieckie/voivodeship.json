@@ -3,5 +3,8 @@
   "name": {
     "pl": "Mazowieckie",
     "en": "Masovian"
+  },
+  "slugs": {
+    "en": "masovia"
   }
 }

@@ -32,12 +32,12 @@ test.describe('Frontend', () => {
   })
 
   test('a city shows its primary operator and switches language', async ({ page }) => {
-    await page.goto('http://localhost:3000/pl/miasto/katowice/')
+    await page.goto('http://localhost:3000/pl/polska/slaskie/katowice/')
     await expect(page.locator('h1').first()).toContainText('Zarząd Transportu Metropolitalnego')
     await expect(page.getByText('20 minut').first()).toBeVisible()
 
     await page.locator('nav a[lang=en]').click()
-    await expect(page).toHaveURL(/\/en\/city\/katowice\/$/)
+    await expect(page).toHaveURL(/\/en\/poland\/silesia\/katowice\/$/)
     await expect(page.locator('h1').first()).toContainText('Zarząd Transportu Metropolitalnego')
   })
 })

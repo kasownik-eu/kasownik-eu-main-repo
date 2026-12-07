@@ -22,6 +22,16 @@
         "pl"
       ],
       "additionalProperties": false
+    },
+    "slugs": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        }
+      },
+      "additionalProperties": false
     }
   },
   "required": [

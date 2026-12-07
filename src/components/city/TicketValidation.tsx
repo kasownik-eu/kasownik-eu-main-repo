@@ -266,7 +266,11 @@ export function TicketValidation({ ticketName, options, labels, summary, childre
             {open ? labels.hideSteps : labels.showSteps}
             <ChevronDownIcon
               aria-hidden="true"
-              className={open ? 'rotate-180 motion-safe:transition-transform' : 'motion-safe:transition-transform'}
+              className={
+                open
+                  ? 'rotate-180 motion-safe:transition-transform'
+                  : 'motion-safe:transition-transform'
+              }
             />
           </CollapsibleTrigger>
           <CollapsibleContent>

@@ -1,6 +1,6 @@
-import { operatorPage } from '../../../_views/OperatorPage'
+import { cityPage } from '../../../../_views/CityPage'
 
-const page = operatorPage('pl')
+const page = cityPage('en')
 export const dynamicParams = false
 export const generateStaticParams = page.generateStaticParams
 export const generateMetadata = page.generateMetadata

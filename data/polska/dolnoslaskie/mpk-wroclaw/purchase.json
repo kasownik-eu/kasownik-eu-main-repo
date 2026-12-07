@@ -2,8 +2,8 @@
   {
     "type": "machine",
     "subtitle": {
-      "pl": "Automaty biletowe na przystankach",
-      "en": "Ticket machines at stops"
+      "pl": "automaty stacjonarne na przystankach (gotówka lub karta płatnicza), drukują bilety papierowe",
+      "en": "machines at stops (cash or payment card) that print paper tickets"
     },
     "validation": [
       "punch"
@@ -13,39 +13,10 @@
     ]
   },
   {
-    "type": "office",
-    "subtitle": {
-      "pl": "Wybrane kioski i punkty sprzedaży URBANCARD",
-      "en": "Selected kiosks and URBANCARD points of sale"
-    },
-    "validation": [
-      "punch"
-    ],
-    "channels": [
-      "partner-shop"
-    ]
-  },
-  {
-    "type": "app",
-    "subtitle": {
-      "pl": "Aplikacja mobilna Urbancard",
-      "en": "Urbancard mobile app"
-    },
-    "validation": [
-      "qr"
-    ],
-    "channels": [
-      "app-operator-active-on-purchase"
-    ],
-    "params": {
-      "access": "app"
-    }
-  },
-  {
     "type": "contactless",
     "subtitle": {
-      "pl": "Kasownik w pojeździe, karta płatnicza z funkcją zbliżeniową",
-      "en": "On-board validator, contactless payment card"
+      "pl": "kasowniki i automaty w tramwajach i autobusach: bilet zapisany na karcie płatniczej, bez wydruku, tylko karta",
+      "en": "validators and machines in trams and buses: the ticket is stored on the payment card, nothing is printed, card only"
     },
     "validation": [
       "tap"
@@ -55,40 +26,75 @@
     ]
   },
   {
-    "type": "metrokarta",
+    "type": "app",
     "title": {
-      "pl": "URBANCARD EP",
-      "en": "URBANCARD EP"
+      "pl": "Aplikacja URBANCARD",
+      "en": "URBANCARD app"
     },
     "subtitle": {
-      "pl": "Elektroniczna Portmonetka na karcie URBANCARD EP",
-      "en": "Electronic Wallet on the URBANCARD EP card"
+      "pl": "bilety jednorazowe, czasowe i okresowe; bilet ważny od zakupu",
+      "en": "single, time and period tickets; valid from purchase"
     },
     "validation": [
-      "tap"
+      "none"
     ],
-    "steps": [
-      {
-        "kind": "buy",
-        "text": {
-          "pl": "Doładuj Elektroniczną Portmonetkę w automacie, punkcie sprzedaży lub na urbancard.pl.",
-          "en": "Top up the Electronic Wallet at a machine, point of sale or on urbancard.pl."
-        }
-      },
-      {
-        "kind": "buy",
-        "text": {
-          "pl": "W kasowniku wybierz bilet i przyłóż kartę URBANCARD EP.",
-          "en": "On the validator choose a ticket and tap your URBANCARD EP."
-        }
-      },
-      {
-        "kind": "validate",
-        "text": {
-          "pl": "Poczekaj na informację o akceptacji płatności.",
-          "en": "Wait for the payment confirmation."
-        }
-      }
+    "channels": [
+      "app-operator-active-on-purchase"
+    ],
+    "params": {
+      "access": "app"
+    }
+  },
+  {
+    "type": "app",
+    "subtitle": {
+      "pl": "JakDojadę, SkyCash, mPay i Mobil SolidSolution",
+      "en": "JakDojadę, SkyCash, mPay and Mobil SolidSolution"
+    },
+    "validation": [
+      "none"
+    ],
+    "channels": [
+      "app-third-party-active-on-purchase"
     ]
+  },
+  {
+    "type": "office",
+    "subtitle": {
+      "pl": "kioski (np. Kolporter), sklepy, placówki Poczty Polskiej i Biura Obsługi Klienta URBANCARD",
+      "en": "kiosks (e.g. Kolporter), shops, Poczta Polska post offices and URBANCARD Customer Service Offices"
+    },
+    "validation": [
+      "punch"
+    ],
+    "channels": [
+      "partner-shop",
+      "office"
+    ]
+  },
+  {
+    "type": "metrokarta",
+    "title": {
+      "pl": "URBANCARD",
+      "en": "URBANCARD"
+    },
+    "subtitle": {
+      "pl": "Wrocławska Karta Miejska: bilety okresowe i Elektroniczna Portmonetka",
+      "en": "Wrocław City Card: period tickets and the Electronic Purse"
+    },
+    "channels": [
+      "city-card-office-or-machine"
+    ],
+    "params": {
+      "servicePoint": {
+        "pl": "Biura Obsługi Klienta URBANCARD",
+        "en": "a URBANCARD Customer Service Office"
+      },
+      "infoUrl": "https://www.wroclaw.pl/komunikacja/urbancard",
+      "cityCard": {
+        "pl": "kartę URBANCARD",
+        "en": "a URBANCARD"
+      }
+    }
   }
 ]

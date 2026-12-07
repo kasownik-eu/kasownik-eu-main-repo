@@ -3,5 +3,8 @@
   "name": {
     "pl": "Małopolskie",
     "en": "Lesser Poland"
+  },
+  "slugs": {
+    "en": "lesser-poland"
   }
 }

@@ -3,20 +3,22 @@ import { notFound } from 'next/navigation'
 import React from 'react'
 
 import { RenderTemplate } from '@/blocks/RenderTemplate'
-import { getOperator, getOperatorSlugs, getTemplate } from '@/content'
+import { getOperator, getOperatorParams, getTemplate } from '@/content'
+import { operatorHref, type OperatorParams } from '@/i18n/hrefs'
 import type { Locale } from '@/i18n/routing'
 import { pageMetadata } from '@/seo/pageMetadata'
 
 type Props = {
-  params: Promise<{ slug: string }>
+  params: Promise<OperatorParams>
 }
 
 // The operator's own page: target of related-carrier cards and home of carriers that serve no city
 export const operatorPage = (locale: Locale) => ({
-  generateStaticParams: () => getOperatorSlugs().map((slug) => ({ slug })),
+  generateStaticParams: () => getOperatorParams(locale),
 
   async generateMetadata({ params }: Props) {
-    const operator = getOperator((await params).slug, locale)
+    const { country, slug } = await params
+    const operator = getOperator(slug, locale, country)
     if (!operator) return {}
 
     const t = await getTranslations({ locale, namespace: 'Metadata' })
@@ -26,7 +28,7 @@ export const operatorPage = (locale: Locale) => ({
       .join(', ')
     return pageMetadata({
       locale,
-      route: { pathname: '/operator/[slug]', params: { slug: operator.slug } },
+      route: operatorHref(operator.params),
       title: t('operatorTitle', { operator: operator.name }),
       description:
         operator.pageDescription ??
@@ -41,7 +43,8 @@ export const operatorPage = (locale: Locale) => ({
   async Page({ params }: Props) {
     setRequestLocale(locale)
 
-    const operator = getOperator((await params).slug, locale)
+    const { country, slug } = await params
+    const operator = getOperator(slug, locale, country)
     if (!operator) notFound()
 
     return (

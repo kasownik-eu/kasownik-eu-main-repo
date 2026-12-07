@@ -2,7 +2,9 @@
 name: operator-research
 description: Research a public transport operator from its website URL and create or verify ALL its data in data/ (operator.json header with logo, transport modes and description; cities.json; tickets.json with how each ticket form is validated; purchase.json; zones.json; evidence.json with a quote for every fact). Use when the user asks to add, research, check or update an operator, or runs /operator-research <url>.
 argument-hint: <operator website URL> [--fresh]
-allowed-tools: WebSearch, WebFetch, Read, Write, Edit, Glob, Grep, Bash(npm run research:context:*), Bash(npm run -s research:context:*), Bash(npm run research:check-source:*), Bash(npm run -s research:check-source:*), Bash(npm run check:operators:*), Bash(npm run -s check:operators:*), Bash(npm run validate:data), Bash(npm run -s validate:data), Bash(curl:*), Bash(file:*), Bash(mkdir:*)
+model: sonnet
+effort: medium
+allowed-tools: mcp__claude-in-chrome, WebSearch, WebFetch, Read, Write, Edit, Glob, Grep, Bash(npm run research:context:*), Bash(npm run -s research:context:*), Bash(npm run research:check-source:*), Bash(npm run -s research:check-source:*), Bash(npm run check:operators:*), Bash(npm run -s check:operators:*), Bash(npm run validate:data), Bash(npm run -s validate:data), Bash(curl:*), Bash(file:*), Bash(mkdir:*)
 ---
 
 # Operator research
@@ -20,7 +22,7 @@ facts whose quote is gone; a stale operator is researched again with this skill.
 Field-by-field rules: [reference.md](reference.md). Read it before writing anything.
 Schema (source of truth, strict: unknown keys fail): `src/content/schema.ts` (`operatorFile`, `citiesFile`, `ticketsFile`,
 `purchaseFile`, `zonesFile`, `evidenceFile`).
-Complete example: `data/polska/slaskie/ztm-gzm/` (already on dictionary keys).
+
 Shared dictionary of buying and starting a ride: `data/dictionary/` (`channels.json`, `ticket-pairs.json`, `glossary.json`); read it before steps 4 and 6 and follow "Dictionary and mismatches" below.
 
 ## 1. Context
@@ -39,7 +41,12 @@ Prints JSON:
 
 ## 2. Research
 
-Use WebFetch/WebSearch.
+Browse with **Claude in Chrome** (`mcp__claude-in-chrome__*` tools; read the `chrome-browser` skill first). At the start
+open a new tab with the operator's URL and use it to explore the site: menus, footers, JavaScript-rendered pages, PDFs
+and photos (validators, ticket machines) a plain fetch cannot see. If Chrome is not connected, tell the user once and
+continue with WebFetch/WebSearch. Use WebSearch to find pages outside the site.
+Chrome only finds the sources: the text you quote still comes from `research:check-source` (below), because that is
+what the checker re-reads. A page that only renders in Chrome is not a source: list it in the report.
 
 **Always start from the official documents**, before news, marketing pages or aggregators. On the operator's website
 find the section named "Regulaminy", "Dokumenty", "Dokumenty do pobrania", "Taryfa", "Cennik", "Regulations",
@@ -156,8 +163,13 @@ silently. For every method and every ticket form check two things:
 
 1. **Does the key exist?** Does the dictionary have a channel / pair that describes what the operator's page says?
 2. **Do its steps agree with the page?** Read the dictionary steps next to the operator's sentences (order, who acts,
-   what is needed, what happens when something is skipped). A key whose steps contradict or add a claim the page does
-   not make is a mismatch, not a match.
+   what is needed, what happens when something is skipped). A key whose steps contradict the page is a mismatch,
+   not a match.
+   **About 70% agreement is enough.** A key fits when its steps match the page in about 70%: a different order of
+   steps, other wording, a detail the page does not state (e.g. the confirmation time limit of the `*-scan-qr` keys,
+   which always applies) or a ticket type that is close but not exact (a `period` pair for a 24-hour ticket that
+   behaves the same way) is not a mismatch. Use the key and do not report it. Report only a step that contradicts
+   the page or a form no key covers to that degree.
 
 When there is a match, write the key and quote the sentence that justifies it (evidence, see reference.md). When
 something is missing or differs, **stop guessing and report each case to the user** (in the final report and, for

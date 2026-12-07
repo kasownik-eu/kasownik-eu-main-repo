@@ -6,14 +6,15 @@ import React from 'react'
 
 import { Button } from '@/components/ui/button'
 import { Link, usePathname } from '@/i18n/navigation'
-import { routing } from '@/i18n/routing'
+import { type RegionSlugs, translateParams } from '@/i18n/regionSlugs'
+import { type Locale, routing } from '@/i18n/routing'
 
 type Href = React.ComponentProps<typeof Link>['href']
 
 // Links to the current page in every locale (localized pathnames need the route params)
-export function LanguageSwitcher() {
+export function LanguageSwitcher({ regions }: { regions: RegionSlugs }) {
   const t = useTranslations('SiteHeader')
-  const locale = useLocale()
+  const locale = useLocale() as Locale
   const pathname = usePathname()
   const params = useParams()
 
@@ -28,7 +29,12 @@ export function LanguageSwitcher() {
           nativeButton={false}
           render={
             <Link
-              href={{ pathname, params } as Href}
+              href={
+                {
+                  pathname,
+                  params: translateParams(params, regions, locale, code) ?? params,
+                } as Href
+              }
               locale={code}
               lang={code}
               aria-current={code === locale ? 'true' : undefined}

@@ -3,20 +3,21 @@ import { notFound } from 'next/navigation'
 import React from 'react'
 
 import { RenderTemplate } from '@/blocks/RenderTemplate'
-import { getCity, getCitySlugs, getOperator, getTemplate } from '@/content'
+import { getCity, getCityParams, getOperator, getTemplate } from '@/content'
+import { cityHref, type CityParams } from '@/i18n/hrefs'
 import type { Locale } from '@/i18n/routing'
 import { pageMetadata } from '@/seo/pageMetadata'
 
 type Props = {
-  params: Promise<{ slug: string }>
+  params: Promise<CityParams>
 }
 
 // The city is an entry point: the primary operator's content and template fill it, other operators show as related
 export const cityPage = (locale: Locale) => ({
-  generateStaticParams: () => getCitySlugs().map((slug) => ({ slug })),
+  generateStaticParams: () => getCityParams(locale),
 
   async generateMetadata({ params }: Props) {
-    const city = getCity((await params).slug, locale)
+    const city = getCity(await params, locale)
     if (!city) return {}
 
     const t = await getTranslations({ locale, namespace: 'Metadata' })
@@ -26,10 +27,10 @@ export const cityPage = (locale: Locale) => ({
       .join(', ')
     return pageMetadata({
       locale,
-      route: { pathname: '/city/[slug]', params: { slug: city.slug } },
+      route: cityHref(city.params),
       title: t('cityTitle', { city: city.name }),
       description: t('cityDescription', { city: city.name, operators }),
-      picture: { type: 'city', slug: city.slug, name: city.name },
+      picture: { type: 'city', slug: city.id, name: city.name },
       date: city.verifiedAt,
     })
   },
@@ -37,7 +38,7 @@ export const cityPage = (locale: Locale) => ({
   async Page({ params }: Props) {
     setRequestLocale(locale)
 
-    const city = getCity((await params).slug, locale)
+    const city = getCity(await params, locale)
     if (!city) notFound()
 
     // Every listed operator exists: the content loader rejects dangling references

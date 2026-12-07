@@ -2,7 +2,8 @@
   {
     "slug": "wroclaw",
     "name": {
-      "pl": "Wrocław"
+      "pl": "Wrocław",
+      "en": "Wroclaw"
     },
     "primary": true
   }

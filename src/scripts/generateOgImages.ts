@@ -2,13 +2,14 @@ import { existsSync } from 'node:fs'
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
-import { getCity, getCitySlugs, getOperator, getOperatorSlugs } from '@/content'
+import { getCity, getCityParams, getOperator, getOperatorSlugs } from '@/content'
 import { ogFiles, type OgInput } from '@/og/meta'
 import { renderOg } from '@/og/render'
 import { MAX_FILE_BYTES, OG_DIR, OG_SIZES } from '@/og/spec'
 import { routing } from '@/i18n/routing'
 
-// Writes public/og/<locale>/<city|operator>/<slug>-<hash>-<w>x<h>.png for every city and operator page.
+// Writes public/og/<locale>/city/<country>/<voivodeship>/<slug>-<hash>-<w>x<h>.png and
+// public/og/<locale>/operator/<slug>-<hash>-<w>x<h>.png for every city and operator page.
 // The file name holds a hash of what the picture depends on, so an existing file is up to date and is not drawn
 // again (the cache in CI is just this folder), and files nobody asks for any more are removed.
 
@@ -27,8 +28,10 @@ for (const locale of routing.locales) {
   const text = await slogan(locale)
   // The one picture every other page of this language shares
   jobs.push({ locale, type: 'page', slug: 'site', name: '', slogan: text })
-  for (const slug of getCitySlugs()) {
-    jobs.push({ locale, type: 'city', slug, name: getCity(slug, locale)!.name, slogan: text })
+  for (const params of getCityParams(locale)) {
+    const city = getCity(params, locale)!
+    // The city id ("polska/slaskie/katowice"): slugs repeat across voivodeships
+    jobs.push({ locale, type: 'city', slug: city.id, name: city.name, slogan: text })
   }
   for (const slug of getOperatorSlugs()) {
     jobs.push({

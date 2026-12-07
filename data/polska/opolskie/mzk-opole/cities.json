@@ -7,6 +7,12 @@
     "primary": true
   },
   {
+    "slug": "dabrowa",
+    "name": {
+      "pl": "Dąbrowa"
+    }
+  },
+  {
     "slug": "komprachcice",
     "name": {
       "pl": "Komprachcice"

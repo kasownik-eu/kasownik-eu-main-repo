@@ -3,5 +3,8 @@
   "name": {
     "pl": "Warmińsko-mazurskie",
     "en": "Warmian-Masurian"
+  },
+  "slugs": {
+    "en": "warmia-masuria"
   }
 }

@@ -1,17 +1,136 @@
 {
-  "verifiedAt": "2026-11-22",
+  "verifiedAt": "2026-12-05",
   "facts": [
+    {
+      "file": "operator",
+      "path": "servicePoint.pl",
+      "value": "Centrum Obsługi Klienta, ul. Krakowska 9, pon. i pt. 7:00–15:00, wt.–śr. 8:00–16:00, czw. 9:00–17:00",
+      "url": "https://www.pkm.jaworzno.pl/www/inne/centrum-obslugi-klienta/",
+      "quote": "Godziny pracy biura przy ul. Krakowskiej: PONIEDZIAŁEK: 7:00 – 15:00 WTOREK: 8:00 – 16:00 ŚRODA: 8:00 – 16:00 CZWARTEK: 9:00 – 17:00 PIĄTEK: 7:00 – 15:00"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].type",
+      "value": "machine",
+      "url": "https://www.pkm.jaworzno.pl/www/bilety/automaty-biletowe/",
+      "quote": "Obecnie w 32 spośród 76 eksploatowanych autobusów zamontowane są automaty biletowe."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].channels[0]",
+      "value": "machine-vehicle-print-validated-ticket",
+      "url": "https://www.pkm.jaworzno.pl/www/bilety/automaty-biletowe/",
+      "quote": "Wydrukowany bilet jest skasowany i nie wymaga przykładania go do kasownika."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].type",
+      "value": "contactless",
+      "url": "https://www.pkm.jaworzno.pl/www/bilety/open-payment-system/",
+      "quote": "Wszystkie należące do spółki autobusy wyposażone są w nowoczesny, intuicyjny terminal biletowy Open Payment System Jaworzno."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].channels[0]",
+      "value": "contactless-select-single-tap",
+      "url": "https://www.pkm.jaworzno.pl/www/bilety/open-payment-system/",
+      "quote": "Pasażer na dotykowym terminalu (zamontowanym w przedniej części autobusu) wybiera potrzebny bilet, a następnie opłaca przejazd poprzez zbliżenie karty płatniczej do ekranu."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].type",
+      "value": "driver",
+      "url": "https://www.pkm.jaworzno.pl/www/bilety/sprzedaz-biletow-u-kierowcow/",
+      "quote": "We wszystkich pojazdach Spółki pasażerowie mają możliwość zakupu biletu jednorazowego lub czasowego u kierowcy z kasy fiskalnej."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].channels[0]",
+      "value": "driver-cash-card-check-validation-ticket",
+      "url": "https://www.pkm.jaworzno.pl/www/bilety/cennik-biletow/",
+      "quote": "Sprzedaż u kierowcy z kasy fiskalnej. | Wszystkie bilety jednorazowe i czasowe na okaziciela. | Gotówka, karty płatnicze (zbliżeniowo)."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].type",
+      "value": "app",
+      "url": "https://www.pkm.jaworzno.pl/www/bilety/aplikacja-mobilna-pkm/",
+      "quote": "Zachęcamy do wybrania aplikacji mPKM Jaworzno, która umożliwia wygodny zakup każdego biletu z naszej oferty"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].channels[0]",
+      "value": "app-operator-active-on-purchase",
+      "url": "https://www.pkm.jaworzno.pl/www/bilety/aplikacja-mobilna-pkm/",
+      "quote": "Podczas kontroli biletowej wystarczy wyświetlić ważny bilet w aplikacji i okazać ekran swojego urządzenia mobilnego kontrolerowi."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].type",
+      "value": "metrokarta",
+      "url": "https://www.pkm.jaworzno.pl/www/sklep-internetowy/",
+      "quote": "Sklep internetowy dostępny pod adresem: bilety.pkmjaworzno.pl umożliwia zdalny zakup (bez wychodzenia z domu) imiennych biletów okresowych dla osób, które preferują korzystanie z plastikowej Jaworznickiej Karty Miejskiej."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].channels[0]",
+      "value": "city-card-office-or-machine",
+      "url": "https://www.pkm.jaworzno.pl/www/bilety/automaty-biletowe/",
+      "quote": "Mogą go Państwo zakodować samodzielnie, wsuwając kartę miejską w kieszeń znajdującą się na przednim panelu urządzenia, a następnie stosując się do wyświetlonych na ekranie poleceń."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].params.servicePoint.pl",
+      "value": "Centrum Obsługi Klienta PKM",
+      "url": "https://www.pkm.jaworzno.pl/www/inne/jaworznicka-karta-miejska/",
+      "quote": "dostarczyć wniosek do Centrum Obsługi Klienta (COK)"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].params.infoUrl",
+      "value": "https://www.pkm.jaworzno.pl/www/inne/jaworznicka-karta-miejska/",
+      "url": "https://www.pkm.jaworzno.pl/www/inne/jaworznicka-karta-miejska/",
+      "quote": "Jak uzyskać Jaworznicką Kartę Miejską"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].params.cityCard.pl",
+      "value": "Jaworznicką Kartę Miejską",
+      "url": "https://www.pkm.jaworzno.pl/www/inne/jaworznicka-karta-miejska/",
+      "quote": "Jaworznicka Karta Miejska jest kartą zbliżeniową (bezstykową) funkcjonującą w ramach Systemu Karty Miejskiej"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[5].type",
+      "value": "office",
+      "url": "https://www.pkm.jaworzno.pl/www/bilety/cennik-biletow/",
+      "quote": "Stacjonarne punkty sprzedaży. | Wszystkie imienne bilety okresowe. | Gotówka, wybrane punkty sprzedaży akceptują także karty płatnicze."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[5].channels[0]",
+      "value": "partner-shop",
+      "url": "https://www.pkm.jaworzno.pl/www/inne/jaworznicka-karta-miejska/gdzie-doladowac-karte/",
+      "quote": "Centrum, Centrum Handlowe Galena, salonik prasowy Kolporter"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[5].channels[1]",
+      "value": "office",
+      "url": "https://www.pkm.jaworzno.pl/www/inne/jaworznicka-karta-miejska/gdzie-doladowac-karte/",
+      "quote": "Centrum, ul. Krakowska 9 [Centrum Obsługi Klienta PKM]"
+    },
     {
       "file": "tickets",
       "path": "tickets[0].priceNormal",
-      "value": 4.0,
+      "value": 4,
       "url": "https://www.pkm.jaworzno.pl/www/bilety/cennik-biletow/",
       "quote": "Teren jednego miasta (gminy). | 4,00 zł | 2,00 zł"
     },
     {
       "file": "tickets",
       "path": "tickets[0].priceReduced",
-      "value": 2.0,
+      "value": 2,
       "url": "https://www.pkm.jaworzno.pl/www/bilety/cennik-biletow/",
       "quote": "Teren jednego miasta (gminy). | 4,00 zł | 2,00 zł"
     },
@@ -32,7 +151,7 @@
     {
       "file": "tickets",
       "path": "tickets[2].priceNormal",
-      "value": 5.0,
+      "value": 5,
       "url": "https://www.pkm.jaworzno.pl/www/bilety/cennik-biletow/",
       "quote": "Teren trzech i więcej miast (gmin). | 5,00 zł | 2,50 zł"
     },
@@ -46,7 +165,7 @@
     {
       "file": "tickets",
       "path": "tickets[3].priceNormal",
-      "value": 7.0,
+      "value": 7,
       "url": "https://www.pkm.jaworzno.pl/www/bilety/cennik-biletow/",
       "quote": "Dzienny | Bilet upoważnia do przejazdu wszystkimi liniami na terenie całej sieci PKM Sp. z o.o. -ważny do godz. 24:00 dnia, w którym został zakupiony. | 7,00 zł | 3,50 zł"
     },
@@ -60,324 +179,191 @@
     {
       "file": "tickets",
       "path": "tickets[4].priceNormal",
-      "value": 38.0,
+      "value": 38,
       "url": "https://www.pkm.jaworzno.pl/www/bilety/cennik-biletow/",
-      "quote": "T – C | Bilet upoważnia do przejazdu wszystkimi liniami na terenie całej sieci PKM Sp. z o.o. przez okres 7 dni od daty oznaczonej na bilecie. | 38,00 zł | 19,00 zł"
+      "quote": "przez okres 7 dni od daty oznaczonej na bilecie. | 38,00 zł | 19,00 zł"
     },
     {
       "file": "tickets",
       "path": "tickets[4].priceReduced",
-      "value": 19.0,
+      "value": 19,
       "url": "https://www.pkm.jaworzno.pl/www/bilety/cennik-biletow/",
-      "quote": "T – C | Bilet upoważnia do przejazdu wszystkimi liniami na terenie całej sieci PKM Sp. z o.o. przez okres 7 dni od daty oznaczonej na bilecie. | 38,00 zł | 19,00 zł"
+      "quote": "przez okres 7 dni od daty oznaczonej na bilecie. | 38,00 zł | 19,00 zł"
     },
     {
       "file": "tickets",
       "path": "tickets[5].priceNormal",
-      "value": 100.0,
+      "value": 100,
       "url": "https://www.pkm.jaworzno.pl/www/bilety/cennik-biletow/",
-      "quote": "M – C | Bilet upoważnia do przejazdu wszystkimi liniami na terenie całej sieci PKM Sp. z o.o. przez okres 30 dni od daty oznaczonej na bilecie. | 100,00 zł | 50,00 zł"
+      "quote": "przez okres 30 dni od daty oznaczonej na bilecie. | 100,00 zł | 50,00 zł"
     },
     {
       "file": "tickets",
       "path": "tickets[5].priceReduced",
-      "value": 50.0,
+      "value": 50,
       "url": "https://www.pkm.jaworzno.pl/www/bilety/cennik-biletow/",
-      "quote": "M – C | Bilet upoważnia do przejazdu wszystkimi liniami na terenie całej sieci PKM Sp. z o.o. przez okres 30 dni od daty oznaczonej na bilecie. | 100,00 zł | 50,00 zł"
+      "quote": "przez okres 30 dni od daty oznaczonej na bilecie. | 100,00 zł | 50,00 zł"
     },
     {
       "file": "tickets",
       "path": "tickets[6].priceNormal",
-      "value": 200.0,
+      "value": 200,
       "url": "https://www.pkm.jaworzno.pl/www/bilety/cennik-biletow/",
-      "quote": "K – C | Bilet upoważnia do przejazdu wszystkimi liniami na terenie całej sieci PKM Sp. z o.o. przez okres 90 dni od daty oznaczonej na bilecie. | 200,00 zł | 100,00 zł"
+      "quote": "przez okres 90 dni od daty oznaczonej na bilecie. | 200,00 zł | 100,00 zł"
     },
     {
       "file": "tickets",
       "path": "tickets[6].priceReduced",
-      "value": 100.0,
+      "value": 100,
       "url": "https://www.pkm.jaworzno.pl/www/bilety/cennik-biletow/",
-      "quote": "K – C | Bilet upoważnia do przejazdu wszystkimi liniami na terenie całej sieci PKM Sp. z o.o. przez okres 90 dni od daty oznaczonej na bilecie. | 200,00 zł | 100,00 zł"
+      "quote": "przez okres 90 dni od daty oznaczonej na bilecie. | 200,00 zł | 100,00 zł"
     },
     {
       "file": "tickets",
       "path": "tickets[7].priceNormal",
-      "value": 300.0,
+      "value": 300,
       "url": "https://www.pkm.jaworzno.pl/www/bilety/cennik-biletow/",
-      "quote": "R – C | Bilet upoważnia do przejazdu wszystkimi liniami na terenie całej sieci PKM Sp. z o.o. przez okres roczny od daty oznaczonej na bilecie pod warunkiem okazania „J-ka Jaworznickiej Karty Mieszkańca”. | 300,00 zł | 150,00 zł"
+      "quote": "pod warunkiem okazania „J-ka Jaworznickiej Karty Mieszkańca”. | 300,00 zł | 150,00 zł"
     },
     {
       "file": "tickets",
       "path": "tickets[7].priceReduced",
-      "value": 150.0,
+      "value": 150,
       "url": "https://www.pkm.jaworzno.pl/www/bilety/cennik-biletow/",
-      "quote": "R – C | Bilet upoważnia do przejazdu wszystkimi liniami na terenie całej sieci PKM Sp. z o.o. przez okres roczny od daty oznaczonej na bilecie pod warunkiem okazania „J-ka Jaworznickiej Karty Mieszkańca”. | 300,00 zł | 150,00 zł"
+      "quote": "pod warunkiem okazania „J-ka Jaworznickiej Karty Mieszkańca”. | 300,00 zł | 150,00 zł"
     },
     {
-      "file": "purchase",
-      "path": "purchase[0].type",
-      "value": "machine",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/cennik-biletow/",
-      "quote": "Biletomat w wybranych pojazdach. | Wszystkie bilety jednorazowe i czasowe na okaziciela. | Bilon (10 gr, 20 gr, 50 gr, 1 zł, 2 zł, 5 zł), karty płatnicze (zbliżeniowo)."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[0].steps[0].text.pl",
-      "value": "Wybierz bilet na głównym ekranie biletomatu.",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/automaty-biletowe/",
-      "quote": "Każdy bilet na przejazd jednorazowy można wybrać – jednym dotknięciem – bezpośrednio z głównego ekranu urządzenia."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[0].steps[1].text.pl",
-      "value": "Zapłać monetami lub zbliżeniową kartą płatniczą.",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/automaty-biletowe/",
-      "quote": "Monety o nominale: 10 gr, 20 gr, 50 gr, 1 zł, 2 zł i 5 zł. Zbliżeniowe karty płatnicze."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[0].steps[2].text.pl",
-      "value": "Bilet z biletomatu jest już skasowany – nic więcej nie rób.",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/automaty-biletowe/",
-      "quote": "Wydrukowany bilet jest skasowany i nie wymaga przykładania go do kasownika."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[1].type",
-      "value": "app",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/cennik-biletow/",
-      "quote": "Aplikacja mobilna PKM. | Wszystkie rodzaje biletów. | Płatności internetowe."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[1].steps[0].text.pl",
-      "value": "Zarejestruj konto w aplikacji mPKM Jaworzno.",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/aplikacja-mobilna-pkm/",
-      "quote": "Zakup bilet możliwy jest po wcześniejszej rejestracji konta."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[1].steps[1].text.pl",
-      "value": "Wybierz bilet i zapłać w aplikacji.",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/aplikacja-mobilna-pkm/",
-      "quote": "umożliwia wygodny zakup każdego biletu z naszej oferty"
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[1].steps[2].text.pl",
-      "value": "Podczas kontroli pokaż kontrolerowi ważny bilet na ekranie.",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/aplikacja-mobilna-pkm/",
-      "quote": "wystarczy wyświetlić ważny bilet w aplikacji i okazać ekran swojego urządzenia mobilnego kontrolerowi."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[2].type",
-      "value": "office",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/cennik-biletow/",
-      "quote": "Stacjonarne punkty sprzedaży. | Wszystkie imienne bilety okresowe. | Gotówka, wybrane punkty sprzedaży akceptują także karty płatnicze."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[2].steps[0].text.pl",
-      "value": "Kup imienny bilet okresowy w punkcie doładowania karty.",
-      "url": "https://www.pkm.jaworzno.pl/www/inne/centrum-obslugi-klienta/",
-      "quote": "zakupu biletu można dokonać w licznych punktach doładowania Jaworznickiej Karty Miejskiej."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[2].steps[1].text.pl",
-      "value": "Kodowanie biletu na karcie jest dobrowolne i nie wpływa na ważność.",
-      "url": "https://www.pkm.jaworzno.pl/www/sklep-internetowy/",
-      "quote": "Kodowanie biletu na kartach nie ma znaczenia dla ich ważności. Jest to opcja dobrowolna."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[3].type",
-      "value": "contactless",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/cennik-biletow/",
-      "quote": "Czytniki Open Payment System. | Wszystkie bilety jednorazowe i czasowe na okaziciela. | Karty płatnicze (zbliżeniowo)."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[3].steps[0].text.pl",
-      "value": "Wybierz bilet na terminalu z przodu autobusu.",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/open-payment-system/",
-      "quote": "Pasażer na dotykowym terminalu (zamontowanym w przedniej części autobusu) wybiera potrzebny bilet"
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[3].steps[1].text.pl",
-      "value": "Zbliż kartę płatniczą do ekranu terminala.",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/open-payment-system/",
-      "quote": "opłaca przejazd poprzez zbliżenie karty płatniczej do ekranu."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[3].steps[2].text.pl",
-      "value": "Podczas kontroli zbliż tę samą kartę do sprawdzarki.",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/open-payment-system/",
-      "quote": "pasażer zbliża kartę płatniczą, którą opłacił przejazd (nie wypuszczając jej z ręki), do sprawdzarki kontrolera."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[4].type",
-      "value": "driver",
+      "file": "tickets",
+      "path": "tickets[0].pairs[0]",
+      "value": "vehicle-check-validation",
       "url": "https://www.pkm.jaworzno.pl/www/bilety/sprzedaz-biletow-u-kierowcow/",
-      "quote": "pasażerowie mają możliwość zakupu biletu jednorazowego lub czasowego u kierowcy z kasy fiskalnej."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[4].steps[0].text.pl",
-      "value": "Zapłać od razu po wejściu do autobusu.",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/regulamin-przewozow/",
-      "quote": "Pasażerowie opłacający przejazd w pojeździe zobowiązani są to uczynić niezwłocznie po wejściu do środka."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[4].steps[1].text.pl",
-      "value": "Kup bilet u kierowcy, płacąc gotówką lub kartą.",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/sprzedaz-biletow-u-kierowcow/",
-      "quote": "Aby ograniczyć obrót gotówki u kierowców akceptowana jest także płatność kartami płatniczymi."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[5].type",
-      "value": "other",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/cennik-biletow/",
-      "quote": "Sklep internetowy bilety.pkmjaworzno.pl | Wszystkie imienne bilety okresowe. | Płatności internetowe."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[5].steps[0].text.pl",
-      "value": "Załóż konto i podaj numer Jaworznickiej Karty Miejskiej.",
-      "url": "https://www.pkm.jaworzno.pl/www/sklep-internetowy/",
-      "quote": "numer Jaworznickiej Karty Miejskiej (znajdujący się w prawym górnym rogu karty)."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[5].steps[1].text.pl",
-      "value": "Wybierz imienny bilet okresowy i zapłać online.",
-      "url": "https://www.pkm.jaworzno.pl/www/sklep-internetowy/",
-      "quote": "W ofercie sklepu dostępne są wszystkie imienne bilety okresowe zgodne z aktualną taryfą."
-    },
-    {
-      "file": "purchase",
-      "path": "purchase[5].steps[2].text.pl",
-      "value": "Kodowanie biletu na karcie jest dobrowolne i nie wpływa na ważność.",
-      "url": "https://www.pkm.jaworzno.pl/www/sklep-internetowy/",
-      "quote": "Kodowanie biletu na kartach nie ma znaczenia dla ich ważności. Jest to opcja dobrowolna."
+      "quote": "We wszystkich pojazdach Spółki pasażerowie mają możliwość zakupu biletu jednorazowego lub czasowego u kierowcy z kasy fiskalnej."
     },
     {
       "file": "tickets",
-      "path": "media[0].action.pl",
-      "value": "Nic nie kasujesz",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/automaty-biletowe/",
-      "quote": "Wydrukowany bilet jest skasowany i nie wymaga przykładania go do kasownika."
-    },
-    {
-      "file": "tickets",
-      "path": "media[0].when.pl",
-      "value": "Bilet z biletomatu jest już skasowany",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/automaty-biletowe/",
-      "quote": "Wydrukowany bilet jest skasowany i nie wymaga przykładania go do kasownika."
-    },
-    {
-      "file": "tickets",
-      "path": "media[0].steps[0].pl",
-      "value": "Nie przykładaj biletu do kasownika.",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/automaty-biletowe/",
-      "quote": "nie wymaga przykładania go do kasownika"
-    },
-    {
-      "file": "tickets",
-      "path": "media[0].steps[1].pl",
-      "value": "Pokaż bilet kontrolerowi na jego żądanie.",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/regulamin-przewozow/",
-      "quote": "niezwłocznego okazywania na każde żądanie kontrolującego"
-    },
-    {
-      "file": "tickets",
-      "path": "media[1].action.pl",
-      "value": "Pokaż bilet w aplikacji",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/aplikacja-mobilna-pkm/",
-      "quote": "wystarczy wyświetlić ważny bilet w aplikacji i okazać ekran swojego urządzenia mobilnego kontrolerowi"
-    },
-    {
-      "file": "tickets",
-      "path": "media[1].when.pl",
-      "value": "Przy kontroli biletów",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/aplikacja-mobilna-pkm/",
-      "quote": "Podczas kontroli biletowej wystarczy wyświetlić ważny bilet w aplikacji"
-    },
-    {
-      "file": "tickets",
-      "path": "media[1].steps[0].pl",
-      "value": "Pokaż kontrolerowi ważny bilet na ekranie telefonu.",
+      "path": "tickets[0].pairs[2]",
+      "value": "app-active-on-purchase",
       "url": "https://www.pkm.jaworzno.pl/www/bilety/aplikacja-mobilna-pkm/",
       "quote": "Podczas kontroli biletowej wystarczy wyświetlić ważny bilet w aplikacji i okazać ekran swojego urządzenia mobilnego kontrolerowi."
     },
     {
       "file": "tickets",
-      "path": "media[2].action.pl",
-      "value": "Zbliż kartę do terminala",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/open-payment-system/",
-      "quote": "opłaca przejazd poprzez zbliżenie karty płatniczej do ekranu"
+      "path": "tickets[3].pairs[2]",
+      "value": "app-active-on-purchase-timed",
+      "url": "https://www.pkm.jaworzno.pl/www/bilety/cennik-biletow/",
+      "quote": "Aplikacja mobilna PKM. | Wszystkie rodzaje biletów. | Płatności internetowe."
     },
     {
       "file": "tickets",
-      "path": "media[2].when.pl",
-      "value": "Na terminalu z przodu autobusu",
+      "path": "tickets[0].pairs[1]",
+      "value": "payment-card-select-single-tap",
       "url": "https://www.pkm.jaworzno.pl/www/bilety/open-payment-system/",
-      "quote": "na dotykowym terminalu (zamontowanym w przedniej części autobusu)"
+      "quote": "Pasażer na dotykowym terminalu (zamontowanym w przedniej części autobusu) wybiera potrzebny bilet, a następnie opłaca przejazd poprzez zbliżenie karty płatniczej do ekranu."
     },
     {
       "file": "tickets",
-      "path": "media[2].steps[0].pl",
-      "value": "Wybierz bilet na terminalu i zbliż kartę do ekranu.",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/open-payment-system/",
-      "quote": "wybiera potrzebny bilet, a następnie opłaca przejazd poprzez zbliżenie karty płatniczej do ekranu"
-    },
-    {
-      "file": "tickets",
-      "path": "media[2].steps[1].pl",
-      "value": "Przy kontroli zbliż tę samą kartę do sprawdzarki.",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/open-payment-system/",
-      "quote": "pasażer zbliża kartę płatniczą, którą opłacił przejazd (nie wypuszczając jej z ręki), do sprawdzarki kontrolera."
-    },
-    {
-      "file": "tickets",
-      "path": "media[2].steps[2].pl",
-      "value": "Nie dawaj karty nikomu do ręki.",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/open-payment-system/",
-      "quote": "zbliżeniowej karty bankowej nie wolno nikomu dawać do ręki"
-    },
-    {
-      "file": "tickets",
-      "path": "media[3].action.pl",
-      "value": "Zakoduj bilet w biletomacie",
+      "path": "tickets[3].pairs[0]",
+      "value": "vehicle-check-validation-timed",
       "url": "https://www.pkm.jaworzno.pl/www/bilety/automaty-biletowe/",
-      "quote": "Mogą go Państwo zakodować samodzielnie, wsuwając kartę miejską w kieszeń znajdującą się na przednim panelu urządzenia"
+      "quote": "Sprzedaż wszystkich biletów jednorazowych i czasowych na okaziciela."
     },
     {
       "file": "tickets",
-      "path": "media[3].when.pl",
-      "value": "Dobrowolnie, nie wpływa na ważność",
+      "path": "tickets[3].pairs[1]",
+      "value": "payment-card-select-single-tap-timed",
+      "url": "https://www.pkm.jaworzno.pl/www/bilety/open-payment-system/",
+      "quote": "W terminalu można zakupić dowolny bilet jednorazowy lub dzienny."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].pairs[0]",
+      "value": "app-period",
+      "url": "https://www.pkm.jaworzno.pl/www/bilety/cennik-biletow/",
+      "quote": "Aplikacja mobilna PKM. | Wszystkie rodzaje biletów. | Płatności internetowe."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].pairs[1]",
+      "value": "city-card-period",
       "url": "https://www.pkm.jaworzno.pl/www/sklep-internetowy/",
-      "quote": "Kodowanie biletu na kartach nie ma znaczenia dla ich ważności. Jest to opcja dobrowolna."
+      "quote": "W ofercie sklepu dostępne są wszystkie imienne bilety okresowe zgodne z aktualną taryfą."
     },
     {
       "file": "tickets",
-      "path": "media[3].steps[0].pl",
-      "value": "Włóż kartę w kieszeń biletomatu i postępuj według poleceń.",
-      "url": "https://www.pkm.jaworzno.pl/www/bilety/automaty-biletowe/",
-      "quote": "wsuwając kartę miejską w kieszeń znajdującą się na przednim panelu urządzenia, a następnie stosując się do wyświetlonych na ekranie poleceń"
+      "path": "tickets[7].notes.pl",
+      "value": "Tylko dla osób z Jaworznicką Kartą Mieszkańca J-ka, którą trzeba okazać podczas kontroli razem z biletem.",
+      "url": "https://www.pkm.jaworzno.pl/www/bilety/cennik-biletow/",
+      "quote": "V. Imienne bilety okresowe dostępne tylko i wyłącznie dla osób posiadających Jaworznicką Kartę Mieszkańca J-ka"
     },
     {
-      "file": "tickets",
-      "path": "media[3].steps[1].pl",
-      "value": "Kodowanie jest dobrowolne i nie wpływa na ważność biletu.",
-      "url": "https://www.pkm.jaworzno.pl/www/sklep-internetowy/",
-      "quote": "Kodowanie biletu na kartach nie ma znaczenia dla ich ważności. Jest to opcja dobrowolna."
+      "file": "zones",
+      "path": "items[0].name.pl",
+      "value": "Jaworzno",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Chrzanów Jaworzno Katowice Mysłowice Sosnowiec"
+    },
+    {
+      "file": "zones",
+      "path": "items[1].name.pl",
+      "value": "Mysłowice i Sosnowiec",
+      "url": "https://www.pkm.jaworzno.pl/www/bilety/cennik-biletow/",
+      "quote": "Teren miast Mysłowice i Sosnowiec traktować należy jako teren jednego miasta (gminy)."
+    },
+    {
+      "file": "zones",
+      "path": "items[2].name.pl",
+      "value": "Katowice",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Chrzanów Jaworzno Katowice Mysłowice Sosnowiec"
+    },
+    {
+      "file": "zones",
+      "path": "items[3].name.pl",
+      "value": "Chrzanów",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Chrzanów Jaworzno Katowice Mysłowice Sosnowiec"
+    },
+    {
+      "file": "zones",
+      "path": "diagram.places[0].name.pl",
+      "value": "Jaworzno",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Chrzanów Jaworzno Katowice Mysłowice Sosnowiec"
+    },
+    {
+      "file": "zones",
+      "path": "diagram.places[1].name.pl",
+      "value": "Mysłowice",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Chrzanów Jaworzno Katowice Mysłowice Sosnowiec"
+    },
+    {
+      "file": "zones",
+      "path": "diagram.places[2].name.pl",
+      "value": "Sosnowiec",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Chrzanów Jaworzno Katowice Mysłowice Sosnowiec"
+    },
+    {
+      "file": "zones",
+      "path": "diagram.places[3].name.pl",
+      "value": "Katowice",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Chrzanów Jaworzno Katowice Mysłowice Sosnowiec"
+    },
+    {
+      "file": "zones",
+      "path": "diagram.places[4].name.pl",
+      "value": "Chrzanów",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Chrzanów Jaworzno Katowice Mysłowice Sosnowiec"
+    },
+    {
+      "file": "zones",
+      "path": "note.pl",
+      "value": "Cena biletu jednorazowego zależy od liczby miast (gmin) na trasie przejazdu: jedno, dwa sąsiadujące albo trzy i więcej.",
+      "url": "https://www.pkm.jaworzno.pl/www/bilety/cennik-biletow/",
+      "quote": "OBSZAR OBOWIĄZYWANIA BILETU STREFOWEGO | Cena biletu normalnego | Cena biletu ulgowego"
     }
   ]
 }

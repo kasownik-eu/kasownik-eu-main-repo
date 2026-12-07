@@ -2,7 +2,10 @@ import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 
 import { SITE_AUTHOR, SITE_URL } from '@/config/site'
+import { getRegionSlugs } from '@/content'
+import type { cityHref, operatorHref } from '@/i18n/hrefs'
 import { getPathname } from '@/i18n/navigation'
+import { translateParams } from '@/i18n/regionSlugs'
 import { routing, type Locale } from '@/i18n/routing'
 import { ogMetadata, type OgInput } from '@/og/meta'
 
@@ -12,7 +15,8 @@ import { ogMetadata, type OgInput } from '@/og/meta'
 
 export type Route =
   | { pathname: '/' | '/cities' | '/operators' | '/game' }
-  | { pathname: '/city/[slug]' | '/operator/[slug]'; params: { slug: string } }
+  | ReturnType<typeof cityHref>
+  | ReturnType<typeof operatorHref>
 
 const OG_LOCALE: Record<Locale, string> = { pl: 'pl_PL', en: 'en_US' }
 
@@ -54,6 +58,14 @@ export const pageMetadata = async ({
         og('siteAlt', { slogan }),
       )
   const url = pageUrl(route, locale)
+  // `route` has the URL segments of this page's language; the other languages have their own
+  const routeIn = (target: Locale): Route =>
+    'params' in route
+      ? ({
+          ...route,
+          params: translateParams(route.params, getRegionSlugs(), locale, target)!,
+        } as Route)
+      : route
 
   return {
     title,
@@ -62,7 +74,7 @@ export const pageMetadata = async ({
     authors: [{ name: SITE_AUTHOR, url: SITE_URL }],
     alternates: {
       canonical: url,
-      languages: Object.fromEntries(routing.locales.map((l) => [l, pageUrl(route, l)])),
+      languages: Object.fromEntries(routing.locales.map((l) => [l, pageUrl(routeIn(l), l)])),
     },
     openGraph: {
       ...(date

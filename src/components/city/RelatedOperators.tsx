@@ -12,6 +12,7 @@ import type { OperatorSummary, RelatedView } from '@/content'
 import type { ticketValidities } from '@/content/enums'
 import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
+import { operatorHref } from '@/i18n/hrefs'
 import { Link } from '@/i18n/navigation'
 
 import { initials } from './format'
@@ -68,7 +69,7 @@ async function RelatedCard({ row, operator }: Omit<Item, 'key'>) {
           </Badge>
           <h3 className="text-lg leading-snug font-semibold">
             <Link
-              href={{ pathname: '/operator/[slug]', params: { slug: operator.slug } }}
+              href={operatorHref(operator.params)}
               className="outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-[3px] focus-visible:after:ring-ring/50"
             >
               {operator.name}

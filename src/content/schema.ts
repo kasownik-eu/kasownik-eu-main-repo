@@ -19,7 +19,7 @@ import {
 } from './enums'
 import { operatorBlockSchema } from '@/blocks/schema'
 
-import { dictionaryText, localizedText, optionalText, slug } from './primitives'
+import { citySlug, dictionaryText, localizedText, optionalText, slug } from './primitives'
 
 export { localizedText } from './primitives'
 
@@ -38,14 +38,19 @@ export const image = z.strictObject({
   alt: optionalText,
 })
 
+// URL segment of a country or voivodeship in other languages; the folder name is the Polish one and the fallback
+const slugs = z.strictObject({ en: slug.optional() }).optional()
+
 export const countryFile = z.strictObject({
   code: z.string().regex(/^[A-Z]{2}$/, 'ISO 3166-1 alpha-2, e.g. "PL"'),
   name: localizedText,
+  slugs,
 })
 
 export const voivodeshipFile = z.strictObject({
   code: z.string().regex(/^[A-Z]{2}-\w+$/, 'ISO 3166-2, e.g. "PL-24"'),
   name: localizedText,
+  slugs,
 })
 
 export const operatorFile = z.strictObject({
@@ -112,7 +117,8 @@ export const operatorFile = z.strictObject({
 // fills the city page (default: the first operator by name)
 export const citiesFile = z.array(
   z.strictObject({
-    slug,
+    // The URL segment /<country>/<voivodeship>/<slug>; a namesake in the same voivodeship gets `_2`, `_3`…
+    slug: citySlug,
     name: localizedText,
     // Defaults to the operator's voivodeship (folder); set it for carriers crossing voivodeship borders
     voivodeship: slug.optional(),
@@ -294,8 +300,10 @@ export const zonesFile = z
     if (!zones.enabled) return
     const { items, diagram } = zones
     const count = items.length
-    const fail = (path: (string | number)[], message: string) => ctx.addIssue({ code: 'custom', path, message })
-    const unique = (names: string[]) => new Set(names.map((name) => name.trim().toLowerCase())).size === names.length
+    const fail = (path: (string | number)[], message: string) =>
+      ctx.addIssue({ code: 'custom', path, message })
+    const unique = (names: string[]) =>
+      new Set(names.map((name) => name.trim().toLowerCase())).size === names.length
 
     if (!unique(items.map((item) => item.name.pl))) fail(['items'], 'Two zones have the same name')
 
@@ -308,8 +316,10 @@ export const zonesFile = z
     // `satellites` (rings, line): existing, listed once, never the hub zone, and something stays in the diagram
     const satellites = diagram.type === 'cluster' ? [] : (diagram.satellites ?? [])
     satellites.forEach((zone, i) => exists(zone, ['diagram', 'satellites', i]))
-    if (new Set(satellites).size !== satellites.length) fail(['diagram', 'satellites'], 'A zone is listed twice')
-    if (satellites.length >= count) fail(['diagram', 'satellites'], 'At least one zone must stay outside the satellites')
+    if (new Set(satellites).size !== satellites.length)
+      fail(['diagram', 'satellites'], 'A zone is listed twice')
+    if (satellites.length >= count)
+      fail(['diagram', 'satellites'], 'At least one zone must stay outside the satellites')
     if (diagram.type === 'line' && satellites.includes(0)) {
       fail(['diagram', 'satellites'], 'Zone 0 holds the hub and cannot be a satellite')
     }
@@ -326,21 +336,27 @@ export const zonesFile = z
           if (Array.isArray(stop.zone)) {
             const [a, b] = stop.zone
             if (Math.abs(a - b) !== 1 || satellites.includes(a) || satellites.includes(b)) {
-              fail(path, `A border stop joins two neighbouring zones outside the satellites, got [${a}, ${b}]`)
+              fail(
+                path,
+                `A border stop joins two neighbouring zones outside the satellites, got [${a}, ${b}]`,
+              )
             }
           }
           zones
             .filter((zone) => !satellites.includes(zone))
             .forEach((zone) => {
-              if (zone < outward) fail(path, `Zone ${zone} comes after zone ${outward}: stops must go outwards`)
+              if (zone < outward)
+                fail(path, `Zone ${zone} comes after zone ${outward}: stops must go outwards`)
               outward = Math.max(outward, zone)
             })
         })
       })
       items.forEach((item, zone) => {
         if (reached.has(zone)) return
-        if (!satellites.includes(zone)) fail(['items', zone], `Zone ${zone} is on no line: it would be in the table only`)
-        else if (!item.covers) fail(['items', zone, 'covers'], `Satellite zone ${zone} is on no line: it needs "covers"`)
+        if (!satellites.includes(zone))
+          fail(['items', zone], `Zone ${zone} is on no line: it would be in the table only`)
+        else if (!item.covers)
+          fail(['items', zone, 'covers'], `Satellite zone ${zone} is on no line: it needs "covers"`)
       })
     }
 

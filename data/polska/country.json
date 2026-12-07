@@ -3,5 +3,8 @@
   "name": {
     "pl": "Polska",
     "en": "Poland"
+  },
+  "slugs": {
+    "en": "poland"
   }
 }

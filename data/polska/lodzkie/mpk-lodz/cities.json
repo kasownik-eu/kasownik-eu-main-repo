@@ -1,0 +1,34 @@
+[
+  {
+    "slug": "lodz",
+    "name": {
+      "pl": "Łódź",
+      "en": "Lodz"
+    },
+    "primary": true
+  },
+  {
+    "slug": "aleksandrow-lodzki",
+    "name": {
+      "pl": "Aleksandrów Łódzki"
+    }
+  },
+  {
+    "slug": "andrespol",
+    "name": {
+      "pl": "Andrespol"
+    }
+  },
+  {
+    "slug": "pabianice",
+    "name": {
+      "pl": "Pabianice"
+    }
+  },
+  {
+    "slug": "zgierz",
+    "name": {
+      "pl": "Zgierz"
+    }
+  }
+]

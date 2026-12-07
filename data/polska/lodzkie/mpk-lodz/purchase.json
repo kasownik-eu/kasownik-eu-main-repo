@@ -1,0 +1,91 @@
+[
+  {
+    "type": "machine",
+    "subtitle": {
+      "pl": "automaty na przystankach i w pojazdach: karta płatnicza i BLIK, w automatach stacjonarnych także gotówka",
+      "en": "machines at stops and on board: payment card and BLIK, cash too at machines at stops"
+    },
+    "validation": [
+      "punch",
+      "none"
+    ],
+    "channels": [
+      "machine-print-unvalidated-ticket",
+      "machine-vehicle-print-unvalidated-ticket",
+      "machine-vehicle-print-validated-ticket"
+    ]
+  },
+  {
+    "type": "app",
+    "title": {
+      "pl": "MigAppka"
+    },
+    "subtitle": {
+      "pl": "aplikacja MPK-Łódź na Androida i iOS: bilety jednorazowe, okresowe i przystankowe",
+      "en": "the MPK-Łódź app for Android and iOS: single, period and pay-per-stop tickets"
+    },
+    "validation": [
+      "qr"
+    ],
+    "channels": [
+      "app-operator-activate-in-vehicle"
+    ],
+    "params": {
+      "access": "app"
+    }
+  },
+  {
+    "type": "app",
+    "subtitle": {
+      "pl": "zbiletem.pl, jakdojade, moBiLET, mPay, SkyCash",
+      "en": "zbiletem.pl, jakdojade, moBiLET, mPay, SkyCash"
+    },
+    "validation": [
+      "qr"
+    ],
+    "channels": [
+      "app-third-party-activate-in-vehicle"
+    ]
+  },
+  {
+    "type": "office",
+    "subtitle": {
+      "pl": "Punkty Sprzedaży Biletów MPK-Łódź (m.in. ul. Tramwajowa 6) oraz kioski, saloniki prasowe i sklepy",
+      "en": "MPK-Łódź ticket sales points (incl. 6 Tramwajowa St) and kiosks, newsagents and shops"
+    },
+    "validation": [
+      "punch"
+    ],
+    "channels": [
+      "office",
+      "partner-shop"
+    ]
+  },
+  {
+    "type": "metrokarta",
+    "title": {
+      "pl": "MIGAWKA"
+    },
+    "subtitle": {
+      "pl": "bilety okresowe na karcie MIGAWKA: punkt sprzedaży, automat biletowy lub sklep internetowy",
+      "en": "period tickets on the MIGAWKA card: sales point, ticket machine or online shop"
+    },
+    "validation": [
+      "none"
+    ],
+    "channels": [
+      "city-card-office-or-machine"
+    ],
+    "params": {
+      "servicePoint": {
+        "pl": "Punktu Sprzedaży Biletów MPK-Łódź",
+        "en": "an MPK-Łódź ticket sales point"
+      },
+      "infoUrl": "https://www.migawka.lodz.pl/",
+      "cityCard": {
+        "pl": "MIGAWKĘ",
+        "en": "a MIGAWKA card"
+      }
+    }
+  }
+]

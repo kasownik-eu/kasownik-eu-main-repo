@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server'
 import React from 'react'
 
 import { Card } from '@/components/ui/card'
+import { cityHref } from '@/i18n/hrefs'
 import { Link } from '@/i18n/navigation'
 import type { CityRef } from '@/content'
 
@@ -22,10 +23,10 @@ export async function ServedCities({ cities }: Props) {
     <Section id="cities" title={t('servedCities')} lead={t('servedCitiesLead')}>
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {cities.map((city) => (
-          <li key={city.slug}>
+          <li key={city.id}>
             <Card className="gap-0 py-0 shadow-xs transition-colors hover:bg-highlight">
               <Link
-                href={{ pathname: '/city/[slug]', params: { slug: city.slug } }}
+                href={cityHref(city.params)}
                 className="group flex min-h-12 items-center justify-between gap-2 px-3 py-2 font-medium"
               >
                 <span className="min-w-0">

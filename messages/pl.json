@@ -82,7 +82,7 @@
     "facts": "Najważniejsze informacje",
     "factModes": "Środki transportu",
     "factZones": "Liczba stref",
-    "zonesUnknown": "Nie zdefiniowano stref",
+    "zonesUnknown": "Brak stref",
     "factPayment": "Płatność",
     "factVerified": "Zweryfikowano",
     "unknown": "—"
@@ -121,7 +121,6 @@
     "hotline": "Infolinia {operator}",
     "servicePoint": "Punkt obsługi {operator}",
     "helpDisclaimer": "Infolinia i punkty obsługi należą do operatora transportu, nie do naszego serwisu.",
-    "print": "Wydrukuj ten opis",
     "photoAlt": "Zdjęcie kasowania {index} z {count}"
   },
   "TicketTabs": {
@@ -186,7 +185,7 @@
     "diagramCaption": "Schemat poglądowy, nie w skali.",
     "hub": "Centrum",
     "outsideRoutes": "Poza trasami",
-    "none": "Nie zdefiniowano stref",
+    "none": "Brak stref",
     "noneText": "Dla tego przewoźnika nie mamy jeszcze opisu stref."
   },
   "SourceFooter": {
