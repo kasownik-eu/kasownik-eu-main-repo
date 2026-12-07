@@ -1,0 +1,717 @@
+{
+  "verifiedAt": "2026-12-07",
+  "facts": [
+    {
+      "file": "tickets",
+      "path": "tickets[0].priceNormal",
+      "value": 3.8,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-jednorazowych-i-czasowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "1. Bilet jednorazowy - ważny na wybranej linii dziennej lub nocnej od momentu skasowania w danym pojeździe do ostatniego przystanku określonego w rozkładzie jazdy | I + II | 3,80 zł | 1,90 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].priceReduced",
+      "value": 1.9,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-jednorazowych-i-czasowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "1. Bilet jednorazowy - ważny na wybranej linii dziennej lub nocnej od momentu skasowania w danym pojeździe do ostatniego przystanku określonego w rozkładzie jazdy | I + II | 3,80 zł | 1,90 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].notes.pl",
+      "value": "W systemie przesiadkowym AT ten sam bilet pozwala w ciągu 60 minut od skasowania przesiąść się na wyznaczoną linię.",
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/rodzaje-i-wzory-biletow",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "w systemie przesiadkowym AT bilet jednorazowy skasowany w pierwszym pojeździe uprawnia na wyznaczonych liniach do podróżowania drugim pojazdem, przez 60 minut od momentu jego skasowania."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].priceNormal",
+      "value": 3,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-jednorazowych-i-czasowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "1. Bilet 20 minutowy - ważny na wszystkich liniach dziennych i nocnych przez 20 minut od momentu skasowania w pierwszym pojeździe | I + II | 3,00 zł | 1,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].priceReduced",
+      "value": 1.5,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-jednorazowych-i-czasowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "1. Bilet 20 minutowy - ważny na wszystkich liniach dziennych i nocnych przez 20 minut od momentu skasowania w pierwszym pojeździe | I + II | 3,00 zł | 1,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].priceNormal",
+      "value": 4.8,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-jednorazowych-i-czasowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "2. Bilet godzinny - ważny na wszystkich liniach dziennych i nocnych przez 60 minut od momentu skasowania w pierwszym pojeździe | I | 4,80 zł | 2,40 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].priceReduced",
+      "value": 2.4,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-jednorazowych-i-czasowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "2. Bilet godzinny - ważny na wszystkich liniach dziennych i nocnych przez 60 minut od momentu skasowania w pierwszym pojeździe | I | 4,80 zł | 2,40 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].priceNormal",
+      "value": 12,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-jednorazowych-i-czasowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "3. Bilet dobowy – ważny na wszystkich liniach dziennych i nocnych przez 24 godziny od momentu skasowania w pierwszym pojeździe | I + II | 12,00 zł | 6,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].priceReduced",
+      "value": 6,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-jednorazowych-i-czasowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "3. Bilet dobowy – ważny na wszystkich liniach dziennych i nocnych przez 24 godziny od momentu skasowania w pierwszym pojeździe | I + II | 12,00 zł | 6,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].priceNormal",
+      "value": 34,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-jednorazowych-i-czasowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "4. Bilet 5 dobowy – ważny na wszystkich liniach dziennych i nocnych przez 120 godzin od momentu skasowania w pierwszym pojeździe | I + II | 34,00 zł | 17,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].priceReduced",
+      "value": 17,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-jednorazowych-i-czasowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "4. Bilet 5 dobowy – ważny na wszystkich liniach dziennych i nocnych przez 120 godzin od momentu skasowania w pierwszym pojeździe | I + II | 34,00 zł | 17,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].priceNormal",
+      "value": 17,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-jednorazowych-i-czasowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "5. Bilet 1 dniowy rodzinny1) uprawniający obojga lub jednego rodzica z co najmniej jednym dzieckiem w wieku od 4 do 16 lat do przejazdu wszystkimi liniami dziennymi - ważny od momentu skasowania w pierwszym pojeździe do ostatniego kursu w danym dniu (w trakcie kontroli wiek dziecka uczącego się potwierdza się legitymacją szkolną) | I | 17,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].notes.pl",
+      "value": "Dla jednego lub obojga rodziców z co najmniej jednym dzieckiem w wieku 4–16 lat.",
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/rodzaje-i-wzory-biletow",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "Bilet uprawnia do przejazdu obojga lub jednego rodzica z co najmniej jednym dzieckiem w wieku od 4 do 16 lat."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[6].priceNormal",
+      "value": 20,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-jednorazowych-i-czasowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "6. Bilet weekendowy – ważny na liniach dziennych i nocnych, uprawniający do nieograniczonej liczby przejazdów od momentu skasowania jednak nie wcześniej niż od godz. 12:00 w piątek do godz. 6:00 w poniedziałek | I + II | 20,00 zł | 10,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[6].priceReduced",
+      "value": 10,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-jednorazowych-i-czasowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "6. Bilet weekendowy – ważny na liniach dziennych i nocnych, uprawniający do nieograniczonej liczby przejazdów od momentu skasowania jednak nie wcześniej niż od godz. 12:00 w piątek do godz. 6:00 w poniedziałek | I + II | 20,00 zł | 10,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[7].priceNormal",
+      "value": 34,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-jednorazowych-i-czasowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "7. Bilet weekendowy rodzinny- ważny na liniach dziennych i nocnych, uprawniający obojga lub jednego rodzica z co najmniej jednym dzieckiem w wieku od 4 do 16 lat, do nieograniczonej liczby przejazdów od momentu skasowania jednak nie wcześniej niż od godz. 12:00 w piątek do godz. 6:00 w poniedziałek | I + II | 34,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[7].notes.pl",
+      "value": "Dla jednego lub obojga rodziców z co najmniej jednym dzieckiem w wieku 4–16 lat.",
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-jednorazowych-i-czasowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "uprawniający obojga lub jednego rodzica z co najmniej jednym dzieckiem w wieku od 4 do 16 lat, do nieograniczonej liczby przejazdów"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].priceNormal",
+      "value": 90,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-okresowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "a) bilet na 1 linię dzienną lub nocną | I | 90,00 zł | 45,00 zł | 22,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].priceReduced",
+      "value": 45,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-okresowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "a) bilet na 1 linię dzienną lub nocną | I | 90,00 zł | 45,00 zł | 22,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].notes.pl",
+      "value": "Bilet kupiony przez internet na kartę BKM zakoduj w kasowniku w pojeździe lub w automacie. Przy karcie płatniczej kodowanie nie jest potrzebne.",
+      "url": "https://bydgoskakartamiejska.com.pl/pl/login-page",
+      "xpath": "//div[@id='ctl00_mainContent_pnlLogin']",
+      "quote": "Zakupiony bilet przypisany do karty BKM lub ELS należy zakodować w kasowniku OPS dostępnym w każdym pojeździe komunikacji miejskiej, w jednym z automatów stacjonarnych"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[9].priceNormal",
+      "value": 98,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-okresowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "a) bilet na 1 linię dzienną lub nocną | I | 90,00 zł | 45,00 zł | 22,50 zł I + II | 98,00 zł | 49,00 zł | 24,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[9].priceReduced",
+      "value": 49,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-okresowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "a) bilet na 1 linię dzienną lub nocną | I | 90,00 zł | 45,00 zł | 22,50 zł I + II | 98,00 zł | 49,00 zł | 24,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[9].notes.pl",
+      "value": "Bilet kupiony przez internet na kartę BKM zakoduj w kasowniku w pojeździe lub w automacie. Przy karcie płatniczej kodowanie nie jest potrzebne.",
+      "url": "https://bydgoskakartamiejska.com.pl/pl/login-page",
+      "xpath": "//div[@id='ctl00_mainContent_pnlLogin']",
+      "quote": "Zakupiony bilet przypisany do karty BKM lub ELS należy zakodować w kasowniku OPS dostępnym w każdym pojeździe komunikacji miejskiej, w jednym z automatów stacjonarnych"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[10].priceNormal",
+      "value": 108,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-okresowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "b) bilet sieciowy na linie dzienne | I | 108,00 zł | 54,00 zł | 27,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[10].priceReduced",
+      "value": 54,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-okresowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "b) bilet sieciowy na linie dzienne | I | 108,00 zł | 54,00 zł | 27,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[10].notes.pl",
+      "value": "Bilet kupiony przez internet na kartę BKM zakoduj w kasowniku w pojeździe lub w automacie. Przy karcie płatniczej kodowanie nie jest potrzebne.",
+      "url": "https://bydgoskakartamiejska.com.pl/pl/login-page",
+      "xpath": "//div[@id='ctl00_mainContent_pnlLogin']",
+      "quote": "Zakupiony bilet przypisany do karty BKM lub ELS należy zakodować w kasowniku OPS dostępnym w każdym pojeździe komunikacji miejskiej, w jednym z automatów stacjonarnych"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[11].priceNormal",
+      "value": 112,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-okresowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "c) bilet sieciowy na linie dziennei nocne | I | 112,00 zł | 56,00 zł | 28,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[11].priceReduced",
+      "value": 56,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-okresowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "c) bilet sieciowy na linie dziennei nocne | I | 112,00 zł | 56,00 zł | 28,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[11].notes.pl",
+      "value": "Bilet kupiony przez internet na kartę BKM zakoduj w kasowniku w pojeździe lub w automacie. Przy karcie płatniczej kodowanie nie jest potrzebne.",
+      "url": "https://bydgoskakartamiejska.com.pl/pl/login-page",
+      "xpath": "//div[@id='ctl00_mainContent_pnlLogin']",
+      "quote": "Zakupiony bilet przypisany do karty BKM lub ELS należy zakodować w kasowniku OPS dostępnym w każdym pojeździe komunikacji miejskiej, w jednym z automatów stacjonarnych"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[12].priceNormal",
+      "value": 148,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-okresowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "c) bilet sieciowy na linie dziennei nocne | I | 112,00 zł | 56,00 zł | 28,00 zł I + II | 148, 00 zł | 74,00 zł | 37,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[12].priceReduced",
+      "value": 74,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-okresowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "c) bilet sieciowy na linie dziennei nocne | I | 112,00 zł | 56,00 zł | 28,00 zł I + II | 148, 00 zł | 74,00 zł | 37,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[12].notes.pl",
+      "value": "Bilet kupiony przez internet na kartę BKM zakoduj w kasowniku w pojeździe lub w automacie. Przy karcie płatniczej kodowanie nie jest potrzebne.",
+      "url": "https://bydgoskakartamiejska.com.pl/pl/login-page",
+      "xpath": "//div[@id='ctl00_mainContent_pnlLogin']",
+      "quote": "Zakupiony bilet przypisany do karty BKM lub ELS należy zakodować w kasowniku OPS dostępnym w każdym pojeździe komunikacji miejskiej, w jednym z automatów stacjonarnych"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[13].priceNormal",
+      "value": 10,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-okresowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "d) bilet sieciowy na linie dzienne dla Malucha 4) | I + II | 10,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[13].notes.pl",
+      "value": "Bilet kupiony przez internet na kartę BKM zakoduj w kasowniku w pojeździe lub w automacie. Przy karcie płatniczej kodowanie nie jest potrzebne.",
+      "url": "https://bydgoskakartamiejska.com.pl/pl/login-page",
+      "xpath": "//div[@id='ctl00_mainContent_pnlLogin']",
+      "quote": "Zakupiony bilet przypisany do karty BKM lub ELS należy zakodować w kasowniku OPS dostępnym w każdym pojeździe komunikacji miejskiej, w jednym z automatów stacjonarnych"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[14].priceNormal",
+      "value": 10,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-okresowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "e) bilet sieciowy na linie dzienne – uczniowski 5) | I + II | 10,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[14].notes.pl",
+      "value": "Bilet kupiony przez internet na kartę BKM zakoduj w kasowniku w pojeździe lub w automacie. Przy karcie płatniczej kodowanie nie jest potrzebne.",
+      "url": "https://bydgoskakartamiejska.com.pl/pl/login-page",
+      "xpath": "//div[@id='ctl00_mainContent_pnlLogin']",
+      "quote": "Zakupiony bilet przypisany do karty BKM lub ELS należy zakodować w kasowniku OPS dostępnym w każdym pojeździe komunikacji miejskiej, w jednym z automatów stacjonarnych"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[15].priceNormal",
+      "value": 80,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-okresowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "a) bilet sieciowy na linie dzienne | I | 80,00 zł | 40,00 zł | -"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[15].priceReduced",
+      "value": 40,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-okresowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "a) bilet sieciowy na linie dzienne | I | 80,00 zł | 40,00 zł | -"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[15].notes.pl",
+      "value": "Bilet kupiony przez internet na kartę BKM zakoduj w kasowniku w pojeździe lub w automacie. Przy karcie płatniczej kodowanie nie jest potrzebne.",
+      "url": "https://bydgoskakartamiejska.com.pl/pl/login-page",
+      "xpath": "//div[@id='ctl00_mainContent_pnlLogin']",
+      "quote": "Zakupiony bilet przypisany do karty BKM lub ELS należy zakodować w kasowniku OPS dostępnym w każdym pojeździe komunikacji miejskiej, w jednym z automatów stacjonarnych"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[16].priceNormal",
+      "value": 92,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-okresowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "b) bilet sieciowy na linie dziennei nocne | I + II | 92,00 zł | 46,00 zł | -"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[16].priceReduced",
+      "value": 46,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-okresowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "b) bilet sieciowy na linie dziennei nocne | I + II | 92,00 zł | 46,00 zł | -"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[16].notes.pl",
+      "value": "Bilet kupiony przez internet na kartę BKM zakoduj w kasowniku w pojeździe lub w automacie. Przy karcie płatniczej kodowanie nie jest potrzebne.",
+      "url": "https://bydgoskakartamiejska.com.pl/pl/login-page",
+      "xpath": "//div[@id='ctl00_mainContent_pnlLogin']",
+      "quote": "Zakupiony bilet przypisany do karty BKM lub ELS należy zakodować w kasowniku OPS dostępnym w każdym pojeździe komunikacji miejskiej, w jednym z automatów stacjonarnych"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[17].priceNormal",
+      "value": 314,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-okresowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "a) bilet sieciowy na linie dzienne i nocne | I | 314,00 zł | 157,00 zł | -"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[17].priceReduced",
+      "value": 157,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-okresowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "a) bilet sieciowy na linie dzienne i nocne | I | 314,00 zł | 157,00 zł | -"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[17].notes.pl",
+      "value": "Bilet kupiony przez internet na kartę BKM zakoduj w kasowniku w pojeździe lub w automacie. Przy karcie płatniczej kodowanie nie jest potrzebne.",
+      "url": "https://bydgoskakartamiejska.com.pl/pl/login-page",
+      "xpath": "//div[@id='ctl00_mainContent_pnlLogin']",
+      "quote": "Zakupiony bilet przypisany do karty BKM lub ELS należy zakodować w kasowniku OPS dostępnym w każdym pojeździe komunikacji miejskiej, w jednym z automatów stacjonarnych"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[18].priceReduced",
+      "value": 250,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-okresowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "a) bilet sieciowy na linie dzienne | I | - | 250,00 zł | -"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[19].priceReduced",
+      "value": 262,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-okresowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "b) bilet sieciowy na linie dziennei nocne | I | - | 262,00 zł | -"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[20].priceReduced",
+      "value": 342,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-okresowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "b) bilet sieciowy na linie dziennei nocne | I | - | 262,00 zł | - I + II | - | 342,00 zł | -"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[21].priceReduced",
+      "value": 239,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-okresowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "a) bilet sieciowy na linie dzienne i nocne | I | - | 239,00 zł | -"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[22].priceReduced",
+      "value": 319,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-okresowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "a) bilet sieciowy na linie dzienne i nocne | I | - | 239,00 zł | - I + II | - | 319,00 zł | -"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[23].priceNormal",
+      "value": 100,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-okresowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "a) Bilet sieciowy na linie dzienne dla Malucha 4) | I + II | 100,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[23].notes.pl",
+      "value": "Bilet kupiony przez internet na kartę BKM zakoduj w kasowniku w pojeździe lub w automacie. Przy karcie płatniczej kodowanie nie jest potrzebne.",
+      "url": "https://bydgoskakartamiejska.com.pl/pl/login-page",
+      "xpath": "//div[@id='ctl00_mainContent_pnlLogin']",
+      "quote": "Zakupiony bilet przypisany do karty BKM lub ELS należy zakodować w kasowniku OPS dostępnym w każdym pojeździe komunikacji miejskiej, w jednym z automatów stacjonarnych"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[24].priceNormal",
+      "value": 100,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-okresowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "b) Bilet sieciowy na linie dzienne – uczniowski 5) | I + II | 100,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[24].notes.pl",
+      "value": "Bilet kupiony przez internet na kartę BKM zakoduj w kasowniku w pojeździe lub w automacie. Przy karcie płatniczej kodowanie nie jest potrzebne.",
+      "url": "https://bydgoskakartamiejska.com.pl/pl/login-page",
+      "xpath": "//div[@id='ctl00_mainContent_pnlLogin']",
+      "quote": "Zakupiony bilet przypisany do karty BKM lub ELS należy zakodować w kasowniku OPS dostępnym w każdym pojeździe komunikacji miejskiej, w jednym z automatów stacjonarnych"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[25].priceNormal",
+      "value": 172,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-okresowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "Bilet miesięczny lub 30-dniowy sieciowy na linie dzienne i nocne | I + II | 172,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[26].priceNormal",
+      "value": 51.6,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-okresowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "Bilet 7-dniowy sieciowy na linie dzienne i nocne | I + II | 51,60 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[27].priceNormal",
+      "value": 94.6,
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-okresowych",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "Bilet 14-dniowy sieciowy na linie dzienne i nocne | I + II | 94,60 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[0]",
+      "value": "paper-unvalidated",
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/zasady-kasowania-biletow",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "1. Bilety papierowe jednorazowe i czasowe należy kasować w urządzeniu kasującym bezpośrednio po wejściu do pojazdu,"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[1]",
+      "value": "app-confirm-in-vehicle",
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/przepisy/regulamin-systemu-telefonicznej-sprzedazy-biletow",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "musi wpisać numer boczny pojazdu oraz numer linii komunikacyjnej."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[2]",
+      "value": "payment-card-select-single-tap",
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/zakup-biletu/zakup-biletu-karta-zblizeniowa",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "do czytnika należy przyłożyć kartę płatniczą i gotowe! Bilet kupiony!"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].pairs[1]",
+      "value": "app-active-on-purchase",
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/zasady-kasowania-biletow",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "Skasowanie biletu za pomocą telefonu komórkowego następuje w momencie potwierdzenia zakupu biletu telefonicznego przez system"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].pairs[0]",
+      "value": "paper-unvalidated-timed",
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/rodzaje-i-wzory-biletow",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "Bilety jednorazowe i czasowe są biletami na okaziciela. Należy je kasować niezwłocznie jako pierwszą czynność po wejściu do pojazdu."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].pairs[1]",
+      "value": "app-active-on-purchase-timed",
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/przepisy/regulamin-systemu-telefonicznej-sprzedazy-biletow",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "Bilet czasowy 24-godzinny – ważny na liniach dziennych i nocnych w strefie I i II"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].pairs[2]",
+      "value": "payment-card-select-single-tap-timed",
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/zakup-biletu",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "- Rodzaje biletów, które można zakupić w ten sposób: Jednoprzejazdowe (normalne i ulgowe) Godzinne (normalne i ulgowe) Dobowe (normalne i ulgowe)"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].pairs[0]",
+      "value": "city-card-period",
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/zasady-kasowania-biletow",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "Korzystanie z przejazdu na podstawie biletu okresowego zakodowanego na karcie BKM nie wymaga kasowania biletu w urządzeniu kasującym."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].pairs[1]",
+      "value": "payment-card-period",
+      "url": "https://bydgoskakartamiejska.com.pl/pl/login-page",
+      "xpath": "//div[@id='ctl00_mainContent_pnlLogin']",
+      "quote": "Bilet przypisany do zbliżeniowej karty płatniczej nie wymaga kodowania na karcie."
+    },
+    {
+      "file": "zones",
+      "path": "items[0].name.pl",
+      "value": "Strefa I",
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/strefy-biletowe",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "• I strefa biletowa obejmuje obszar Miasta Bydgoszczy w jego granicach administracyjnych (do I strefy zaliczone są w całości także linie wybiegowe nr 56, 80, 35N),"
+    },
+    {
+      "file": "zones",
+      "path": "items[1].name.pl",
+      "value": "Strefa II",
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/strefy-biletowe",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "• II strefa biletowa obejmuje obszar Gminy Osielsko, Gminy Białe Błota, Gminy Dobrcz, Gminy Nowa Wieś Wielka, Gminy Dąbrowa Chełmińska."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].type",
+      "value": "machine",
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/zakup-biletu",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "płatność bilonem, banknotami, kartami płatniczymi"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].channels[0]",
+      "value": "machine-print-unvalidated-ticket",
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/zakup-biletu",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "całodobowa dostępność wszystkich rodzajów biletów jednorazowych, czasowych i okresowych"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].type",
+      "value": "office",
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/zakup-biletu",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "sprzedaż biletów jednorazowych, czasowych i okresowych BKM"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].channels[0]",
+      "value": "office",
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/zakup-biletu",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "kasa biletowa - ul. Zygmunta Augusta 10, tel. 885-409-688, czynna od poniedziałku do piątku w godz. 7.00 do 16.30 (także wydawanie kart BKM),"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].channels[1]",
+      "value": "partner-shop",
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/zakup-biletu",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "sieć ponad 400 punktów na terenie całego miasta (kioski, sklepy, saloniki prasowe itp.)"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].type",
+      "value": "driver",
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/zakup-biletu/sprzedaz-w-pojazdach",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "obsługa pojazdów prowadzi sprzedaż biletów jednorazowych"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].channels[0]",
+      "value": "driver-cash-unvalidated-ticket",
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/zakup-biletu/sprzedaz-w-pojazdach",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "zakupiony bilet u prowadzącego pojazd uprawnia do podróżowania tylko po jego niezwłocznym skasowaniu w urządzeniu kasującym."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].params.commission.pl",
+      "value": "Przy zakupie biletu w pojeździe nie pobiera się dopłat.",
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/zakup-biletu/sprzedaz-w-pojazdach",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "przy zakupie biletu w pojeździe nie pobiera się dopłat"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].type",
+      "value": "contactless",
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/zakup-biletu/zakup-biletu-karta-zblizeniowa",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "Do zakupu biletu wystarczy jedynie karta płatnicza z funkcją zbliżeniową."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].channels[0]",
+      "value": "contactless-select-single-tap",
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/zakup-biletu/zakup-biletu-karta-zblizeniowa",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "1.Na ekranie urządzenia Open Payment System wybieramy odpowiedni rodzaj biletu: 2.Nastepnie do czytnika należy przyłożyć kartę płatniczą i gotowe! Bilet kupiony!"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].type",
+      "value": "app",
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/zakup-biletu/kup-bilet-przez-telefon",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "zbiletem https://zbiletem.pl/"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].channels[0]",
+      "value": "app-third-party-confirm-in-vehicle",
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/przepisy/regulamin-systemu-telefonicznej-sprzedazy-biletow",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "musi wpisać numer boczny pojazdu oraz numer linii komunikacyjnej."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[5].type",
+      "value": "metrokarta",
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bydgoska-karta-miejska/jak-uzyskac-karte-bkm",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "1. Przeznaczenie BKM, ELS • nośnik biletu okresowego"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[5].channels[0]",
+      "value": "city-card-office-or-machine",
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/zakup-biletu",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "5. Miejsca sprzedaży biletów okresowych BKM • kasy ZDMiKP, • automaty biletowe,"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[5].params.servicePoint.pl",
+      "value": "Centrum Obsługi Klienta (ul. Toruńska 174a)",
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bydgoska-karta-miejska/jak-uzyskac-karte-bkm",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "w Centrum Obsługi Klienta (COK) – ul. Toruńska 174a (siedziba ZDMiKP)"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[5].params.infoUrl",
+      "value": "https://zdmikp.bydgoszcz.pl/pl/transport/bydgoska-karta-miejska/jak-uzyskac-karte-bkm",
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bydgoska-karta-miejska/jak-uzyskac-karte-bkm",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "Procedury uzyskania Bydgoskiej Karty Miejskiej (BKM)"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[5].params.cityCard.pl",
+      "value": "Bydgoską Kartę Miejską",
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bydgoska-karta-miejska/jak-uzyskac-karte-bkm",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "Procedury uzyskania Bydgoskiej Karty Miejskiej (BKM)"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[5].channels[1]",
+      "value": "app-operator-period",
+      "url": "https://bydgoskakartamiejska.com.pl/pl/login-page",
+      "xpath": "//div[@id='ctl00_mainContent_pnlLogin']",
+      "quote": "Tutaj możesz zakupić bilety miesięczne, 14, 30 i 90-dniowe, sieciowy uczniowski oraz sieciowy Bydgoskiego Malucha kodowane na karcie BKM, karcie ELS oraz przypisane w systemie BKM do zliżeniowej karty płatniczej"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[5].params.access",
+      "value": "web",
+      "url": "https://bydgoskakartamiejska.com.pl/pl/login-page",
+      "xpath": "//div[@id='ctl00_mainContent_pnlLogin']",
+      "quote": "Zasady sprzedaży internetowej:"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[5].params.webShopUrl",
+      "value": "https://bydgoskakartamiejska.com.pl/pl/login-page",
+      "url": "https://bydgoskakartamiejska.com.pl/pl/login-page",
+      "xpath": "//div[@id='ctl00_mainContent_pnlLogin']",
+      "quote": "Tutaj możesz zakupić bilety miesięczne, 14, 30 i 90-dniowe, sieciowy uczniowski oraz sieciowy Bydgoskiego Malucha kodowane na karcie BKM, karcie ELS oraz przypisane w systemie BKM do zliżeniowej karty płatniczej"
+    },
+    {
+      "file": "operator",
+      "path": "servicePoint.pl",
+      "value": "Centrum Obsługi Klienta, ul. Toruńska 174a, pon.–pt. 7:00–17:00",
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/zakup-biletu",
+      "xpath": "//div[contains(@class,'item-page')]",
+      "quote": "1. Centrum Obsługi Klienta – ul. Toruńska 174a – siedziba ZDMiKP tel. 52 582-27-07, czynne w dni robocze poniedziałek - piątek w godz. 7.00-17.00"
+    }
+  ]
+}

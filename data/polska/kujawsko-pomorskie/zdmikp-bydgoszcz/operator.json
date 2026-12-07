@@ -1,0 +1,245 @@
+{
+  "name": "Zarząd Dróg Miejskich i Komunikacji Publicznej w Bydgoszczy",
+  "displayName": {
+    "pl": "ZDMiKP Bydgoszcz"
+  },
+  "shortName": "ZDMiKP",
+  "label": {
+    "pl": "Organizator transportu · Bydgoszcz",
+    "en": "Transport authority · Bydgoszcz"
+  },
+  "logo": {
+    "file": "logo.jpg",
+    "alt": {
+      "pl": "Logo ZDMiKP Bydgoszcz",
+      "en": "ZDMiKP Bydgoszcz logo"
+    },
+    "background": "light"
+  },
+  "description": {
+    "pl": "Zarząd Dróg Miejskich i Komunikacji Publicznej organizuje komunikację tramwajową i autobusową w Bydgoszczy i sąsiednich gminach. Ustala linie, rozkłady i bilety, a przewozy wykonują operatorzy, m.in. MZK Bydgoszcz.",
+    "en": "The Municipal Roads and Public Transport Authority organises tram and bus transport in Bydgoszcz and neighbouring municipalities. It sets routes, timetables and tickets, while operators such as MZK Bydgoszcz run the vehicles."
+  },
+  "pageDescription": {
+    "pl": "ZDMiKP Bydgoszcz: ceny biletów, zakup w automacie, u kierowcy, kartą i w aplikacji oraz kasowanie krok po kroku. Strefy, bagaż i kontakt.",
+    "en": "ZDMiKP Bydgoszcz: ticket prices, buying at machines, from the driver, by card or app, and validating step by step. Zones, luggage and contact."
+  },
+  "websiteUrl": "https://zdmikp.bydgoszcz.pl/",
+  "timetableUrl": "https://zdmikp.bydgoszcz.pl/pl/transport/rozklad-jazdy/2014-07-02-12-55-33?view=rozklady",
+  "transportModes": [
+    "tram",
+    "bus"
+  ],
+  "currency": "PLN",
+  "paymentInfo": {
+    "pl": "karta płatnicza, gotówka, aplikacje; u kierowcy tylko odliczona gotówka",
+    "en": "bank card, cash, apps; exact cash only from the driver"
+  },
+  "hotline": "+48 52 582 27 07",
+  "servicePoint": {
+    "pl": "Centrum Obsługi Klienta, ul. Toruńska 174a, pon.–pt. 7:00–17:00",
+    "en": "Customer Service Centre, 174a Toruńska St, Mon–Fri 7:00–17:00"
+  },
+  "verifiedAt": "2026-12-07",
+  "sources": {
+    "items": [
+      {
+        "label": {
+          "pl": "Oficjalna strona",
+          "en": "Official website"
+        },
+        "url": "https://zdmikp.bydgoszcz.pl/"
+      },
+      {
+        "label": {
+          "pl": "Ceny biletów jednorazowych i czasowych",
+          "en": "Single and time ticket prices"
+        },
+        "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-jednorazowych-i-czasowych"
+      },
+      {
+        "label": {
+          "pl": "Ceny biletów okresowych",
+          "en": "Period ticket prices"
+        },
+        "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-okresowych"
+      },
+      {
+        "label": {
+          "pl": "Strefy biletowe",
+          "en": "Fare zones"
+        },
+        "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/strefy-biletowe"
+      },
+      {
+        "label": {
+          "pl": "Sieć sprzedaży biletów",
+          "en": "Where to buy tickets"
+        },
+        "url": "https://zdmikp.bydgoszcz.pl/pl/transport/zakup-biletu"
+      },
+      {
+        "label": {
+          "pl": "Zasady kasowania biletów",
+          "en": "Validation rules"
+        },
+        "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/zasady-kasowania-biletow"
+      },
+      {
+        "label": {
+          "pl": "Zakup biletów okresowych on-line",
+          "en": "Period tickets online"
+        },
+        "url": "https://bydgoskakartamiejska.com.pl/pl/login-page"
+      },
+      {
+        "label": {
+          "pl": "Przewóz bagażu",
+          "en": "Luggage"
+        },
+        "url": "https://zdmikp.bydgoszcz.pl/pl/transport/przepisy/przewoz-bagazu"
+      },
+      {
+        "label": {
+          "pl": "Taryfa: uchwała XI/117/2024 (PDF)",
+          "en": "Tariff: resolution XI/117/2024 (PDF)"
+        },
+        "url": "https://zdmikp.bydgoszcz.pl/attachments/article/2192/UCHWA%C5%81A%20NR%20XI1172024%20RADY%20MIASTA%20BYDGOSZCZY%20z%20dnia%2027%20listopada%202024%20r.%20w%20sprawie%20ustalenia%20op%C5%82at%20za%20us%C5%82ugi%20przewozowe%20w%20publicznym%20transporcie%20zbiorowym%20w%20Bydgoszczy.pdf"
+      },
+      {
+        "label": {
+          "pl": "Rodzaje i wzory biletów",
+          "en": "Ticket types"
+        },
+        "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/rodzaje-i-wzory-biletow"
+      },
+      {
+        "label": {
+          "pl": "Sprzedaż w pojazdach",
+          "en": "Buying from the driver"
+        },
+        "url": "https://zdmikp.bydgoszcz.pl/pl/transport/zakup-biletu/sprzedaz-w-pojazdach"
+      },
+      {
+        "label": {
+          "pl": "Zakup kartą zbliżeniową",
+          "en": "Buying with a contactless card"
+        },
+        "url": "https://zdmikp.bydgoszcz.pl/pl/transport/zakup-biletu/zakup-biletu-karta-zblizeniowa"
+      },
+      {
+        "label": {
+          "pl": "Sprzedaż telefoniczna (regulamin)",
+          "en": "Phone ticket rules"
+        },
+        "url": "https://zdmikp.bydgoszcz.pl/pl/transport/przepisy/regulamin-systemu-telefonicznej-sprzedazy-biletow"
+      },
+      {
+        "label": {
+          "pl": "Jak uzyskać Bydgoską Kartę Miejską",
+          "en": "How to get the city card"
+        },
+        "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bydgoska-karta-miejska/jak-uzyskac-karte-bkm"
+      },
+      {
+        "label": {
+          "pl": "Regulamin przewozu (PDF)",
+          "en": "Conditions of carriage (PDF)"
+        },
+        "url": "https://zdmikp.bydgoszcz.pl/attachments/article/2367/REGULAMIN-PRZEWOZU-DO-WYDRUKU.pdf"
+      },
+      {
+        "label": {
+          "pl": "Uprawnienia Bydgoskiej Rodziny 3+",
+          "en": "Bydgoszcz Family 3+ entitlements"
+        },
+        "url": "https://zdmikp.bydgoszcz.pl/pl/transport/przepisy/uprawnienia-duzej-rodziny"
+      },
+      {
+        "label": {
+          "pl": "Kontakt",
+          "en": "Contact"
+        },
+        "url": "https://zdmikp.bydgoszcz.pl/pl/napisz/o-firmie/kontakt-z-nami"
+      }
+    ],
+    "aiAssisted": true
+  },
+  "tariffSources": [
+    {
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-jednorazowych-i-czasowych",
+      "xpath": "//div[contains(@class,'item-page')]"
+    },
+    {
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/ceny-biletow-okresowych",
+      "xpath": "//div[contains(@class,'item-page')]"
+    },
+    {
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/rodzaje-i-wzory-biletow",
+      "xpath": "//div[contains(@class,'item-page')]"
+    }
+  ],
+  "luggageSources": [
+    {
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/przepisy/przewoz-bagazu",
+      "xpath": "//div[contains(@class,'item-page')]"
+    },
+    {
+      "url": "https://zdmikp.bydgoszcz.pl/attachments/article/2367/REGULAMIN-PRZEWOZU-DO-WYDRUKU.pdf"
+    }
+  ],
+  "purchaseSources": [
+    {
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/zakup-biletu",
+      "xpath": "//div[contains(@class,'item-page')]"
+    },
+    {
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/zakup-biletu/sprzedaz-w-pojazdach",
+      "xpath": "//div[contains(@class,'item-page')]"
+    },
+    {
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/zakup-biletu/zakup-biletu-karta-zblizeniowa",
+      "xpath": "//div[contains(@class,'item-page')]"
+    },
+    {
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/zakup-biletu/kup-bilet-przez-telefon",
+      "xpath": "//div[contains(@class,'item-page')]"
+    },
+    {
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/przepisy/regulamin-systemu-telefonicznej-sprzedazy-biletow",
+      "xpath": "//div[contains(@class,'item-page')]"
+    },
+    {
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/zasady-kasowania-biletow",
+      "xpath": "//div[contains(@class,'item-page')]"
+    },
+    {
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bydgoska-karta-miejska/jak-uzyskac-karte-bkm",
+      "xpath": "//div[contains(@class,'item-page')]"
+    },
+    {
+      "url": "https://bydgoskakartamiejska.com.pl/pl/login-page",
+      "xpath": "//div[@id='ctl00_mainContent_pnlLogin']"
+    }
+  ],
+  "zoneSources": [
+    {
+      "url": "https://zdmikp.bydgoszcz.pl/pl/transport/bilety-i-oplaty/strefy-biletowe",
+      "xpath": "//div[contains(@class,'item-page')]"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "notice",
+      "tone": "info",
+      "title": {
+        "pl": "Ulgi Bydgoskiej Rodziny 3+",
+        "en": "Bydgoszcz Family 3+ discounts"
+      },
+      "text": {
+        "pl": "Z Bydgoską Kartą Rodzinną rodziny z czworgiem lub większą liczbą dzieci jeżdżą za darmo, a rodziny z trojgiem dzieci za darmo w soboty, niedziele i święta. Przy trojgu dzieci na bilety miesięczne i 30-dniowe rodzice mają 50% ulgi, a dzieci i młodzież 75%. Ogólnopolska Karta Dużej Rodziny nie daje tu ulg.",
+        "en": "With the Bydgoszcz Family Card, families with four or more children travel free, and families with three children travel free on Saturdays, Sundays and public holidays. With three children, parents get 50% off monthly and 30-day tickets, and children and young people get 75% off. The national Large Family Card gives no discount here."
+      }
+    }
+  ]
+}

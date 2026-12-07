@@ -1,0 +1,809 @@
+{
+  "tickets": [
+    {
+      "category": "single",
+      "name": {
+        "pl": "Jednorazowy",
+        "en": "Single ride"
+      },
+      "validity": {
+        "pl": "jeden przejazd",
+        "en": "one ride"
+      },
+      "scope": {
+        "pl": "Strefy I i II (cała sieć)",
+        "en": "Zones I and II (whole network)"
+      },
+      "priceNormal": 3.8,
+      "priceReduced": 1.9,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, u kierowcy, karta płatnicza w pojeździe, aplikacja",
+        "en": "ticket machine, sales point, driver, bank card on board, app"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "app-confirm-in-vehicle",
+        "payment-card-select-single-tap"
+      ],
+      "notes": {
+        "pl": "W systemie przesiadkowym AT ten sam bilet pozwala w ciągu 60 minut od skasowania przesiąść się na wyznaczoną linię.",
+        "en": "In the AT transfer system the same ticket lets you change to a designated line within 60 minutes of validation."
+      }
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "20-minutowy",
+        "en": "20-minute"
+      },
+      "validity": {
+        "pl": "20 minut",
+        "en": "20 minutes"
+      },
+      "scope": {
+        "pl": "Strefy I i II (cała sieć)",
+        "en": "Zones I and II (whole network)"
+      },
+      "priceNormal": 3,
+      "priceReduced": 1.5,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży",
+        "en": "ticket machine, sales point"
+      },
+      "pairs": [
+        "paper-unvalidated"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Godzinny",
+        "en": "1-hour"
+      },
+      "validity": {
+        "pl": "60 minut",
+        "en": "60 minutes"
+      },
+      "scope": {
+        "pl": "Strefa I",
+        "en": "Zone I"
+      },
+      "priceNormal": 4.8,
+      "priceReduced": 2.4,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, karta płatnicza w pojeździe, aplikacja",
+        "en": "ticket machine, sales point, bank card on board, app"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "app-active-on-purchase",
+        "payment-card-select-single-tap"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "Dobowy",
+        "en": "24-hour"
+      },
+      "validity": {
+        "pl": "24 godziny",
+        "en": "24 hours"
+      },
+      "scope": {
+        "pl": "Strefy I i II (cała sieć)",
+        "en": "Zones I and II (whole network)"
+      },
+      "priceNormal": 12,
+      "priceReduced": 6,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, karta płatnicza w pojeździe, aplikacja",
+        "en": "ticket machine, sales point, bank card on board, app"
+      },
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-active-on-purchase-timed",
+        "payment-card-select-single-tap-timed"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "5-dobowy",
+        "en": "5-day (120 hours)"
+      },
+      "validity": {
+        "pl": "120 godzin",
+        "en": "120 hours"
+      },
+      "scope": {
+        "pl": "Strefy I i II (cała sieć)",
+        "en": "Zones I and II (whole network)"
+      },
+      "priceNormal": 34,
+      "priceReduced": 17,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, aplikacja",
+        "en": "ticket machine, sales point, app"
+      },
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-active-on-purchase-timed"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "1-dniowy rodzinny",
+        "en": "1-day family"
+      },
+      "validity": {
+        "pl": "do ostatniego kursu w danym dniu",
+        "en": "until the last service of the day"
+      },
+      "scope": {
+        "pl": "Strefa I, linie dzienne",
+        "en": "Zone I, daytime lines"
+      },
+      "priceNormal": 17,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkty sprzedaży biletów okresowych BKM (bez kas ZDMiKP), aplikacja",
+        "en": "ticket machine, BKM period ticket points (not ZDMiKP ticket offices), app"
+      },
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-active-on-purchase-timed"
+      ],
+      "notes": {
+        "pl": "Dla jednego lub obojga rodziców z co najmniej jednym dzieckiem w wieku 4–16 lat.",
+        "en": "For one or both parents with at least one child aged 4–16."
+      }
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "Weekendowy",
+        "en": "Weekend"
+      },
+      "validity": {
+        "pl": "od piątku 12:00 do poniedziałku 6:00",
+        "en": "Friday 12:00 to Monday 6:00"
+      },
+      "scope": {
+        "pl": "Strefy I i II (cała sieć)",
+        "en": "Zones I and II (whole network)"
+      },
+      "priceNormal": 20,
+      "priceReduced": 10,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży",
+        "en": "ticket machine, sales point"
+      },
+      "pairs": [
+        "paper-unvalidated-timed"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "Weekendowy rodzinny",
+        "en": "Family weekend"
+      },
+      "validity": {
+        "pl": "od piątku 12:00 do poniedziałku 6:00",
+        "en": "Friday 12:00 to Monday 6:00"
+      },
+      "scope": {
+        "pl": "Strefy I i II (cała sieć)",
+        "en": "Zones I and II (whole network)"
+      },
+      "priceNormal": 34,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży",
+        "en": "ticket machine, sales point"
+      },
+      "pairs": [
+        "paper-unvalidated-timed"
+      ],
+      "notes": {
+        "pl": "Dla jednego lub obojga rodziców z co najmniej jednym dzieckiem w wieku 4–16 lat.",
+        "en": "For one or both parents with at least one child aged 4–16."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny imienny, 1 linia (strefa I)",
+        "en": "Personal monthly, 1 line (zone I)"
+      },
+      "validity": {
+        "pl": "miesiąc lub 30 dni",
+        "en": "calendar month or 30 days"
+      },
+      "scope": {
+        "pl": "Jedna linia, strefa I",
+        "en": "One line, zone I"
+      },
+      "priceNormal": 90,
+      "priceReduced": 45,
+      "whereToBuy": {
+        "pl": "kasy ZDMiKP, punkty sprzedaży BKM, automat biletowy, internet",
+        "en": "ZDMiKP ticket offices, BKM sales points, ticket machine, online"
+      },
+      "pairs": [
+        "city-card-period",
+        "payment-card-period"
+      ],
+      "notes": {
+        "pl": "Bilet kupiony przez internet na kartę BKM zakoduj w kasowniku w pojeździe lub w automacie. Przy karcie płatniczej kodowanie nie jest potrzebne.",
+        "en": "If you buy online for a BKM card, load the ticket at an on-board validator or a ticket machine. A bank card needs no loading."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny imienny, 1 linia (strefy I i II)",
+        "en": "Personal monthly, 1 line (zones I and II)"
+      },
+      "validity": {
+        "pl": "miesiąc lub 30 dni",
+        "en": "calendar month or 30 days"
+      },
+      "scope": {
+        "pl": "Jedna linia, strefy I i II",
+        "en": "One line, zones I and II"
+      },
+      "priceNormal": 98,
+      "priceReduced": 49,
+      "whereToBuy": {
+        "pl": "kasy ZDMiKP, punkty sprzedaży BKM, automat biletowy, internet",
+        "en": "ZDMiKP ticket offices, BKM sales points, ticket machine, online"
+      },
+      "pairs": [
+        "city-card-period",
+        "payment-card-period"
+      ],
+      "notes": {
+        "pl": "Bilet kupiony przez internet na kartę BKM zakoduj w kasowniku w pojeździe lub w automacie. Przy karcie płatniczej kodowanie nie jest potrzebne.",
+        "en": "If you buy online for a BKM card, load the ticket at an on-board validator or a ticket machine. A bank card needs no loading."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny imienny sieciowy, linie dzienne (strefa I)",
+        "en": "Personal monthly network, daytime (zone I)"
+      },
+      "validity": {
+        "pl": "miesiąc lub 30 dni",
+        "en": "calendar month or 30 days"
+      },
+      "scope": {
+        "pl": "Strefa I, linie dzienne",
+        "en": "Zone I, daytime lines"
+      },
+      "priceNormal": 108,
+      "priceReduced": 54,
+      "whereToBuy": {
+        "pl": "kasy ZDMiKP, punkty sprzedaży BKM, automat biletowy, internet",
+        "en": "ZDMiKP ticket offices, BKM sales points, ticket machine, online"
+      },
+      "pairs": [
+        "city-card-period",
+        "payment-card-period"
+      ],
+      "notes": {
+        "pl": "Bilet kupiony przez internet na kartę BKM zakoduj w kasowniku w pojeździe lub w automacie. Przy karcie płatniczej kodowanie nie jest potrzebne.",
+        "en": "If you buy online for a BKM card, load the ticket at an on-board validator or a ticket machine. A bank card needs no loading."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny imienny sieciowy, dzienne i nocne (strefa I)",
+        "en": "Personal monthly network, day and night (zone I)"
+      },
+      "validity": {
+        "pl": "miesiąc lub 30 dni",
+        "en": "calendar month or 30 days"
+      },
+      "scope": {
+        "pl": "Strefa I, linie dzienne i nocne",
+        "en": "Zone I, day and night lines"
+      },
+      "priceNormal": 112,
+      "priceReduced": 56,
+      "whereToBuy": {
+        "pl": "kasy ZDMiKP, punkty sprzedaży BKM, automat biletowy, internet",
+        "en": "ZDMiKP ticket offices, BKM sales points, ticket machine, online"
+      },
+      "pairs": [
+        "city-card-period",
+        "payment-card-period"
+      ],
+      "notes": {
+        "pl": "Bilet kupiony przez internet na kartę BKM zakoduj w kasowniku w pojeździe lub w automacie. Przy karcie płatniczej kodowanie nie jest potrzebne.",
+        "en": "If you buy online for a BKM card, load the ticket at an on-board validator or a ticket machine. A bank card needs no loading."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny imienny sieciowy, dzienne i nocne (strefy I i II)",
+        "en": "Personal monthly network, day and night (zones I and II)"
+      },
+      "validity": {
+        "pl": "miesiąc lub 30 dni",
+        "en": "calendar month or 30 days"
+      },
+      "scope": {
+        "pl": "Strefy I i II, linie dzienne i nocne",
+        "en": "Zones I and II, day and night lines"
+      },
+      "priceNormal": 148,
+      "priceReduced": 74,
+      "whereToBuy": {
+        "pl": "kasy ZDMiKP, punkty sprzedaży BKM, automat biletowy, internet",
+        "en": "ZDMiKP ticket offices, BKM sales points, ticket machine, online"
+      },
+      "pairs": [
+        "city-card-period",
+        "payment-card-period"
+      ],
+      "notes": {
+        "pl": "Bilet kupiony przez internet na kartę BKM zakoduj w kasowniku w pojeździe lub w automacie. Przy karcie płatniczej kodowanie nie jest potrzebne.",
+        "en": "If you buy online for a BKM card, load the ticket at an on-board validator or a ticket machine. A bank card needs no loading."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny sieciowy dla Malucha",
+        "en": "Monthly network ticket for young children"
+      },
+      "validity": {
+        "pl": "miesiąc lub 30 dni",
+        "en": "calendar month or 30 days"
+      },
+      "scope": {
+        "pl": "Strefy I i II, linie dzienne",
+        "en": "Zones I and II, daytime lines"
+      },
+      "priceNormal": 10,
+      "whereToBuy": {
+        "pl": "kasy ZDMiKP, punkty sprzedaży BKM, automat biletowy, internet",
+        "en": "ZDMiKP ticket offices, BKM sales points, ticket machine, online"
+      },
+      "pairs": [
+        "city-card-period",
+        "payment-card-period"
+      ],
+      "notes": {
+        "pl": "Bilet kupiony przez internet na kartę BKM zakoduj w kasowniku w pojeździe lub w automacie. Przy karcie płatniczej kodowanie nie jest potrzebne.",
+        "en": "If you buy online for a BKM card, load the ticket at an on-board validator or a ticket machine. A bank card needs no loading."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny sieciowy uczniowski",
+        "en": "Monthly network pupil ticket"
+      },
+      "validity": {
+        "pl": "miesiąc lub 30 dni",
+        "en": "calendar month or 30 days"
+      },
+      "scope": {
+        "pl": "Strefy I i II, linie dzienne",
+        "en": "Zones I and II, daytime lines"
+      },
+      "priceNormal": 10,
+      "whereToBuy": {
+        "pl": "kasy ZDMiKP, punkty sprzedaży BKM, automat biletowy, internet",
+        "en": "ZDMiKP ticket offices, BKM sales points, ticket machine, online"
+      },
+      "pairs": [
+        "city-card-period",
+        "payment-card-period"
+      ],
+      "notes": {
+        "pl": "Bilet kupiony przez internet na kartę BKM zakoduj w kasowniku w pojeździe lub w automacie. Przy karcie płatniczej kodowanie nie jest potrzebne.",
+        "en": "If you buy online for a BKM card, load the ticket at an on-board validator or a ticket machine. A bank card needs no loading."
+      }
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "14-dniowy imienny sieciowy, linie dzienne",
+        "en": "Personal 14-day network, daytime"
+      },
+      "validity": {
+        "pl": "14 dni",
+        "en": "14 days"
+      },
+      "scope": {
+        "pl": "Strefa I, linie dzienne",
+        "en": "Zone I, daytime lines"
+      },
+      "priceNormal": 80,
+      "priceReduced": 40,
+      "whereToBuy": {
+        "pl": "kasy ZDMiKP, punkty sprzedaży BKM, automat biletowy, internet",
+        "en": "ZDMiKP ticket offices, BKM sales points, ticket machine, online"
+      },
+      "pairs": [
+        "city-card-period",
+        "payment-card-period"
+      ],
+      "notes": {
+        "pl": "Bilet kupiony przez internet na kartę BKM zakoduj w kasowniku w pojeździe lub w automacie. Przy karcie płatniczej kodowanie nie jest potrzebne.",
+        "en": "If you buy online for a BKM card, load the ticket at an on-board validator or a ticket machine. A bank card needs no loading."
+      }
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "14-dniowy imienny sieciowy, dzienne i nocne",
+        "en": "Personal 14-day network, day and night"
+      },
+      "validity": {
+        "pl": "14 dni",
+        "en": "14 days"
+      },
+      "scope": {
+        "pl": "Strefy I i II, linie dzienne i nocne",
+        "en": "Zones I and II, day and night lines"
+      },
+      "priceNormal": 92,
+      "priceReduced": 46,
+      "whereToBuy": {
+        "pl": "kasy ZDMiKP, punkty sprzedaży BKM, automat biletowy, internet",
+        "en": "ZDMiKP ticket offices, BKM sales points, ticket machine, online"
+      },
+      "pairs": [
+        "city-card-period",
+        "payment-card-period"
+      ],
+      "notes": {
+        "pl": "Bilet kupiony przez internet na kartę BKM zakoduj w kasowniku w pojeździe lub w automacie. Przy karcie płatniczej kodowanie nie jest potrzebne.",
+        "en": "If you buy online for a BKM card, load the ticket at an on-board validator or a ticket machine. A bank card needs no loading."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "90-dniowy imienny sieciowy",
+        "en": "Personal 90-day network"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefa I, linie dzienne i nocne",
+        "en": "Zone I, day and night lines"
+      },
+      "priceNormal": 314,
+      "priceReduced": 157,
+      "whereToBuy": {
+        "pl": "kasy ZDMiKP, punkty sprzedaży BKM, automat biletowy, internet",
+        "en": "ZDMiKP ticket offices, BKM sales points, ticket machine, online"
+      },
+      "pairs": [
+        "city-card-period",
+        "payment-card-period"
+      ],
+      "notes": {
+        "pl": "Bilet kupiony przez internet na kartę BKM zakoduj w kasowniku w pojeździe lub w automacie. Przy karcie płatniczej kodowanie nie jest potrzebne.",
+        "en": "If you buy online for a BKM card, load the ticket at an on-board validator or a ticket machine. A bank card needs no loading."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny uczniowski, linie dzienne",
+        "en": "School semester, daytime"
+      },
+      "validity": {
+        "pl": "od 1.09 do 31.01 lub od 1.02 do 30.06",
+        "en": "1 Sep – 31 Jan or 1 Feb – 30 Jun"
+      },
+      "scope": {
+        "pl": "Strefa I, linie dzienne",
+        "en": "Zone I, daytime lines"
+      },
+      "priceReduced": 250,
+      "whereToBuy": {
+        "pl": "kasy ZDMiKP, punkty sprzedaży BKM, automat biletowy",
+        "en": "ZDMiKP ticket offices, BKM sales points, ticket machine"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny uczniowski, dzienne i nocne (strefa I)",
+        "en": "School semester, day and night (zone I)"
+      },
+      "validity": {
+        "pl": "od 1.09 do 31.01 lub od 1.02 do 30.06",
+        "en": "1 Sep – 31 Jan or 1 Feb – 30 Jun"
+      },
+      "scope": {
+        "pl": "Strefa I, linie dzienne i nocne",
+        "en": "Zone I, day and night lines"
+      },
+      "priceReduced": 262,
+      "whereToBuy": {
+        "pl": "kasy ZDMiKP, punkty sprzedaży BKM, automat biletowy",
+        "en": "ZDMiKP ticket offices, BKM sales points, ticket machine"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny uczniowski, dzienne i nocne (strefy I i II)",
+        "en": "School semester, day and night (zones I and II)"
+      },
+      "validity": {
+        "pl": "od 1.09 do 31.01 lub od 1.02 do 30.06",
+        "en": "1 Sep – 31 Jan or 1 Feb – 30 Jun"
+      },
+      "scope": {
+        "pl": "Strefy I i II, linie dzienne i nocne",
+        "en": "Zones I and II, day and night lines"
+      },
+      "priceReduced": 342,
+      "whereToBuy": {
+        "pl": "kasy ZDMiKP, punkty sprzedaży BKM, automat biletowy",
+        "en": "ZDMiKP ticket offices, BKM sales points, ticket machine"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny studencki (strefa I)",
+        "en": "Student semester (zone I)"
+      },
+      "validity": {
+        "pl": "140 dni",
+        "en": "140 days"
+      },
+      "scope": {
+        "pl": "Strefa I, linie dzienne i nocne",
+        "en": "Zone I, day and night lines"
+      },
+      "priceReduced": 239,
+      "whereToBuy": {
+        "pl": "kasy ZDMiKP, punkty sprzedaży BKM, automat biletowy",
+        "en": "ZDMiKP ticket offices, BKM sales points, ticket machine"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny studencki (strefy I i II)",
+        "en": "Student semester (zones I and II)"
+      },
+      "validity": {
+        "pl": "140 dni",
+        "en": "140 days"
+      },
+      "scope": {
+        "pl": "Strefy I i II, linie dzienne i nocne",
+        "en": "Zones I and II, day and night lines"
+      },
+      "priceReduced": 319,
+      "whereToBuy": {
+        "pl": "kasy ZDMiKP, punkty sprzedaży BKM, automat biletowy",
+        "en": "ZDMiKP ticket offices, BKM sales points, ticket machine"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Roczny sieciowy dla Malucha",
+        "en": "Annual network ticket for young children"
+      },
+      "validity": {
+        "pl": "365 dni",
+        "en": "365 days"
+      },
+      "scope": {
+        "pl": "Strefy I i II, linie dzienne",
+        "en": "Zones I and II, daytime lines"
+      },
+      "priceNormal": 100,
+      "whereToBuy": {
+        "pl": "kasy ZDMiKP, punkty sprzedaży BKM, automat biletowy, internet",
+        "en": "ZDMiKP ticket offices, BKM sales points, ticket machine, online"
+      },
+      "pairs": [
+        "city-card-period",
+        "payment-card-period"
+      ],
+      "notes": {
+        "pl": "Bilet kupiony przez internet na kartę BKM zakoduj w kasowniku w pojeździe lub w automacie. Przy karcie płatniczej kodowanie nie jest potrzebne.",
+        "en": "If you buy online for a BKM card, load the ticket at an on-board validator or a ticket machine. A bank card needs no loading."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Roczny sieciowy uczniowski",
+        "en": "Annual network pupil ticket"
+      },
+      "validity": {
+        "pl": "365 dni",
+        "en": "365 days"
+      },
+      "scope": {
+        "pl": "Strefy I i II, linie dzienne",
+        "en": "Zones I and II, daytime lines"
+      },
+      "priceNormal": 100,
+      "whereToBuy": {
+        "pl": "kasy ZDMiKP, punkty sprzedaży BKM, automat biletowy, internet",
+        "en": "ZDMiKP ticket offices, BKM sales points, ticket machine, online"
+      },
+      "pairs": [
+        "city-card-period",
+        "payment-card-period"
+      ],
+      "notes": {
+        "pl": "Bilet kupiony przez internet na kartę BKM zakoduj w kasowniku w pojeździe lub w automacie. Przy karcie płatniczej kodowanie nie jest potrzebne.",
+        "en": "If you buy online for a BKM card, load the ticket at an on-board validator or a ticket machine. A bank card needs no loading."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "30-dniowy lub miesięczny na okaziciela",
+        "en": "Bearer monthly or 30-day"
+      },
+      "validity": {
+        "pl": "miesiąc lub 30 dni",
+        "en": "calendar month or 30 days"
+      },
+      "scope": {
+        "pl": "Strefy I i II, linie dzienne i nocne",
+        "en": "Zones I and II, day and night lines"
+      },
+      "priceNormal": 172,
+      "whereToBuy": {
+        "pl": "kasy ZDMiKP, punkty sprzedaży BKM, automat biletowy",
+        "en": "ZDMiKP ticket offices, BKM sales points, ticket machine"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "7-dniowy na okaziciela",
+        "en": "Bearer 7-day"
+      },
+      "validity": {
+        "pl": "7 dni",
+        "en": "7 days"
+      },
+      "scope": {
+        "pl": "Strefy I i II, linie dzienne i nocne",
+        "en": "Zones I and II, day and night lines"
+      },
+      "priceNormal": 51.6,
+      "whereToBuy": {
+        "pl": "kasy ZDMiKP, punkty sprzedaży BKM, automat biletowy",
+        "en": "ZDMiKP ticket offices, BKM sales points, ticket machine"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "14-dniowy na okaziciela",
+        "en": "Bearer 14-day"
+      },
+      "validity": {
+        "pl": "14 dni",
+        "en": "14 days"
+      },
+      "scope": {
+        "pl": "Strefy I i II, linie dzienne i nocne",
+        "en": "Zones I and II, day and night lines"
+      },
+      "priceNormal": 94.6,
+      "whereToBuy": {
+        "pl": "kasy ZDMiKP, punkty sprzedaży BKM, automat biletowy",
+        "en": "ZDMiKP ticket offices, BKM sales points, ticket machine"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    }
+  ],
+  "media": [
+    {
+      "type": "cityCard",
+      "name": {
+        "pl": "Bydgoska Karta Miejska",
+        "en": "Bydgoszcz City Card"
+      }
+    }
+  ],
+  "luggage": [
+    {
+      "type": "luggage",
+      "item": {
+        "pl": "Bagaż",
+        "en": "Luggage"
+      },
+      "note": {
+        "pl": "1 rzecz: 90×75×40 cm, 10×10×220 cm lub płaska 100×90 cm",
+        "en": "1 item: 90×75×40 cm, 10×10×220 cm or flat 100×90 cm"
+      },
+      "conditions": {
+        "pl": "Nie może utrudniać przejścia ani zajmować miejsc siedzących. Zabezpiecz bagaż przed przemieszczaniem.",
+        "en": "It must not block the aisle or occupy a seat. Secure it so it cannot move around."
+      }
+    },
+    {
+      "type": "bike",
+      "item": {
+        "pl": "Rower",
+        "en": "Bicycle"
+      }
+    },
+    {
+      "type": "pet",
+      "item": {
+        "pl": "Pies i małe zwierzęta",
+        "en": "Dogs and small pets"
+      },
+      "conditions": {
+        "pl": "Pies na smyczy i w kagańcu, pod opieką osoby pełnoletniej (nie dotyczy m.in. psów osób niewidomych). Małe zwierzęta w koszu, klatce lub inaczej zabezpieczone.",
+        "en": "Dogs on a lead and muzzled, with an adult (guide dogs and similar are exempt). Small pets in a basket, cage or otherwise secured."
+      }
+    },
+    {
+      "type": "stroller",
+      "item": {
+        "pl": "Wózek dziecięcy lub inwalidzki",
+        "en": "Pushchair or wheelchair"
+      }
+    },
+    {
+      "type": "other",
+      "item": {
+        "pl": "Narty, sanki, deska, instrument, sztaluga",
+        "en": "Skis, sledge, snowboard, instrument, easel"
+      },
+      "conditions": {
+        "pl": "Narty przewoź w pokrowcu.",
+        "en": "Carry skis in a cover."
+      }
+    }
+  ],
+  "rulesNote": {
+    "pl": "Przewóz dozwolonego bagażu i zwierząt jest bezpłatny. Za przewóz niedozwolonego bagażu grozi opłata dodatkowa.",
+    "en": "Permitted luggage and animals travel free. Carrying forbidden luggage can cost you a penalty fee."
+  },
+  "rulesUrl": "https://zdmikp.bydgoszcz.pl/pl/transport/przepisy/regulamin-przewozu-osob-i-bagazu"
+}
