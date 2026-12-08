@@ -12,7 +12,7 @@ The site is a static export (`output: 'export'`, HTML in `out/`) built from JSON
 - No middleware/proxy, rewrites, route handlers that read the request, or server actions: they don't exist in a static export. Localized URLs are real folders: `src/app/(frontend)/pl/miasta` and `src/app/(frontend)/en/cities` both render `_views/CitiesPage.tsx`; add a route in both locales and in `src/i18n/routing.ts`.
 
 ## Privacy policy
-`/pl/polityka-prywatnosci` is Polish only (a deliberate exception to "a route in both locales"). Text: `legal/polityka-prywatnosci.html`; its `{{NAME}}` placeholders are filled at build time from environment variables (GitHub Actions variables in the deploy workflows), with example defaults in `src/legal/privacyPolicy.ts`. A new placeholder needs a default there, a line in both deploy workflows and in `.env.example`. Linked from `SiteFooter`.
+`/pl/polityka-prywatnosci` is Polish only (a deliberate exception to "a route in both locales"). Text: `legal/polityka-prywatnosci.html`; its `{{NAME}}` placeholders are filled at build time from environment variables (variables of the GitHub environments `develop` and `main`, which the deploy workflows name), with example defaults in `src/legal/privacyPolicy.ts`. A new placeholder needs a default there, a line in both deploy workflows and in `.env.example`. Linked from `SiteFooter`.
 
 ## Site search
 - One component for every search bar: `src/components/search/SiteSearch.tsx` (`variant` inline/menu, controlled `query` for list pages). Don't add another search field; list filters use `useSearch()` from `src/search/useSearch.ts`.
