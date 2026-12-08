@@ -10,7 +10,7 @@ import { MARKDOWN_FILE, MARKDOWN_TYPE } from '@/llm/files'
 import { pageUrl } from '@/seo/pageMetadata'
 
 // After `next build`, the site must be readable by language models (see "LLM output" in CLAUDE.md):
-//  - robots.txt names the sitemap; sitemap.xml lists exactly the exported pages (no more, no fewer);
+//  - robots.txt names the sitemap; sitemap.xml lists exactly the exported pages (no more, no fewer; noindex pages are left out);
 //  - every city and operator page of every language has its Markdown twin (<page URL>index.html.md) and advertises it with
 //    <link rel="alternate" type="text/markdown">;
 //  - llms.txt and the per-language llms-full.txt exist, and every link on this site in them, in the sitemap and in any
@@ -38,8 +38,7 @@ const htmlPages = (dir: string): string[] =>
   })
 
 const siteLink = new RegExp(`${SITE_URL.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[^\\s)<>"']*`, 'g')
-const linksIn = (text: string) =>
-  [...text.matchAll(siteLink)].map((match) => match[0])
+const linksIn = (text: string) => [...text.matchAll(siteLink)].map((match) => match[0])
 
 const robots = read(path.join(out, 'robots.txt'))
 if (!robots) fail('robots.txt is missing')
@@ -49,14 +48,17 @@ else {
   if (/^\s*Disallow:\s*\/\s*$/m.test(robots)) fail('robots.txt blocks the whole site')
 }
 
-// sitemap.xml == the exported pages (the redirect page at / and the 404 are not pages of the site)
+// sitemap.xml == the exported indexable pages (the redirect page at / and the 404 are not pages of the site)
 const sitemap = read(path.join(out, 'sitemap.xml'))
 if (!sitemap) fail('sitemap.xml is missing')
 else {
   const listed = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]))
   const exported = new Set(
-    htmlPages(out).filter((url) =>
-      routing.locales.some((l) => url.startsWith(`${SITE_URL}/${l}/`)),
+    htmlPages(out).filter(
+      (url) =>
+        routing.locales.some((l) => url.startsWith(`${SITE_URL}/${l}/`)) &&
+        // Hidden pages (the game) are noindex and stay out of the sitemap
+        !/<meta name="robots" content="noindex/.test(read(fileOf(url)) ?? ''),
     ),
   )
   for (const url of exported) if (!listed.has(url)) fail(`sitemap.xml lacks the page ${url}`)

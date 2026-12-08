@@ -1,0 +1,112 @@
+[
+  {
+    "type": "machine",
+    "subtitle": {
+      "pl": "stacjonarne automaty biletowe, bilety papierowe",
+      "en": "stationary ticket machines, paper tickets"
+    },
+    "validation": [
+      "punch"
+    ],
+    "channels": [
+      "machine-print-unvalidated-ticket"
+    ]
+  },
+  {
+    "type": "contactless",
+    "subtitle": {
+      "pl": "terminal biletowy w tramwaju i autobusie, karta płatnicza lub telefon",
+      "en": "ticket terminal on trams and buses, payment card or phone"
+    },
+    "validation": [
+      "tap"
+    ],
+    "channels": [
+      "contactless-select-single-tap"
+    ]
+  },
+  {
+    "type": "app",
+    "title": {
+      "pl": "Aplikacje mobilne",
+      "en": "Mobile apps"
+    },
+    "subtitle": {
+      "pl": "moBILET, SkyCash, GoPay, jakdojade.pl, zBiletem",
+      "en": "moBILET, SkyCash, GoPay, jakdojade.pl, zBiletem"
+    },
+    "validation": [
+      "qr"
+    ],
+    "channels": [
+      "app-third-party-confirm-in-vehicle"
+    ]
+  },
+  {
+    "type": "metrokarta",
+    "title": {
+      "pl": "Karta PEKA",
+      "en": "PEKA card"
+    },
+    "subtitle": {
+      "pl": "bilety okresowe i tPortmonetka",
+      "en": "period tickets and tPortmonetka e-wallet"
+    },
+    "validation": [
+      "tap"
+    ],
+    "channels": [
+      "city-card-office"
+    ],
+    "params": {
+      "servicePoint": {
+        "pl": "Punktu Obsługi Klienta ZTM",
+        "en": "a ZTM Customer Service Point"
+      },
+      "infoUrl": "https://www.ztm.poznan.pl/wszystko-o-peka/rodzaje-kart-peka/",
+      "cityCard": {
+        "pl": "kartę PEKA",
+        "en": "a PEKA card"
+      }
+    }
+  },
+  {
+    "type": "app",
+    "title": {
+      "pl": "Aplikacja PEKA",
+      "en": "PEKA app"
+    },
+    "subtitle": {
+      "pl": "tylko bilety okresowe; także na peka.poznan.pl",
+      "en": "period tickets only; also at peka.poznan.pl"
+    },
+    "validation": [
+      "none"
+    ],
+    "noValidationText": {
+      "pl": "Biletu okresowego nie trzeba kasować.",
+      "en": "A period ticket needs no validation."
+    },
+    "channels": [
+      "app-operator-period"
+    ],
+    "params": {
+      "access": "both",
+      "webShopUrl": "https://www.peka.poznan.pl"
+    }
+  },
+  {
+    "type": "office",
+    "subtitle": {
+      "pl": "Punkty Obsługi Klienta ZTM i Punkty Sprzedaży Biletów (kioski, sklepy)",
+      "en": "ZTM Customer Service Points and ticket sales points (kiosks, shops)"
+    },
+    "validation": [
+      "punch"
+    ],
+    "channels": [
+      "office",
+      "partner-shop"
+    ]
+  }
+]

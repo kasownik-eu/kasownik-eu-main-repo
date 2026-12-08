@@ -1,0 +1,33 @@
+[
+  {
+    "slug": "olsztyn",
+    "name": {
+      "pl": "Olsztyn"
+    },
+    "primary": true
+  },
+  {
+    "slug": "barczewo",
+    "name": {
+      "pl": "Barczewo"
+    }
+  },
+  {
+    "slug": "dywity",
+    "name": {
+      "pl": "Dywity"
+    }
+  },
+  {
+    "slug": "jonkowo",
+    "name": {
+      "pl": "Jonkowo"
+    }
+  },
+  {
+    "slug": "purda",
+    "name": {
+      "pl": "Purda"
+    }
+  }
+]

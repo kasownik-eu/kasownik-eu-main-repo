@@ -13,7 +13,9 @@
     "operatorDescriptionWithPlaces": "{operator} ({places}): ceny biletów, gdzie je kupić i jak skasować bilet krok po kroku. Dane sprawdzone w oficjalnych źródłach przewoźnika.",
     "cityDescription": "{city}: ile kosztuje bilet komunikacji miejskiej, gdzie go kupić i jak skasować. Ceny, strefy i kontakt — {operators}.",
     "citiesDescription": "Miasta, w których sprawdzisz ceny biletów komunikacji miejskiej, miejsca ich zakupu i sposób kasowania. Wybierz miasto i kup bilet krok po kroku.",
-    "operatorsDescription": "Przewoźnicy komunikacji miejskiej: ceny biletów, sposoby kupna i kasowania oraz strefy. Wybierz przewoźnika i sprawdź bilet krok po kroku."
+    "operatorsDescription": "Przewoźnicy komunikacji miejskiej: ceny biletów, sposoby kupna i kasowania oraz strefy. Wybierz przewoźnika i sprawdź bilet krok po kroku.",
+    "gameTitle": "Kasownik — gra: narysuj tor",
+    "gameDescription": "Mała gra ukryta w Kasowniku: narysuj tor palcem lub myszką, a po nim pojedzie tramwaj. Zbieraj bilety i monety, ale uważaj na kanarów w pojazdach."
   },
   "Og": {
     "slogan": "Bilety krok po kroku",
@@ -335,9 +337,7 @@
     "kicker": "Błąd 404 · Koniec torów",
     "title": "Dalej tory nie prowadzą",
     "lead": "Ta strona nie istnieje albo została przeniesiona. Tramwaj stoi, motorniczy rozkłada ręce. Wybierz inny kierunek:",
-    "depotTitle": "Skoro i tak stoimy w zajezdni…",
-    "playButton": "Zagraj w grę",
-    "playPlaceholder": "Tu uruchomi się gra (easter egg)."
+    "depotTitle": "Skoro i tak stoimy w zajezdni…"
   },
   "Llm": {
     "siteSummary": "Kasownik.eu to poradnik biletowy komunikacji miejskiej w Polsce: ile kosztują bilety, gdzie je kupić, jak skasować bilet i które strefy obejmuje. Dane są zbierane z oficjalnych stron przewoźników, przy każdym przewoźniku podajemy źródła i datę sprawdzenia.",
@@ -387,5 +387,29 @@
     "singleFare": "Jedna strefa taryfowa: cena nie zależy od strefy.",
     "relatedValidity": "Twój bilet",
     "rules": "Regulamin"
+  },
+  "Game": {
+    "title": "Narysuj tor",
+    "intro": "Rysuj palcem lub myszką. Tramwaj jedzie po torze w dół planszy, a plansza przesuwa się coraz szybciej.",
+    "hint": "Narysuj tor przed tramwajem i zbieraj monety",
+    "canvasLabel": "Pole gry: narysuj tor dla tramwaju",
+    "restart": "Od nowa",
+    "score": "Monety: {score}",
+    "gameOver": "Koniec gry",
+    "gameOverBody": "Zebrane monety: {score}. {reason, select, signal {Tramwaj minął czerwony sygnał.} obstacle {Tramwaj uderzył w przeszkodę.} other {Przód tramwaju dotknął górnej krawędzi.}}",
+    "playAgain": "Zagraj jeszcze raz",
+    "lives": "{lives, plural, one {# życie} few {# życia} many {# żyć} other {# życia}}",
+    "lifeLost": "Tracisz życie",
+    "lifeLostBody": "{reason, select, signal {Tramwaj minął czerwony sygnał.} obstacle {Tramwaj uderzył w przeszkodę.} other {Przód tramwaju dotknął górnej krawędzi.}} Pozostałe życia: {lives}.",
+    "tryAgain": "Spróbuj ponownie",
+    "nextLife": "Następne ♥ za {coins, plural, one {# monetę} few {# monety} many {# monet} other {# monety}}",
+    "best": "Twój rekord: {score}",
+    "newRecord": "Nowy rekord: {score}!",
+    "slow": "Skasowane! Zwalniamy: {seconds} s",
+    "invincible": "Bilet! Nieśmiertelność: {seconds} s",
+    "play": "Graj",
+    "close": "Zamknij grę",
+    "resume": "Dotknij lub kliknij, aby grać dalej",
+    "rotate": "Obróć telefon pionowo"
   }
 }

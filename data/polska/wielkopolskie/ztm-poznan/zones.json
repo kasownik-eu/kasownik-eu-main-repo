@@ -1,0 +1,56 @@
+{
+  "enabled": true,
+  "items": [
+    {
+      "name": {
+        "pl": "Strefa A",
+        "en": "Zone A"
+      },
+      "covers": {
+        "pl": "Poznań (bez przystanku Poznań-Wielkie)",
+        "en": "Poznań (except the Poznań-Wielkie stop)"
+      }
+    },
+    {
+      "name": {
+        "pl": "Strefa B",
+        "en": "Zone B"
+      },
+      "covers": {
+        "pl": "m.in. Luboń, Swarzędz, Suchy Las, Rokietnica, Koziegłowy, Plewiska",
+        "en": "e.g. Luboń, Swarzędz, Suchy Las, Rokietnica, Koziegłowy, Plewiska"
+      }
+    },
+    {
+      "name": {
+        "pl": "Strefa C",
+        "en": "Zone C"
+      },
+      "covers": {
+        "pl": "m.in. Mosina, Puszczykowo, Kórnik, Murowana Goślina, Tarnowo Podgórne, Dopiewo",
+        "en": "e.g. Mosina, Puszczykowo, Kórnik, Murowana Goślina, Tarnowo Podgórne, Dopiewo"
+      }
+    },
+    {
+      "name": {
+        "pl": "Strefa D",
+        "en": "Zone D"
+      },
+      "covers": {
+        "pl": "Zaniemyśl, Jeziory Małe, Jeziory Wielkie, Łękno",
+        "en": "Zaniemyśl, Jeziory Małe, Jeziory Wielkie, Łękno"
+      }
+    }
+  ],
+  "diagram": {
+    "type": "rings"
+  },
+  "noteTitle": {
+    "pl": "Kiedy strefy nie mają znaczenia",
+    "en": "When zones do not matter"
+  },
+  "note": {
+    "pl": "Bilety jednorazowe czasowe i opłaty z tPortmonetki nie są podzielone na strefy. Strefy dotyczą biletów 24-godzinnych, 7-dniowych i okresowych.",
+    "en": "Single time tickets and tPortmonetka fares have no zones. Zones apply to 24-hour, 7-day and period tickets."
+  }
+}

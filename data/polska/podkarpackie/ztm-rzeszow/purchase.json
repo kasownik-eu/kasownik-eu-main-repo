@@ -1,0 +1,94 @@
+[
+  {
+    "type": "machine",
+    "subtitle": {
+      "pl": "biletomaty stacjonarne i mobilne",
+      "en": "stationary and on-board ticket machines"
+    },
+    "validation": [
+      "punch"
+    ],
+    "channels": [
+      "machine-print-unvalidated-ticket",
+      "machine-vehicle-print-unvalidated-ticket"
+    ]
+  },
+  {
+    "type": "contactless",
+    "subtitle": {
+      "pl": "kasowniki z symbolami VISA i Mastercard",
+      "en": "validators marked with VISA and Mastercard"
+    },
+    "validation": [
+      "tap"
+    ],
+    "channels": [
+      "contactless-select-single-tap"
+    ]
+  },
+  {
+    "type": "app",
+    "subtitle": {
+      "pl": "Jadę Rzeszów",
+      "en": "Jadę Rzeszów"
+    },
+    "channels": [
+      "app-operator-activate-in-vehicle"
+    ],
+    "params": {
+      "access": "app"
+    }
+  },
+  {
+    "type": "app",
+    "subtitle": {
+      "pl": "zbiletem.pl, moBiLET, SkyCash",
+      "en": "zbiletem.pl, moBiLET, SkyCash"
+    },
+    "channels": [
+      "app-third-party-activate-in-vehicle"
+    ]
+  },
+  {
+    "type": "metrokarta",
+    "title": {
+      "pl": "Rzeszowska Karta Miejska",
+      "en": "Rzeszów City Card"
+    },
+    "subtitle": {
+      "pl": "Punkty Obsługi Podróżnego, biletomaty stacjonarne, serwis E-BILET",
+      "en": "passenger service points, stationary machines, the E-BILET website"
+    },
+    "validation": [
+      "tap"
+    ],
+    "channels": [
+      "city-card-office-or-machine"
+    ],
+    "params": {
+      "servicePoint": {
+        "pl": "Punktu Obsługi Podróżnego",
+        "en": "a Passenger Service Point"
+      },
+      "infoUrl": "https://kartartm.erzeszow.pl/Info?pg=8",
+      "cityCard": {
+        "pl": "Rzeszowską Kartę Miejską",
+        "en": "a Rzeszów City Card"
+      }
+    }
+  },
+  {
+    "type": "office",
+    "subtitle": {
+      "pl": "Punkty Obsługi Podróżnego i punkty sprzedaży innych firm",
+      "en": "passenger service points and third-party points of sale"
+    },
+    "validation": [
+      "punch"
+    ],
+    "channels": [
+      "office",
+      "partner-shop"
+    ]
+  }
+]
