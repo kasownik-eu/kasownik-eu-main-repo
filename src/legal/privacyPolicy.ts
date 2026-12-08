@@ -13,7 +13,7 @@ export const PRIVACY_DEFAULTS = {
   AI_PROVIDER: 'Przykładowy Dostawca AI',
   RETENTION_REPORTS: '12 miesięcy',
   RETENTION_LOGS: '30 dni',
-  UPDATED_AT: '1 stycznia 2000 r.',
+  PRIVACY_POLICY_UPDATED_AT: '1 stycznia 2000 r.',
 }
 
 type Name = keyof typeof PRIVACY_DEFAULTS

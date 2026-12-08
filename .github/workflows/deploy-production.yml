@@ -49,7 +49,7 @@ jobs:
           AI_PROVIDER: ${{ vars.AI_PROVIDER }}
           RETENTION_REPORTS: ${{ vars.RETENTION_REPORTS }}
           RETENTION_LOGS: ${{ vars.RETENTION_LOGS }}
-          UPDATED_AT: ${{ vars.UPDATED_AT }}
+          PRIVACY_POLICY_UPDATED_AT: ${{ vars.PRIVACY_POLICY_UPDATED_AT }}
       - run: npm run check:og
       - run: npm run check:llm
 

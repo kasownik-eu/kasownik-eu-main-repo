@@ -14,9 +14,6 @@ The site is a static export (`output: 'export'`, HTML in `out/`) built from JSON
 ## Privacy policy
 `/pl/polityka-prywatnosci` is Polish only (a deliberate exception to "a route in both locales"). Text: `legal/polityka-prywatnosci.html`; its `{{NAME}}` placeholders are filled at build time from environment variables (GitHub Actions variables in the deploy workflows), with example defaults in `src/legal/privacyPolicy.ts`. A new placeholder needs a default there, a line in both deploy workflows and in `.env.example`. Linked from `SiteFooter`.
 
-## Privacy policy
-`/pl/polityka-prywatnosci` is Polish only (a deliberate exception to "a route in both locales"). Text: `legal/polityka-prywatnosci.html`; its `{{NAME}}` placeholders are filled at build time from environment variables (GitHub Actions variables in the deploy workflows), with example defaults in `src/legal/privacyPolicy.ts`. A new placeholder needs a default there, a line in both deploy workflows and in `.env.example`. Linked from `SiteFooter`.
-
 ## Site search
 - One component for every search bar: `src/components/search/SiteSearch.tsx` (`variant` inline/menu, controlled `query` for list pages). Don't add another search field; list filters use `useSearch()` from `src/search/useSearch.ts`.
 - Data comes from `getSearchData()` → `/search/<locale>.json`, cached in IndexedDB by version. Bump `SEARCH_FORMAT` in `src/search/config.ts` when the document shape or MiniSearch options change.
