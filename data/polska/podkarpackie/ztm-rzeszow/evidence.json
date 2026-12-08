@@ -1,0 +1,212 @@
+{
+  "verifiedAt": "2026-12-07",
+  "facts": [
+    {
+      "file": "zones",
+      "path": "items[0].name.pl",
+      "value": "Strefa A",
+      "url": "https://rtm.erzeszow.pl/bilety-strefy/",
+      "xpath": "//div[contains(@class,'entry-content')]",
+      "quote": "STREFA A Wszystkie przystanki na terenie Rzeszowa"
+    },
+    {
+      "file": "zones",
+      "path": "items[1].name.pl",
+      "value": "Strefa B",
+      "url": "https://rtm.erzeszow.pl/bilety-strefy/",
+      "xpath": "//div[contains(@class,'entry-content')]",
+      "quote": "STREFA B Pozostałe przystanki poza granicami Rzeszowa"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].type",
+      "value": "machine",
+      "url": "https://rtm.erzeszow.pl/biletomaty/",
+      "xpath": "//div[contains(@class,'entry-content')]",
+      "quote": "LOKALIZACJA BILETOMATÓW STACJONARNYCH"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].channels[0]",
+      "value": "machine-print-unvalidated-ticket",
+      "url": "https://kartartm.erzeszow.pl/Info?pg=9",
+      "quote": "Aby skasować bilet papierowy należy wsunąć bilet do szczeliny kasownika"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].type",
+      "value": "contactless",
+      "url": "https://rtm.erzeszow.pl/bilety-kasownik/",
+      "xpath": "//div[contains(@class,'entry-content')]",
+      "quote": "Bilet 60-minutowy / jednorazowy można kupić bezgotówkowo bezpośrednio w kasowniku w autobusach komunikacji miejskiej."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].channels[0]",
+      "value": "contactless-select-single-tap",
+      "url": "https://rtm.erzeszow.pl/bilety-kasownik/",
+      "xpath": "//div[contains(@class,'entry-content')]",
+      "quote": "Płatności dokonuje się przykładając kartę bankową do czytnika."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].type",
+      "value": "app",
+      "url": "https://play.google.com/store/apps/details?id=com.norbsoft.mera.go.rzeszow&hl=pl",
+      "quote": "Aplikacja pozwala na zakup biletów komunikacji miejskiej w Rzeszowie."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].type",
+      "value": "metrokarta",
+      "url": "https://kartartm.erzeszow.pl/Info?pg=8",
+      "quote": "Rzeszowska Kartę Miejską imienną / na okaziciela można uzyskać bezpośrednio w Punkcie Obsługi Podróżnego."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].channels[0]",
+      "value": "city-card-office-or-machine",
+      "url": "https://kartartm.erzeszow.pl/Info?pg=5",
+      "quote": "Rzeszowską Kartę Miejską można doładować w dowolnym Punkcie Obsługi Podróżnego w wyznaczonych godzinach lub całodobowo w biletomatach stacjonarnych"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].params.servicePoint.pl",
+      "value": "Punktu Obsługi Podróżnego",
+      "url": "https://kartartm.erzeszow.pl/Info?pg=8",
+      "quote": "Rzeszowska Kartę Miejską imienną / na okaziciela można uzyskać bezpośrednio w Punkcie Obsługi Podróżnego."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].params.cityCard.pl",
+      "value": "Rzeszowską Kartę Miejską",
+      "url": "https://kartartm.erzeszow.pl/Info?pg=8",
+      "quote": "Rzeszowska Kartę Miejską imienną / na okaziciela można uzyskać bezpośrednio w Punkcie Obsługi Podróżnego."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].params.infoUrl",
+      "value": "https://kartartm.erzeszow.pl/Info?pg=8",
+      "url": "https://kartartm.erzeszow.pl/Info?pg=8",
+      "quote": "Jak mogę otrzymać kartę miejską?"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[5].type",
+      "value": "office",
+      "url": "https://rtm.erzeszow.pl/punkty-sprzedazy/",
+      "xpath": "//div[contains(@class,'entry-content')]",
+      "quote": "Punkt Obsługi Podróżnego prowadzi sprzedaż detaliczną i hurtową, oraz personalizację kart RKM."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[5].channels[0]",
+      "value": "office",
+      "url": "https://rtm.erzeszow.pl/punkty-sprzedazy/",
+      "xpath": "//div[contains(@class,'entry-content')]",
+      "quote": "Punkt Obsługi Podróżnego prowadzi sprzedaż detaliczną i hurtową, oraz personalizację kart RKM."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[5].channels[1]",
+      "value": "partner-shop",
+      "url": "https://rtm.erzeszow.pl/punkty-sprzedazy/",
+      "xpath": "//div[contains(@class,'entry-content')]",
+      "quote": "prowadzi wyłącznie hurtową sprzedaż biletów dla podmiotów zajmujących się ich dalszą dystrybucją."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[0]",
+      "value": "paper-unvalidated",
+      "url": "https://kartartm.erzeszow.pl/Info?pg=9",
+      "quote": "Aby skasować bilet papierowy należy wsunąć bilet do szczeliny kasownika"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].pairs[0]",
+      "value": "payment-card-select-single-tap",
+      "url": "https://rtm.erzeszow.pl/bilety-kasownik/",
+      "xpath": "//div[contains(@class,'entry-content')]",
+      "quote": "Płatności dokonuje się przykładając kartę bankową do czytnika."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[28].pairs[0]",
+      "value": "city-card-period",
+      "url": "https://kartartm.erzeszow.pl/Info?pg=5",
+      "quote": "Wybrać rodzaj biletu (bilet okresowy lub elektroniczna portmonetka)"
+    },
+    {
+      "file": "operator",
+      "path": "servicePoint.pl",
+      "value": "pl. Lisa-Kuli 20, pon.–pt. 7:00–17:00",
+      "url": "https://rtm.erzeszow.pl/punkty-sprzedazy/",
+      "xpath": "//div[contains(@class,'entry-content')]",
+      "quote": "Punkt Obsługi Podróżnego przy pl. Lisa Kuli 20"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[63].priceNormal",
+      "value": 170,
+      "url": "https://rtm.erzeszow.pl/bilet-zintegrowany-pociag-autobus-cennik/",
+      "xpath": "//div[contains(@class,'entry-content')]",
+      "quote": "strefa A i B | strefa I | normalny | 170,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[63].priceReduced",
+      "value": 83.3,
+      "url": "https://rtm.erzeszow.pl/bilet-zintegrowany-pociag-autobus-cennik/",
+      "xpath": "//div[contains(@class,'entry-content')]",
+      "quote": "strefa A i B | strefa I | normalny | 170,00 z ulgą 49% | 86,70 z ulgą 51% | 83,30"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[64].priceNormal",
+      "value": 220,
+      "url": "https://rtm.erzeszow.pl/bilet-zintegrowany-pociag-autobus-cennik/",
+      "xpath": "//div[contains(@class,'entry-content')]",
+      "quote": "strefa II | normalny | 220,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[64].priceReduced",
+      "value": 107.8,
+      "url": "https://rtm.erzeszow.pl/bilet-zintegrowany-pociag-autobus-cennik/",
+      "xpath": "//div[contains(@class,'entry-content')]",
+      "quote": "strefa II | normalny | 220,00 z ulgą 49% | 112,20 z ulgą 51% | 107,80"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[65].priceNormal",
+      "value": 290,
+      "url": "https://rtm.erzeszow.pl/bilet-zintegrowany-pociag-autobus-cennik/",
+      "xpath": "//div[contains(@class,'entry-content')]",
+      "quote": "strefa III | normalny | 290,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[65].priceReduced",
+      "value": 142.1,
+      "url": "https://rtm.erzeszow.pl/bilet-zintegrowany-pociag-autobus-cennik/",
+      "xpath": "//div[contains(@class,'entry-content')]",
+      "quote": "strefa III | normalny | 290,00 z ulgą 49% | 147,90 z ulgą 51% | 142,10"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[66].priceNormal",
+      "value": 330,
+      "url": "https://rtm.erzeszow.pl/bilet-zintegrowany-pociag-autobus-cennik/",
+      "xpath": "//div[contains(@class,'entry-content')]",
+      "quote": "Strefa IV | normalny | 330,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[66].priceReduced",
+      "value": 161.7,
+      "url": "https://rtm.erzeszow.pl/bilet-zintegrowany-pociag-autobus-cennik/",
+      "xpath": "//div[contains(@class,'entry-content')]",
+      "quote": "Strefa IV | normalny | 330,00 z ulgą 49% | 168,30 z ulgą 51% | 161,70"
+    }
+  ]
+}

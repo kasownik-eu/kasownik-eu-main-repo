@@ -16,7 +16,7 @@ import { ogMetadata, type OgInput } from '@/og/meta'
 // og:title, og:description, og:site_name, og:locale and the picture.
 
 export type Route =
-  | { pathname: '/' | '/cities' | '/operators' | typeof PRIVACY_PATHNAME }
+  | { pathname: '/' | '/cities' | '/operators' | '/game' | typeof PRIVACY_PATHNAME }
   | ReturnType<typeof cityHref>
   | ReturnType<typeof operatorHref>
 
@@ -40,6 +40,8 @@ type Options = {
   date?: string | null
   // The page has a Markdown twin (<URL>index.html.md) for language models: advertised as <link rel="alternate">
   markdown?: boolean
+  // Hidden pages (the game) stay out of search results
+  noindex?: boolean
   // Languages the page exists in, when not all of them
   locales?: readonly Locale[]
 }
@@ -52,6 +54,7 @@ export const pageMetadata = async ({
   picture,
   date,
   markdown,
+  noindex,
   locales = routing.locales,
 }: Options): Promise<Metadata> => {
   const og = await getTranslations({ locale, namespace: 'Og' })
@@ -75,6 +78,7 @@ export const pageMetadata = async ({
   return {
     title,
     description,
+    ...(noindex ? { robots: { index: false, follow: false } } : {}),
     authors: [{ name: SITE_AUTHOR, url: SITE_URL }],
     alternates: {
       canonical: url,

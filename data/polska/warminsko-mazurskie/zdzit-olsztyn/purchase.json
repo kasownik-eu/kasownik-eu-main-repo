@@ -1,0 +1,87 @@
+[
+  {
+    "type": "machine",
+    "subtitle": {
+      "pl": "na przystankach (gotówka, karta, BLIK) oraz w autobusach i tramwajach (karta)",
+      "en": "at stops (cash, card, BLIK) and on buses and trams (card)"
+    },
+    "validation": [
+      "punch"
+    ],
+    "channels": [
+      "machine-print-unvalidated-ticket",
+      "machine-vehicle-print-unvalidated-ticket"
+    ]
+  },
+  {
+    "type": "app",
+    "subtitle": {
+      "pl": "Nasz Olsztyn",
+      "en": "Nasz Olsztyn"
+    },
+    "validation": [
+      "qr"
+    ],
+    "channels": [
+      "app-operator-confirm-in-vehicle"
+    ],
+    "params": {
+      "access": "app"
+    }
+  },
+  {
+    "type": "app",
+    "title": {
+      "pl": "Inne aplikacje",
+      "en": "Other apps"
+    },
+    "subtitle": {
+      "pl": "moBILET, zBiletem.pl, SkyCash",
+      "en": "moBILET, zBiletem.pl, SkyCash"
+    },
+    "validation": [
+      "none"
+    ],
+    "channels": [
+      "app-third-party-active-on-purchase"
+    ]
+  },
+  {
+    "type": "metrokarta",
+    "title": {
+      "pl": "Olsztyńska Karta Miejska",
+      "en": "Olsztyn City Card"
+    },
+    "subtitle": {
+      "pl": "bilety okresowe zapisane na karcie",
+      "en": "period tickets stored on the card"
+    },
+    "channels": [
+      "city-card-office-or-machine"
+    ],
+    "params": {
+      "servicePoint": {
+        "pl": "Punktu Obsługi Klienta ZDZiT",
+        "en": "a ZDZiT Customer Service Point"
+      },
+      "infoUrl": "https://kartamiejska.olsztyn.eu/Info/WydanieKarty",
+      "cityCard": {
+        "pl": "Olsztyńską Kartę Miejską",
+        "en": "an Olsztyn City Card"
+      }
+    }
+  },
+  {
+    "type": "office",
+    "subtitle": {
+      "pl": "Punkty Obsługi Klienta ZDZiT",
+      "en": "ZDZiT Customer Service Points"
+    },
+    "validation": [
+      "punch"
+    ],
+    "channels": [
+      "office"
+    ]
+  }
+]

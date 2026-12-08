@@ -1,0 +1,1684 @@
+{
+  "tickets": [
+    {
+      "category": "single",
+      "name": {
+        "pl": "60-minutowy / jednoprzejazdowy (strefa A)",
+        "en": "60-minute / single-ride (zone A)"
+      },
+      "validity": {
+        "pl": "60 minut lub 1 kurs",
+        "en": "60 minutes or 1 trip"
+      },
+      "scope": {
+        "pl": "Strefa A",
+        "en": "Zone A"
+      },
+      "priceNormal": 5,
+      "priceReduced": 2.5,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, aplikacja",
+        "en": "ticket machine, point of sale, app"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "app-activate-in-vehicle"
+      ],
+      "notes": {
+        "pl": "Bez przesiadek ważny do końca kursu. Aktywując go w aplikacji, podaj numer boczny autobusu.",
+        "en": "Without changing buses it is valid until the end of the trip. When activating it in the app, enter the bus side number."
+      }
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "60-minutowy / jednoprzejazdowy (strefa B)",
+        "en": "60-minute / single-ride (zone B)"
+      },
+      "validity": {
+        "pl": "60 minut lub 1 kurs",
+        "en": "60 minutes or 1 trip"
+      },
+      "scope": {
+        "pl": "Strefa B",
+        "en": "Zone B"
+      },
+      "priceNormal": 4.4,
+      "priceReduced": 2.2,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, aplikacja",
+        "en": "ticket machine, point of sale, app"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "app-activate-in-vehicle"
+      ],
+      "notes": {
+        "pl": "Bez przesiadek ważny do końca kursu. Aktywując go w aplikacji, podaj numer boczny autobusu.",
+        "en": "Without changing buses it is valid until the end of the trip. When activating it in the app, enter the bus side number."
+      }
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "60-minutowy / jednoprzejazdowy (strefy A+B)",
+        "en": "60-minute / single-ride (zones A+B)"
+      },
+      "validity": {
+        "pl": "60 minut lub 1 kurs",
+        "en": "60 minutes or 1 trip"
+      },
+      "scope": {
+        "pl": "Strefy A i B",
+        "en": "Zones A and B"
+      },
+      "priceNormal": 6.2,
+      "priceReduced": 3.1,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, aplikacja",
+        "en": "ticket machine, point of sale, app"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "app-activate-in-vehicle"
+      ],
+      "notes": {
+        "pl": "Bez przesiadek ważny do końca kursu. Aktywując go w aplikacji, podaj numer boczny autobusu.",
+        "en": "Without changing buses it is valid until the end of the trip. When activating it in the app, enter the bus side number."
+      }
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "60-minutowy kupiony kartą w kasowniku (strefa A)",
+        "en": "60-minute bought by card at the validator (zone A)"
+      },
+      "validity": {
+        "pl": "60 minut lub 1 kurs",
+        "en": "60 minutes or 1 trip"
+      },
+      "scope": {
+        "pl": "Strefa A",
+        "en": "Zone A"
+      },
+      "priceNormal": 4.8,
+      "priceReduced": 2.4,
+      "whereToBuy": {
+        "pl": "karta płatnicza w kasowniku",
+        "en": "payment card at the validator"
+      },
+      "pairs": [
+        "payment-card-select-single-tap"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "60-minutowy kupiony kartą w kasowniku (strefa B)",
+        "en": "60-minute bought by card at the validator (zone B)"
+      },
+      "validity": {
+        "pl": "60 minut lub 1 kurs",
+        "en": "60 minutes or 1 trip"
+      },
+      "scope": {
+        "pl": "Strefa B",
+        "en": "Zone B"
+      },
+      "priceNormal": 4.2,
+      "priceReduced": 2.1,
+      "whereToBuy": {
+        "pl": "karta płatnicza w kasowniku",
+        "en": "payment card at the validator"
+      },
+      "pairs": [
+        "payment-card-select-single-tap"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "60-minutowy kupiony kartą w kasowniku (strefy A+B)",
+        "en": "60-minute bought by card at the validator (zones A+B)"
+      },
+      "validity": {
+        "pl": "60 minut lub 1 kurs",
+        "en": "60 minutes or 1 trip"
+      },
+      "scope": {
+        "pl": "Strefy A i B",
+        "en": "Zones A and B"
+      },
+      "priceNormal": 6,
+      "priceReduced": 3,
+      "whereToBuy": {
+        "pl": "karta płatnicza w kasowniku",
+        "en": "payment card at the validator"
+      },
+      "pairs": [
+        "payment-card-select-single-tap"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "90-minutowy (strefa A)",
+        "en": "90-minute (zone A)"
+      },
+      "validity": {
+        "pl": "90 minut",
+        "en": "90 minutes"
+      },
+      "scope": {
+        "pl": "Strefa A",
+        "en": "Zone A"
+      },
+      "priceNormal": 8.2,
+      "priceReduced": 4.1,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, aplikacja",
+        "en": "ticket machine, point of sale, app"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "app-activate-in-vehicle"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "90-minutowy (strefy A+B)",
+        "en": "90-minute (zones A+B)"
+      },
+      "validity": {
+        "pl": "90 minut",
+        "en": "90 minutes"
+      },
+      "scope": {
+        "pl": "Strefy A i B",
+        "en": "Zones A and B"
+      },
+      "priceNormal": 10.2,
+      "priceReduced": 5.1,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, aplikacja",
+        "en": "ticket machine, point of sale, app"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "app-activate-in-vehicle"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Z portmonetki RKM: 1 przystanek (strefa A)",
+        "en": "City card e-wallet: 1 stop (zone A)"
+      },
+      "validity": {
+        "pl": "1 kurs bez przesiadki",
+        "en": "1 trip, no changes"
+      },
+      "scope": {
+        "pl": "Strefa A",
+        "en": "Zone A"
+      },
+      "priceNormal": 2.5,
+      "priceReduced": 1.25,
+      "pairs": [
+        "city-card-start-stop"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Z portmonetki RKM: 2 przystanki (strefa A)",
+        "en": "City card e-wallet: 2 stops (zone A)"
+      },
+      "validity": {
+        "pl": "1 kurs bez przesiadki",
+        "en": "1 trip, no changes"
+      },
+      "scope": {
+        "pl": "Strefa A",
+        "en": "Zone A"
+      },
+      "priceNormal": 3.5,
+      "priceReduced": 1.75,
+      "pairs": [
+        "city-card-start-stop"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Z portmonetki RKM: 3 przystanki (strefa A)",
+        "en": "City card e-wallet: 3 stops (zone A)"
+      },
+      "validity": {
+        "pl": "1 kurs bez przesiadki",
+        "en": "1 trip, no changes"
+      },
+      "scope": {
+        "pl": "Strefa A",
+        "en": "Zone A"
+      },
+      "priceNormal": 4,
+      "priceReduced": 2,
+      "pairs": [
+        "city-card-start-stop"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Z portmonetki RKM: 4 przystanki (strefa A)",
+        "en": "City card e-wallet: 4 stops (zone A)"
+      },
+      "validity": {
+        "pl": "1 kurs bez przesiadki",
+        "en": "1 trip, no changes"
+      },
+      "scope": {
+        "pl": "Strefa A",
+        "en": "Zone A"
+      },
+      "priceNormal": 4.3,
+      "priceReduced": 2.15,
+      "pairs": [
+        "city-card-start-stop"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Z portmonetki RKM: 5 przystanków (strefa A)",
+        "en": "City card e-wallet: 5 stops (zone A)"
+      },
+      "validity": {
+        "pl": "1 kurs bez przesiadki",
+        "en": "1 trip, no changes"
+      },
+      "scope": {
+        "pl": "Strefa A",
+        "en": "Zone A"
+      },
+      "priceNormal": 4.6,
+      "priceReduced": 2.3,
+      "pairs": [
+        "city-card-start-stop"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Z portmonetki RKM: 6 i więcej przystanków (strefa A)",
+        "en": "City card e-wallet: 6 or more stops (zone A)"
+      },
+      "validity": {
+        "pl": "1 kurs bez przesiadki",
+        "en": "1 trip, no changes"
+      },
+      "scope": {
+        "pl": "Strefa A",
+        "en": "Zone A"
+      },
+      "priceNormal": 4.8,
+      "priceReduced": 2.4,
+      "pairs": [
+        "city-card-start-stop"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Z portmonetki RKM: 1 przystanek (strefa B)",
+        "en": "City card e-wallet: 1 stop (zone B)"
+      },
+      "validity": {
+        "pl": "1 kurs bez przesiadki",
+        "en": "1 trip, no changes"
+      },
+      "scope": {
+        "pl": "Strefa B",
+        "en": "Zone B"
+      },
+      "priceNormal": 2.2,
+      "priceReduced": 1.1,
+      "pairs": [
+        "city-card-start-stop"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Z portmonetki RKM: 2 przystanki (strefa B)",
+        "en": "City card e-wallet: 2 stops (zone B)"
+      },
+      "validity": {
+        "pl": "1 kurs bez przesiadki",
+        "en": "1 trip, no changes"
+      },
+      "scope": {
+        "pl": "Strefa B",
+        "en": "Zone B"
+      },
+      "priceNormal": 3.1,
+      "priceReduced": 1.55,
+      "pairs": [
+        "city-card-start-stop"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Z portmonetki RKM: 3 przystanki (strefa B)",
+        "en": "City card e-wallet: 3 stops (zone B)"
+      },
+      "validity": {
+        "pl": "1 kurs bez przesiadki",
+        "en": "1 trip, no changes"
+      },
+      "scope": {
+        "pl": "Strefa B",
+        "en": "Zone B"
+      },
+      "priceNormal": 3.5,
+      "priceReduced": 1.75,
+      "pairs": [
+        "city-card-start-stop"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Z portmonetki RKM: 4 przystanki (strefa B)",
+        "en": "City card e-wallet: 4 stops (zone B)"
+      },
+      "validity": {
+        "pl": "1 kurs bez przesiadki",
+        "en": "1 trip, no changes"
+      },
+      "scope": {
+        "pl": "Strefa B",
+        "en": "Zone B"
+      },
+      "priceNormal": 3.8,
+      "priceReduced": 1.9,
+      "pairs": [
+        "city-card-start-stop"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Z portmonetki RKM: 5 przystanków (strefa B)",
+        "en": "City card e-wallet: 5 stops (zone B)"
+      },
+      "validity": {
+        "pl": "1 kurs bez przesiadki",
+        "en": "1 trip, no changes"
+      },
+      "scope": {
+        "pl": "Strefa B",
+        "en": "Zone B"
+      },
+      "priceNormal": 4,
+      "priceReduced": 2,
+      "pairs": [
+        "city-card-start-stop"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Z portmonetki RKM: 6 i więcej przystanków (strefa B)",
+        "en": "City card e-wallet: 6 or more stops (zone B)"
+      },
+      "validity": {
+        "pl": "1 kurs bez przesiadki",
+        "en": "1 trip, no changes"
+      },
+      "scope": {
+        "pl": "Strefa B",
+        "en": "Zone B"
+      },
+      "priceNormal": 4.2,
+      "priceReduced": 2.1,
+      "pairs": [
+        "city-card-start-stop"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Z portmonetki RKM: 1 przystanek (strefy A+B)",
+        "en": "City card e-wallet: 1 stop (zones A+B)"
+      },
+      "validity": {
+        "pl": "1 kurs bez przesiadki",
+        "en": "1 trip, no changes"
+      },
+      "scope": {
+        "pl": "Strefy A i B",
+        "en": "Zones A and B"
+      },
+      "priceNormal": 3.1,
+      "priceReduced": 1.55,
+      "pairs": [
+        "city-card-start-stop"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Z portmonetki RKM: 2 przystanki (strefy A+B)",
+        "en": "City card e-wallet: 2 stops (zones A+B)"
+      },
+      "validity": {
+        "pl": "1 kurs bez przesiadki",
+        "en": "1 trip, no changes"
+      },
+      "scope": {
+        "pl": "Strefy A i B",
+        "en": "Zones A and B"
+      },
+      "priceNormal": 4.3,
+      "priceReduced": 2.15,
+      "pairs": [
+        "city-card-start-stop"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Z portmonetki RKM: 3 przystanki (strefy A+B)",
+        "en": "City card e-wallet: 3 stops (zones A+B)"
+      },
+      "validity": {
+        "pl": "1 kurs bez przesiadki",
+        "en": "1 trip, no changes"
+      },
+      "scope": {
+        "pl": "Strefy A i B",
+        "en": "Zones A and B"
+      },
+      "priceNormal": 5,
+      "priceReduced": 2.5,
+      "pairs": [
+        "city-card-start-stop"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Z portmonetki RKM: 4 przystanki (strefy A+B)",
+        "en": "City card e-wallet: 4 stops (zones A+B)"
+      },
+      "validity": {
+        "pl": "1 kurs bez przesiadki",
+        "en": "1 trip, no changes"
+      },
+      "scope": {
+        "pl": "Strefy A i B",
+        "en": "Zones A and B"
+      },
+      "priceNormal": 5.4,
+      "priceReduced": 2.7,
+      "pairs": [
+        "city-card-start-stop"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Z portmonetki RKM: 5 przystanków (strefy A+B)",
+        "en": "City card e-wallet: 5 stops (zones A+B)"
+      },
+      "validity": {
+        "pl": "1 kurs bez przesiadki",
+        "en": "1 trip, no changes"
+      },
+      "scope": {
+        "pl": "Strefy A i B",
+        "en": "Zones A and B"
+      },
+      "priceNormal": 5.7,
+      "priceReduced": 2.85,
+      "pairs": [
+        "city-card-start-stop"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Z portmonetki RKM: 6 i więcej przystanków (strefy A+B)",
+        "en": "City card e-wallet: 6 or more stops (zones A+B)"
+      },
+      "validity": {
+        "pl": "1 kurs bez przesiadki",
+        "en": "1 trip, no changes"
+      },
+      "scope": {
+        "pl": "Strefy A i B",
+        "en": "Zones A and B"
+      },
+      "priceNormal": 6,
+      "priceReduced": 3,
+      "pairs": [
+        "city-card-start-stop"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "24-godzinny (strefa A)",
+        "en": "24-hour (zone A)"
+      },
+      "validity": {
+        "pl": "24 godziny",
+        "en": "24 hours"
+      },
+      "scope": {
+        "pl": "Strefa A",
+        "en": "Zone A"
+      },
+      "priceNormal": 18,
+      "priceReduced": 9,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, aplikacja",
+        "en": "ticket machine, point of sale, app"
+      },
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-activate-in-vehicle-timed"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "24-godzinny (strefy A+B)",
+        "en": "24-hour (zones A+B)"
+      },
+      "validity": {
+        "pl": "24 godziny",
+        "en": "24 hours"
+      },
+      "scope": {
+        "pl": "Strefy A i B",
+        "en": "Zones A and B"
+      },
+      "priceNormal": 23,
+      "priceReduced": 11.5,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, aplikacja",
+        "en": "ticket machine, point of sale, app"
+      },
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-activate-in-vehicle-timed"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "5-dniowy imienny (strefa A)",
+        "en": "5-day personal (zone A)"
+      },
+      "validity": {
+        "pl": "5 dni",
+        "en": "5 days"
+      },
+      "scope": {
+        "pl": "Strefa A",
+        "en": "Zone A"
+      },
+      "priceNormal": 40,
+      "priceReduced": 20,
+      "whereToBuy": {
+        "pl": "aplikacja, sklep internetowy, automat biletowy stacjonarny, Punkt Obsługi Podróżnego",
+        "en": "app, online shop, stationary ticket machine, passenger service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "5-dniowy imienny (strefa B)",
+        "en": "5-day personal (zone B)"
+      },
+      "validity": {
+        "pl": "5 dni",
+        "en": "5 days"
+      },
+      "scope": {
+        "pl": "Strefa B",
+        "en": "Zone B"
+      },
+      "priceNormal": 35,
+      "priceReduced": 17.5,
+      "whereToBuy": {
+        "pl": "aplikacja, sklep internetowy, automat biletowy stacjonarny, Punkt Obsługi Podróżnego",
+        "en": "app, online shop, stationary ticket machine, passenger service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "5-dniowy imienny (strefy A+B)",
+        "en": "5-day personal (zones A+B)"
+      },
+      "validity": {
+        "pl": "5 dni",
+        "en": "5 days"
+      },
+      "scope": {
+        "pl": "Strefy A i B",
+        "en": "Zones A and B"
+      },
+      "priceNormal": 49,
+      "priceReduced": 24.5,
+      "whereToBuy": {
+        "pl": "aplikacja, sklep internetowy, automat biletowy stacjonarny, Punkt Obsługi Podróżnego",
+        "en": "app, online shop, stationary ticket machine, passenger service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "30-dniowy imienny (strefa A)",
+        "en": "30-day personal (zone A)"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefa A",
+        "en": "Zone A"
+      },
+      "priceNormal": 125,
+      "priceReduced": 62.5,
+      "whereToBuy": {
+        "pl": "aplikacja, sklep internetowy, automat biletowy stacjonarny, Punkt Obsługi Podróżnego",
+        "en": "app, online shop, stationary ticket machine, passenger service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "30-dniowy imienny (strefa B)",
+        "en": "30-day personal (zone B)"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefa B",
+        "en": "Zone B"
+      },
+      "priceNormal": 110,
+      "priceReduced": 55,
+      "whereToBuy": {
+        "pl": "aplikacja, sklep internetowy, automat biletowy stacjonarny, Punkt Obsługi Podróżnego",
+        "en": "app, online shop, stationary ticket machine, passenger service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "30-dniowy imienny (strefy A+B)",
+        "en": "30-day personal (zones A+B)"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefy A i B",
+        "en": "Zones A and B"
+      },
+      "priceNormal": 155,
+      "priceReduced": 77.5,
+      "whereToBuy": {
+        "pl": "aplikacja, sklep internetowy, automat biletowy stacjonarny, Punkt Obsługi Podróżnego",
+        "en": "app, online shop, stationary ticket machine, passenger service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny imienny (strefa A)",
+        "en": "Monthly personal (zone A)"
+      },
+      "validity": {
+        "pl": "miesiąc kalendarzowy",
+        "en": "calendar month"
+      },
+      "scope": {
+        "pl": "Strefa A",
+        "en": "Zone A"
+      },
+      "priceNormal": 125,
+      "priceReduced": 62.5,
+      "whereToBuy": {
+        "pl": "aplikacja, sklep internetowy, automat biletowy stacjonarny, Punkt Obsługi Podróżnego",
+        "en": "app, online shop, stationary ticket machine, passenger service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny imienny (strefa B)",
+        "en": "Monthly personal (zone B)"
+      },
+      "validity": {
+        "pl": "miesiąc kalendarzowy",
+        "en": "calendar month"
+      },
+      "scope": {
+        "pl": "Strefa B",
+        "en": "Zone B"
+      },
+      "priceNormal": 110,
+      "priceReduced": 55,
+      "whereToBuy": {
+        "pl": "aplikacja, sklep internetowy, automat biletowy stacjonarny, Punkt Obsługi Podróżnego",
+        "en": "app, online shop, stationary ticket machine, passenger service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny imienny (strefy A+B)",
+        "en": "Monthly personal (zones A+B)"
+      },
+      "validity": {
+        "pl": "miesiąc kalendarzowy",
+        "en": "calendar month"
+      },
+      "scope": {
+        "pl": "Strefy A i B",
+        "en": "Zones A and B"
+      },
+      "priceNormal": 155,
+      "priceReduced": 77.5,
+      "whereToBuy": {
+        "pl": "aplikacja, sklep internetowy, automat biletowy stacjonarny, Punkt Obsługi Podróżnego",
+        "en": "app, online shop, stationary ticket machine, passenger service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny na okaziciela (strefa A)",
+        "en": "Monthly bearer (zone A)"
+      },
+      "validity": {
+        "pl": "miesiąc kalendarzowy",
+        "en": "calendar month"
+      },
+      "scope": {
+        "pl": "Strefa A",
+        "en": "Zone A"
+      },
+      "priceNormal": 225,
+      "priceReduced": 112.5,
+      "whereToBuy": {
+        "pl": "aplikacja, sklep internetowy, automat biletowy stacjonarny, Punkt Obsługi Podróżnego",
+        "en": "app, online shop, stationary ticket machine, passenger service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "90-dniowy imienny (strefa A)",
+        "en": "90-day personal (zone A)"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefa A",
+        "en": "Zone A"
+      },
+      "priceNormal": 345,
+      "priceReduced": 172.5,
+      "whereToBuy": {
+        "pl": "aplikacja, sklep internetowy, automat biletowy stacjonarny, Punkt Obsługi Podróżnego",
+        "en": "app, online shop, stationary ticket machine, passenger service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "90-dniowy imienny (strefa B)",
+        "en": "90-day personal (zone B)"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefa B",
+        "en": "Zone B"
+      },
+      "priceNormal": 300,
+      "priceReduced": 150,
+      "whereToBuy": {
+        "pl": "aplikacja, sklep internetowy, automat biletowy stacjonarny, Punkt Obsługi Podróżnego",
+        "en": "app, online shop, stationary ticket machine, passenger service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "90-dniowy imienny (strefy A+B)",
+        "en": "90-day personal (zones A+B)"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefy A i B",
+        "en": "Zones A and B"
+      },
+      "priceNormal": 430,
+      "priceReduced": 215,
+      "whereToBuy": {
+        "pl": "aplikacja, sklep internetowy, automat biletowy stacjonarny, Punkt Obsługi Podróżnego",
+        "en": "app, online shop, stationary ticket machine, passenger service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "180-dniowy imienny (strefa A)",
+        "en": "180-day personal (zone A)"
+      },
+      "validity": {
+        "pl": "180 dni",
+        "en": "180 days"
+      },
+      "scope": {
+        "pl": "Strefa A",
+        "en": "Zone A"
+      },
+      "priceNormal": 660,
+      "priceReduced": 330,
+      "whereToBuy": {
+        "pl": "aplikacja, sklep internetowy, automat biletowy stacjonarny, Punkt Obsługi Podróżnego",
+        "en": "app, online shop, stationary ticket machine, passenger service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "180-dniowy imienny (strefa B)",
+        "en": "180-day personal (zone B)"
+      },
+      "validity": {
+        "pl": "180 dni",
+        "en": "180 days"
+      },
+      "scope": {
+        "pl": "Strefa B",
+        "en": "Zone B"
+      },
+      "priceNormal": 580,
+      "priceReduced": 290,
+      "whereToBuy": {
+        "pl": "aplikacja, sklep internetowy, automat biletowy stacjonarny, Punkt Obsługi Podróżnego",
+        "en": "app, online shop, stationary ticket machine, passenger service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "180-dniowy imienny (strefy A+B)",
+        "en": "180-day personal (zones A+B)"
+      },
+      "validity": {
+        "pl": "180 dni",
+        "en": "180 days"
+      },
+      "scope": {
+        "pl": "Strefy A i B",
+        "en": "Zones A and B"
+      },
+      "priceNormal": 820,
+      "priceReduced": 410,
+      "whereToBuy": {
+        "pl": "aplikacja, sklep internetowy, automat biletowy stacjonarny, Punkt Obsługi Podróżnego",
+        "en": "app, online shop, stationary ticket machine, passenger service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "12-miesięczny imienny (strefa A)",
+        "en": "12-month personal (zone A)"
+      },
+      "validity": {
+        "pl": "12 miesięcy",
+        "en": "12 months"
+      },
+      "scope": {
+        "pl": "Strefa A",
+        "en": "Zone A"
+      },
+      "priceNormal": 1200,
+      "priceReduced": 600,
+      "whereToBuy": {
+        "pl": "aplikacja, sklep internetowy, automat biletowy stacjonarny, Punkt Obsługi Podróżnego",
+        "en": "app, online shop, stationary ticket machine, passenger service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "12-miesięczny imienny (strefa B)",
+        "en": "12-month personal (zone B)"
+      },
+      "validity": {
+        "pl": "12 miesięcy",
+        "en": "12 months"
+      },
+      "scope": {
+        "pl": "Strefa B",
+        "en": "Zone B"
+      },
+      "priceNormal": 960,
+      "priceReduced": 480,
+      "whereToBuy": {
+        "pl": "aplikacja, sklep internetowy, automat biletowy stacjonarny, Punkt Obsługi Podróżnego",
+        "en": "app, online shop, stationary ticket machine, passenger service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "12-miesięczny imienny (strefy A+B)",
+        "en": "12-month personal (zones A+B)"
+      },
+      "validity": {
+        "pl": "12 miesięcy",
+        "en": "12 months"
+      },
+      "scope": {
+        "pl": "Strefy A i B",
+        "en": "Zones A and B"
+      },
+      "priceNormal": 1500,
+      "priceReduced": 750,
+      "whereToBuy": {
+        "pl": "aplikacja, sklep internetowy, automat biletowy stacjonarny, Punkt Obsługi Podróżnego",
+        "en": "app, online shop, stationary ticket machine, passenger service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny studencki (strefa A)",
+        "en": "Student semester (zone A)"
+      },
+      "validity": {
+        "pl": "semestr",
+        "en": "semester"
+      },
+      "scope": {
+        "pl": "Strefa A",
+        "en": "Zone A"
+      },
+      "priceNormal": 250,
+      "whereToBuy": {
+        "pl": "aplikacja, sklep internetowy, automat biletowy stacjonarny, Punkt Obsługi Podróżnego",
+        "en": "app, online shop, stationary ticket machine, passenger service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny studencki (strefa B)",
+        "en": "Student semester (zone B)"
+      },
+      "validity": {
+        "pl": "semestr",
+        "en": "semester"
+      },
+      "scope": {
+        "pl": "Strefa B",
+        "en": "Zone B"
+      },
+      "priceNormal": 220,
+      "whereToBuy": {
+        "pl": "aplikacja, sklep internetowy, automat biletowy stacjonarny, Punkt Obsługi Podróżnego",
+        "en": "app, online shop, stationary ticket machine, passenger service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny studencki (strefy A+B)",
+        "en": "Student semester (zones A+B)"
+      },
+      "validity": {
+        "pl": "semestr",
+        "en": "semester"
+      },
+      "scope": {
+        "pl": "Strefy A i B",
+        "en": "Zones A and B"
+      },
+      "priceNormal": 310,
+      "whereToBuy": {
+        "pl": "aplikacja, sklep internetowy, automat biletowy stacjonarny, Punkt Obsługi Podróżnego",
+        "en": "app, online shop, stationary ticket machine, passenger service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny uczniowski (strefa A)",
+        "en": "School pupil semester (zone A)"
+      },
+      "validity": {
+        "pl": "semestr",
+        "en": "semester"
+      },
+      "scope": {
+        "pl": "Strefa A",
+        "en": "Zone A"
+      },
+      "priceNormal": 315,
+      "whereToBuy": {
+        "pl": "aplikacja, sklep internetowy, automat biletowy stacjonarny, Punkt Obsługi Podróżnego",
+        "en": "app, online shop, stationary ticket machine, passenger service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny uczniowski (strefa B)",
+        "en": "School pupil semester (zone B)"
+      },
+      "validity": {
+        "pl": "semestr",
+        "en": "semester"
+      },
+      "scope": {
+        "pl": "Strefa B",
+        "en": "Zone B"
+      },
+      "priceNormal": 275,
+      "whereToBuy": {
+        "pl": "aplikacja, sklep internetowy, automat biletowy stacjonarny, Punkt Obsługi Podróżnego",
+        "en": "app, online shop, stationary ticket machine, passenger service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny uczniowski (strefy A+B)",
+        "en": "School pupil semester (zones A+B)"
+      },
+      "validity": {
+        "pl": "semestr",
+        "en": "semester"
+      },
+      "scope": {
+        "pl": "Strefy A i B",
+        "en": "Zones A and B"
+      },
+      "priceNormal": 390,
+      "whereToBuy": {
+        "pl": "aplikacja, sklep internetowy, automat biletowy stacjonarny, Punkt Obsługi Podróżnego",
+        "en": "app, online shop, stationary ticket machine, passenger service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Wakacyjny na 1 miesiąc (strefa A)",
+        "en": "Summer holiday, 1 month (zone A)"
+      },
+      "validity": {
+        "pl": "lipiec lub sierpień",
+        "en": "July or August"
+      },
+      "scope": {
+        "pl": "Strefa A",
+        "en": "Zone A"
+      },
+      "priceNormal": 61,
+      "whereToBuy": {
+        "pl": "aplikacja, sklep internetowy, automat biletowy stacjonarny, Punkt Obsługi Podróżnego",
+        "en": "app, online shop, stationary ticket machine, passenger service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Wakacyjny na 1 miesiąc (strefa B)",
+        "en": "Summer holiday, 1 month (zone B)"
+      },
+      "validity": {
+        "pl": "lipiec lub sierpień",
+        "en": "July or August"
+      },
+      "scope": {
+        "pl": "Strefa B",
+        "en": "Zone B"
+      },
+      "priceNormal": 53,
+      "whereToBuy": {
+        "pl": "aplikacja, sklep internetowy, automat biletowy stacjonarny, Punkt Obsługi Podróżnego",
+        "en": "app, online shop, stationary ticket machine, passenger service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Wakacyjny na 1 miesiąc (strefy A+B)",
+        "en": "Summer holiday, 1 month (zones A+B)"
+      },
+      "validity": {
+        "pl": "lipiec lub sierpień",
+        "en": "July or August"
+      },
+      "scope": {
+        "pl": "Strefy A i B",
+        "en": "Zones A and B"
+      },
+      "priceNormal": 73,
+      "whereToBuy": {
+        "pl": "aplikacja, sklep internetowy, automat biletowy stacjonarny, Punkt Obsługi Podróżnego",
+        "en": "app, online shop, stationary ticket machine, passenger service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Wakacyjny na 2 miesiące (strefa A)",
+        "en": "Summer holiday, 2 months (zone A)"
+      },
+      "validity": {
+        "pl": "lipiec i sierpień",
+        "en": "July and August"
+      },
+      "scope": {
+        "pl": "Strefa A",
+        "en": "Zone A"
+      },
+      "priceNormal": 102,
+      "whereToBuy": {
+        "pl": "aplikacja, sklep internetowy, automat biletowy stacjonarny, Punkt Obsługi Podróżnego",
+        "en": "app, online shop, stationary ticket machine, passenger service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Wakacyjny na 2 miesiące (strefa B)",
+        "en": "Summer holiday, 2 months (zone B)"
+      },
+      "validity": {
+        "pl": "lipiec i sierpień",
+        "en": "July and August"
+      },
+      "scope": {
+        "pl": "Strefa B",
+        "en": "Zone B"
+      },
+      "priceNormal": 89,
+      "whereToBuy": {
+        "pl": "aplikacja, sklep internetowy, automat biletowy stacjonarny, Punkt Obsługi Podróżnego",
+        "en": "app, online shop, stationary ticket machine, passenger service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Wakacyjny na 2 miesiące (strefy A+B)",
+        "en": "Summer holiday, 2 months (zones A+B)"
+      },
+      "validity": {
+        "pl": "lipiec i sierpień",
+        "en": "July and August"
+      },
+      "scope": {
+        "pl": "Strefy A i B",
+        "en": "Zones A and B"
+      },
+      "priceNormal": 124,
+      "whereToBuy": {
+        "pl": "aplikacja, sklep internetowy, automat biletowy stacjonarny, Punkt Obsługi Podróżnego",
+        "en": "app, online shop, stationary ticket machine, passenger service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period",
+        "payment-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Zintegrowany Autobus + Autobus (strefa ZG PKS I)",
+        "en": "Integrated Bus + Bus (ZG PKS zone I)"
+      },
+      "validity": {
+        "pl": "miesiąc kalendarzowy",
+        "en": "calendar month"
+      },
+      "scope": {
+        "pl": "Strefy A i B oraz strefa I ZG PKS",
+        "en": "Zones A and B plus ZG PKS zone I"
+      },
+      "priceNormal": 220,
+      "priceReduced": 110,
+      "whereToBuy": {
+        "pl": "sklep internetowy, Punkt Obsługi Podróżnego",
+        "en": "online shop, passenger service point"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Zintegrowany Autobus + Autobus (strefa ZG PKS II)",
+        "en": "Integrated Bus + Bus (ZG PKS zone II)"
+      },
+      "validity": {
+        "pl": "miesiąc kalendarzowy",
+        "en": "calendar month"
+      },
+      "scope": {
+        "pl": "Strefy A i B oraz strefa II ZG PKS",
+        "en": "Zones A and B plus ZG PKS zone II"
+      },
+      "priceNormal": 250,
+      "priceReduced": 125,
+      "whereToBuy": {
+        "pl": "sklep internetowy, Punkt Obsługi Podróżnego",
+        "en": "online shop, passenger service point"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Zintegrowany Autobus + Autobus (strefa ZG PKS III)",
+        "en": "Integrated Bus + Bus (ZG PKS zone III)"
+      },
+      "validity": {
+        "pl": "miesiąc kalendarzowy",
+        "en": "calendar month"
+      },
+      "scope": {
+        "pl": "Strefy A i B oraz strefa III ZG PKS",
+        "en": "Zones A and B plus ZG PKS zone III"
+      },
+      "priceNormal": 270,
+      "priceReduced": 135,
+      "whereToBuy": {
+        "pl": "sklep internetowy, Punkt Obsługi Podróżnego",
+        "en": "online shop, passenger service point"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Zintegrowany Autobus + Autobus (strefa ZG PKS IV)",
+        "en": "Integrated Bus + Bus (ZG PKS zone IV)"
+      },
+      "validity": {
+        "pl": "miesiąc kalendarzowy",
+        "en": "calendar month"
+      },
+      "scope": {
+        "pl": "Strefy A i B oraz strefa IV ZG PKS",
+        "en": "Zones A and B plus ZG PKS zone IV"
+      },
+      "priceNormal": 300,
+      "priceReduced": 150,
+      "whereToBuy": {
+        "pl": "sklep internetowy, Punkt Obsługi Podróżnego",
+        "en": "online shop, passenger service point"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Zintegrowany Pociąg + Autobus (strefa kolejowa I)",
+        "en": "Integrated Train + Bus (rail zone I)"
+      },
+      "validity": {
+        "pl": "miesiąc",
+        "en": "one month"
+      },
+      "scope": {
+        "pl": "Strefy A i B oraz pociągi REGIO w strefie I",
+        "en": "Zones A and B plus REGIO trains in zone I"
+      },
+      "priceNormal": 170,
+      "priceReduced": 83.3,
+      "whereToBuy": {
+        "pl": "kasa biletowa na dworcu PKP, konduktor, mPOLREGIO, KOLEO, ePODRÓŻNIK",
+        "en": "railway ticket office, train conductor, mPOLREGIO, KOLEO, ePODRÓŻNIK"
+      },
+      "notes": {
+        "pl": "Cena ulgowa to ulga 51%; z ulgą 49% bilet kosztuje 86,70 zł.",
+        "en": "The reduced price is with the 51% discount; with the 49% discount it costs PLN 86.70."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Zintegrowany Pociąg + Autobus (strefa kolejowa II)",
+        "en": "Integrated Train + Bus (rail zone II)"
+      },
+      "validity": {
+        "pl": "miesiąc",
+        "en": "one month"
+      },
+      "scope": {
+        "pl": "Strefy A i B oraz pociągi REGIO w strefie II",
+        "en": "Zones A and B plus REGIO trains in zone II"
+      },
+      "priceNormal": 220,
+      "priceReduced": 107.8,
+      "whereToBuy": {
+        "pl": "kasa biletowa na dworcu PKP, konduktor, mPOLREGIO, KOLEO, ePODRÓŻNIK",
+        "en": "railway ticket office, train conductor, mPOLREGIO, KOLEO, ePODRÓŻNIK"
+      },
+      "notes": {
+        "pl": "Cena ulgowa to ulga 51%; z ulgą 49% bilet kosztuje 112,20 zł.",
+        "en": "The reduced price is with the 51% discount; with the 49% discount it costs PLN 112.20."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Zintegrowany Pociąg + Autobus (strefa kolejowa III)",
+        "en": "Integrated Train + Bus (rail zone III)"
+      },
+      "validity": {
+        "pl": "miesiąc",
+        "en": "one month"
+      },
+      "scope": {
+        "pl": "Strefy A i B oraz pociągi REGIO w strefie III",
+        "en": "Zones A and B plus REGIO trains in zone III"
+      },
+      "priceNormal": 290,
+      "priceReduced": 142.1,
+      "whereToBuy": {
+        "pl": "kasa biletowa na dworcu PKP, konduktor, mPOLREGIO, KOLEO, ePODRÓŻNIK",
+        "en": "railway ticket office, train conductor, mPOLREGIO, KOLEO, ePODRÓŻNIK"
+      },
+      "notes": {
+        "pl": "Cena ulgowa to ulga 51%; z ulgą 49% bilet kosztuje 147,90 zł.",
+        "en": "The reduced price is with the 51% discount; with the 49% discount it costs PLN 147.90."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Zintegrowany Pociąg + Autobus (strefa kolejowa IV)",
+        "en": "Integrated Train + Bus (rail zone IV)"
+      },
+      "validity": {
+        "pl": "miesiąc",
+        "en": "one month"
+      },
+      "scope": {
+        "pl": "Strefy A i B oraz pociągi REGIO w strefie IV",
+        "en": "Zones A and B plus REGIO trains in zone IV"
+      },
+      "priceNormal": 330,
+      "priceReduced": 161.7,
+      "whereToBuy": {
+        "pl": "kasa biletowa na dworcu PKP, konduktor, mPOLREGIO, KOLEO, ePODRÓŻNIK",
+        "en": "railway ticket office, train conductor, mPOLREGIO, KOLEO, ePODRÓŻNIK"
+      },
+      "notes": {
+        "pl": "Cena ulgowa to ulga 51%; z ulgą 49% bilet kosztuje 168,30 zł.",
+        "en": "The reduced price is with the 51% discount; with the 49% discount it costs PLN 168.30."
+      }
+    }
+  ],
+  "media": [
+    {
+      "type": "cityCard",
+      "name": {
+        "pl": "Rzeszowska Karta Miejska",
+        "en": "Rzeszów City Card"
+      }
+    }
+  ],
+  "luggage": [
+    {
+      "type": "luggage",
+      "item": {
+        "pl": "Bagaż",
+        "en": "Luggage"
+      },
+      "conditions": {
+        "pl": "Nie stawiaj go na siedzeniach ani w przejściach między nimi. Nie może utrudniać dostępu do kasownika i automatu.",
+        "en": "Do not put it on seats or in the aisles between them. It must not block the validator or the ticket machine."
+      }
+    },
+    {
+      "type": "bike",
+      "item": {
+        "pl": "Rower (także elektryczny)",
+        "en": "Bicycle (incl. electric)"
+      },
+      "conditions": {
+        "pl": "Ustaw go w miejscu dla wózków; ustąp je osobie z wózkiem. Gdy brak tam miejsca, kierowca może odmówić przewozu.",
+        "en": "Put it in the wheelchair and stroller bay and give way to them. If there is no room, the driver may refuse it."
+      }
+    },
+    {
+      "type": "pet",
+      "item": {
+        "pl": "Pies i małe zwierzęta",
+        "en": "Dogs and small animals"
+      },
+      "conditions": {
+        "pl": "Pies w kagańcu, na smyczy i z aktualnym świadectwem szczepienia. Małe zwierzęta w transporterze.",
+        "en": "Dogs need a muzzle, a leash and a valid vaccination certificate. Small animals travel in a carrier."
+      }
+    },
+    {
+      "type": "stroller",
+      "item": {
+        "pl": "Wózek dziecięcy",
+        "en": "Stroller"
+      },
+      "conditions": {
+        "pl": "Zapnij dziecko i zabezpiecz wózek. Ustąp miejsca osobie na wózku inwalidzkim.",
+        "en": "Strap the child in and secure the stroller. Give way to a wheelchair user."
+      }
+    },
+    {
+      "type": "other",
+      "item": {
+        "pl": "Hulajnoga",
+        "en": "Scooter"
+      },
+      "conditions": {
+        "pl": "Można przewozić własną hulajnogę, także elektryczną. Nie wolno przewozić pojazdów z wypożyczalni.",
+        "en": "Your own scooter, also electric, is allowed. Shared-system vehicles are not."
+      }
+    }
+  ],
+  "rulesNote": {
+    "pl": "Cena ulgowa to ulga ustawowa; ulga samorządowa jest osobną, wyższą stawką z cennika. Przewóz bagażu i dopuszczonych zwierząt jest bezpłatny, a kierowca nie sprzedaje biletów.",
+    "en": "The reduced price is the statutory discount; the municipal discount is a separate, higher rate in the price list. Luggage and permitted animals travel free, and drivers do not sell tickets."
+  },
+  "rulesUrl": "https://bip.erzeszow.pl/static/img/k02/ZTM/2026/Uchwa%C5%82y%20i%20zarz%C4%85dzenia/Zarz%C4%85dzenia/Zarz%C4%85dzenie%20377%20z%20dnia%203%20czerwca%202026%20r..pdf"
+}

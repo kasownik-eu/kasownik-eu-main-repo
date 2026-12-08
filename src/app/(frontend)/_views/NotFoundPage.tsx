@@ -1,14 +1,14 @@
 import { getTranslations } from 'next-intl/server'
 import React from 'react'
 
+import { GameLoader } from '@/components/game/GameLoader'
 import { SiteSearch } from '@/components/search/SiteSearch'
 import { BufferStopTrack } from '@/components/site/BufferStopTrack'
-import { NotFoundGame } from '@/components/site/NotFoundGame'
 import { SiteFooter } from '@/components/site/SiteFooter'
 import type { Locale } from '@/i18n/routing'
 import { REPORT_URL } from '@/lib/links'
 
-// The 404 page: a tram at the end of the track, the shared search and a placeholder game
+// The 404 page: a tram at the end of the track, the shared search and the game
 export async function NotFoundContent({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: 'NotFound' })
   const tFooter = await getTranslations({ locale, namespace: 'SiteFooter' })
@@ -16,12 +16,18 @@ export async function NotFoundContent({ locale }: { locale: Locale }) {
   return (
     <>
       <main id="main">
-        <section aria-labelledby="h404" className="mx-auto w-full max-w-6xl px-4 pt-8 sm:px-6 md:pt-16">
+        <section
+          aria-labelledby="h404"
+          className="mx-auto w-full max-w-6xl px-4 pt-8 sm:px-6 md:pt-16"
+        >
           <BufferStopTrack />
           <div className="flex flex-wrap items-start gap-x-14 gap-y-8">
             <div className="min-w-0 flex-[1_1_26rem]">
               <p className="mb-3 font-bold tracking-wide text-platform uppercase">{t('kicker')}</p>
-              <h1 id="h404" className="mb-4 text-[2em] leading-[1.1] font-extrabold tracking-tight md:text-[2.75em]">
+              <h1
+                id="h404"
+                className="mb-4 text-[2em] leading-[1.1] font-extrabold tracking-tight md:text-[2.75em]"
+              >
                 {t('title')}
               </h1>
               <p className="max-w-[48ch] text-xl">{t('lead')}</p>
@@ -37,7 +43,7 @@ export async function NotFoundContent({ locale }: { locale: Locale }) {
             <h2 id="hgame" className="flex-[1_1_18rem] text-[1.375em] leading-snug font-semibold">
               {t('depotTitle')}
             </h2>
-            <NotFoundGame label={t('playButton')} placeholder={t('playPlaceholder')} />
+            <GameLoader />
           </div>
         </section>
       </main>
