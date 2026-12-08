@@ -5,6 +5,7 @@ import { cityHref, operatorHref } from '@/i18n/hrefs'
 import { routing, type Locale } from '@/i18n/routing'
 import { pageUrl, type Route } from '@/seo/pageMetadata'
 import { translateParams } from '@/i18n/regionSlugs'
+import { PRIVACY_PATHNAME } from '@/lib/links'
 
 // Every page of every language with its hreflang alternates; the date is the day the data was checked against the
 // official pages. Static export: written once at build time.
@@ -30,6 +31,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   add(() => ({ pathname: '/' }))
   add(() => ({ pathname: '/cities' }))
   add(() => ({ pathname: '/operators' }))
+
+  // Polish only, so no alternates
+  entries.push({ url: pageUrl({ pathname: PRIVACY_PATHNAME }, 'pl') })
 
   const regions = getRegionSlugs()
   const inLocale = <P extends object>(params: P, to: Locale) =>

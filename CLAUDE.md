@@ -11,6 +11,9 @@ The site is a static export (`output: 'export'`, HTML in `out/`) built from JSON
 - Write JSON as `JSON.stringify(value, null, 2) + '\n'`; `data/` is in `.prettierignore`.
 - No middleware/proxy, rewrites, route handlers that read the request, or server actions: they don't exist in a static export. Localized URLs are real folders: `src/app/(frontend)/pl/miasta` and `src/app/(frontend)/en/cities` both render `_views/CitiesPage.tsx`; add a route in both locales and in `src/i18n/routing.ts`.
 
+## Privacy policy
+`/pl/polityka-prywatnosci` is Polish only (a deliberate exception to "a route in both locales"). Text: `legal/polityka-prywatnosci.html`; its `{{NAME}}` placeholders are filled at build time from environment variables (GitHub Actions variables in the deploy workflows), with example defaults in `src/legal/privacyPolicy.ts`. A new placeholder needs a default there, a line in both deploy workflows and in `.env.example`. Linked from `SiteFooter`.
+
 ## Site search
 - One component for every search bar: `src/components/search/SiteSearch.tsx` (`variant` inline/menu, controlled `query` for list pages). Don't add another search field; list filters use `useSearch()` from `src/search/useSearch.ts`.
 - Data comes from `getSearchData()` → `/search/<locale>.json`, cached in IndexedDB by version. Bump `SEARCH_FORMAT` in `src/search/config.ts` when the document shape or MiniSearch options change.
@@ -20,7 +23,7 @@ City and operator pages get their own 1200×630 `og:image` and 1200×600 `twitte
 - `src/scripts/generateOgImages.ts` runs in `predev`/`prebuild` and writes `public/og/` (git-ignored). The file name holds a hash of texts + template code + font version, so an existing file is a cache hit and stale files are deleted. CI caches `public/og` with `actions/cache`. `npm run check:og` verifies the metatags and files in `out/` after a build.
 - Texts: the slogan and alt text are in `messages/*.json` (`Og`); the city name is `cities.json`, the operator's headline is its required `displayName` (operator.json). A new language needs only translations (and its font subset in `src/og/fonts.ts` if it is not Latin/Cyrillic), never a template change. Changing anything in `src/og/` redraws every image (that is what the hash of the code is for).
 - All page metadata goes through `pageMetadata()` (`src/seo/pageMetadata.ts`): og:type/url/title/description/site_name/locale, canonical + hreflang, `<meta name="author">` (`SITE_AUTHOR`), twitter tags. A page's `openGraph` replaces the layout's, so never hand-write it. City and operator pages are `article` with `article:published_time`/`modified_time` = `verifiedAt` (a city: the latest of its operators); descriptions are 100–300 characters (LinkedIn warns below 100), texts in `messages/*.json` (`Metadata.*Description`); an operator may override its own with `pageDescription` (operator.json, 100–200 characters, written by the operator-research skill). `check:og` verifies all of it.
-- `SITE_URL` (`src/config/site.ts`) is hard-coded: the same build serves every environment.
+- `SITE_URL` (`src/config/site.ts`) comes from the `SITE_URL` env variable at build time (default `http://localhost:3000`; the deploy workflows set it, falling back to `https://kasownik.eu`).
 
 ## LLM output (llms.txt, Markdown twins, sitemap)
 The site is also published for language models; everything is generated at build time from the same content views as the pages, never written by hand and never read from `fs`.

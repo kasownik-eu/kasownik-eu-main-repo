@@ -13,7 +13,8 @@
     "alt": {
       "pl": "Logo ZKM Gdynia",
       "en": "ZKM Gdynia logo"
-    }
+    },
+    "background": "dark"
   },
   "description": {
     "pl": "Zarząd Komunikacji Miejskiej w Gdyni organizuje komunikację autobusową i trolejbusową w Gdyni, Sopocie, Rumi i sąsiednich gminach. Układa rozkłady jazdy i prowadzi sprzedaż biletów.",

@@ -1,5 +1,7 @@
 {
   "Metadata": {
+    "privacyTitle": "Privacy policy | Kasownik.eu",
+    "privacyDescription": "Privacy policy of Kasownik.eu: who the data controller is, which data we process, why, for how long and what rights you have.",
     "siteTitle": "Kasownik",
     "cityTitle": "{city} — tickets and public transport",
     "citiesTitle": "Cities",
@@ -325,6 +327,7 @@
     }
   },
   "SiteFooter": {
+    "privacyPolicy": "Privacy policy (in Polish)",
     "reportError": "Report an error"
   },
   "NotFound": {

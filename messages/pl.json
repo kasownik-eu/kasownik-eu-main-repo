@@ -1,5 +1,7 @@
 {
   "Metadata": {
+    "privacyTitle": "Polityka prywatności | Kasownik.eu",
+    "privacyDescription": "Polityka prywatności serwisu Kasownik.eu: kto jest administratorem danych, jakie dane przetwarzamy, po co, jak długo i jakie masz prawa.",
     "siteTitle": "Kasownik",
     "cityTitle": "{city} — bilety i transport miejski",
     "citiesTitle": "Miasta",
@@ -325,6 +327,7 @@
     }
   },
   "SiteFooter": {
+    "privacyPolicy": "Polityka prywatności",
     "reportError": "Zgłoś błąd"
   },
   "NotFound": {

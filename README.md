@@ -12,7 +12,7 @@ A static site: `npm run build` turns the JSON files in `data/` into plain HTML i
 server; any static file host can serve `out/`. Content is edited in git.
 
 ## Quick start
-Node `^22.23.4` or `>=24.22.1` (see `engines`). No `.env` is needed to run the site (it only configures the operator checker).
+Node `^22.23.4` or `>=24.22.1` (see `engines`). No `.env` is needed to run the site (it configures the operator checker and the privacy policy values).
 
 ```bash
 git clone <repo> && cd transport-helper
@@ -174,5 +174,7 @@ or CI. A stale operator is researched again with `/operator-research`. Design no
 | `OLLAMA_MODEL`, `OLLAMA_BASE_URL`, `OLLAMA_THINK`, `OLLAMA_TEMPERATURE`, `OLLAMA_SEED`, `OLLAMA_NUM_CTX`, `OLLAMA_NUM_PREDICT`, `OLLAMA_TIMEOUT_MS`, `OLLAMA_MAX_RETRIES`, `OLLAMA_RETRY_DELAY_MS` | Optional overrides; defaults in `src/check/llm/ollama-cloud/config.ts`                   |
 | `OLLAMA_LOCAL_MODEL`, `OLLAMA_LOCAL_BASE_URL`, `OLLAMA_LOCAL_THINK`, `OLLAMA_LOCAL_TEMPERATURE`, `OLLAMA_LOCAL_SEED`, `OLLAMA_LOCAL_NUM_CTX`, `OLLAMA_LOCAL_NUM_PREDICT`, `OLLAMA_LOCAL_TIMEOUT_MS`, `OLLAMA_LOCAL_MAX_RETRIES`, `OLLAMA_LOCAL_RETRY_DELAY_MS` | `ollama-local` provider (no API key): the model you pulled with `ollama pull` (default `qwen3:8b`), server URL (default `http://localhost:11434`) and optional overrides; defaults in `src/check/llm/ollama-local/config.ts` |
 | `CHECK_CACHE_DIR` | Downloaded page cache and report, default `.tmp/check` (git-ignored) |
+| `ADMIN_NAME`, `ADMIN_FIRM`, `ADMIN_ADDRESS`, `ADMIN_NIP`, `ADMIN_REGON`, `ADMIN_EMAIL`, `AI_PROVIDER`, `RETENTION_REPORTS`, `RETENTION_LOGS`, `PRIVACY_POLICY_UPDATED_AT` | Privacy policy texts, read at build time (GitHub: Actions variables); unset = example data from `src/legal/privacyPolicy.ts` |
+| `SITE_URL` | Public origin used in absolute URLs, read at build time; default `http://localhost:3000` (deploy workflows: `https://kasownik.eu`) |
 | `CONTENT_DIR` | Content folder for the build and the checker, default `data/` |
 
