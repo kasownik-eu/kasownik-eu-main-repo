@@ -22,13 +22,12 @@ const dt = 1 / 60
 
 describe('speed curve', () => {
   const t = mode.tuning
-  it('holds for the first coins, then grows ever more slowly, and is capped', () => {
+  it('grows by the same step for every coin, up to the maximum at scrollFullAt', () => {
     const v = (n: number) => speeds(n, t).scroll
-    const first = t.speedUpAfter
-    expect(v(first)).toBe(v(0))
-    expect(v(first + 1)).toBeGreaterThan(v(first))
-    expect(v(first + 10)).toBeGreaterThan(v(first + 1))
-    expect(v(first + 2) - v(first + 1)).toBeGreaterThan(v(first + 21) - v(first + 20))
+    expect(v(0)).toBe(t.scrollBase)
+    expect(v(1) - v(0)).toBeCloseTo(v(t.scrollFullAt) - v(t.scrollFullAt - 1), 5)
+    expect(v(1)).toBeGreaterThan(v(0))
+    expect(v(t.scrollFullAt)).toBe(t.scrollMax)
     expect(v(1e9)).toBe(t.scrollMax)
   })
   it('lets the train outrun the board, always', () => {

@@ -6,7 +6,7 @@ Hidden page `/pl/gra`, `/en/game`. Code: `src/game/` (pure core, renderer, modes
 
 - Draw a track with mouse or touch; one track, new strokes append to its end
 - Board scrolls, train follows the track, stops at its end
-- Coins add a wagon; speed-up starts with the 6th coin (logarithmic, capped)
+- Coins add a wagon; speed grows evenly with coins, 177 → 324 px/s at 150 coins
 - Lose when the nose or a coin touches the top; wagons touching it are cut off
 - Track crossings become a random tunnel or viaduct (visual only)
 - Articulated tram, game over dialog, pause on tab switch
@@ -21,7 +21,7 @@ Trigger listeners must not import game code, so other pages do not download it.
 
 ## Gameplay
 
-- [ ] Discuss the speed limit and the curve (`scrollMax`, `scrollGain`)
+- [x] Discuss the speed limit and the curve (`scrollMax`, `scrollFullAt`)
 - [x] Obstacles 
   - [x] trees, buildings as single tile - touch = dead
   - [x] lake as multiple tiles - touch = bridge
@@ -41,8 +41,8 @@ Trigger listeners must not import game code, so other pages do not download it.
 
 All numbers are in `tuning` in `src/game/modes/tram.ts`.
 
-- [ ] Board speed (`scrollBase` 84, `scrollMax` 276)
-- [ ] Train speed (`followDelay` 0.15 s, `respawnRamp` 3 s, `trainMax` 900, floor `trainRatio` 3, on bridges and tunnels `slowRatio` 1.6)
+- [ ] Board speed (`scrollBase` 177, `scrollMax` 324, `scrollFullAt` 150)
+- [ ] Train speed (`followDelay` 0.15 s, `respawnRamp` 3 s, `trainMax` 1100, floor `trainRatio` 3, on bridges and tunnels `slowRatio` 1.6)
 - [ ] Coin frequency (`coinSpacing`, now 170); check for coins that cannot be reached
 - [ ] Time after the first touch before an undrawn tram hits the top (about 2 s)
 - [ ] Hard zigzags make tight bends: cap the curvature?

@@ -31,12 +31,10 @@ export type TrackStyle = {
 
 // Every number a designer will want to tweak. Speeds are px per second, lengths px.
 export type Tuning = {
-  // Scroll speed after n coins: base · (1 + gain · ln(1 + n − speedUpAfter)), never above max
+  // Scroll speed grows by the same step for every coin, from base (no coins) to max (scrollFullAt coins)
   scrollBase: number
-  scrollGain: number
   scrollMax: number
-  // The first this many coins do not change the speed
-  speedUpAfter: number
+  scrollFullAt: number
   // The slowest the train drives, as a multiple of the scroll speed (must be > 1, or drawing straight down loses)
   trainRatio: number
   // It chases the end of the drawing: speed = track still ahead / followDelay (seconds), never above trainMax
