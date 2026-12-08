@@ -18,9 +18,11 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # The site's variables (SITE_URL, privacy policy values) are saved on this GitHub environment
+    environment: develop
     env:
       NEXT_TELEMETRY_DISABLED: '1'
-      # Public origin in canonical, og:image, sitemap and llms.txt; the repository variable overrides it
+      # Public origin in canonical, og:image, sitemap and llms.txt; the environment variable of GitHub overrides it
       SITE_URL: ${{ vars.SITE_URL || 'https://kasownik.eu' }}
     steps:
       - uses: actions/checkout@v4
@@ -39,7 +41,7 @@ jobs:
           restore-keys: og-
       - run: npm run build # also validates data/ and draws the Open Graph images
         env:
-          # Privacy policy values: repository Settings > Secrets and variables > Actions > Variables
+          # Privacy policy values: repository Settings > Environments > develop > Environment variables
           ADMIN_NAME: ${{ vars.ADMIN_NAME }}
           ADMIN_FIRM: ${{ vars.ADMIN_FIRM }}
           ADMIN_ADDRESS: ${{ vars.ADMIN_ADDRESS }}
