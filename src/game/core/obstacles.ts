@@ -45,6 +45,16 @@ export const touches = (
   return false
 }
 
+// Removes every deadly tile the circle reaches into
+export const smash = (obstacles: Obstacles, p: Point, radius: number, tile: number) => {
+  for (let row = Math.floor((p.y - radius) / tile); row <= Math.floor((p.y + radius) / tile); row++)
+    for (let col = Math.floor((p.x - radius) / tile); col <= Math.floor((p.x + radius) / tile); col++) {
+      const found = obstacles.get(key(col, row))
+      if (found && isDeadly(found.kind) && touches(new Map([[key(col, row), found]]), p, radius, tile, isDeadly))
+        obstacles.delete(key(col, row))
+    }
+}
+
 type Cell = [col: number, row: number]
 
 const int = (rng: Rng, from: number, to: number) => from + Math.floor(rng() * (to - from + 1))

@@ -64,6 +64,20 @@ export type Tuning = {
   obstacleRamp: number
   // How close the middle of the nose may get to a tree or a building
   hitRadius: number
+  // Power-ups (validator, ticket): scroll distance between two (±30 %) and how long the effect of one lasts, seconds
+  powerUpSpacing: number
+  powerUpDuration: number
+  // Speed of board and train while a validator works (< 1); it returns to full over the last slowRecovery seconds
+  slowFactor: number
+  slowRecovery: number
+  // Semaphores: scroll distance between two (±30 %), the share of red ones, and how close the nose may get to one
+  signalSpacing: number
+  redShare: number
+  signalReach: number
+  // A green one speeds the game up as much as signalBoost coins would, for good. At full speed it multiplies the speed
+  // by fastFactor for powerUpDuration seconds instead
+  signalBoost: number
+  fastFactor: number
 }
 
 export type GameMode = {
@@ -72,6 +86,12 @@ export type GameMode = {
   locomotive: SpriteDef[]
   wagon: SpriteDef
   coin: SpriteDef
+  // Power-ups: the validator slows the game down, the ticket makes the vehicle unstoppable
+  validator: SpriteDef
+  ticket: SpriteDef
+  // Bad collectibles, railway semaphores: green speeds the game up, red costs a life
+  greenSignal: SpriteDef
+  redSignal: SpriteDef
   // Deadly obstacles, one tile each
   tree: SpriteDef
   building: SpriteDef

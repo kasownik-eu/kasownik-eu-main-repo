@@ -1,5 +1,5 @@
 import type { GameMode } from './mode'
-import { isDeadly, pruneObstacles, spawnFeature, touches, type Obstacles } from './obstacles'
+import { isDeadly, pruneObstacles, smash, spawnFeature, touches, type Obstacles } from './obstacles'
 import type { Rng } from './rng'
 import { obstacleSpacing, scrollSpeed, trainSpeed } from './speed'
 import { isSlowed, structures } from './structures'
@@ -25,18 +25,21 @@ export const LIVES = 3
 // A respawn clears every obstacle this many tiles around the new nose
 const CLEARING = 2
 // Every this many coins earn one more life, with no limit
-export const LIFE_EVERY = 50
+export const LIFE_EVERY = 100
 
 // `dead`: a life was lost and the run waits for `respawn`; `over`: no lives left
 export type Phase = 'idle' | 'running' | 'dead' | 'over'
 export type Coin = { x: number; y: number }
+export type PowerUpKind = 'validator' | 'ticket'
+export type PowerUp = Coin & { kind: PowerUpKind }
+export type Signal = Coin & { kind: 'green' | 'red' }
 
 // Everything is in world coordinates: x across, y downward along the route. The screen shows the slice
 // [scrollY, scrollY + height]; the camera creeps down, so everything on screen drifts up.
 export type GameState = {
   phase: Phase
   // Why the last life was lost
-  reason: 'front' | 'coin' | 'obstacle' | null
+  reason: 'front' | 'obstacle' | 'signal' | null
   width: number
   height: number
   scrollY: number
@@ -52,6 +55,16 @@ export type GameState = {
   lives: number
   coins: Coin[]
   nextCoinY: number
+  powerUps: PowerUp[]
+  nextPowerUpY: number
+  // Seconds left of each effect: the validator's slow motion, the ticket's invincibility
+  slowFor: number
+  starFor: number
+  signals: Signal[]
+  nextSignalY: number
+  // Green semaphores: coins' worth of speed gained for good, and seconds left of going over full speed
+  boost: number
+  fastFor: number
   obstacles: Obstacles
   nextObstacleY: number
   // The stroke in progress: its last sample, and whether it has been joined to the track yet
@@ -79,6 +92,14 @@ export const createState = (width: number, height: number, rng: Rng): GameState 
     lives: LIVES,
     coins: [],
     nextCoinY: height * 0.75,
+    powerUps: [],
+    nextPowerUpY: height * 3,
+    slowFor: 0,
+    starFor: 0,
+    signals: [],
+    nextSignalY: height * 2.5,
+    boost: 0,
+    fastFor: 0,
     obstacles: new Map(),
     // Below the first screen: obstacles scroll into view, never appear in it
     nextObstacleY: height * 1.1,
@@ -124,7 +145,7 @@ export const respawn = (state: GameState, mode: GameMode) => {
   state.pointer = null
   state.phase = 'idle'
   // Room to set off: nothing at all around the nose. Nothing may kill the new train where it stands either: no tree
-  // further up its track, no coin already at the top
+  // further up its track
   const nose = trackEnd(track)
   for (const [key, o] of state.obstacles) {
     const alone: Obstacles = new Map([[key, o]])
@@ -133,13 +154,24 @@ export const respawn = (state: GameState, mode: GameMode) => {
     if (near || onTrack)
       state.obstacles.delete(key)
   }
-  state.coins = state.coins.filter((c) => c.y > state.scrollY + state.height * START)
+  state.powerUps = state.powerUps.filter((c) => c.y > state.scrollY + state.height * START)
+  state.signals = state.signals.filter(
+    (s) => s.y > state.scrollY + state.height * START && Math.hypot(s.x - nose.x, s.y - nose.y) > CLEARING * tuning.tile,
+  )
 }
+
+// Not on or next to a tree or a building (unreachable), nor on a mountain (out of sight); water is fine
+const blocked = (state: GameState, p: Point, t: GameMode['tuning']) =>
+  touches(state.obstacles, p, t.coinRadius + t.pickupSlack, t.tile, isDeadly) ||
+  touches(state.obstacles, p, t.coinRadius, t.tile, (kind) => kind === 'mountain')
 
 const die = (state: GameState, reason: NonNullable<GameState['reason']>) => {
   state.lives--
   state.phase = state.lives > 0 ? 'dead' : 'over'
   state.reason = reason
+  state.slowFor = 0
+  state.starFor = 0
+  state.fastFor = 0
   state.stroke = null
   state.pointer = null
 }
@@ -195,11 +227,21 @@ export const step = (state: GameState, dt: number, mode: GameMode) => {
   if (state.phase !== 'running') return
   const { tuning } = mode
   // After a respawn the game starts at the speed of a new one and works back up; the train slows with the board
-  const full = scrollSpeed(state.score, tuning)
-  const ease = 1 - (state.warmup / tuning.respawnRamp) * (1 - tuning.scrollBase / full)
+  const pace = state.score + state.boost
+  const full = scrollSpeed(pace, tuning)
+  const warm = 1 - (state.warmup / tuning.respawnRamp) * (1 - tuning.scrollBase / full)
+  // A validator slows board and train alike, and lets go gradually
+  const brake = (1 - tuning.slowFactor) * Math.min(1, state.slowFor / tuning.slowRecovery)
+  // Going over full speed eases off the same way. It also scales board and train alike
+  const rush = 1 + (tuning.fastFactor - 1) * Math.min(1, state.fastFor / tuning.slowRecovery)
+  const ease = warm * (1 - brake) * rush
   const scroll = full * ease
   state.warmup = Math.max(0, state.warmup - dt)
+  state.slowFor = Math.max(0, state.slowFor - dt)
+  state.starFor = Math.max(0, state.starFor - dt)
+  state.fastFor = Math.max(0, state.fastFor - dt)
   const reach = tuning.coinRadius + tuning.pickupSlack
+  const near = (items: Coin[], p: Point) => items.some((i) => Math.hypot(i.x - p.x, i.y - p.y) < 2 * reach)
 
   state.scrollY += scroll * dt
   // A finger held still keeps drawing: the board moves under it
@@ -215,33 +257,74 @@ export const step = (state: GameState, dt: number, mode: GameMode) => {
   // Coins come in from below, spaced by scroll distance, so they stay fair as the game speeds up
   while (state.nextCoinY < state.scrollY + state.height + tuning.coinRadius) {
     const m = tuning.coinMargin
-    // Not on or next to a tree or a building (unreachable), nor on a mountain (out of sight); water is fine
     for (let attempt = 0; attempt < 10; attempt++) {
       const coin = { x: m + state.rng() * (state.width - 2 * m), y: state.nextCoinY }
-      const blocked =
-        touches(state.obstacles, coin, reach, tuning.tile, isDeadly) ||
-        touches(state.obstacles, coin, tuning.coinRadius, tuning.tile, (kind) => kind === 'mountain')
-      if (blocked) continue
+      if (blocked(state, coin, tuning) || near(state.signals, coin)) continue
       state.coins.push(coin)
       break
     }
     state.nextCoinY += tuning.coinSpacing * (0.7 + 0.6 * state.rng())
   }
 
+  // Power-ups are rare, placed like coins, and not on top of one
+  while (state.nextPowerUpY < state.scrollY + state.height + tuning.coinRadius) {
+    const m = tuning.coinMargin
+    const kind: PowerUpKind = state.rng() < 0.5 ? 'validator' : 'ticket'
+    for (let attempt = 0; attempt < 10; attempt++) {
+      const spot = { x: m + state.rng() * (state.width - 2 * m), y: state.nextPowerUpY }
+      const taken = state.coins.some((c) => Math.hypot(c.x - spot.x, c.y - spot.y) < reach) || near(state.signals, spot)
+      if (blocked(state, spot, tuning) || taken) continue
+      state.powerUps.push({ ...spot, kind })
+      break
+    }
+    state.nextPowerUpY += tuning.powerUpSpacing * (0.7 + 0.6 * state.rng())
+  }
+
+  // Semaphores are placed the same way, away from anything worth picking up and off the track already drawn
+  while (state.nextSignalY < state.scrollY + state.height + tuning.coinRadius) {
+    const m = tuning.coinMargin
+    const kind: Signal['kind'] = state.rng() < tuning.redShare ? 'red' : 'green'
+    for (let attempt = 0; attempt < 10; attempt++) {
+      const spot = { x: m + state.rng() * (state.width - 2 * m), y: state.nextSignalY }
+      const onTrack = state.track.pts.some((p) => Math.hypot(p.x - spot.x, p.y - spot.y) < reach)
+      if (onTrack || blocked(state, spot, tuning) || near(state.coins, spot) || near(state.powerUps, spot)) continue
+      state.signals.push({ ...spot, kind })
+      break
+    }
+    state.nextSignalY += tuning.signalSpacing * (0.7 + 0.6 * state.rng())
+  }
+
   const end = trackLength(state.track)
   const built = structures(state.track, state.obstacles, tuning)
   const slowed = isSlowed(built, state.headD, trainLength(state, mode))
-  const target = Math.min(end, state.headD + trainSpeed(state.score, end - state.headD, slowed, tuning) * ease * dt)
+  const target = Math.min(end, state.headD + trainSpeed(pace, end - state.headD, slowed, tuning) * ease * dt)
 
   // Drive there in sub-steps. Only the locomotive picks coins up: its nose or its middle
   let crashed = false
+  let stopped = false
   do {
     state.headD = Math.min(target, state.headD + SWEEP)
     const nose = pointAt(state.track, state.headD)
     const middle = pointAt(state.track, state.headD - locomotiveLength(mode) / 2)
+    const picked = (item: Coin) => [nose, middle].some((p) => Math.hypot(p.x - item.x, p.y - item.y) < reach)
+    // A second one of a kind starts its time over
+    state.powerUps = state.powerUps.filter((item) => {
+      if (!picked(item)) return true
+      if (item.kind === 'validator') state.slowFor = tuning.powerUpDuration
+      else state.starFor = tuning.powerUpDuration
+      return false
+    })
+    // Only the nose runs into a semaphore. A ticket knocks a red one down
+    state.signals = state.signals.filter((s) => {
+      if (Math.hypot(nose.x - s.x, nose.y - s.y) >= tuning.signalReach) return true
+      if (s.kind === 'red') stopped ||= state.starFor <= 0
+      else if (state.score + state.boost < tuning.scrollFullAt) state.boost += tuning.signalBoost
+      else state.fastFor = tuning.powerUpDuration
+      return false
+    })
     const rest: Coin[] = []
     for (const coin of state.coins) {
-      const hit = [nose, middle].some((p) => Math.hypot(p.x - coin.x, p.y - coin.y) < reach)
+      const hit = picked(coin)
       if (hit) {
         state.score++
         state.wagons++
@@ -249,8 +332,10 @@ export const step = (state: GameState, dt: number, mode: GameMode) => {
       } else rest.push(coin)
     }
     state.coins = rest
+    // With a ticket the tram knocks trees and buildings down: none is left under it when the time runs out
+    if (state.starFor > 0) smash(state.obstacles, nose, tuning.hitRadius, tuning.tile)
     crashed = touches(state.obstacles, nose, tuning.hitRadius, tuning.tile, isDeadly)
-  } while (!crashed && state.headD < target)
+  } while (!crashed && !stopped && state.headD < target)
   const nose = pointAt(state.track, state.headD)
 
   // A wagon that touches the top edge is cut off together with every wagon behind it: no penalty
@@ -262,10 +347,15 @@ export const step = (state: GameState, dt: number, mode: GameMode) => {
     }
   }
 
-  // A life is lost when the nose hits a tree or a building, or the nose or a coin reaches the top edge
+  // A missed coin or power-up costs nothing: a power-up is dropped at the top edge, a coin once it is out of sight
+  state.powerUps = state.powerUps.filter((p) => p.y - tuning.coinRadius > state.scrollY)
+  state.coins = state.coins.filter((c) => c.y + tuning.coinRadius > state.scrollY)
+  state.signals = state.signals.filter((s) => s.y + tuning.coinRadius > state.scrollY)
+
+  // A life is lost when the nose hits a tree or a building, or reaches the top edge
   if (crashed) die(state, 'obstacle')
+  else if (stopped) die(state, 'signal')
   else if (nose.y - state.scrollY <= 0) die(state, 'front')
-  else if (state.coins.some((c) => c.y - tuning.coinRadius - state.scrollY <= 0)) die(state, 'coin')
 
   pruneObstacles(state.obstacles, state.scrollY - tuning.tile, tuning.tile)
   pruneTrack(state.track, state.headD - trainLength(state, mode) - 100, state.scrollY - 150)

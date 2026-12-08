@@ -1,6 +1,6 @@
 import type { GameMode } from '../core/mode'
 import { isDeadly, isWater, type Obstacle, type ObstacleKind, type Obstacles } from '../core/obstacles'
-import { carPieces, type GameState } from '../core/state'
+import { carPieces, trainLength, type GameState } from '../core/state'
 import { structures, type Structure } from '../core/structures'
 import { indexAt, pointAt, type TrackPoint } from '../core/track'
 import type { Sprite, Sprites } from './sprites'
@@ -297,6 +297,37 @@ const drawCar = (ctx: CanvasRenderingContext2D, sprite: Sprite, state: GameState
   ctx.restore()
 }
 
+// A soft ring behind each power-up, breathing so that it stands out from the coins
+const HALO = { validator: '#8cc7ea', ticket: '#ff8fb8' }
+const powerUps = (ctx: CanvasRenderingContext2D, state: GameState, sprites: Sprites, time: number, lo: number, hi: number) => {
+  for (const p of state.powerUps) {
+    if (p.y < lo || p.y > hi) continue
+    const sprite = sprites[p.kind]
+    const pulse = 1 + Math.sin(time * 4) * 0.08
+    ctx.globalAlpha = 0.55
+    shape(ctx, HALO[p.kind], () => ctx.arc(p.x, p.y, sprite.width * 0.7 * pulse, 0, Math.PI * 2))
+    ctx.globalAlpha = 1
+    const w = sprite.width * pulse
+    ctx.drawImage(sprite.canvas, p.x - w / 2, p.y - w / 2, w, w)
+  }
+}
+
+// The ticket's glow along the whole train, changing colour slowly; it blinks when the time is nearly up
+const aura = (ctx: CanvasRenderingContext2D, state: GameState, mode: GameMode, time: number) => {
+  if (state.starFor <= 0) return
+  // No blinking with reduced motion (time stands still)
+  if (time && state.starFor < 2 && Math.floor(state.starFor * 4) % 2 === 0) return
+  const pts = slice(state, state.headD - trainLength(state, mode), state.headD)
+  ctx.strokeStyle = `hsl(${(45 + time * 120) % 360} 95% 58%)`
+  for (const [alpha, width] of [[0.35, 30], [0.8, 20]]) {
+    ctx.globalAlpha = alpha
+    ctx.lineWidth = width
+    trace(ctx, pts, -Infinity, Infinity)
+    ctx.stroke()
+  }
+  ctx.globalAlpha = 1
+}
+
 // One frame, in CSS px (the context is already scaled by the pixel ratio). Draw order makes the crossings read
 // right: water, track, bridges, trees and buildings, coins, cars (those not on a top strand), tunnels / bridges of crossings,
 // the cars on top strands, and last the mountains, which hide whatever is inside them.
@@ -374,6 +405,16 @@ export const drawGame = (
     ctx.drawImage(sprites.coin.canvas, c.x - sprites.coin.width / 2, c.y - sprites.coin.height / 2, sprites.coin.width, sprites.coin.height)
   }
 
+  // No halo: only what is good for the player glows
+  if (sprites)
+    for (const s of state.signals) {
+      if (s.y < lo || s.y > hi) continue
+      const sprite = s.kind === 'red' ? sprites.redSignal : sprites.greenSignal
+      ctx.drawImage(sprite.canvas, s.x - sprite.width / 2, s.y - sprite.height / 2, sprite.width, sprite.height)
+    }
+  if (sprites) powerUps(ctx, state, sprites, time, lo, hi)
+  aura(ctx, state, mode, time)
+
   // Rear pieces first, so the nose is on top where the train overlaps itself
   const pieces = carPieces(state, mode).map((piece, i) => ({ ...piece, i })).reverse()
   const onTop = (d: number) => track.crossings.some((c) => Math.abs(d - c.upperD) < R)
@@ -399,4 +440,12 @@ export const drawGame = (
   mountains(ctx, state, mode, lo, hi)
   for (const s of built) if (s.kind === 'tunnel') draw(s)
   ctx.restore()
+
+  // Slow motion: a cool tint over everything, fading as the speed comes back
+  if (state.slowFor > 0) {
+    ctx.globalAlpha = 0.14 * Math.min(1, state.slowFor / mode.tuning.slowRecovery)
+    ctx.fillStyle = HALO.validator
+    ctx.fillRect(0, 0, width, height)
+    ctx.globalAlpha = 1
+  }
 }

@@ -11,13 +11,16 @@ const inkedPixels = (page: Page) =>
     return count
   })
 
-for (const [locale, url, restart] of [
-  ['pl', '/pl/gra/', 'Od nowa'],
-  ['en', '/en/game/', 'Restart'],
+for (const [locale, url, restart, play, tryAgain, playAgain] of [
+  ['pl', '/pl/gra/', 'Od nowa', 'Graj', 'Spróbuj ponownie', 'Zagraj jeszcze raz'],
+  ['en', '/en/game/', 'Restart', 'Play', 'Try again', 'Play again'],
 ] as const) {
-  test(`${locale}: a stroke starts the run; ignoring the game costs all lives`, async ({ page }) => {
+  test(`${locale}: a stroke starts the run; ignoring the game costs all lives`, async ({
+    page,
+  }) => {
     test.setTimeout(120_000)
     await page.goto(`http://localhost:3000${url}`)
+    await page.getByRole('button', { name: play, exact: true }).click()
     const canvas = page.locator('canvas')
     await expect(canvas).toBeVisible()
     await expect(canvas).toHaveAttribute('data-state', 'idle')
@@ -30,23 +33,47 @@ for (const [locale, url, restart] of [
       const x = box.x + box.width / 2
       await page.mouse.move(x, box.y + box.height * 0.8)
       await page.mouse.down()
-      for (let i = 1; i <= 20; i++) await page.mouse.move(x + Math.sin(i / 3) * 60, box.y + box.height * 0.8 + i * 6)
+      for (let i = 1; i <= 20; i++)
+        await page.mouse.move(x + Math.sin(i / 3) * 60, box.y + box.height * 0.8 + i * 6)
       await page.mouse.up()
       await expect(canvas).toHaveAttribute('data-state', 'running')
       await expect(canvas).toHaveAttribute('data-lives', String(left), { timeout: 30_000 })
       if (!left) break
       await expect(canvas).toHaveAttribute('data-state', 'dead')
-      await page.getByRole('dialog').getByRole('button').click()
-      await expect(page.getByRole('dialog')).toBeHidden()
+      const again = page.getByRole('button', { name: tryAgain })
+      await again.click()
+      await expect(again).toBeHidden()
       await expect(canvas).toHaveAttribute('data-state', 'idle')
     }
 
     await expect(canvas).toHaveAttribute('data-state', 'over')
-    await expect(page.getByRole('dialog')).toBeVisible()
-    await page.getByRole('dialog').getByRole('button').click()
+    await page.getByRole('button', { name: playAgain }).click()
     await expect(canvas).toHaveAttribute('data-state', 'idle')
     await expect(canvas).toHaveAttribute('data-score', '0')
     await expect(canvas).toHaveAttribute('data-lives', '3')
     await expect(page.getByRole('button', { name: restart })).toBeVisible()
   })
 }
+
+test('the Konami code opens the game', async ({ page }) => {
+  await page.goto('http://localhost:3000/en/')
+  await page.waitForLoadState('networkidle')
+  for (const key of 'ArrowUp ArrowUp ArrowDown ArrowDown ArrowLeft ArrowRight ArrowLeft ArrowRight b a'.split(
+    ' ',
+  ))
+    await page.keyboard.press(key)
+  await expect(page).toHaveURL(/\/en\/game\/$/)
+})
+
+test('5 clicks on the footer platform open the game', async ({ page }) => {
+  await page.goto('http://localhost:3000/pl/')
+  await page.waitForLoadState('networkidle')
+  await page.locator('[data-platform]').click({ clickCount: 5, delay: 20 })
+  await expect(page).toHaveURL(/\/pl\/gra\/$/)
+})
+
+test('the 404 page opens the game', async ({ page }) => {
+  await page.goto('http://localhost:3000/nie-ma-takiej-strony/')
+  await page.getByRole('button', { name: 'Graj', exact: true }).click()
+  await expect(page.locator('canvas')).toBeVisible()
+})

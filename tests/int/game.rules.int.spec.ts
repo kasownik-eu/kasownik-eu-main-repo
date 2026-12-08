@@ -16,6 +16,8 @@ const running = (): GameState => {
   state.phase = 'running'
   state.nextCoinY = 1e9 // no random coins unless a test places them
   state.nextObstacleY = 1e9
+  state.nextPowerUpY = 1e9
+  state.nextSignalY = 1e9
   return state
 }
 const dt = 1 / 60
@@ -88,12 +90,12 @@ describe('step', () => {
     expect(state.wagons).toBe(1)
   })
 
-  it('loses when a coin touches the top border', () => {
+  it('a missed coin costs nothing and is dropped once out of sight', () => {
     const state = running()
-    state.coins.push({ x: 50, y: state.scrollY + mode.tuning.coinRadius - 1 })
+    state.coins.push({ x: 50, y: state.scrollY }, { x: 50, y: state.scrollY - mode.tuning.coinRadius })
     step(state, 0, mode)
-    expect(state.phase).toBe('dead')
-    expect(state.reason).toBe('coin')
+    expect(state.phase).toBe('running')
+    expect(state.coins).toEqual([{ x: 50, y: state.scrollY }])
   })
 
   it('spawns coins below the screen, by scroll distance', () => {
@@ -113,6 +115,146 @@ describe('step', () => {
     const length = trackLength(state.track)
     for (let i = 0; i < 120; i++) step(state, dt, mode)
     expect(trackLength(state.track)).toBeGreaterThan(length)
+  })
+})
+
+describe('power-ups', () => {
+  const t = mode.tuning
+  const take = (state: GameState, kind: 'validator' | 'ticket') => {
+    const { x, y } = pointAt(state.track, state.headD)
+    state.powerUps.push({ x, y, kind })
+    step(state, 0, mode)
+  }
+  const moved = (state: GameState) => {
+    const before = state.scrollY
+    state.track = createTrack({ x: W / 2, y: before }, { x: W / 2, y: before + 5000 })
+    state.headD = 500
+    step(state, dt, mode)
+    return (state.scrollY - before) / dt
+  }
+
+  it('picking one up starts its time, without score or wagons', () => {
+    const state = running()
+    take(state, 'validator')
+    take(state, 'ticket')
+    expect(state).toMatchObject({ slowFor: t.powerUpDuration, starFor: t.powerUpDuration, score: 0, wagons: 0 })
+    expect(state.powerUps).toHaveLength(0)
+  })
+
+  it('a validator slows the board, then lets go', () => {
+    const state = running()
+    take(state, 'validator')
+    expect(moved(state)).toBeCloseTo(t.scrollBase * t.slowFactor, 5)
+    for (let s = 0; s < t.powerUpDuration; s += dt) moved(state)
+    expect(moved(state)).toBeCloseTo(t.scrollBase, 5)
+  })
+
+  it('with a ticket the tram knocks a tree down; without one the tree kills again', () => {
+    const state = running()
+    const T = t.tile
+    state.track = createTrack({ x: 5.5 * T, y: -500 }, { x: 5.5 * T, y: 4.5 * T })
+    state.headD = trackLength(state.track)
+    take(state, 'ticket')
+    addObstacle(state.obstacles, 5, 4, 'tree')
+    step(state, 0, mode)
+    expect(state.phase).toBe('running')
+    expect(state.obstacles.size).toBe(0)
+    state.starFor = 0
+    addObstacle(state.obstacles, 5, 4, 'tree')
+    step(state, 0, mode)
+    expect(state.phase).toBe('dead')
+  })
+
+  it('a missed power-up costs nothing, and a lost life ends the effects', () => {
+    const state = running()
+    state.powerUps.push({ x: 50, y: state.scrollY, kind: 'ticket' })
+    step(state, 0, mode)
+    expect(state.phase).toBe('running')
+    expect(state.powerUps).toHaveLength(0)
+    take(state, 'ticket')
+    state.scrollY = pointAt(state.track, state.headD).y + 1
+    step(state, 0, mode)
+    expect(state).toMatchObject({ phase: 'dead', starFor: 0 })
+  })
+
+  it('appear below the screen as the board scrolls', () => {
+    const kinds = new Set<string>()
+    for (let seed = 1; seed <= 10; seed++) {
+      const state = createState(W, H, mulberry32(seed))
+      state.phase = 'running'
+      state.scrollY = state.nextPowerUpY - H
+      step(state, 0, mode)
+      for (const p of state.powerUps) {
+        expect(p.y).toBeGreaterThanOrEqual(state.scrollY + H)
+        kinds.add(p.kind)
+      }
+    }
+    expect([...kinds].sort()).toEqual(['ticket', 'validator'])
+  })
+})
+
+describe('semaphores', () => {
+  const t = mode.tuning
+  const meet = (state: GameState, kind: 'green' | 'red', aside = 0) => {
+    const { x, y } = pointAt(state.track, state.headD)
+    state.signals.push({ x: x + aside, y, kind })
+    step(state, 0, mode)
+  }
+  const moved = (state: GameState) => {
+    const before = state.scrollY
+    state.track = createTrack({ x: W / 2, y: before }, { x: W / 2, y: before + 5000 })
+    state.headD = 500
+    step(state, dt, mode)
+    return (state.scrollY - before) / dt
+  }
+
+  it('red costs a life, but not from the side', () => {
+    const state = running()
+    meet(state, 'red', t.signalReach + 4)
+    expect(state.phase).toBe('running')
+    meet(state, 'red')
+    expect(state).toMatchObject({ phase: 'dead', reason: 'signal', lives: 2 })
+  })
+
+  it('a ticket knocks a red one down', () => {
+    const state = running()
+    state.starFor = 5
+    meet(state, 'red')
+    expect(state.phase).toBe('running')
+    expect(state.signals).toHaveLength(0)
+  })
+
+  it('green speeds the game up for good, without coins or wagons', () => {
+    const state = running()
+    meet(state, 'green')
+    expect(state).toMatchObject({ boost: t.signalBoost, fastFor: 0, score: 0, wagons: 0 })
+    expect(moved(state)).toBeCloseTo(speeds(t.signalBoost, t).scroll, 5)
+  })
+
+  it('at full speed green goes over it for a while only', () => {
+    const state = running()
+    state.score = t.scrollFullAt
+    meet(state, 'green')
+    expect(moved(state)).toBeCloseTo(t.scrollMax * t.fastFactor, 5)
+    for (let s = 0; s < t.powerUpDuration; s += dt) moved(state)
+    expect(moved(state)).toBeCloseTo(t.scrollMax, 5)
+  })
+
+  it('are never put on the track already drawn, and a respawn clears those by the nose', () => {
+    for (let seed = 1; seed <= 20; seed++) {
+      const state = createState(W, H, mulberry32(seed))
+      state.phase = 'running'
+      state.track = createTrack({ x: W / 2, y: 0 }, { x: W / 2, y: 20 * H })
+      state.headD = 100
+      state.scrollY = state.nextSignalY - H
+      step(state, 0, mode)
+      for (const s of state.signals) expect(Math.abs(s.x - W / 2)).toBeGreaterThan(t.signalReach)
+    }
+    const state = running()
+    state.phase = 'dead'
+    state.signals.push({ x: W / 2, y: H * 0.28 + 10, kind: 'red' })
+    respawn(state, mode)
+    expect(state.signals).toHaveLength(0)
   })
 })
 
@@ -160,7 +302,7 @@ describe('lives', () => {
     expect(state).toMatchObject({ phase: 'idle', score: 40, wagons: 8, scrollY, lives: 2 })
     expect(trackEnd(state.track)).toMatchObject({ x: W / 2, y: end })
     expect(state.obstacles.size).toBe(1)
-    expect(state.coins).toHaveLength(1)
+    expect(state.coins).toHaveLength(2)
     state.phase = 'running'
     step(state, 0, mode)
     expect(state).toMatchObject({ phase: 'running', wagons: 8 })

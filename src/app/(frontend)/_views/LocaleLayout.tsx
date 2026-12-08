@@ -5,6 +5,7 @@ import React from 'react'
 
 import '../globals.css'
 
+import { KonamiTrigger } from '@/components/site/KonamiTrigger'
 import { SiteHeader } from '@/components/site/SiteHeader'
 import { getSearchSource } from '@/content'
 import { SearchSourceProvider } from '@/search/useSearch'
@@ -51,6 +52,7 @@ export const localeLayout = (locale: Locale) => ({
             <SearchSourceProvider source={getSearchSource(locale)}>
               <SiteHeader />
               {children}
+              <KonamiTrigger />
             </SearchSourceProvider>
           </NextIntlClientProvider>
         </body>

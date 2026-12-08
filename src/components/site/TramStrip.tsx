@@ -1,6 +1,9 @@
 'use client'
 
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
+
+import { useRouter } from '@/i18n/navigation'
+import { clickStreak } from '@/lib/triggers'
 
 // Tram track along the top of the black footer, with a stop platform; the tram rolls in to the platform
 // once the track is fully in view.
@@ -61,6 +64,8 @@ export function Tram({
 }
 export function TramStrip() {
   const ref = useRef<HTMLDivElement>(null)
+  const router = useRouter()
+  const [streak] = useState(() => clickStreak())
   const x = useRef<number | null>(null) // px from the left edge; null = parked at the platform
 
   useEffect(() => {
@@ -208,8 +213,13 @@ export function TramStrip() {
       {/* rails */}
       <div className="absolute inset-x-0 top-[3px] h-0.5 bg-primary" />
       <div className="absolute inset-x-0 top-[9px] h-0.5 bg-primary" />
-      {/* platform under the stopped tram */}
-      <div className="absolute top-4 left-[calc(62%-16px)] h-2.5 w-36 border-t-2 border-primary bg-platform" />
+      {/* platform under the stopped tram; 5 quick clicks open the hidden game (the pseudo-element makes it
+          easier to hit with a finger) */}
+      <div
+        data-platform
+        onClick={(event) => streak(event.timeStamp) && router.push('/game')}
+        className="absolute top-4 left-[calc(62%-16px)] h-2.5 w-36 border-t-2 border-primary bg-platform before:absolute before:inset-x-0 before:-top-4 before:bottom-0"
+      />
       <Tram
         main
         style={{ left: 'var(--tram-x, 62%)' }}
