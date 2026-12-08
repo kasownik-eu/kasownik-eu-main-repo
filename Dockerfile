@@ -7,6 +7,8 @@ COPY package.json package-lock.json .npmrc ./
 RUN npm ci
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
+# docker build --build-arg SITE_URL=https://example.com (default http://localhost:3000)
+ARG SITE_URL
 RUN npm run build
 
 FROM nginx:1.27-alpine AS runner
