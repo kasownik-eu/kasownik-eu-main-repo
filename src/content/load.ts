@@ -583,13 +583,17 @@ export const loadCatalog = (root = contentDir(), templatesRoot = templatesDir())
   return catalog
 }
 
-// Built once per process for production builds; re-read on every request in `next dev` so JSON edits show up
-let cached: { key: string; catalog: Catalog } | null = null
+// Built once per process for production builds. `next dev` re-reads after a second, so JSON edits show up
+// without loading everything again for each of the hundreds of calls one page makes
+const DEV_TTL_MS = 1000
+let cached: { key: string; catalog: Catalog; loadedAt: number } | null = null
 export const getCatalog = (): Catalog => {
   const root = contentDir()
   const templates = templatesDir()
-  if (process.env.NODE_ENV === 'development') return loadCatalog(root, templates)
   const key = `${root}\0${templates}`
-  if (cached?.key !== key) cached = { key, catalog: loadCatalog(root, templates) }
+  const stale =
+    process.env.NODE_ENV === 'development' && cached && Date.now() - cached.loadedAt > DEV_TTL_MS
+  if (cached?.key !== key || stale)
+    cached = { key, catalog: loadCatalog(root, templates), loadedAt: Date.now() }
   return cached.catalog
 }

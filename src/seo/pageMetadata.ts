@@ -6,6 +6,7 @@ import { getRegionSlugs } from '@/content'
 import type { cityHref, operatorHref } from '@/i18n/hrefs'
 import { getPathname } from '@/i18n/navigation'
 import { translateParams } from '@/i18n/regionSlugs'
+import { PRIVACY_PATHNAME } from '@/lib/links'
 import { routing, type Locale } from '@/i18n/routing'
 import { MARKDOWN_FILE, MARKDOWN_TYPE } from '@/llm/files'
 import { ogMetadata, type OgInput } from '@/og/meta'
@@ -15,7 +16,7 @@ import { ogMetadata, type OgInput } from '@/og/meta'
 // og:title, og:description, og:site_name, og:locale and the picture.
 
 export type Route =
-  | { pathname: '/' | '/cities' | '/operators' | '/game' }
+  | { pathname: '/' | '/cities' | '/operators' | '/game' | typeof PRIVACY_PATHNAME }
   | ReturnType<typeof cityHref>
   | ReturnType<typeof operatorHref>
 
@@ -41,6 +42,8 @@ type Options = {
   markdown?: boolean
   // Hidden pages (the game) stay out of search results
   noindex?: boolean
+  // Languages the page exists in, when not all of them
+  locales?: readonly Locale[]
 }
 
 export const pageMetadata = async ({
@@ -52,6 +55,7 @@ export const pageMetadata = async ({
   date,
   markdown,
   noindex,
+  locales = routing.locales,
 }: Options): Promise<Metadata> => {
   const og = await getTranslations({ locale, namespace: 'Og' })
   const slogan = og('slogan')
@@ -78,7 +82,7 @@ export const pageMetadata = async ({
     authors: [{ name: SITE_AUTHOR, url: SITE_URL }],
     alternates: {
       canonical: url,
-      languages: Object.fromEntries(routing.locales.map((l) => [l, pageUrl(routeIn(l), l)])),
+      languages: Object.fromEntries(locales.map((l) => [l, pageUrl(routeIn(l), l)])),
       ...(markdown ? { types: { [MARKDOWN_TYPE]: `${url}${MARKDOWN_FILE}` } } : {}),
     },
     openGraph: {
@@ -90,7 +94,7 @@ export const pageMetadata = async ({
       description,
       siteName: SITE_AUTHOR,
       locale: OG_LOCALE[locale],
-      alternateLocale: routing.locales.filter((l) => l !== locale).map((l) => OG_LOCALE[l]),
+      alternateLocale: locales.filter((l) => l !== locale).map((l) => OG_LOCALE[l]),
       ...images.openGraph,
     },
     twitter: { title, description, ...images.twitter },

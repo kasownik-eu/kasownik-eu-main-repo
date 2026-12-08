@@ -38,7 +38,7 @@ Font: Roboto 900, z podzbiorami latin, latin-ext i cyrillic. Ikona: `src/app/ico
 - Skrypt `src/scripts/generateOgImages.ts` w `predev` i `prebuild`, obok `copyImages.ts`.
 - `satori` + `@resvg/resvg-js`, font z `@fontsource/roboto` (WOFF, nie WOFF2).
 - Wynik: `public/og/...` (dodać do `.gitignore`). Pliki poniżej 300 KB.
-- Metadane: `metadataBase` = https://kasownik.eu, `openGraph.images` (width, height, alt),
+- Metadane: `metadataBase` = `SITE_URL`, `openGraph.images` (width, height, alt),
   `twitter.card` = `summary_large_image`, `twitter.images` = wersja 1200×600.
 - W adresie obrazka hash treści (cache serwisów społecznościowych).
 
@@ -74,7 +74,7 @@ pomiar na prawdziwym foncie, szerokość linii 600 px, zapas 16 px w bloku). Nie
   przerysowuje wszystko.
 - **Metatagi** po buildzie sprawdza `npm run check:og`: każda strona w `out/<język>/` (rozmiary, adresy, istnienie plików),
   miasta i przewoźnicy z własnym obrazkiem, wszystkie pozostałe z tym samym wspólnym.
-- **Domena** `https://kasownik.eu` jest stałą w `src/config/site.ts`.
+- **Domena** pochodzi ze zmiennej środowiskowej `SITE_URL` (`src/config/site.ts`), domyślnie `http://localhost:3000`.
 
 ### Błąd „OG image generation failed for …”
 Build (`predev`/`prebuild`, skrypt `src/scripts/generateOgImages.ts`) zatrzymuje się z komunikatem w tej postaci:

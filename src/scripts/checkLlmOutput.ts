@@ -1,3 +1,4 @@
+import 'dotenv/config' // SITE_URL from .env, as `next build` reads it; must stay the first import
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 
@@ -36,8 +37,9 @@ const htmlPages = (dir: string): string[] =>
       : []
   })
 
+const siteLink = new RegExp(`${SITE_URL.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[^\\s)<>"']*`, 'g')
 const linksIn = (text: string) =>
-  [...text.matchAll(/https:\/\/kasownik\.eu[^\s)<>"']*/g)].map((match) => match[0])
+  [...text.matchAll(siteLink)].map((match) => match[0])
 
 const robots = read(path.join(out, 'robots.txt'))
 if (!robots) fail('robots.txt is missing')

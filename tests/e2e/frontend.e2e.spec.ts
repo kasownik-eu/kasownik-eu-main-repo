@@ -9,7 +9,7 @@ test.describe('Frontend', () => {
 
     await page.getByRole('combobox', { name: 'Wpisz miasto lub przewoźnika' }).first().fill('katowic')
     await page.getByRole('option', { name: /Katowice/ }).click()
-    await expect(page).toHaveURL(/\/pl\/miasto\/katowice\/$/)
+    await expect(page).toHaveURL(/\/pl\/polska\/slaskie\/katowice\/$/)
   })
 
   test('the header search opens a dialog and picks a result with the keyboard', async ({ page }) => {
@@ -21,7 +21,7 @@ test.describe('Frontend', () => {
     await expect(dialog.getByRole('option').first()).toBeVisible()
     await page.keyboard.press('ArrowDown')
     await page.keyboard.press('Enter')
-    await expect(page).toHaveURL(/\/pl\/(przewoznik|miasto)\/[a-z-]+\/$/)
+    await expect(page).toHaveURL(/\/pl\/polska\/(operator\/[a-z0-9-]+|[a-z-]+\/[a-z0-9_-]+)\/$/)
   })
 
   test('the list page search also filters the list', async ({ page }) => {
