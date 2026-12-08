@@ -1,0 +1,28 @@
+{
+  "enabled": true,
+  "items": [
+    {
+      "name": {
+        "pl": "Strefa A",
+        "en": "Zone A"
+      },
+      "covers": {
+        "pl": "Rzeszów i wybrane przystanki tuż za granicą miasta",
+        "en": "Rzeszów and selected stops just outside the city"
+      }
+    },
+    {
+      "name": {
+        "pl": "Strefa B",
+        "en": "Zone B"
+      },
+      "covers": {
+        "pl": "pozostałe przystanki poza Rzeszowem",
+        "en": "the other stops outside Rzeszów"
+      }
+    }
+  ],
+  "diagram": {
+    "type": "rings"
+  }
+}

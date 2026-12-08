@@ -1,0 +1,539 @@
+import en from '../../messages/en.json'
+import pl from '../../messages/pl.json'
+import type {
+  CityRef,
+  CityView,
+  OperatorSummary,
+  OperatorView,
+  TicketView,
+  ZonesView,
+} from '@/content'
+import type { Locale } from '@/i18n/routing'
+
+// Plain-text (Markdown) twins of the city and operator pages, for language models and other agents. Pure functions
+// from the content views to strings: no file access, no React, no next-intl. Every fixed string is in
+// messages/*.json (`Llm`, plus the labels the pages already use), so the Markdown says what the page says.
+
+const MESSAGES = { pl, en } as const
+type Messages = typeof pl
+
+// URLs of the HTML page and its Markdown twin, resolved by the caller (routes know the localized paths)
+export type PageLinks = { html: string; md: string }
+export type Linker = {
+  city: (city: Pick<CityRef, 'params'>) => PageLinks
+  operator: (operator: Pick<OperatorSummary, 'params'>) => PageLinks
+}
+export type Context = { locale: Locale; links: Linker }
+
+const fmt = (template: string, values: Record<string, string> = {}) =>
+  template.replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? '')
+
+// One line of a table cell or a list item
+const cell = (value: string | number | null | undefined) =>
+  String(value ?? '')
+    .replace(/\s*\n\s*/g, ' ')
+    .replace(/\|/g, '\\|')
+    .trim()
+
+const link = (label: string, url: string) => `[${label}](${url})`
+
+const section = (level: number, title: string, ...body: (string | null | false | undefined)[]) =>
+  [`${'#'.repeat(level)} ${title}`, ...body.filter((part): part is string => Boolean(part))].join(
+    '\n\n',
+  )
+
+const table = (head: string[], rows: string[][]) =>
+  [
+    `| ${head.map(cell).join(' | ')} |`,
+    `| ${head.map(() => '---').join(' | ')} |`,
+    ...rows.map((row) => `| ${row.map(cell).join(' | ')} |`),
+  ].join('\n')
+
+const bullets = (items: string[], indent = '') =>
+  items.map((item) => `${indent}- ${item}`).join('\n')
+const numbered = (items: string[], indent = '') =>
+  items.map((item, index) => `${indent}${index + 1}. ${item}`).join('\n')
+
+const price = (value: number | null | undefined, currency: string, locale: Locale, m: Messages) =>
+  typeof value === 'number'
+    ? `${value.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${currency}`
+    : m.Llm.unknownPrice
+
+const CATEGORIES = ['single', 'short', 'long', 'other'] as const
+
+type Form = { label: string; action: string | null; when: string | null; steps: string[] }
+
+// How a ride is started with a ticket, one entry per form it comes in: the dictionary pairs first, then the
+// operator's own description of the forms no pair covers
+const formsOf = (ticket: TicketView, operator: OperatorView, m: Messages): Form[] => {
+  const label = (type: string) => m.TicketTabs.media[type as keyof Messages['TicketTabs']['media']]
+  const forms: Form[] = ticket.validation.map((entry) => ({
+    label: label(entry.type),
+    action: entry.action,
+    when: entry.when,
+    steps: entry.steps,
+  }))
+  const covered = new Set(ticket.validation.map((entry) => entry.type))
+  for (const type of ticket.media ?? []) {
+    if (covered.has(type)) continue
+    const own = operator.ticketMedia.find((item) => item.type === type)
+    if (!own) continue
+    forms.push({
+      label: own.name ? `${label(type)} (${own.name})` : label(type),
+      action: own.action ?? null,
+      when: own.when ?? null,
+      steps: own.steps ?? [],
+    })
+  }
+  return forms
+}
+
+const formLines = (forms: Form[]) =>
+  forms.map((form) => {
+    const head = [form.action, form.when && `(${form.when})`].filter(Boolean).join(' ')
+    const first = `- **${form.label}**${head ? `: ${head}` : ''}`
+    return form.steps.length ? `${first}\n${numbered(form.steps, '  ')}` : first
+  })
+
+const ticketsSection = (operator: OperatorView, level: number, m: Messages, locale: Locale) => {
+  const t = m.TicketTabs
+  const tickets = operator.tickets
+  const hasModes = tickets.some((ticket) => ticket.transportModes?.length)
+  const modeName = (mode: string) => m.TransportModes[mode as keyof Messages['TransportModes']]
+  const parts: string[] = []
+
+  for (const category of CATEGORIES) {
+    const rows = tickets.filter((ticket) => ticket.category === category)
+    if (!rows.length) continue
+    parts.push(
+      section(
+        level + 1,
+        t.tabs[category],
+        table(
+          [
+            t.columns.ticket,
+            t.columns.validity,
+            t.columns.scope,
+            ...(hasModes ? [t.columns.modes] : []),
+            t.columns.normal,
+            t.columns.reduced,
+            t.columns.whereToBuy,
+          ],
+          rows.map((ticket) => [
+            ticket.name,
+            ticket.validity ?? '',
+            ticket.scope ?? '',
+            ...(hasModes ? [(ticket.transportModes ?? []).map(modeName).join(', ')] : []),
+            price(ticket.priceNormal, operator.currency, locale, m),
+            price(ticket.priceReduced, operator.currency, locale, m),
+            ticket.whereToBuy ?? '',
+          ]),
+        ),
+        (() => {
+          const notes = rows.filter((ticket) => ticket.notes)
+          return (
+            notes.length > 0 &&
+            bullets(notes.map((ticket) => `**${ticket.name}**: ${cell(ticket.notes)}`))
+          )
+        })(),
+      ),
+    )
+  }
+
+  // The same forms are shared by many tickets: one block per distinct set, not one per ticket
+  const groups = new Map<string, { forms: Form[]; names: string[] }>()
+  for (const ticket of tickets) {
+    const forms = formsOf(ticket, operator, m)
+    if (!forms.length) continue
+    const key = JSON.stringify(forms)
+    const group = groups.get(key) ?? { forms, names: [] }
+    group.names.push(ticket.name)
+    groups.set(key, group)
+  }
+  if (groups.size) {
+    parts.push(
+      section(
+        level + 1,
+        m.Llm.ticketForms,
+        ...[...groups.values()].map(
+          ({ forms, names }) =>
+            `**${t.columns.ticket}:** ${names.join('; ')}\n\n${formLines(forms).join('\n')}`,
+        ),
+      ),
+    )
+  }
+
+  if (operator.luggage.length) {
+    parts.push(
+      section(
+        level + 1,
+        t.tabs.luggage,
+        table(
+          [t.columns.item, t.columns.fee, t.columns.conditions, t.columns.whereToBuy],
+          operator.luggage.map((row) => [
+            [row.item, row.note].filter(Boolean).join(': '),
+            row.feeText ||
+              (typeof row.fee === 'number' ? price(row.fee, operator.currency, locale, m) : t.free),
+            row.conditions ?? '',
+            row.whereToBuy ?? '',
+          ]),
+        ),
+      ),
+    )
+  }
+
+  const rules = [
+    operator.rulesNote,
+    operator.rulesUrl && link(m.Llm.rules, operator.rulesUrl),
+  ].filter(Boolean)
+  if (rules.length) parts.push(section(level + 1, t.rules, rules.join('\n\n')))
+
+  return section(level, t.title, ...parts)
+}
+
+const purchaseSection = (operator: OperatorView, level: number, m: Messages) => {
+  const p = m.PurchaseMethods
+  const methods = operator.purchaseMethods.map((method) => {
+    const title = method.title || p.type[method.type]
+    const steps = method.steps ?? []
+    const kinds = (method.validation ?? []).map((kind) =>
+      kind === 'none' ? method.noValidationText || p.noValidationDefault : p.validationHint[kind],
+    )
+    return section(
+      level + 1,
+      title,
+      method.subtitle,
+      steps.length > 0 &&
+        numbered(
+          steps.map(
+            (step) =>
+              `[${step.kind === 'buy' ? m.Llm.stepBuy : m.Llm.stepValidate}] ${cell(step.text)}`,
+          ),
+        ),
+      // Without steps of its own the method only has the short hint of how it is validated
+      !steps.some((step) => step.kind === 'validate') &&
+        kinds.length > 0 &&
+        `${m.Llm.purchaseValidation}: ${kinds.join(' ')}`,
+    )
+  })
+  if (!methods.length) return null
+  return section(level, p.title, ...methods)
+}
+
+const zonesSection = (zones: ZonesView | null, level: number, m: Messages) => {
+  const z = m.ZoneInfo
+  if (!zones) return section(level, z.title, m.Llm.noZones)
+  if (!zones.enabled) return section(level, z.title, m.Llm.singleFare)
+
+  const names = zones.items.map((item) => item.name)
+  const { diagram } = zones
+  const satellites = diagram.type === 'cluster' ? [] : (diagram.satellites ?? [])
+  const zoneName = (index: number) => names[index]
+  const stop = (name: string, zone: number | number[]) =>
+    `${name} (${[zone].flat().map(zoneName).join(' / ')})`
+
+  let drawing: string | null = null
+  if (diagram.type === 'rings') {
+    drawing = [
+      fmt(m.Llm.zoneRings, {
+        zones: names.filter((_, index) => !satellites.includes(index)).join(' → '),
+      }),
+      satellites.length > 0 &&
+        fmt(m.Llm.zoneSatellites, { zones: satellites.map(zoneName).join(', ') }),
+    ]
+      .filter(Boolean)
+      .join(' ')
+  } else if (diagram.type === 'line') {
+    drawing = [
+      `${m.Llm.zoneStops}:`,
+      bullets(
+        diagram.lines.map(
+          (line) =>
+            `**${line.name}**: ${[
+              diagram.hub ? fmt(m.Llm.zoneHubLine, { hub: diagram.hub }) : null,
+              ...line.stops.map((entry) => stop(entry.name, entry.zone)),
+            ]
+              .filter(Boolean)
+              .join(' → ')}`,
+        ),
+      ),
+      satellites.length > 0 &&
+        fmt(m.Llm.zoneSatellites, { zones: satellites.map(zoneName).join(', ') }),
+    ]
+      .filter(Boolean)
+      .join('\n\n')
+  } else {
+    drawing = [
+      `${m.Llm.zonePlaces}:`,
+      bullets(
+        names.map(
+          (name, index) =>
+            `**${name}**: ${diagram.places
+              .filter((place) => place.zone === index)
+              .map((place) => place.name)
+              .join(', ')}`,
+        ),
+      ),
+    ].join('\n\n')
+  }
+
+  return section(
+    level,
+    z.title,
+    table(
+      [z.zone, z.covers],
+      zones.items.map((item) => [item.name, item.covers ?? '']),
+    ),
+    drawing,
+    zones.note && `**${zones.noteTitle || z.noteTitle}**: ${cell(zones.note)}`,
+  )
+}
+
+const relatedSection = (operator: OperatorView, level: number, m: Messages, ctx: Context) => {
+  if (!operator.related.length) return null
+  const r = m.RelatedOperators
+  return section(
+    level,
+    r.title,
+    bullets(
+      operator.related.map((row) =>
+        [
+          `${link(row.operator.displayName, ctx.links.operator(row.operator).md)} (${r.relation[row.relation]})`,
+          `${m.Llm.relatedValidity}: ${r.validity[row.ticketValidity]}`,
+          row.coverage,
+          row.note,
+        ]
+          .filter(Boolean)
+          .map((part) => cell(part))
+          .join('. '),
+      ),
+    ),
+  )
+}
+
+const sourcesSection = (operator: OperatorView, level: number, m: Messages) => {
+  const items = (operator.sources?.items ?? []).flatMap((item) =>
+    item.url ? [`${link(item.label, item.url)}`] : [item.label],
+  )
+  const lines = [
+    operator.verifiedAt && fmt(m.SourceFooter.verified, { date: operator.verifiedAt }),
+    operator.sources?.aiAssisted && m.SourceFooter.aiAssisted,
+  ].filter(Boolean) as string[]
+  if (!items.length && !lines.length) return null
+  return section(level, m.SourceFooter.sources, bullets([...lines, ...items]))
+}
+
+// Everything an operator page says, as the sections below `level - 1`: a city page nests it under its own heading
+export const operatorSections = (operator: OperatorView, level: number, ctx: Context): string[] => {
+  const m = MESSAGES[ctx.locale]
+  const { locale } = ctx
+  const cities = operator.cities.map((city) => link(city.name, ctx.links.city(city).md))
+  return [
+    cities.length > 0 &&
+      section(level, m.OperatorPage.servedCities, m.OperatorPage.servedCitiesLead, bullets(cities)),
+    purchaseSection(operator, level, m),
+    ticketsSection(operator, level, m, locale),
+    zonesSection(operator.zones, level, m),
+    relatedSection(operator, level, m, ctx),
+    sourcesSection(operator, level, m),
+  ].filter((part): part is string => Boolean(part))
+}
+
+const facts = (operator: OperatorView, m: Messages, locale: Locale) => {
+  const modeName = (mode: string) => m.TransportModes[mode as keyof Messages['TransportModes']]
+  return bullets(
+    [
+      operator.websiteUrl && `${m.Llm.website}: ${operator.websiteUrl}`,
+      operator.timetableUrl && `${m.Llm.timetable}: ${operator.timetableUrl}`,
+      operator.hotline && `${m.Llm.hotline}: ${operator.hotline}`,
+      operator.servicePoint && `${m.Llm.servicePoint}: ${cell(operator.servicePoint)}`,
+      operator.paymentInfo && `${m.Llm.payment}: ${cell(operator.paymentInfo)}`,
+      `${m.Llm.currency}: ${operator.currency}`,
+      operator.transportModes.length &&
+        `${m.Llm.modes}: ${operator.transportModes.map(modeName).join(', ')}`,
+      operator.region && `${m.Llm.region}: ${operator.region}`,
+      operator.verifiedAt &&
+        `${m.Llm.verified}: ${new Date(operator.verifiedAt).toLocaleDateString(locale, { dateStyle: 'long', timeZone: 'UTC' })}`,
+    ].filter((line): line is string => Boolean(line)),
+  )
+}
+
+const pageLinks = (links: PageLinks, other: PageLinks | null, m: Messages) =>
+  bullets([
+    `${m.Llm.htmlPage}: ${links.html}`,
+    ...(other ? [`${m.Llm.otherLanguage}: ${other.md}`] : []),
+  ])
+
+// The Markdown twin of an operator page (`/<locale>/<country>/operator/<slug>/index.html.md`)
+export const operatorMarkdown = (
+  operator: OperatorView,
+  ctx: Context,
+  otherLanguage: PageLinks | null = null,
+): string => {
+  const m = MESSAGES[ctx.locale]
+  return [
+    `# ${operator.displayName}${operator.name !== operator.displayName ? ` — ${operator.name}` : ''}`,
+    operator.sampleData && `> ${m.Llm.sampleWarning}`,
+    operator.description,
+    pageLinks(ctx.links.operator(operator), otherLanguage, m),
+    facts(operator, m, ctx.locale),
+    ...operatorSections(operator, 2, ctx),
+    `---\n\n${m.Llm.disclaimer}`,
+  ]
+    .filter(Boolean)
+    .join('\n\n')
+    .concat('\n')
+}
+
+// The Markdown twin of a city page: the main operator's content, the other operators as links
+export const cityMarkdown = (
+  city: CityView,
+  operators: OperatorView[],
+  ctx: Context,
+  otherLanguage: PageLinks | null = null,
+): string => {
+  const m = MESSAGES[ctx.locale]
+  const [main, ...others] = operators
+  const verified = city.verifiedAt
+    ? `${m.Llm.verified}: ${new Date(city.verifiedAt).toLocaleDateString(ctx.locale, { dateStyle: 'long', timeZone: 'UTC' })}`
+    : null
+  return [
+    `# ${city.name}`,
+    operators.some((operator) => operator.sampleData) && `> ${m.Llm.sampleWarning}`,
+    pageLinks(ctx.links.city(city), otherLanguage, m),
+    bullets(
+      [city.region && `${m.Llm.region}: ${city.region}`, verified].filter(Boolean) as string[],
+    ),
+    section(
+      2,
+      m.Llm.operatorsInCity,
+      bullets(
+        operators.map(
+          (operator, index) =>
+            `${link(operator.displayName, ctx.links.operator(operator).md)}${index === 0 ? ` (${m.Llm.primaryOperator})` : ''}`,
+        ),
+      ),
+    ),
+    section(
+      2,
+      fmt(m.Llm.operatorContent, { operator: main.displayName }),
+      main.description,
+      facts(main, m, ctx.locale),
+      ...operatorSections(main, 3, ctx),
+    ),
+    others.length > 0 &&
+      section(
+        2,
+        m.Llm.otherOperators,
+        bullets(
+          others.map(
+            (operator) =>
+              `${link(operator.displayName, ctx.links.operator(operator).md)}${operator.description ? `: ${cell(operator.description)}` : ''}`,
+          ),
+        ),
+      ),
+    `---\n\n${m.Llm.disclaimer}`,
+  ]
+    .filter(Boolean)
+    .join('\n\n')
+    .concat('\n')
+}
+
+export type IndexEntry = { name: string; links: PageLinks; note?: string | null }
+
+// /llms.txt (https://llmstxt.org): H1, a blockquote summary, then sections of links
+export const llmsTxt = (input: {
+  home: Record<Locale, PageLinks>
+  lists: Record<Locale, { cities: PageLinks; operators: PageLinks }>
+  full: Record<Locale, string>
+  sitemap: string
+  cities: Record<Locale, IndexEntry[]>
+  operators: Record<Locale, IndexEntry[]>
+}): string => {
+  const locales = Object.keys(MESSAGES) as Locale[]
+  const entries = (list: IndexEntry[]) =>
+    bullets(
+      list.map(
+        (entry) =>
+          `${link(entry.name, entry.links.md)}${entry.note ? `: ${cell(entry.note)}` : ''}`,
+      ),
+    )
+  const parts = [
+    '# Kasownik.eu',
+    `> ${MESSAGES.en.Llm.siteSummary}\n> ${MESSAGES.pl.Llm.siteSummary}`,
+    `${MESSAGES.en.Llm.disclaimer}\n\n${MESSAGES.pl.Llm.disclaimer}`,
+  ]
+  for (const locale of locales) {
+    const m = MESSAGES[locale]
+    parts.push(
+      section(
+        2,
+        `${m.Llm.pagesHeading} (${locale})`,
+        bullets([
+          link(m.Llm.home, input.home[locale].html),
+          link(m.Llm.citiesList, input.lists[locale].cities.html),
+          link(m.Llm.operatorsList, input.lists[locale].operators.html),
+        ]),
+      ),
+      section(2, `${m.Llm.operatorsHeading} (${locale})`, entries(input.operators[locale])),
+    )
+  }
+  parts.push(
+    section(
+      2,
+      MESSAGES.en.Llm.optionalHeading,
+      bullets([
+        ...locales.map((locale) =>
+          link(`${MESSAGES[locale].Llm.fullText} (${locale})`, input.full[locale]),
+        ),
+        link(MESSAGES.en.Llm.sitemap, input.sitemap),
+      ]),
+      // 250 links: an agent that wants one city finds it in the sitemap or from its operator, so they are optional
+      ...locales.map(
+        (locale) =>
+          `**${MESSAGES[locale].Llm.citiesHeading} (${locale})**\n\n${entries(input.cities[locale])}`,
+      ),
+    ),
+  )
+  return parts.join('\n\n').concat('\n')
+}
+
+// One file with everything, per language: the operators (cities only list them)
+export const fullMarkdown = (
+  locale: Locale,
+  operators: OperatorView[],
+  cities: { city: CityView; operators: OperatorView[] }[],
+  ctx: Context,
+): string => {
+  const m = MESSAGES[locale]
+  return [
+    `# Kasownik.eu (${locale})`,
+    `> ${m.Llm.siteSummary}`,
+    m.Llm.disclaimer,
+    section(
+      2,
+      m.Llm.citiesHeading,
+      bullets(
+        cities.map(
+          ({ city, operators: list }) =>
+            `${link(city.name, ctx.links.city(city).html)}: ${list.map((operator) => operator.displayName).join(', ')}`,
+        ),
+      ),
+    ),
+    ...operators.map((operator) =>
+      [
+        `## ${operator.displayName}${operator.name !== operator.displayName ? ` — ${operator.name}` : ''}`,
+        operator.sampleData && `> ${m.Llm.sampleWarning}`,
+        operator.description,
+        pageLinks(ctx.links.operator(operator), null, m),
+        facts(operator, m, locale),
+        ...operatorSections(operator, 3, ctx),
+      ]
+        .filter(Boolean)
+        .join('\n\n'),
+    ),
+  ]
+    .filter(Boolean)
+    .join('\n\n')
+    .concat('\n')
+}

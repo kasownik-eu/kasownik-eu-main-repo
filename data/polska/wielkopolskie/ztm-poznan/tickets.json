@@ -1,0 +1,1173 @@
+{
+  "tickets": [
+    {
+      "category": "single",
+      "name": {
+        "pl": "Jednorazowy czasowy do 15 minut",
+        "en": "Single time ticket, up to 15 minutes"
+      },
+      "validity": {
+        "pl": "15 minut",
+        "en": "15 minutes"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 5,
+      "priceReduced": 2.5,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, terminal w pojeździe, aplikacje mobilne",
+        "en": "ticket machine, sales point, on-board terminal, mobile apps"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "payment-card-select-single-tap",
+        "app-confirm-in-vehicle"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Jednorazowy czasowy do 45 minut",
+        "en": "Single time ticket, up to 45 minutes"
+      },
+      "validity": {
+        "pl": "45 minut",
+        "en": "45 minutes"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 7,
+      "priceReduced": 3.5,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, terminal w pojeździe, aplikacje mobilne",
+        "en": "ticket machine, sales point, on-board terminal, mobile apps"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "payment-card-select-single-tap",
+        "app-confirm-in-vehicle"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Jednorazowy czasowy do 90 minut",
+        "en": "Single time ticket, up to 90 minutes"
+      },
+      "validity": {
+        "pl": "90 minut",
+        "en": "90 minutes"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "priceNormal": 9,
+      "priceReduced": 4.5,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, terminal w pojeździe, aplikacje mobilne",
+        "en": "ticket machine, sales point, on-board terminal, mobile apps"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "payment-card-select-single-tap",
+        "app-confirm-in-vehicle"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "24-godzinny (strefa A)",
+        "en": "24-hour (zone A)"
+      },
+      "validity": {
+        "pl": "24 godziny",
+        "en": "24 hours"
+      },
+      "scope": {
+        "pl": "Strefa A (Poznań)",
+        "en": "Zone A (Poznań)"
+      },
+      "priceNormal": 18,
+      "priceReduced": 9,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, terminal w pojeździe, aplikacje mobilne",
+        "en": "ticket machine, sales point, on-board terminal, mobile apps"
+      },
+      "pairs": [
+        "paper-unvalidated-timed",
+        "payment-card-select-single-tap-timed",
+        "app-confirm-in-vehicle-timed"
+      ],
+      "notes": {
+        "pl": "Bilet skasowany od piątku od 20:00 do soboty do 24:00 jest ważny do niedzieli do 24:00.",
+        "en": "A ticket validated between Friday 20:00 and Saturday 24:00 is valid until Sunday 24:00."
+      }
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "24-godzinny (A+B+C+D)",
+        "en": "24-hour (A+B+C+D)"
+      },
+      "validity": {
+        "pl": "24 godziny",
+        "en": "24 hours"
+      },
+      "scope": {
+        "pl": "Strefy A+B+C+D (cała sieć)",
+        "en": "Zones A+B+C+D (whole network)"
+      },
+      "priceNormal": 24,
+      "priceReduced": 12,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, terminal w pojeździe, aplikacje mobilne",
+        "en": "ticket machine, sales point, on-board terminal, mobile apps"
+      },
+      "pairs": [
+        "paper-unvalidated-timed",
+        "payment-card-select-single-tap-timed",
+        "app-confirm-in-vehicle-timed"
+      ],
+      "notes": {
+        "pl": "Bilet skasowany od piątku od 20:00 do soboty do 24:00 jest ważny do niedzieli do 24:00.",
+        "en": "A ticket validated between Friday 20:00 and Saturday 24:00 is valid until Sunday 24:00."
+      }
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "7-dobowy (strefa A)",
+        "en": "7-day (zone A)"
+      },
+      "validity": {
+        "pl": "7 dób (168 godzin)",
+        "en": "7 days (168 hours)"
+      },
+      "scope": {
+        "pl": "Strefa A (Poznań)",
+        "en": "Zone A (Poznań)"
+      },
+      "priceNormal": 59,
+      "priceReduced": 29.5,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, aplikacje mobilne",
+        "en": "ticket machine, sales point, mobile apps"
+      },
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-confirm-in-vehicle-timed"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "7-dobowy (A+B+C+D)",
+        "en": "7-day (A+B+C+D)"
+      },
+      "validity": {
+        "pl": "7 dób (168 godzin)",
+        "en": "7 days (168 hours)"
+      },
+      "scope": {
+        "pl": "Strefy A+B+C+D (cała sieć)",
+        "en": "Zones A+B+C+D (whole network)"
+      },
+      "priceNormal": 94,
+      "priceReduced": 47,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, aplikacje mobilne",
+        "en": "ticket machine, sales point, mobile apps"
+      },
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-confirm-in-vehicle-timed"
+      ]
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "Bilet przystankowy (tPortmonetka)",
+        "en": "Per-stop fare (tPortmonetka)"
+      },
+      "validity": {
+        "pl": "za liczbę przejechanych przystanków",
+        "en": "by the number of stops travelled"
+      },
+      "scope": {
+        "pl": "Cała sieć",
+        "en": "Whole network"
+      },
+      "whereToBuy": {
+        "pl": "karta PEKA",
+        "en": "PEKA card"
+      },
+      "pairs": [
+        "city-card-start-stop"
+      ],
+      "notes": {
+        "pl": "Pierwszy przystanek kosztuje 0,86 zł (ulgowo 0,43 zł), kolejne są coraz tańsze.",
+        "en": "The first stop costs 0.86 zł (reduced 0.43 zł); each further stop is cheaper."
+      }
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "Grupowy 10-godzinny dla szkół podstawowych",
+        "en": "10-hour group ticket for primary schools"
+      },
+      "validity": {
+        "pl": "10 godzin",
+        "en": "10 hours"
+      },
+      "scope": {
+        "pl": "Strefy A+B+C+D (cała sieć)",
+        "en": "Zones A+B+C+D (whole network)"
+      },
+      "priceNormal": 60,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt obsługi klienta",
+        "en": "ticket machine, customer service point"
+      },
+      "pairs": [
+        "paper-unvalidated"
+      ],
+      "notes": {
+        "pl": "Dla grupy do 30 dzieci i młodzieży oraz jednego lub dwóch opiekunów.",
+        "en": "For a group of up to 30 pupils with one or two carers."
+      }
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "Metropolitalny 15-dniowy (strefa A)",
+        "en": "Metropolitan 15-day (zone A)"
+      },
+      "validity": {
+        "pl": "15 dni",
+        "en": "15 days"
+      },
+      "scope": {
+        "pl": "Strefa A (Poznań)",
+        "en": "Zone A (Poznań)"
+      },
+      "priceNormal": 59.9,
+      "priceReduced": 29.95,
+      "whereToBuy": {
+        "pl": "Aplikacja PEKA, peka.poznan.pl, punkt obsługi klienta",
+        "en": "PEKA app, peka.poznan.pl, customer service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Dla osób płacących PIT w Poznaniu lub gminie objętej porozumieniem.",
+        "en": "For people who pay income tax in Poznań or a partner municipality."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Metropolitalny 30-dniowy (strefa A)",
+        "en": "Metropolitan 30-day (zone A)"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefa A (Poznań)",
+        "en": "Zone A (Poznań)"
+      },
+      "priceNormal": 119,
+      "whereToBuy": {
+        "pl": "Aplikacja PEKA, peka.poznan.pl, punkt obsługi klienta",
+        "en": "PEKA app, peka.poznan.pl, customer service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Dla osób płacących PIT w Poznaniu lub gminie objętej porozumieniem.",
+        "en": "For people who pay income tax in Poznań or a partner municipality."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Metropolitalny 90-dniowy (strefa A)",
+        "en": "Metropolitan 90-day (zone A)"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefa A (Poznań)",
+        "en": "Zone A (Poznań)"
+      },
+      "priceNormal": 319,
+      "priceReduced": 159.5,
+      "whereToBuy": {
+        "pl": "Aplikacja PEKA, peka.poznan.pl, punkt obsługi klienta",
+        "en": "PEKA app, peka.poznan.pl, customer service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Dla osób płacących PIT w Poznaniu lub gminie objętej porozumieniem.",
+        "en": "For people who pay income tax in Poznań or a partner municipality."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Metropolitalny 180-dniowy (strefa A)",
+        "en": "Metropolitan 180-day (zone A)"
+      },
+      "validity": {
+        "pl": "180 dni",
+        "en": "180 days"
+      },
+      "scope": {
+        "pl": "Strefa A (Poznań)",
+        "en": "Zone A (Poznań)"
+      },
+      "priceNormal": 569,
+      "priceReduced": 284.5,
+      "whereToBuy": {
+        "pl": "Aplikacja PEKA, peka.poznan.pl, punkt obsługi klienta",
+        "en": "PEKA app, peka.poznan.pl, customer service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Dla osób płacących PIT w Poznaniu lub gminie objętej porozumieniem.",
+        "en": "For people who pay income tax in Poznań or a partner municipality."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Metropolitalny 365-dniowy (strefa A)",
+        "en": "Metropolitan 365-day (zone A)"
+      },
+      "validity": {
+        "pl": "365 dni",
+        "en": "365 days"
+      },
+      "scope": {
+        "pl": "Strefa A (Poznań)",
+        "en": "Zone A (Poznań)"
+      },
+      "priceNormal": 949,
+      "priceReduced": 474.5,
+      "whereToBuy": {
+        "pl": "Aplikacja PEKA, peka.poznan.pl, punkt obsługi klienta",
+        "en": "PEKA app, peka.poznan.pl, customer service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Dla osób płacących PIT w Poznaniu lub gminie objętej porozumieniem.",
+        "en": "For people who pay income tax in Poznań or a partner municipality."
+      }
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "Metropolitalny 15-dniowy (A+B+C+D)",
+        "en": "Metropolitan 15-day (A+B+C+D)"
+      },
+      "validity": {
+        "pl": "15 dni",
+        "en": "15 days"
+      },
+      "scope": {
+        "pl": "Strefy A+B+C+D (cała sieć)",
+        "en": "Zones A+B+C+D (whole network)"
+      },
+      "priceNormal": 123.2,
+      "priceReduced": 61.6,
+      "whereToBuy": {
+        "pl": "Aplikacja PEKA, peka.poznan.pl, punkt obsługi klienta",
+        "en": "PEKA app, peka.poznan.pl, customer service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Dla osób płacących PIT w Poznaniu lub gminie objętej porozumieniem.",
+        "en": "For people who pay income tax in Poznań or a partner municipality."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Metropolitalny 90-dniowy (A+B+C+D)",
+        "en": "Metropolitan 90-day (A+B+C+D)"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefy A+B+C+D (cała sieć)",
+        "en": "Zones A+B+C+D (whole network)"
+      },
+      "priceNormal": 659,
+      "priceReduced": 329.5,
+      "whereToBuy": {
+        "pl": "Aplikacja PEKA, peka.poznan.pl, punkt obsługi klienta",
+        "en": "PEKA app, peka.poznan.pl, customer service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Dla osób płacących PIT w Poznaniu lub gminie objętej porozumieniem.",
+        "en": "For people who pay income tax in Poznań or a partner municipality."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Metropolitalny 180-dniowy (A+B+C+D)",
+        "en": "Metropolitan 180-day (A+B+C+D)"
+      },
+      "validity": {
+        "pl": "180 dni",
+        "en": "180 days"
+      },
+      "scope": {
+        "pl": "Strefy A+B+C+D (cała sieć)",
+        "en": "Zones A+B+C+D (whole network)"
+      },
+      "priceNormal": 1179,
+      "priceReduced": 589.5,
+      "whereToBuy": {
+        "pl": "Aplikacja PEKA, peka.poznan.pl, punkt obsługi klienta",
+        "en": "PEKA app, peka.poznan.pl, customer service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Dla osób płacących PIT w Poznaniu lub gminie objętej porozumieniem.",
+        "en": "For people who pay income tax in Poznań or a partner municipality."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Metropolitalny 365-dniowy (A+B+C+D)",
+        "en": "Metropolitan 365-day (A+B+C+D)"
+      },
+      "validity": {
+        "pl": "365 dni",
+        "en": "365 days"
+      },
+      "scope": {
+        "pl": "Strefy A+B+C+D (cała sieć)",
+        "en": "Zones A+B+C+D (whole network)"
+      },
+      "priceNormal": 1959,
+      "priceReduced": 979.5,
+      "whereToBuy": {
+        "pl": "Aplikacja PEKA, peka.poznan.pl, punkt obsługi klienta",
+        "en": "PEKA app, peka.poznan.pl, customer service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Dla osób płacących PIT w Poznaniu lub gminie objętej porozumieniem.",
+        "en": "For people who pay income tax in Poznań or a partner municipality."
+      }
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "Okresowy 15-dniowy (strefa A)",
+        "en": "Period 15-day (zone A)"
+      },
+      "validity": {
+        "pl": "15 dni",
+        "en": "15 days"
+      },
+      "scope": {
+        "pl": "Strefa A (Poznań)",
+        "en": "Zone A (Poznań)"
+      },
+      "priceNormal": 100,
+      "priceReduced": 50,
+      "whereToBuy": {
+        "pl": "Aplikacja PEKA, peka.poznan.pl, punkt obsługi klienta",
+        "en": "PEKA app, peka.poznan.pl, customer service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy 30-dniowy (strefa A)",
+        "en": "Period 30-day (zone A)"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefa A (Poznań)",
+        "en": "Zone A (Poznań)"
+      },
+      "priceNormal": 199,
+      "priceReduced": 99.5,
+      "whereToBuy": {
+        "pl": "Aplikacja PEKA, peka.poznan.pl, punkt obsługi klienta",
+        "en": "PEKA app, peka.poznan.pl, customer service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy 90-dniowy (strefa A)",
+        "en": "Period 90-day (zone A)"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefa A (Poznań)",
+        "en": "Zone A (Poznań)"
+      },
+      "priceNormal": 539,
+      "priceReduced": 269.5,
+      "whereToBuy": {
+        "pl": "Aplikacja PEKA, peka.poznan.pl, punkt obsługi klienta",
+        "en": "PEKA app, peka.poznan.pl, customer service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy 180-dniowy (strefa A)",
+        "en": "Period 180-day (zone A)"
+      },
+      "validity": {
+        "pl": "180 dni",
+        "en": "180 days"
+      },
+      "scope": {
+        "pl": "Strefa A (Poznań)",
+        "en": "Zone A (Poznań)"
+      },
+      "priceNormal": 959,
+      "priceReduced": 479.5,
+      "whereToBuy": {
+        "pl": "Aplikacja PEKA, peka.poznan.pl, punkt obsługi klienta",
+        "en": "PEKA app, peka.poznan.pl, customer service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy 365-dniowy (strefa A)",
+        "en": "Period 365-day (zone A)"
+      },
+      "validity": {
+        "pl": "365 dni",
+        "en": "365 days"
+      },
+      "scope": {
+        "pl": "Strefa A (Poznań)",
+        "en": "Zone A (Poznań)"
+      },
+      "priceNormal": 1589,
+      "priceReduced": 794.5,
+      "whereToBuy": {
+        "pl": "Aplikacja PEKA, peka.poznan.pl, punkt obsługi klienta",
+        "en": "PEKA app, peka.poznan.pl, customer service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "Okresowy 15-dniowy (A+B+C+D)",
+        "en": "Period 15-day (A+B+C+D)"
+      },
+      "validity": {
+        "pl": "15 dni",
+        "en": "15 days"
+      },
+      "scope": {
+        "pl": "Strefy A+B+C+D (cała sieć)",
+        "en": "Zones A+B+C+D (whole network)"
+      },
+      "priceNormal": 204.1,
+      "priceReduced": 102.05,
+      "whereToBuy": {
+        "pl": "Aplikacja PEKA, peka.poznan.pl, punkt obsługi klienta",
+        "en": "PEKA app, peka.poznan.pl, customer service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy 90-dniowy (A+B+C+D)",
+        "en": "Period 90-day (A+B+C+D)"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefy A+B+C+D (cała sieć)",
+        "en": "Zones A+B+C+D (whole network)"
+      },
+      "priceNormal": 1089,
+      "priceReduced": 544.5,
+      "whereToBuy": {
+        "pl": "Aplikacja PEKA, peka.poznan.pl, punkt obsługi klienta",
+        "en": "PEKA app, peka.poznan.pl, customer service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy 180-dniowy (A+B+C+D)",
+        "en": "Period 180-day (A+B+C+D)"
+      },
+      "validity": {
+        "pl": "180 dni",
+        "en": "180 days"
+      },
+      "scope": {
+        "pl": "Strefy A+B+C+D (cała sieć)",
+        "en": "Zones A+B+C+D (whole network)"
+      },
+      "priceNormal": 1949,
+      "priceReduced": 974.5,
+      "whereToBuy": {
+        "pl": "Aplikacja PEKA, peka.poznan.pl, punkt obsługi klienta",
+        "en": "PEKA app, peka.poznan.pl, customer service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy 365-dniowy (A+B+C+D)",
+        "en": "Period 365-day (A+B+C+D)"
+      },
+      "validity": {
+        "pl": "365 dni",
+        "en": "365 days"
+      },
+      "scope": {
+        "pl": "Strefy A+B+C+D (cała sieć)",
+        "en": "Zones A+B+C+D (whole network)"
+      },
+      "priceNormal": 3249,
+      "priceReduced": 1624.5,
+      "whereToBuy": {
+        "pl": "Aplikacja PEKA, peka.poznan.pl, punkt obsługi klienta",
+        "en": "PEKA app, peka.poznan.pl, customer service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Seniora 90 dni (strefa A)",
+        "en": "Senior 90-day (zone A)"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefa A (Poznań)",
+        "en": "Zone A (Poznań)"
+      },
+      "priceNormal": 30,
+      "whereToBuy": {
+        "pl": "Aplikacja PEKA, peka.poznan.pl, punkt obsługi klienta",
+        "en": "PEKA app, peka.poznan.pl, customer service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Imienny, tylko dla osób z uprawnieniem z tabeli ulg i zwolnień ZTM.",
+        "en": "Personal ticket, only for people entitled under the ZTM discount and exemption table."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Seniora 365 dni (strefa A)",
+        "en": "Senior 365-day (zone A)"
+      },
+      "validity": {
+        "pl": "365 dni",
+        "en": "365 days"
+      },
+      "scope": {
+        "pl": "Strefa A (Poznań)",
+        "en": "Zone A (Poznań)"
+      },
+      "priceNormal": 90,
+      "whereToBuy": {
+        "pl": "Aplikacja PEKA, peka.poznan.pl, punkt obsługi klienta",
+        "en": "PEKA app, peka.poznan.pl, customer service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Imienny, tylko dla osób z uprawnieniem z tabeli ulg i zwolnień ZTM.",
+        "en": "Personal ticket, only for people entitled under the ZTM discount and exemption table."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Seniora 90 dni (A+B+C+D)",
+        "en": "Senior 90-day (A+B+C+D)"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefy A+B+C+D (cała sieć)",
+        "en": "Zones A+B+C+D (whole network)"
+      },
+      "priceNormal": 50,
+      "whereToBuy": {
+        "pl": "Aplikacja PEKA, peka.poznan.pl, punkt obsługi klienta",
+        "en": "PEKA app, peka.poznan.pl, customer service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Imienny, tylko dla osób z uprawnieniem z tabeli ulg i zwolnień ZTM.",
+        "en": "Personal ticket, only for people entitled under the ZTM discount and exemption table."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Seniora 365 dni (A+B+C+D)",
+        "en": "Senior 365-day (A+B+C+D)"
+      },
+      "validity": {
+        "pl": "365 dni",
+        "en": "365 days"
+      },
+      "scope": {
+        "pl": "Strefy A+B+C+D (cała sieć)",
+        "en": "Zones A+B+C+D (whole network)"
+      },
+      "priceNormal": 150,
+      "whereToBuy": {
+        "pl": "Aplikacja PEKA, peka.poznan.pl, punkt obsługi klienta",
+        "en": "PEKA app, peka.poznan.pl, customer service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Imienny, tylko dla osób z uprawnieniem z tabeli ulg i zwolnień ZTM.",
+        "en": "Personal ticket, only for people entitled under the ZTM discount and exemption table."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Na rok szkolny (strefa A)",
+        "en": "School-year ticket (zone A)"
+      },
+      "validity": {
+        "pl": "1.09–30.06",
+        "en": "1 Sep – 30 Jun"
+      },
+      "scope": {
+        "pl": "Strefa A (Poznań)",
+        "en": "Zone A (Poznań)"
+      },
+      "priceNormal": 416,
+      "whereToBuy": {
+        "pl": "Aplikacja PEKA, peka.poznan.pl, punkt obsługi klienta",
+        "en": "PEKA app, peka.poznan.pl, customer service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Imienny, tylko dla osób z uprawnieniem z tabeli ulg i zwolnień ZTM.",
+        "en": "Personal ticket, only for people entitled under the ZTM discount and exemption table."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Na rok szkolny (A+B+C+D)",
+        "en": "School-year ticket (A+B+C+D)"
+      },
+      "validity": {
+        "pl": "1.09–30.06",
+        "en": "1 Sep – 30 Jun"
+      },
+      "scope": {
+        "pl": "Strefy A+B+C+D (cała sieć)",
+        "en": "Zones A+B+C+D (whole network)"
+      },
+      "priceNormal": 857,
+      "whereToBuy": {
+        "pl": "Aplikacja PEKA, peka.poznan.pl, punkt obsługi klienta",
+        "en": "PEKA app, peka.poznan.pl, customer service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Imienny, tylko dla osób z uprawnieniem z tabeli ulg i zwolnień ZTM.",
+        "en": "Personal ticket, only for people entitled under the ZTM discount and exemption table."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny 120 dni (strefa A)",
+        "en": "Semester ticket, 120 days (zone A)"
+      },
+      "validity": {
+        "pl": "120 dni",
+        "en": "120 days"
+      },
+      "scope": {
+        "pl": "Strefa A (Poznań)",
+        "en": "Zone A (Poznań)"
+      },
+      "priceNormal": 167,
+      "whereToBuy": {
+        "pl": "Aplikacja PEKA, peka.poznan.pl, punkt obsługi klienta",
+        "en": "PEKA app, peka.poznan.pl, customer service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Imienny, tylko dla osób z uprawnieniem z tabeli ulg i zwolnień ZTM.",
+        "en": "Personal ticket, only for people entitled under the ZTM discount and exemption table."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny 120 dni (A+B+C+D)",
+        "en": "Semester ticket, 120 days (A+B+C+D)"
+      },
+      "validity": {
+        "pl": "120 dni",
+        "en": "120 days"
+      },
+      "scope": {
+        "pl": "Strefy A+B+C+D (cała sieć)",
+        "en": "Zones A+B+C+D (whole network)"
+      },
+      "priceNormal": 343,
+      "whereToBuy": {
+        "pl": "Aplikacja PEKA, peka.poznan.pl, punkt obsługi klienta",
+        "en": "PEKA app, peka.poznan.pl, customer service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Imienny, tylko dla osób z uprawnieniem z tabeli ulg i zwolnień ZTM.",
+        "en": "Personal ticket, only for people entitled under the ZTM discount and exemption table."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Dla uczniów szkół podstawowych",
+        "en": "Primary school pupil ticket"
+      },
+      "validity": {
+        "pl": "1.10–30.09",
+        "en": "1 Oct – 30 Sep"
+      },
+      "scope": {
+        "pl": "Strefy A+B+C+D (cała sieć)",
+        "en": "Zones A+B+C+D (whole network)"
+      },
+      "priceNormal": 60,
+      "whereToBuy": {
+        "pl": "Aplikacja PEKA, peka.poznan.pl, punkt obsługi klienta",
+        "en": "PEKA app, peka.poznan.pl, customer service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Imienny, tylko dla osób z uprawnieniem z tabeli ulg i zwolnień ZTM.",
+        "en": "Personal ticket, only for people entitled under the ZTM discount and exemption table."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Dla rodzin z czworgiem i więcej dzieci, 365 dni",
+        "en": "Families with four or more children, 365 days"
+      },
+      "validity": {
+        "pl": "365 dni",
+        "en": "365 days"
+      },
+      "scope": {
+        "pl": "Strefy A+B+C+D (cała sieć)",
+        "en": "Zones A+B+C+D (whole network)"
+      },
+      "priceNormal": 120,
+      "whereToBuy": {
+        "pl": "Aplikacja PEKA, peka.poznan.pl, punkt obsługi klienta",
+        "en": "PEKA app, peka.poznan.pl, customer service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Imienny, tylko dla osób z uprawnieniem z tabeli ulg i zwolnień ZTM.",
+        "en": "Personal ticket, only for people entitled under the ZTM discount and exemption table."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Socjalny 30 dni",
+        "en": "Social ticket, 30 days"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefy A+B+C+D (cała sieć)",
+        "en": "Zones A+B+C+D (whole network)"
+      },
+      "priceNormal": 1,
+      "whereToBuy": {
+        "pl": "Aplikacja PEKA, peka.poznan.pl, punkt obsługi klienta",
+        "en": "PEKA app, peka.poznan.pl, customer service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Imienny, tylko dla osób z uprawnieniem z tabeli ulg i zwolnień ZTM.",
+        "en": "Personal ticket, only for people entitled under the ZTM discount and exemption table."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Dla Honorowych Dawców Krwi",
+        "en": "Honorary blood donor ticket"
+      },
+      "validity": {
+        "pl": "365 dni",
+        "en": "365 days"
+      },
+      "scope": {
+        "pl": "Strefy A+B+C+D (cała sieć)",
+        "en": "Zones A+B+C+D (whole network)"
+      },
+      "priceNormal": 12,
+      "whereToBuy": {
+        "pl": "Aplikacja PEKA, peka.poznan.pl, punkt obsługi klienta",
+        "en": "PEKA app, peka.poznan.pl, customer service point"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Imienny, tylko dla osób z uprawnieniem z tabeli ulg i zwolnień ZTM.",
+        "en": "Personal ticket, only for people entitled under the ZTM discount and exemption table."
+      }
+    }
+  ],
+  "media": [
+    {
+      "type": "cityCard",
+      "name": {
+        "pl": "Karta PEKA",
+        "en": "PEKA card"
+      }
+    }
+  ],
+  "luggage": [
+    {
+      "type": "luggage",
+      "item": {
+        "pl": "Bagaż podręczny",
+        "en": "Hand luggage"
+      },
+      "note": {
+        "pl": "do 90 × 75 × 40 cm lub 220 cm długości",
+        "en": "up to 90 × 75 × 40 cm or 220 cm long"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free of charge"
+      },
+      "conditions": {
+        "pl": "Nie stawiaj bagażu na siedzeniach ani w przejściach. Nie blokuj dostępu do kasowników.",
+        "en": "Do not put luggage on seats or in aisles. Do not block access to the validators."
+      }
+    },
+    {
+      "type": "bike",
+      "item": {
+        "pl": "Rower",
+        "en": "Bicycle"
+      },
+      "note": {
+        "pl": "jednoosobowy, bez silnika",
+        "en": "single-seat, without a motor"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free of charge"
+      },
+      "conditions": {
+        "pl": "Przypnij rower pasami w wyznaczonym miejscu. Ustąp miejsca osobie na wózku lub z wózkiem dziecięcym i wysiądź.",
+        "en": "Strap the bike in the marked space. Give way to a wheelchair user or a pram and leave the vehicle."
+      }
+    },
+    {
+      "type": "pet",
+      "item": {
+        "pl": "Pies",
+        "en": "Dog"
+      },
+      "note": {
+        "pl": "w kagańcu i na smyczy",
+        "en": "muzzled and on a lead"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free of charge"
+      },
+      "conditions": {
+        "pl": "Miej świadectwo szczepienia przeciw wściekliźnie i torebkę na odchody. Mały pies na rękach lub w transporterze nie potrzebuje kagańca.",
+        "en": "Carry proof of rabies vaccination and a waste bag. A small dog held in your arms or in a carrier needs no muzzle."
+      }
+    },
+    {
+      "type": "pet",
+      "item": {
+        "pl": "Kot i inne małe zwierzęta",
+        "en": "Cat and other small animals"
+      },
+      "note": {
+        "pl": "w transporterze",
+        "en": "in a carrier"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free of charge"
+      },
+      "conditions": {
+        "pl": "Zwierzę musi być zabezpieczone przed ucieczką. Dla kota i fretki miej świadectwo szczepienia przeciw wściekliźnie.",
+        "en": "The animal must not be able to escape. For a cat or ferret carry proof of rabies vaccination."
+      }
+    },
+    {
+      "type": "stroller",
+      "item": {
+        "pl": "Wózek dziecięcy",
+        "en": "Pram or pushchair"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free of charge"
+      },
+      "conditions": {
+        "pl": "Zablokuj wózek w wyznaczonym miejscu i zapnij dziecku szelki. Zostań przy wózku.",
+        "en": "Brake the pram in the marked space and fasten the child’s harness. Stay next to it."
+      }
+    }
+  ],
+  "rulesNote": {
+    "pl": "Przewóz rzeczy i zwierząt domowych jest bezpłatny. Rowerów i hulajnóg z silnikiem nie wolno przewozić.",
+    "en": "Carrying belongings and pets is free. Motorised bikes and scooters are not allowed."
+  },
+  "rulesUrl": "https://www.ztm.poznan.pl/regulaminy/przepisy-porzadkowe/"
+}

@@ -1,0 +1,183 @@
+{
+  "name": "Zarząd Transportu Miejskiego w Poznaniu",
+  "displayName": {
+    "pl": "ZTM Poznań"
+  },
+  "shortName": "ZTM",
+  "label": {
+    "pl": "Organizator transportu · Poznań",
+    "en": "Transport authority · Poznan"
+  },
+  "logo": {
+    "file": "logo.png",
+    "alt": {
+      "pl": "Logo ZTM Poznań",
+      "en": "ZTM Poznań logo"
+    },
+    "background": "light"
+  },
+  "description": {
+    "pl": "Zarząd Transportu Miejskiego w Poznaniu organizuje komunikację tramwajową i autobusową w Poznaniu i 19 gminach aglomeracji. Odpowiada za linie, bilety i system PEKA, a przejazdy wykonują operatorzy, głównie MPK Poznań.",
+    "en": "Zarząd Transportu Miejskiego in Poznań organises tram and bus transport in Poznań and 19 municipalities of the agglomeration. It is responsible for routes, tickets and the PEKA system, and operators, mainly MPK Poznań, run the vehicles."
+  },
+  "pageDescription": {
+    "pl": "ZTM Poznań: ceny biletów i karty PEKA, zakup w terminalu, aplikacji i automacie oraz kasowanie krok po kroku. Strefy A–D, bagaż i kontakt.",
+    "en": "ZTM Poznań: ticket prices and the PEKA card, buying at on-board terminals, in apps and at machines, validating step by step. Zones A–D and luggage."
+  },
+  "websiteUrl": "https://www.ztm.poznan.pl/",
+  "timetableUrl": "https://www.ztm.poznan.pl/rozklad-jazdy/",
+  "transportModes": [
+    "tram",
+    "bus"
+  ],
+  "currency": "PLN",
+  "paymentInfo": {
+    "pl": "gotówka, karta płatnicza, BLIK, karta PEKA, aplikacje",
+    "en": "cash, payment card, BLIK, PEKA card, apps"
+  },
+  "hotline": "+48 61 646 33 44",
+  "servicePoint": {
+    "pl": "ul. Matejki 59, dni robocze 8:00–15:00",
+    "en": "59 Matejki St, working days 8:00–15:00"
+  },
+  "verifiedAt": "2026-12-07",
+  "sources": {
+    "aiAssisted": true,
+    "items": [
+      {
+        "label": {
+          "pl": "Cennik biletów",
+          "en": "Price list"
+        },
+        "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/"
+      },
+      {
+        "label": {
+          "pl": "Zasady taryfowe",
+          "en": "Fare rules"
+        },
+        "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/zasady-taryfowe/"
+      },
+      {
+        "label": {
+          "pl": "Rodzaje i formy biletów",
+          "en": "Ticket types and forms"
+        },
+        "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/rodzaje-i-formy-biletow/"
+      },
+      {
+        "label": {
+          "pl": "Strefy biletowe",
+          "en": "Fare zones"
+        },
+        "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/strefy-biletowe/"
+      },
+      {
+        "label": {
+          "pl": "Przepisy porządkowe",
+          "en": "Public order rules"
+        },
+        "url": "https://www.ztm.poznan.pl/regulaminy/przepisy-porzadkowe/"
+      },
+      {
+        "label": {
+          "pl": "Terminale biletowe (OPS)",
+          "en": "On-board ticket terminals (OPS)"
+        },
+        "url": "https://www.opspoznan.pl/"
+      },
+      {
+        "label": {
+          "pl": "Karty PEKA",
+          "en": "PEKA cards"
+        },
+        "url": "https://www.ztm.poznan.pl/wszystko-o-peka/rodzaje-kart-peka/"
+      },
+      {
+        "label": {
+          "pl": "Aplikacja PEKA",
+          "en": "PEKA app"
+        },
+        "url": "https://www.ztm.poznan.pl/wszystko-o-peka/aplikacja-peka/"
+      },
+      {
+        "label": {
+          "pl": "Punkty Obsługi Klienta",
+          "en": "Customer service points"
+        },
+        "url": "https://www.ztm.poznan.pl/skontaktuj-sie-z-nami/punkty-obslugi-klienta/"
+      },
+      {
+        "label": {
+          "pl": "Zakup biletu okresowego online",
+          "en": "Buying a period ticket online"
+        },
+        "url": "https://www.ztm.poznan.pl/wszystko-o-peka/zakup-biletu-okresowego-online/"
+      },
+      {
+        "label": {
+          "pl": "Obsługa czytnika PEKA",
+          "en": "Using the PEKA reader"
+        },
+        "url": "https://www.ztm.poznan.pl/wszystko-o-peka/obsluga-czytnika-peka/"
+      },
+      {
+        "label": {
+          "pl": "Kontakt",
+          "en": "Contact"
+        },
+        "url": "https://www.ztm.poznan.pl/skontaktuj-sie-z-nami/dane-kontaktowe/"
+      }
+    ]
+  },
+  "tariffSources": [
+    {
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/"
+    },
+    {
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/zasady-taryfowe/"
+    },
+    {
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/rodzaje-i-formy-biletow/"
+    }
+  ],
+  "luggageSources": [
+    {
+      "url": "https://www.ztm.poznan.pl/regulaminy/przepisy-porzadkowe/"
+    },
+    {
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/zasady-taryfowe/"
+    }
+  ],
+  "purchaseSources": [
+    {
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/rodzaje-i-formy-biletow/"
+    },
+    {
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/zasady-taryfowe/"
+    },
+    {
+      "url": "https://www.opspoznan.pl/"
+    },
+    {
+      "url": "https://www.ztm.poznan.pl/wszystko-o-peka/rodzaje-kart-peka/"
+    },
+    {
+      "url": "https://www.ztm.poznan.pl/wszystko-o-peka/aplikacja-peka/"
+    },
+    {
+      "url": "https://www.ztm.poznan.pl/wszystko-o-peka/zakup-biletu-okresowego-online/"
+    },
+    {
+      "url": "https://www.ztm.poznan.pl/wszystko-o-peka/obsluga-czytnika-peka/"
+    },
+    {
+      "url": "https://www.ztm.poznan.pl/skontaktuj-sie-z-nami/punkty-obslugi-klienta/"
+    }
+  ],
+  "zoneSources": [
+    {
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/strefy-biletowe/"
+    }
+  ]
+}

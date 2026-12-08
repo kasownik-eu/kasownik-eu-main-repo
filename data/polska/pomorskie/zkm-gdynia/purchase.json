@@ -1,0 +1,94 @@
+[
+  {
+    "type": "contactless",
+    "subtitle": {
+      "pl": "czytniki i falomaty Systemu FALA w pojazdach; samo zbliżenie karty to bilet 1-przejazdowy",
+      "en": "FALA readers and ticket machines on board; a single tap buys a single-ride ticket"
+    },
+    "validation": [
+      "tap"
+    ],
+    "channels": [
+      "contactless-select-single-tap"
+    ]
+  },
+  {
+    "type": "app",
+    "subtitle": {
+      "pl": "System FALA",
+      "en": "System FALA"
+    },
+    "channels": [
+      "app-operator-active-on-purchase"
+    ],
+    "params": {
+      "access": "app"
+    }
+  },
+  {
+    "type": "app",
+    "title": {
+      "pl": "Inne aplikacje",
+      "en": "Other apps"
+    },
+    "subtitle": {
+      "pl": "GoPay, jakdojade, moBiLET, mPay, SkyCash, zbiletem: tylko bilety metropolitalne MZKZG",
+      "en": "GoPay, jakdojade, moBiLET, mPay, SkyCash, zbiletem: MZKZG metropolitan tickets only"
+    },
+    "channels": [
+      "app-third-party-activate-in-vehicle"
+    ]
+  },
+  {
+    "type": "driver",
+    "subtitle": {
+      "pl": "tylko karnety 75-minutowe i 24-godzinne za gotówkę",
+      "en": "only 75-minute and 24-hour ticket pairs, cash"
+    },
+    "validation": [
+      "punch"
+    ],
+    "channels": [
+      "driver-cash-unvalidated-ticket"
+    ]
+  },
+  {
+    "type": "metrokarta",
+    "title": {
+      "pl": "Karta FALA",
+      "en": "FALA Card"
+    },
+    "subtitle": {
+      "pl": "identyfikator konta FALA z e-portmonetką i biletami okresowymi",
+      "en": "FALA account identifier with e-wallet and period tickets"
+    },
+    "validation": [
+      "tap"
+    ],
+    "channels": [
+      "city-card-office"
+    ],
+    "params": {
+      "servicePoint": {
+        "pl": "Biura Obsługi Klienta",
+        "en": "a Customer Service Office"
+      },
+      "infoUrl": "https://zkmgdynia.pl/kup-bilet-okresowy/",
+      "cityCard": {
+        "pl": "Kartę FALA",
+        "en": "a FALA Card"
+      }
+    }
+  },
+  {
+    "type": "office",
+    "subtitle": {
+      "pl": "Biura Obsługi Klienta, kioski i sklepy z biletami",
+      "en": "Customer Service Offices, kiosks and shops selling tickets"
+    },
+    "channels": [
+      "office",
+      "partner-shop"
+    ]
+  }
+]

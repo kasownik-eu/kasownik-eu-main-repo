@@ -29,6 +29,8 @@ const nextConfig: NextConfig = {
   // /pl/miasta/ -> out/pl/miasta/index.html, which plain file hosts serve without rewrite rules
   trailingSlash: true,
   allowedDevOrigins,
+  // One 404 for the whole site: the locales are separate root layouts, so there is no single layout.tsx to host not-found.tsx
+  experimental: { globalNotFound: true },
   images: {
     unoptimized: true, // no image optimization server in a static export
   },

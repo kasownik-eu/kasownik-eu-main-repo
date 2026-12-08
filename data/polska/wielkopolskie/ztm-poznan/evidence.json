@@ -1,0 +1,831 @@
+{
+  "verifiedAt": "2026-12-07",
+  "facts": [
+    {
+      "file": "zones",
+      "path": "items[0].name.pl",
+      "value": "Strefa A",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/strefy-biletowe/",
+      "quote": "Strefa A obejmuje obszar miasta Poznania z wyjątkiem przystanku Poznań-Wielkie"
+    },
+    {
+      "file": "zones",
+      "path": "items[1].name.pl",
+      "value": "Strefa B",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/strefy-biletowe/",
+      "quote": "Strefa B obejmuje poniższe miejscowości:"
+    },
+    {
+      "file": "zones",
+      "path": "items[2].name.pl",
+      "value": "Strefa C",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/strefy-biletowe/",
+      "quote": "Strefa C obejmuje poniższe miejscowości:"
+    },
+    {
+      "file": "zones",
+      "path": "items[3].name.pl",
+      "value": "Strefa D",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/strefy-biletowe/",
+      "quote": "Strefa D obejmuje poniższe miejscowości:"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].type",
+      "value": "machine",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/rodzaje-i-formy-biletow/",
+      "quote": "Bilet można kupić w sieci sprzedaży biletów obejmującej: Punkty Obsługi Klienta, Punkty Sprzedaży Biletów, biletomaty stacjonarne"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].channels[0]",
+      "value": "machine-print-unvalidated-ticket",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/rodzaje-i-formy-biletow/",
+      "quote": "Bilety papierowe kupione w biletomatach stacjonarnych trzeba skasować w jednym z kasowników w pojeździe."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].type",
+      "value": "contactless",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/rodzaje-i-formy-biletow/",
+      "quote": "Bilet można kupić w terminalu znajdującym się w pojeździe na linii ZTM za pomocą karty płatniczej"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].channels[0]",
+      "value": "contactless-select-single-tap",
+      "url": "https://www.opspoznan.pl/",
+      "quote": "Na ekranie głównym wybierz jeden lub kilka biletów dla siebie i osób jadących z Tobą."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].type",
+      "value": "app",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/rodzaje-i-formy-biletow/",
+      "quote": "Bilet można kupić i skasować poprzez telefon komórkowy w następujących systemach:"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].channels[0]",
+      "value": "app-third-party-confirm-in-vehicle",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/rodzaje-i-formy-biletow/",
+      "quote": "Pasażer korzystający z tej formy zakupu biletu może to zrobić na dwa sposoby – wpisując znajdujący się w wielu miejscach numer pojazdu lub skanując kod QR z naklejki w pojeździe."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].type",
+      "value": "metrokarta",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-peka/rodzaje-kart-peka/",
+      "quote": "Karta PEKA to identyfikator biletów okresowych oraz tzw. tPortmonetki"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].channels[0]",
+      "value": "city-card-office",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-peka/rodzaje-kart-peka/",
+      "quote": "poprzez złożenie wniosku o rejestrację konta w systemie PEKA i o wydanie karty PEKA w formie papierowej w jednym z Punktów Obsługi Klienta ZTM Poznań."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].params.servicePoint.pl",
+      "value": "Punktu Obsługi Klienta ZTM",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-peka/rodzaje-kart-peka/",
+      "quote": "Kartę PEKA można odebrać we wskazanym we wniosku Punkcie Obsługi Klienta ZTM Poznań"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].params.infoUrl",
+      "value": "https://www.ztm.poznan.pl/wszystko-o-peka/rodzaje-kart-peka/",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-peka/rodzaje-kart-peka/",
+      "quote": "Poniżej przedstawiamy wszystkie rodzaje kart PEKA dostępne aktualnie w sprzedaży."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].params.cityCard.pl",
+      "value": "kartę PEKA",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-peka/rodzaje-kart-peka/",
+      "quote": "Imienną kartę PEKA można uzyskać:"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].type",
+      "value": "app",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-peka/aplikacja-peka/",
+      "quote": "kupić lub przedłużyć bilet okresowy,"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].channels[0]",
+      "value": "app-operator-period",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-peka/zakup-biletu-okresowego-online/",
+      "quote": "Bilet okresowy kupiony on-line – poprzez portal www.peka.poznan.pl lub za pomocą Aplikacji PEKA nie wymaga wykonania transferu."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].params.access",
+      "value": "both",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-peka/zakup-biletu-okresowego-online/",
+      "quote": "poprzez portal www.peka.poznan.pl lub za pomocą Aplikacji PEKA"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].params.webShopUrl",
+      "value": "https://www.peka.poznan.pl",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-peka/zakup-biletu-okresowego-online/",
+      "quote": "Bilet okresowy kupiony on-line – poprzez portal www.peka.poznan.pl"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[5].type",
+      "value": "office",
+      "url": "https://www.ztm.poznan.pl/skontaktuj-sie-z-nami/punkty-obslugi-klienta/",
+      "quote": "zakup biletów tradycyjnych w formie papierowej,"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[5].channels[0]",
+      "value": "office",
+      "url": "https://www.ztm.poznan.pl/skontaktuj-sie-z-nami/punkty-obslugi-klienta/",
+      "quote": "doładowywanie kart PEKA: kupno biletów okresowych lub doładowanie tPortmonetki,"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[5].channels[1]",
+      "value": "partner-shop",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-peka/rodzaje-kart-peka/",
+      "quote": "w wybranych Punktach Sprzedaży Biletów (PSB): kioskach, sklepach, placówkach usługowych."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].priceNormal",
+      "value": 5,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "Do 15 minut | A+B+C+D | 5 zł | 2,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].priceReduced",
+      "value": 2.5,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "Do 15 minut | A+B+C+D | 5 zł | 2,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[0]",
+      "value": "paper-unvalidated",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/zasady-taryfowe/",
+      "quote": "Pasażer korzystający z biletu w postaci papierowej ma obowiązek skasowania go w kasowniku zamontowanym wewnątrz pojazdu"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[1]",
+      "value": "payment-card-select-single-tap",
+      "url": "https://www.opspoznan.pl/",
+      "quote": "Przyłóż kartę płatniczą lub telefon, aby zapłacić."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[2]",
+      "value": "app-confirm-in-vehicle",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/zasady-taryfowe/",
+      "quote": "od momentu zeskanowania aplikacją kodu QR dostępnego w pojeździe lub wpisania w aplikacji nr taborowego pojazdu"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].priceNormal",
+      "value": 7,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "Do 45 minut | 7 zł | 3,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].priceReduced",
+      "value": 3.5,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "Do 45 minut | 7 zł | 3,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].priceNormal",
+      "value": 9,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "Do 90 minut | 9 zł | 4,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].priceReduced",
+      "value": 4.5,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "Do 90 minut | 9 zł | 4,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].priceNormal",
+      "value": 18,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "24-godzinny | A | 18 zł | 9 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].priceReduced",
+      "value": 9,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "24-godzinny | A | 18 zł | 9 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].pairs[0]",
+      "value": "paper-unvalidated-timed",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/zasady-taryfowe/",
+      "quote": "w przypadku biletu w postaci papierowej – od momentu skasowania w kasowniku, przez czas podany na tym bilecie;"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].pairs[1]",
+      "value": "payment-card-select-single-tap-timed",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/rodzaje-i-formy-biletow/",
+      "quote": "Nośnik elektroniczny – bilety 24-godzinne kupowane w tramwaju lub autobusie"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].pairs[2]",
+      "value": "app-confirm-in-vehicle-timed",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/rodzaje-i-formy-biletow/",
+      "quote": "wpisując znajdujący się w wielu miejscach numer pojazdu lub skanując kod QR z naklejki w pojeździe."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].notes.pl",
+      "value": "Bilet skasowany od piątku od 20:00 do soboty do 24:00 jest ważny do niedzieli do 24:00.",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/zasady-taryfowe/",
+      "quote": "Bilet 24-godzinny skasowany od godziny 20.00 w piątek do godziny 24.00 w sobotę obowiązuje do godziny 24.00 w niedzielę."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].priceNormal",
+      "value": 24,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "24 godzinny | A+B+C+D | 24 zł | 12 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].priceReduced",
+      "value": 12,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "24 godzinny | A+B+C+D | 24 zł | 12 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].notes.pl",
+      "value": "Bilet skasowany od piątku od 20:00 do soboty do 24:00 jest ważny do niedzieli do 24:00.",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/zasady-taryfowe/",
+      "quote": "Bilet 24-godzinny skasowany od godziny 20.00 w piątek do godziny 24.00 w sobotę obowiązuje do godziny 24.00 w niedzielę."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].priceNormal",
+      "value": 59,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "7-dobowy | A | 59 zł | 29,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].priceReduced",
+      "value": 29.5,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "7-dobowy | A | 59 zł | 29,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[6].priceNormal",
+      "value": 94,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "7-dobowy | A+B+C+D | 94 zł | 47 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[6].priceReduced",
+      "value": 47,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "7-dobowy | A+B+C+D | 94 zł | 47 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[7].pairs[0]",
+      "value": "city-card-start-stop",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-peka/obsluga-czytnika-peka/",
+      "quote": "Pamiętajmy, żeby przed wyjściem z tramwaju lub autobusu również zbliżyć kartę do czytnika"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[7].notes.pl",
+      "value": "Pierwszy przystanek kosztuje 0,86 zł (ulgowo 0,43 zł), kolejne są coraz tańsze.",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "1 | 0,86 zł | 0,86 zł | 0,43 zł | 0,43 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].priceNormal",
+      "value": 60,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "10-godzinny, dla grupy dzieci i młodzieży ze szkół podstawowych, liczącej do 30 osób, oraz dla jednego lub dwojga opiekunów | A+B+C+D | 60,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].notes.pl",
+      "value": "Dla grupy do 30 dzieci i młodzieży oraz jednego lub dwóch opiekunów.",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/zasady-taryfowe/",
+      "quote": "grupowy 10-godzinny, dla grupy dzieci i młodzieży ze szkół podstawowych, liczącej do 30 osób, oraz dla jednego lub dwojga opiekunów."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[9].priceNormal",
+      "value": 59.9,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "A | 59,90 zł | 3,94 zł | 3,40 zł | 319 zł | 569 zł | 779 zł | 949 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[9].priceReduced",
+      "value": 29.95,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "A | 29,95 zł | 1,97 zł | 1,70 zł | 159,50 zł | 284,50 zł | 389,50 zł | 474,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[9].pairs[0]",
+      "value": "city-card-period",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/zasady-taryfowe/",
+      "quote": "Ważność biletu długookresowego nie jest uzależniona od zbliżania karty PEKA do czytnika przy wejściu do pojazdu."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[9].pairs[1]",
+      "value": "app-period",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-peka/zakup-biletu-okresowego-online/",
+      "quote": "w trakcie zakupu biletu on-line po wyborze daty początkowej biletu N-dniowego"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[9].notes.pl",
+      "value": "Dla osób płacących PIT w Poznaniu lub gminie objętej porozumieniem.",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/rodzaje-i-formy-biletow/",
+      "quote": "mieszkających i płacących podatek PIT na rzecz Poznania lub jednej z 19 gmin aglomeracji objętych porozumieniem transportowym."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[10].priceNormal",
+      "value": 119,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "Cena 30-dniowego Biletu Metropolitalnego na strefę A (Poznań) wynosi 119 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[10].notes.pl",
+      "value": "Dla osób płacących PIT w Poznaniu lub gminie objętej porozumieniem.",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/rodzaje-i-formy-biletow/",
+      "quote": "mieszkających i płacących podatek PIT na rzecz Poznania lub jednej z 19 gmin aglomeracji objętych porozumieniem transportowym."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[11].priceNormal",
+      "value": 319,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "A | 59,90 zł | 3,94 zł | 3,40 zł | 319 zł | 569 zł | 779 zł | 949 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[11].priceReduced",
+      "value": 159.5,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "A | 29,95 zł | 1,97 zł | 1,70 zł | 159,50 zł | 284,50 zł | 389,50 zł | 474,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[11].notes.pl",
+      "value": "Dla osób płacących PIT w Poznaniu lub gminie objętej porozumieniem.",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/rodzaje-i-formy-biletow/",
+      "quote": "mieszkających i płacących podatek PIT na rzecz Poznania lub jednej z 19 gmin aglomeracji objętych porozumieniem transportowym."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[12].priceNormal",
+      "value": 569,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "A | 59,90 zł | 3,94 zł | 3,40 zł | 319 zł | 569 zł | 779 zł | 949 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[12].priceReduced",
+      "value": 284.5,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "A | 29,95 zł | 1,97 zł | 1,70 zł | 159,50 zł | 284,50 zł | 389,50 zł | 474,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[12].notes.pl",
+      "value": "Dla osób płacących PIT w Poznaniu lub gminie objętej porozumieniem.",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/rodzaje-i-formy-biletow/",
+      "quote": "mieszkających i płacących podatek PIT na rzecz Poznania lub jednej z 19 gmin aglomeracji objętych porozumieniem transportowym."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[13].priceNormal",
+      "value": 949,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "A | 59,90 zł | 3,94 zł | 3,40 zł | 319 zł | 569 zł | 779 zł | 949 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[13].priceReduced",
+      "value": 474.5,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "A | 29,95 zł | 1,97 zł | 1,70 zł | 159,50 zł | 284,50 zł | 389,50 zł | 474,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[13].notes.pl",
+      "value": "Dla osób płacących PIT w Poznaniu lub gminie objętej porozumieniem.",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/rodzaje-i-formy-biletow/",
+      "quote": "mieszkających i płacących podatek PIT na rzecz Poznania lub jednej z 19 gmin aglomeracji objętych porozumieniem transportowym."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[14].priceNormal",
+      "value": 123.2,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "A+B+C+D | 123,20 zł | 8,12 zł | 7,00 zł | 659 zł | 1179 zł | 1609 zł | 1959 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[14].priceReduced",
+      "value": 61.6,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "A+B+C+D | 61,60 zł | 4,06 zł | 3,50 zł | 329,50 zł | 589,50 zł | 804,50 zł | 979,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[14].notes.pl",
+      "value": "Dla osób płacących PIT w Poznaniu lub gminie objętej porozumieniem.",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/rodzaje-i-formy-biletow/",
+      "quote": "mieszkających i płacących podatek PIT na rzecz Poznania lub jednej z 19 gmin aglomeracji objętych porozumieniem transportowym."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[15].priceNormal",
+      "value": 659,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "A+B+C+D | 123,20 zł | 8,12 zł | 7,00 zł | 659 zł | 1179 zł | 1609 zł | 1959 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[15].priceReduced",
+      "value": 329.5,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "A+B+C+D | 61,60 zł | 4,06 zł | 3,50 zł | 329,50 zł | 589,50 zł | 804,50 zł | 979,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[15].notes.pl",
+      "value": "Dla osób płacących PIT w Poznaniu lub gminie objętej porozumieniem.",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/rodzaje-i-formy-biletow/",
+      "quote": "mieszkających i płacących podatek PIT na rzecz Poznania lub jednej z 19 gmin aglomeracji objętych porozumieniem transportowym."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[16].priceNormal",
+      "value": 1179,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "A+B+C+D | 123,20 zł | 8,12 zł | 7,00 zł | 659 zł | 1179 zł | 1609 zł | 1959 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[16].priceReduced",
+      "value": 589.5,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "A+B+C+D | 61,60 zł | 4,06 zł | 3,50 zł | 329,50 zł | 589,50 zł | 804,50 zł | 979,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[16].notes.pl",
+      "value": "Dla osób płacących PIT w Poznaniu lub gminie objętej porozumieniem.",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/rodzaje-i-formy-biletow/",
+      "quote": "mieszkających i płacących podatek PIT na rzecz Poznania lub jednej z 19 gmin aglomeracji objętych porozumieniem transportowym."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[17].priceNormal",
+      "value": 1959,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "A+B+C+D | 123,20 zł | 8,12 zł | 7,00 zł | 659 zł | 1179 zł | 1609 zł | 1959 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[17].priceReduced",
+      "value": 979.5,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "A+B+C+D | 61,60 zł | 4,06 zł | 3,50 zł | 329,50 zł | 589,50 zł | 804,50 zł | 979,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[17].notes.pl",
+      "value": "Dla osób płacących PIT w Poznaniu lub gminie objętej porozumieniem.",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/rodzaje-i-formy-biletow/",
+      "quote": "mieszkających i płacących podatek PIT na rzecz Poznania lub jednej z 19 gmin aglomeracji objętych porozumieniem transportowym."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[18].priceNormal",
+      "value": 100,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "A | 100 zł | 6,60 zł | 6 zł | 539 zł | 959 zł | 1309 zł | 1589 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[18].priceReduced",
+      "value": 50,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "A | 50 zł | 3,30 zł | 3 zł | 269,50 zł | 479,50 zł | 654,50 zł | 794,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[19].priceNormal",
+      "value": 199,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "Cena 30-dniowego biletu okresowego na sieć na strefę A (Poznań) wynosi 199 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[19].priceReduced",
+      "value": 99.5,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "Cena 30-dniowego biletu okresowego ulgowego na sieć na strefę A (Poznań) wynosi 99,5 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[20].priceNormal",
+      "value": 539,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "A | 100 zł | 6,60 zł | 6 zł | 539 zł | 959 zł | 1309 zł | 1589 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[20].priceReduced",
+      "value": 269.5,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "A | 50 zł | 3,30 zł | 3 zł | 269,50 zł | 479,50 zł | 654,50 zł | 794,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[21].priceNormal",
+      "value": 959,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "A | 100 zł | 6,60 zł | 6 zł | 539 zł | 959 zł | 1309 zł | 1589 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[21].priceReduced",
+      "value": 479.5,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "A | 50 zł | 3,30 zł | 3 zł | 269,50 zł | 479,50 zł | 654,50 zł | 794,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[22].priceNormal",
+      "value": 1589,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "A | 100 zł | 6,60 zł | 6 zł | 539 zł | 959 zł | 1309 zł | 1589 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[22].priceReduced",
+      "value": 794.5,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "A | 50 zł | 3,30 zł | 3 zł | 269,50 zł | 479,50 zł | 654,50 zł | 794,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[23].priceNormal",
+      "value": 204.1,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "A+B+C+D | 204,10 zł | 13,46 zł | 11,58 zł | 1089 zł | 1949 zł | 2659 zł | 3249 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[23].priceReduced",
+      "value": 102.05,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "A+B+C+D | 102,05 zł | 6,73 zł | 5,79 zł | 544,50 zł | 974,50 zł | 1329,50 zł | 1624,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[24].priceNormal",
+      "value": 1089,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "A+B+C+D | 204,10 zł | 13,46 zł | 11,58 zł | 1089 zł | 1949 zł | 2659 zł | 3249 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[24].priceReduced",
+      "value": 544.5,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "A+B+C+D | 102,05 zł | 6,73 zł | 5,79 zł | 544,50 zł | 974,50 zł | 1329,50 zł | 1624,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[25].priceNormal",
+      "value": 1949,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "A+B+C+D | 204,10 zł | 13,46 zł | 11,58 zł | 1089 zł | 1949 zł | 2659 zł | 3249 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[25].priceReduced",
+      "value": 974.5,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "A+B+C+D | 102,05 zł | 6,73 zł | 5,79 zł | 544,50 zł | 974,50 zł | 1329,50 zł | 1624,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[26].priceNormal",
+      "value": 3249,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "A+B+C+D | 204,10 zł | 13,46 zł | 11,58 zł | 1089 zł | 1949 zł | 2659 zł | 3249 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[26].priceReduced",
+      "value": 1624.5,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "A+B+C+D | 102,05 zł | 6,73 zł | 5,79 zł | 544,50 zł | 974,50 zł | 1329,50 zł | 1624,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[27].priceNormal",
+      "value": 30,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "90 dni | A | 30 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[27].notes.pl",
+      "value": "Imienny, tylko dla osób z uprawnieniem z tabeli ulg i zwolnień ZTM.",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "To oferta skierowana do osób, którym przysługuje uprawnienie określone w tabeli ulg i zwolnień obowiązujących w lokalnym transporcie organizowanym przez ZTM Poznań."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[28].priceNormal",
+      "value": 90,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "Bilet Seniora | 365 dni | A | 90 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[28].notes.pl",
+      "value": "Imienny, tylko dla osób z uprawnieniem z tabeli ulg i zwolnień ZTM.",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "To oferta skierowana do osób, którym przysługuje uprawnienie określone w tabeli ulg i zwolnień obowiązujących w lokalnym transporcie organizowanym przez ZTM Poznań."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[29].priceNormal",
+      "value": 50,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "90 dni | A+B+C+D | 50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[29].notes.pl",
+      "value": "Imienny, tylko dla osób z uprawnieniem z tabeli ulg i zwolnień ZTM.",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "To oferta skierowana do osób, którym przysługuje uprawnienie określone w tabeli ulg i zwolnień obowiązujących w lokalnym transporcie organizowanym przez ZTM Poznań."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[30].priceNormal",
+      "value": 150,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "365 dni | A+B+C+D | 150 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[30].notes.pl",
+      "value": "Imienny, tylko dla osób z uprawnieniem z tabeli ulg i zwolnień ZTM.",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "To oferta skierowana do osób, którym przysługuje uprawnienie określone w tabeli ulg i zwolnień obowiązujących w lokalnym transporcie organizowanym przez ZTM Poznań."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[31].priceNormal",
+      "value": 416,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "Bilet na rok szkolny | 1.09 – 30.06 | A | 416 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[31].notes.pl",
+      "value": "Imienny, tylko dla osób z uprawnieniem z tabeli ulg i zwolnień ZTM.",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "To oferta skierowana do osób, którym przysługuje uprawnienie określone w tabeli ulg i zwolnień obowiązujących w lokalnym transporcie organizowanym przez ZTM Poznań."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[32].priceNormal",
+      "value": 857,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "A+B+C+D | 857 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[32].notes.pl",
+      "value": "Imienny, tylko dla osób z uprawnieniem z tabeli ulg i zwolnień ZTM.",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "To oferta skierowana do osób, którym przysługuje uprawnienie określone w tabeli ulg i zwolnień obowiązujących w lokalnym transporcie organizowanym przez ZTM Poznań."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[33].priceNormal",
+      "value": 167,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "Bilet semestralny | 120 dni | A | 167 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[33].notes.pl",
+      "value": "Imienny, tylko dla osób z uprawnieniem z tabeli ulg i zwolnień ZTM.",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "To oferta skierowana do osób, którym przysługuje uprawnienie określone w tabeli ulg i zwolnień obowiązujących w lokalnym transporcie organizowanym przez ZTM Poznań."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[34].priceNormal",
+      "value": 343,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "A+B+C+D | 343 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[34].notes.pl",
+      "value": "Imienny, tylko dla osób z uprawnieniem z tabeli ulg i zwolnień ZTM.",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "To oferta skierowana do osób, którym przysługuje uprawnienie określone w tabeli ulg i zwolnień obowiązujących w lokalnym transporcie organizowanym przez ZTM Poznań."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[35].priceNormal",
+      "value": 60,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "Bilet dla uczniów szkół podstawowych | 1.10-30.09 | A+B+C+D | 60 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[35].notes.pl",
+      "value": "Imienny, tylko dla osób z uprawnieniem z tabeli ulg i zwolnień ZTM.",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "To oferta skierowana do osób, którym przysługuje uprawnienie określone w tabeli ulg i zwolnień obowiązujących w lokalnym transporcie organizowanym przez ZTM Poznań."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[36].priceNormal",
+      "value": 120,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "Bilet dla rodziców i dzieci z rodzin wychowujących czworo i więcej dzieci | 365 dni | A+B+C+D | 120 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[36].notes.pl",
+      "value": "Imienny, tylko dla osób z uprawnieniem z tabeli ulg i zwolnień ZTM.",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "To oferta skierowana do osób, którym przysługuje uprawnienie określone w tabeli ulg i zwolnień obowiązujących w lokalnym transporcie organizowanym przez ZTM Poznań."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[37].priceNormal",
+      "value": 1,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "Bilet socjalny | 30 dni | A+B+C+D | 1 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[37].notes.pl",
+      "value": "Imienny, tylko dla osób z uprawnieniem z tabeli ulg i zwolnień ZTM.",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "To oferta skierowana do osób, którym przysługuje uprawnienie określone w tabeli ulg i zwolnień obowiązujących w lokalnym transporcie organizowanym przez ZTM Poznań."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[38].priceNormal",
+      "value": 12,
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "Bilet dla Honorowych Dawców Krwi | 365 dni | A+B+C+D | 12 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[38].notes.pl",
+      "value": "Imienny, tylko dla osób z uprawnieniem z tabeli ulg i zwolnień ZTM.",
+      "url": "https://www.ztm.poznan.pl/wszystko-o-biletach/cennik-biletow/",
+      "quote": "To oferta skierowana do osób, którym przysługuje uprawnienie określone w tabeli ulg i zwolnień obowiązujących w lokalnym transporcie organizowanym przez ZTM Poznań."
+    }
+  ]
+}

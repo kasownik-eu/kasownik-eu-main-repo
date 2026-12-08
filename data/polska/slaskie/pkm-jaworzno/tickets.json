@@ -301,6 +301,10 @@
         "pl": "zakaz przewozu",
         "en": "not allowed"
       },
+      "feeText": {
+        "pl": "nie dotyczy",
+        "en": "n/a"
+      },
       "conditions": {
         "pl": "Regulamin wymienia rowery wśród rzeczy, których nie wolno przewozić w autobusach.",
         "en": "The conditions of carriage list bikes among the items you may not take on the buses."

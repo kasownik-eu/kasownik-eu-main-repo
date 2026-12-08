@@ -1,0 +1,39 @@
+[
+  {
+    "slug": "bydgoszcz",
+    "name": {
+      "pl": "Bydgoszcz"
+    },
+    "primary": true
+  },
+  {
+    "slug": "biale-blota",
+    "name": {
+      "pl": "Białe Błota"
+    }
+  },
+  {
+    "slug": "dabrowa-chelminska",
+    "name": {
+      "pl": "Dąbrowa Chełmińska"
+    }
+  },
+  {
+    "slug": "dobrcz",
+    "name": {
+      "pl": "Dobrcz"
+    }
+  },
+  {
+    "slug": "nowa-wies-wielka",
+    "name": {
+      "pl": "Nowa Wieś Wielka"
+    }
+  },
+  {
+    "slug": "osielsko",
+    "name": {
+      "pl": "Osielsko"
+    }
+  }
+]

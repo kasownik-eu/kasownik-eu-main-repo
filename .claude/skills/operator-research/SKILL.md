@@ -74,6 +74,10 @@ Work **in this order**, because later steps depend on earlier ones (tickets need
    `pageDescription` (the page's meta/og description, 100–200 characters, advertising everything the page offers) is the exception to this
    order: write it **after step 6**, when you know what the page contains (see reference.md).
    A phone number or address published on the operator's official contact page is trusted: it needs no evidence quote.
+   **The operator's own numbers come first** for `hotline`: when the contact page lists both the operator's own line
+   (customer information, traffic control / dispatch such as "Centrala Ruchu") and a general city or municipal contact
+   centre, take the operator's, even if the city line is the one advertised for ticket questions. Use the city line only
+   when the operator has no phone number of its own, and say so in the report.
    Logo: download the official logo into `<operator dir>/images/` with `curl -fsSL -o`, then check it with `file`
    (must be SVG/PNG/WebP/JPEG, not an HTML error page). Name it `logo.<ext>`. Prefer SVG, then the largest PNG/WebP.
    If none is found, leave `logo` unset and report it.

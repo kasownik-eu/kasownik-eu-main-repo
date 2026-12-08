@@ -1,0 +1,36 @@
+{
+  "enabled": true,
+  "items": [
+    {
+      "name": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "covers": {
+        "pl": "obszar gminy Olsztyn",
+        "en": "the Olsztyn municipality"
+      }
+    },
+    {
+      "name": {
+        "pl": "Strefa 2",
+        "en": "Zone 2"
+      },
+      "covers": {
+        "pl": "gminy objęte porozumieniami: Barczewo, Dywity, Jonkowo i Purda",
+        "en": "partner municipalities: Barczewo, Dywity, Jonkowo and Purda"
+      }
+    }
+  ],
+  "diagram": {
+    "type": "rings"
+  },
+  "noteTitle": {
+    "pl": "Przejazd między strefami",
+    "en": "Travel between zones"
+  },
+  "note": {
+    "pl": "W strefie 1 ważne są bilety na strefę 1 i 1+2, a w strefie 2 bilety na strefę 2 i 1+2. Do strefy 2 nie należą przystanki Bartąska - Jakubowa, Osiedle Zacisze i Kudypy-Leśne Arboretum.",
+    "en": "In zone 1 tickets for zone 1 and zones 1+2 are valid, in zone 2 tickets for zone 2 and 1+2. The stops Bartąska - Jakubowa, Osiedle Zacisze and Kudypy-Leśne Arboretum are not part of zone 2."
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "name": "Zarząd Transportu Miejskiego w Rzeszowie",
+  "displayName": {
+    "pl": "ZTM Rzeszów"
+  },
+  "shortName": "ZTM",
+  "label": {
+    "pl": "Organizator transportu · Rzeszów",
+    "en": "Transport authority · Rzeszów"
+  },
+  "logo": {
+    "file": "logo.png",
+    "alt": {
+      "pl": "Logo ZTM Rzeszów",
+      "en": "ZTM Rzeszów logo"
+    },
+    "background": "light"
+  },
+  "description": {
+    "pl": "Zarząd Transportu Miejskiego w Rzeszowie organizuje komunikację autobusową w Rzeszowie i w gminach, które zawarły z miastem porozumienie. Odpowiada za rozkłady jazdy, bilety i ich kontrolę, a przejazdy wykonują operatorzy na jego zlecenie.",
+    "en": "Zarząd Transportu Miejskiego in Rzeszów organises bus transport in Rzeszów and in the municipalities that have an agreement with the city. It is responsible for timetables, tickets and inspection, and contracted operators run the buses."
+  },
+  "pageDescription": {
+    "pl": "ZTM Rzeszów: ceny biletów, zakup w automacie, aplikacji, kasowniku i na Rzeszowskiej Karcie Miejskiej oraz kasowanie krok po kroku. Strefy, bagaż i kontakt.",
+    "en": "ZTM Rzeszów: ticket prices, buying at machines, in apps, at validators and on the city card, validating step by step, zones, luggage and contact."
+  },
+  "websiteUrl": "https://ztm.erzeszow.pl/",
+  "timetableUrl": "https://einfo.erzeszow.pl/",
+  "transportModes": [
+    "bus"
+  ],
+  "currency": "PLN",
+  "paymentInfo": {
+    "pl": "karta płatnicza w kasowniku, aplikacje, Rzeszowska Karta Miejska; kierowca nie sprzedaje biletów",
+    "en": "payment card at the validator, apps, Rzeszów City Card; drivers do not sell tickets"
+  },
+  "hotline": "+48 17 866 03 83",
+  "servicePoint": {
+    "pl": "pl. Lisa-Kuli 20, pon.–pt. 7:00–17:00",
+    "en": "20 Lisa-Kuli Square, Mon–Fri 7:00–17:00"
+  },
+  "verifiedAt": "2026-12-07",
+  "sources": {
+    "aiAssisted": true,
+    "items": [
+      {
+        "label": {
+          "pl": "Cennik (PDF)",
+          "en": "Price list (PDF)"
+        },
+        "url": "https://rtm.erzeszow.pl/wp-content/uploads/2025/07/Bilety_Cennik.pdf"
+      },
+      {
+        "label": {
+          "pl": "Taryfa przystankowa (PDF)",
+          "en": "Pay-per-stop fares (PDF)"
+        },
+        "url": "https://rtm.erzeszow.pl/wp-content/uploads/2025/07/Taryfa-przystankowa-1.pdf"
+      },
+      {
+        "label": {
+          "pl": "Regulamin korzystania z biletów (PDF)",
+          "en": "Ticket use regulations (PDF)"
+        },
+        "url": "https://bip.erzeszow.pl/static/img/k02/ZTM/2026/Uchwa%C5%82y%20i%20zarz%C4%85dzenia/Zarz%C4%85dzenia/Zarz%C4%85dzenie%20nr%20378%20z%20dnia%203%20czerwca%202026%20r..pdf"
+      },
+      {
+        "label": {
+          "pl": "Regulamin przewozów (PDF)",
+          "en": "Conditions of carriage (PDF)"
+        },
+        "url": "https://bip.erzeszow.pl/static/img/k02/ZTM/2026/Uchwa%C5%82y%20i%20zarz%C4%85dzenia/Zarz%C4%85dzenia/Zarz%C4%85dzenie%20377%20z%20dnia%203%20czerwca%202026%20r..pdf"
+      },
+      {
+        "label": {
+          "pl": "Bilet Autobus + Autobus (PDF)",
+          "en": "Bus + Bus ticket (PDF)"
+        },
+        "url": "https://rtm.erzeszow.pl/wp-content/uploads/2025/07/AutobusAutobus-cennik.pdf"
+      },
+      {
+        "label": {
+          "pl": "Bilet Pociąg + Autobus",
+          "en": "Train + Bus ticket"
+        },
+        "url": "https://rtm.erzeszow.pl/bilet-zintegrowany-pociag-autobus-cennik/"
+      },
+      {
+        "label": {
+          "pl": "Strefy",
+          "en": "Zones"
+        },
+        "url": "https://rtm.erzeszow.pl/bilety-strefy/"
+      },
+      {
+        "label": {
+          "pl": "Zakup biletu w kasowniku",
+          "en": "Buying at the validator"
+        },
+        "url": "https://rtm.erzeszow.pl/bilety-kasownik/"
+      },
+      {
+        "label": {
+          "pl": "Punkty Obsługi Podróżnego",
+          "en": "Passenger service points"
+        },
+        "url": "https://rtm.erzeszow.pl/punkty-sprzedazy/"
+      },
+      {
+        "label": {
+          "pl": "Rzeszowska Karta Miejska",
+          "en": "Rzeszów City Card"
+        },
+        "url": "https://kartartm.erzeszow.pl/Info?pg=8"
+      },
+      {
+        "label": {
+          "pl": "Kontakt",
+          "en": "Contact"
+        },
+        "url": "https://ztm.erzeszow.pl/kontakt-2/"
+      }
+    ]
+  },
+  "tariffSources": [
+    {
+      "url": "https://rtm.erzeszow.pl/wp-content/uploads/2025/07/Bilety_Cennik.pdf"
+    },
+    {
+      "url": "https://rtm.erzeszow.pl/wp-content/uploads/2025/07/Taryfa-przystankowa-1.pdf"
+    },
+    {
+      "url": "https://rtm.erzeszow.pl/wp-content/uploads/2025/07/AutobusAutobus-cennik.pdf"
+    },
+    {
+      "url": "https://rtm.erzeszow.pl/bilet-zintegrowany-pociag-autobus-cennik/",
+      "xpath": "//div[contains(@class,'entry-content')]"
+    },
+    {
+      "url": "https://bip.erzeszow.pl/static/img/k02/ZTM/2026/Uchwa%C5%82y%20i%20zarz%C4%85dzenia/Zarz%C4%85dzenia/Zarz%C4%85dzenie%20nr%20378%20z%20dnia%203%20czerwca%202026%20r..pdf"
+    }
+  ],
+  "luggageSources": [
+    {
+      "url": "https://bip.erzeszow.pl/static/img/k02/ZTM/2026/Uchwa%C5%82y%20i%20zarz%C4%85dzenia/Zarz%C4%85dzenia/Zarz%C4%85dzenie%20377%20z%20dnia%203%20czerwca%202026%20r..pdf"
+    },
+    {
+      "url": "https://bip.erzeszow.pl/static/img/k02/ZTM/2026/Uchwa%C5%82y%20i%20zarz%C4%85dzenia/Zarz%C4%85dzenia/Zarz%C4%85dzenie%20nr%20378%20z%20dnia%203%20czerwca%202026%20r..pdf"
+    }
+  ],
+  "purchaseSources": [
+    {
+      "url": "https://bip.erzeszow.pl/static/img/k02/ZTM/2026/Uchwa%C5%82y%20i%20zarz%C4%85dzenia/Zarz%C4%85dzenia/Zarz%C4%85dzenie%20nr%20378%20z%20dnia%203%20czerwca%202026%20r..pdf"
+    },
+    {
+      "url": "https://rtm.erzeszow.pl/bilety-kasownik/",
+      "xpath": "//div[contains(@class,'entry-content')]"
+    },
+    {
+      "url": "https://rtm.erzeszow.pl/biletomaty/",
+      "xpath": "//div[contains(@class,'entry-content')]"
+    },
+    {
+      "url": "https://rtm.erzeszow.pl/punkty-sprzedazy/",
+      "xpath": "//div[contains(@class,'entry-content')]"
+    },
+    {
+      "url": "https://kartartm.erzeszow.pl/Info?pg=5"
+    },
+    {
+      "url": "https://kartartm.erzeszow.pl/Info?pg=8"
+    },
+    {
+      "url": "https://kartartm.erzeszow.pl/Info?pg=9"
+    },
+    {
+      "url": "https://play.google.com/store/apps/details?id=com.norbsoft.mera.go.rzeszow&hl=pl"
+    }
+  ],
+  "zoneSources": [
+    {
+      "url": "https://rtm.erzeszow.pl/bilety-strefy/",
+      "xpath": "//div[contains(@class,'entry-content')]"
+    }
+  ]
+}

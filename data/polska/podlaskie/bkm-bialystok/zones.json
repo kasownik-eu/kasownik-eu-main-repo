@@ -1,0 +1,36 @@
+{
+  "enabled": true,
+  "items": [
+    {
+      "name": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "covers": {
+        "pl": "Białystok oraz część miejscowości położonych poza miastem",
+        "en": "Białystok and some places outside the city"
+      }
+    },
+    {
+      "name": {
+        "pl": "Strefa 2",
+        "en": "Zone 2"
+      },
+      "covers": {
+        "pl": "Dalsze miejscowości poza Białymstokiem, za przystankami granicznymi stref",
+        "en": "Places further outside Białystok, beyond the zone boundary stops"
+      }
+    }
+  ],
+  "noteTitle": {
+    "pl": "Bilet na właściwą strefę",
+    "en": "A ticket for the right zone"
+  },
+  "note": {
+    "pl": "Przejazd w jednej strefie z biletem na drugą jest traktowany jak jazda bez ważnego biletu. Na obie strefy służy bilet sieciowy (1+2). Granice miasta nie pokrywają się z granicami strefy 1.",
+    "en": "Riding in one zone with a ticket for the other counts as travelling without a valid ticket. The network ticket (1+2) covers both zones. The city boundary is not the zone 1 boundary."
+  },
+  "diagram": {
+    "type": "rings"
+  }
+}

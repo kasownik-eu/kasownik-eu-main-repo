@@ -1,0 +1,880 @@
+{
+  "verifiedAt": "2026-12-07",
+  "facts": [
+    {
+      "file": "zones",
+      "path": "items[0].name.pl",
+      "value": "Strefa 1",
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "Bilety na strefę pierwszą oznaczone są cyfrą 1 (Białystok)."
+    },
+    {
+      "file": "zones",
+      "path": "items[1].name.pl",
+      "value": "Strefa 2",
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "jak i przejazd w 2 strefie taryfowej z biletem przeznaczonym do wykorzystania w 1 strefie taryfowej, traktuje się jako przejazd bez ważnego biletu."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].type",
+      "value": "contactless",
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/jak-kupic-bilet-jednorazowy/",
+      "quote": "wystarczy tylko przyłożyć zbliżeniową kartę płatniczą, zegarek lub telefon z uruchomionymi płatnościami do czytnika kart, bez wybierania na ekranie żadnych opcji."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].channels[0]",
+      "value": "contactless-start-stop",
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/smart-taryfa/",
+      "quote": "Następnie, kiedy pasażer zamierza opuścić pojazd, wykonuje tą samą czynność, tj. przykłada kartę płatniczą do czytnika zbliżeniowego"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].channels[1]",
+      "value": "contactless-select-single-tap",
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/smart-taryfa/",
+      "quote": "Podróżny może „ręcznie” wybierać w biletomacie lub kasowniku rodzaj biletu – wtedy z góry decyduje ile zapłaci"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].type",
+      "value": "machine",
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/gdzie-kupic-bilet/",
+      "quote": "dostępny w każdym autobusie BKM, obsługuje Smart Taryfę BKM"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].channels[0]",
+      "value": "machine-vehicle-print-check-validation-ticket",
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/gdzie-kupic-bilet/",
+      "quote": "biletu innego niż okresowy zakupionego w biletomacie i opłaconego metodą Blik, dla którego nośnikiem jest papierowy wydruk z urządzenia."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].type",
+      "value": "metrokarta",
+      "url": "https://komunikacja.bialystok.pl/pl/karta-miejska/bialostocka-karta-miejska/",
+      "quote": "W Białostockiej Komunikacji Miejskiej funkcjonują dwa rodzaje kart miejskich: imienna i na okaziciela."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].channels[0]",
+      "value": "city-card-office-or-machine",
+      "url": "https://komunikacja.bialystok.pl/pl/karta-miejska/bialostocka-karta-miejska-faq/",
+      "quote": "Doładowania e-Portmonetki oraz bilety kodowane na karcie można zakupić w stacjonarnych punktach sprzedaży biletów, biletomatach, kasownikach lub przez Portal Pasażera."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].params.servicePoint.pl",
+      "value": "Punktu Obsługi Klienta BKM",
+      "url": "https://komunikacja.bialystok.pl/pl/karta-miejska/bialostocka-karta-miejska/",
+      "quote": "osobiście – w Punktach Obsługi Klienta BKM"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].params.infoUrl",
+      "value": "https://komunikacja.bialystok.pl/pl/karta-miejska/bialostocka-karta-miejska/",
+      "url": "https://komunikacja.bialystok.pl/pl/karta-miejska/bialostocka-karta-miejska/",
+      "quote": "Jak wyrobić imienną kartę miejską?"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].params.cityCard.pl",
+      "value": "Białostocką Kartę Miejską",
+      "url": "https://komunikacja.bialystok.pl/pl/karta-miejska/bialostocka-karta-miejska/",
+      "quote": "Wniosek o wydanie Białostockiej Karty Miejskiej"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].type",
+      "value": "office",
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/gdzie-kupic-bilet/",
+      "quote": "Stacjonarne Punkty Sprzedaży Biletów"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].channels[0]",
+      "value": "office",
+      "url": "https://komunikacja.bialystok.pl/pl/karta-miejska/bialostocka-karta-miejska-faq/",
+      "quote": "Tak, papierowe bilety jednorazowe nadal pozostają w użyciu. Można je nabyć np. w stacjonarnych punktach sprzedaży biletów i doładowań e-Portmonetki"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].channels[1]",
+      "value": "partner-shop",
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/punkty-sprzedazy-biletow/",
+      "quote": "Sprzedaż hurtowa biletów jednorazowych zbiorowej komunikacji miejskiej w Gminie Białystok może być prowadzona przez osobę fizyczną lub inny podmiot prowadzący działalność gospodarczą"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].type",
+      "value": "app",
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/gdzie-kupic-bilet/",
+      "quote": "Aplikacja SkyCash / PeoPay"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].channels[0]",
+      "value": "app-third-party-active-on-purchase",
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "Bilet 24-godzinny szkolny grupowy zachowuje ważność 24 godziny od momentu zakupu przez aplikację mobilną (SkyCash / PeoPay)"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].priceNormal",
+      "value": 5,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "jednoprzejazdowy | 5,00 | 2,50 | - | - | 12,00 | 6,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].priceReduced",
+      "value": 2.5,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "jednoprzejazdowy | 5,00 | 2,50 | - | - | 12,00 | 6,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].priceNormal",
+      "value": 12,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "jednoprzejazdowy | 5,00 | 2,50 | - | - | 12,00 | 6,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].priceReduced",
+      "value": 6,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "jednoprzejazdowy | 5,00 | 2,50 | - | - | 12,00 | 6,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].priceNormal",
+      "value": 4,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "elektroniczny | 4,00 | 2,00 | 3,80 | 1,90 | 7,80 | 3,90"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].priceReduced",
+      "value": 2,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "elektroniczny | 4,00 | 2,00 | 3,80 | 1,90 | 7,80 | 3,90"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].priceNormal",
+      "value": 3.8,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "elektroniczny | 4,00 | 2,00 | 3,80 | 1,90 | 7,80 | 3,90"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].priceReduced",
+      "value": 1.9,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "elektroniczny | 4,00 | 2,00 | 3,80 | 1,90 | 7,80 | 3,90"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].priceNormal",
+      "value": 7.8,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "elektroniczny | 4,00 | 2,00 | 3,80 | 1,90 | 7,80 | 3,90"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].priceReduced",
+      "value": 3.9,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "elektroniczny | 4,00 | 2,00 | 3,80 | 1,90 | 7,80 | 3,90"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].priceNormal",
+      "value": 5,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "30-minutowy | 5,00 | 2,50 | - | - | - | -"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].priceReduced",
+      "value": 2.5,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "30-minutowy | 5,00 | 2,50 | - | - | - | -"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[6].priceNormal",
+      "value": 7,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "60-minutowy | 7,00 | 3,50 | - | - | 15,00 | 7,50"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[6].priceReduced",
+      "value": 3.5,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "60-minutowy | 7,00 | 3,50 | - | - | 15,00 | 7,50"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[7].priceNormal",
+      "value": 15,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "60-minutowy | 7,00 | 3,50 | - | - | 15,00 | 7,50"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[7].priceReduced",
+      "value": 7.5,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "60-minutowy | 7,00 | 3,50 | - | - | 15,00 | 7,50"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].priceNormal",
+      "value": 16,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "24-godzinny | 16,00 | 8,00 | - | - | 28,00 | 14,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].priceReduced",
+      "value": 8,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "24-godzinny | 16,00 | 8,00 | - | - | 28,00 | 14,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[9].priceNormal",
+      "value": 28,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "24-godzinny | 16,00 | 8,00 | - | - | 28,00 | 14,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[9].priceReduced",
+      "value": 14,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "24-godzinny | 16,00 | 8,00 | - | - | 28,00 | 14,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[10].priceNormal",
+      "value": 34,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "3-dniowy | 34,00 | 17,00 | - | - | 58,00 | 29,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[10].priceReduced",
+      "value": 17,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "3-dniowy | 34,00 | 17,00 | - | - | 58,00 | 29,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[11].priceNormal",
+      "value": 58,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "3-dniowy | 34,00 | 17,00 | - | - | 58,00 | 29,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[11].priceReduced",
+      "value": 29,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "3-dniowy | 34,00 | 17,00 | - | - | 58,00 | 29,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[12].priceNormal",
+      "value": 31,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "3-dniowy weekendowy | 31,00 | 15,50 | - | - | 57,00 | 28,50"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[12].priceReduced",
+      "value": 15.5,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "3-dniowy weekendowy | 31,00 | 15,50 | - | - | 57,00 | 28,50"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[13].priceNormal",
+      "value": 57,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "3-dniowy weekendowy | 31,00 | 15,50 | - | - | 57,00 | 28,50"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[13].priceReduced",
+      "value": 28.5,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "3-dniowy weekendowy | 31,00 | 15,50 | - | - | 57,00 | 28,50"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[14].priceNormal",
+      "value": 130,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "miesięczny | 130,00 | 65,00 | 134,00 | 67,00 | 264,00 | 132,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[14].priceReduced",
+      "value": 65,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "miesięczny | 130,00 | 65,00 | 134,00 | 67,00 | 264,00 | 132,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[15].priceNormal",
+      "value": 134,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "miesięczny | 130,00 | 65,00 | 134,00 | 67,00 | 264,00 | 132,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[15].priceReduced",
+      "value": 67,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "miesięczny | 130,00 | 65,00 | 134,00 | 67,00 | 264,00 | 132,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[16].priceNormal",
+      "value": 264,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "miesięczny | 130,00 | 65,00 | 134,00 | 67,00 | 264,00 | 132,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[16].priceReduced",
+      "value": 132,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "miesięczny | 130,00 | 65,00 | 134,00 | 67,00 | 264,00 | 132,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[17].priceNormal",
+      "value": 370,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "trzymiesięczny | 370,00 | 185,00 | 380,00 | 190,00 | 750,00 | 375,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[17].priceReduced",
+      "value": 185,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "trzymiesięczny | 370,00 | 185,00 | 380,00 | 190,00 | 750,00 | 375,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[18].priceNormal",
+      "value": 380,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "trzymiesięczny | 370,00 | 185,00 | 380,00 | 190,00 | 750,00 | 375,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[18].priceReduced",
+      "value": 190,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "trzymiesięczny | 370,00 | 185,00 | 380,00 | 190,00 | 750,00 | 375,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[19].priceNormal",
+      "value": 750,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "trzymiesięczny | 370,00 | 185,00 | 380,00 | 190,00 | 750,00 | 375,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[19].priceReduced",
+      "value": 375,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "trzymiesięczny | 370,00 | 185,00 | 380,00 | 190,00 | 750,00 | 375,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[20].priceNormal",
+      "value": 140,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "30-dniowy | 140,00 | 70,00 | 144,00 | 72,00 | 284,00 | 142,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[20].priceReduced",
+      "value": 70,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "30-dniowy | 140,00 | 70,00 | 144,00 | 72,00 | 284,00 | 142,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[21].priceNormal",
+      "value": 144,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "30-dniowy | 140,00 | 70,00 | 144,00 | 72,00 | 284,00 | 142,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[21].priceReduced",
+      "value": 72,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "30-dniowy | 140,00 | 70,00 | 144,00 | 72,00 | 284,00 | 142,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[22].priceNormal",
+      "value": 284,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "30-dniowy | 140,00 | 70,00 | 144,00 | 72,00 | 284,00 | 142,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[22].priceReduced",
+      "value": 142,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "30-dniowy | 140,00 | 70,00 | 144,00 | 72,00 | 284,00 | 142,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[23].priceNormal",
+      "value": 76,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "10-dniowy | 76,00 | 38,00 | 66,00 | 33,00 | 142,00 | 71,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[23].priceReduced",
+      "value": 38,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "10-dniowy | 76,00 | 38,00 | 66,00 | 33,00 | 142,00 | 71,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[24].priceNormal",
+      "value": 66,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "10-dniowy | 76,00 | 38,00 | 66,00 | 33,00 | 142,00 | 71,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[24].priceReduced",
+      "value": 33,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "10-dniowy | 76,00 | 38,00 | 66,00 | 33,00 | 142,00 | 71,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[25].priceNormal",
+      "value": 142,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "10-dniowy | 76,00 | 38,00 | 66,00 | 33,00 | 142,00 | 71,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[25].priceReduced",
+      "value": 71,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "10-dniowy | 76,00 | 38,00 | 66,00 | 33,00 | 142,00 | 71,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[26].priceNormal",
+      "value": 56,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "5-dniowy | 56,00 | 28,00 | 42,00 | 21,00 | 98,00 | 49,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[26].priceReduced",
+      "value": 28,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "5-dniowy | 56,00 | 28,00 | 42,00 | 21,00 | 98,00 | 49,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[27].priceNormal",
+      "value": 42,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "5-dniowy | 56,00 | 28,00 | 42,00 | 21,00 | 98,00 | 49,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[27].priceReduced",
+      "value": 21,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "5-dniowy | 56,00 | 28,00 | 42,00 | 21,00 | 98,00 | 49,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[28].priceNormal",
+      "value": 98,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "5-dniowy | 56,00 | 28,00 | 42,00 | 21,00 | 98,00 | 49,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[28].priceReduced",
+      "value": 49,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "5-dniowy | 56,00 | 28,00 | 42,00 | 21,00 | 98,00 | 49,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[29].priceNormal",
+      "value": 145,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "30-dniowy | 145,00* | 145,00 | 150,00* | 150,00 | 295,00* | 295,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[29].priceReduced",
+      "value": 145,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "30-dniowy | 145,00* | 145,00 | 150,00* | 150,00 | 295,00* | 295,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[30].priceNormal",
+      "value": 150,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "30-dniowy | 145,00* | 145,00 | 150,00* | 150,00 | 295,00* | 295,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[30].priceReduced",
+      "value": 150,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "30-dniowy | 145,00* | 145,00 | 150,00* | 150,00 | 295,00* | 295,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[31].priceNormal",
+      "value": 295,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "30-dniowy | 145,00* | 145,00 | 150,00* | 150,00 | 295,00* | 295,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[31].priceReduced",
+      "value": 295,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "30-dniowy | 145,00* | 145,00 | 150,00* | 150,00 | 295,00* | 295,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[32].priceNormal",
+      "value": 80,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "10-dniowy | 80,00* | 80,00 | 68,00* | 68,00 | 148,00* | 148,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[32].priceReduced",
+      "value": 80,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "10-dniowy | 80,00* | 80,00 | 68,00* | 68,00 | 148,00* | 148,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[33].priceNormal",
+      "value": 68,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "10-dniowy | 80,00* | 80,00 | 68,00* | 68,00 | 148,00* | 148,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[33].priceReduced",
+      "value": 68,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "10-dniowy | 80,00* | 80,00 | 68,00* | 68,00 | 148,00* | 148,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[34].priceNormal",
+      "value": 148,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "10-dniowy | 80,00* | 80,00 | 68,00* | 68,00 | 148,00* | 148,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[34].priceReduced",
+      "value": 148,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "10-dniowy | 80,00* | 80,00 | 68,00* | 68,00 | 148,00* | 148,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[35].priceNormal",
+      "value": 60,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "5-dniowy | 60,00* | 60,00 | 43,00* | 43,00 | 103,00* | 103,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[35].priceReduced",
+      "value": 60,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "5-dniowy | 60,00* | 60,00 | 43,00* | 43,00 | 103,00* | 103,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[36].priceNormal",
+      "value": 43,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "5-dniowy | 60,00* | 60,00 | 43,00* | 43,00 | 103,00* | 103,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[36].priceReduced",
+      "value": 43,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "5-dniowy | 60,00* | 60,00 | 43,00* | 43,00 | 103,00* | 103,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[37].priceNormal",
+      "value": 103,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "5-dniowy | 60,00* | 60,00 | 43,00* | 43,00 | 103,00* | 103,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[37].priceReduced",
+      "value": 103,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "5-dniowy | 60,00* | 60,00 | 43,00* | 43,00 | 103,00* | 103,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[38].priceNormal",
+      "value": 45,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "Bilet 24-godzinny szkolny grupowy strefa 1 - cena: 45 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[39].priceNormal",
+      "value": 60,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "Bilet 3-dniowy weekendowy grupowy strefa 1 - cena 60 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[40].priceNormal",
+      "value": 150,
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "Bilet specjalny seniora - bilet 12-miesięczny imienny obowiązujący w I strefie biletowej - cena: 150,00 zł."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[0]",
+      "value": "paper-unvalidated",
+      "url": "https://komunikacja.bialystok.pl/pl/informacje/przepisy-i-regulaminy/regulamin_przewozu_osob_bagazu_i_zwierzat/",
+      "quote": "w przypadku biletu papierowego – w kasowniku potwierdzono fakt skasowania biletu nadrukiem kodu cyfrowego"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].pairs[0]",
+      "value": "payment-card-start-stop",
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/jak-kupic-bilet-jednorazowy/",
+      "quote": "Opuszczając pojazd, należy ponownie przyłożyć kartę płatniczą do czytnika kart"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].pairs[1]",
+      "value": "city-card-start-stop",
+      "url": "https://komunikacja.bialystok.pl/pl/karta-miejska/bialostocka-karta-miejska-faq/",
+      "quote": "Żeby prawidłowo rozliczyć przejazd na bilecie jednorazowym należy przyłożyć kartę do czytnika również przy wysiadaniu z autobusu."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].pairs[2]",
+      "value": "app-active-on-purchase",
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "a elektroniczny od momentu zakupu, do momentu opuszczenia pojazdu przez pasażera"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].pairs[3]",
+      "value": "vehicle-check-validation",
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/gdzie-kupic-bilet/",
+      "quote": "biletu innego niż okresowy zakupionego w biletomacie i opłaconego metodą Blik, dla którego nośnikiem jest papierowy wydruk z urządzenia."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].pairs[0]",
+      "value": "payment-card-select-single-tap",
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/smart-taryfa/",
+      "quote": "Podróżny może „ręcznie” wybierać w biletomacie lub kasowniku rodzaj biletu"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].pairs[1]",
+      "value": "city-card-tap",
+      "url": "https://komunikacja.bialystok.pl/pl/karta-miejska/bialostocka-karta-miejska-faq/",
+      "quote": "Po wcześniejszym załadowaniu na kartę (e-Portmonetkę) określonej kwoty można nabywać w biletomacie lub kasowniku dowolne bilety w tym jednorazowe."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].pairs[0]",
+      "value": "payment-card-select-single-tap-timed",
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/gdzie-kupic-bilet/",
+      "quote": "karta płatnicza lub inne urządzenie z NFC, np. telefon czy zegarek"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].pairs[1]",
+      "value": "city-card-tap-timed",
+      "url": "https://komunikacja.bialystok.pl/pl/karta-miejska/bialostocka-karta-miejska/",
+      "quote": "a także biletu innego niż okresowy zakupionego w biletomacie lub kasowniku przy użyciu e-Portmonetki."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].pairs[2]",
+      "value": "app-active-on-purchase-timed",
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "Bilet 24-godzinny szkolny grupowy zachowuje ważność 24 godziny od momentu zakupu przez aplikację mobilną (SkyCash / PeoPay)"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].pairs[3]",
+      "value": "vehicle-check-validation-timed",
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/gdzie-kupic-bilet/",
+      "quote": "biletu innego niż okresowy zakupionego w biletomacie i opłaconego metodą Blik, dla którego nośnikiem jest papierowy wydruk z urządzenia."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[14].pairs[0]",
+      "value": "city-card-period",
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/gdzie-kupic-bilet/",
+      "quote": "biletu okresowego zakupionego w biletomacie, na Portalu Pasażera czy w stacjonarnych Punktach Sprzedaży Biletów, dla którego nośnikiem jest zawsze Białostocka Karta Miejska"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[29].pairs[1]",
+      "value": "app-period",
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/gdzie-kupic-bilet/",
+      "quote": "30-dniowy (tylko na okaziciela)"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].notes.pl",
+      "value": "Płacąc zbliżeniowo bez wybierania biletu (Smart Taryfa BKM) zapłacisz za dobę nie więcej niż za bilet 24-godzinny. Aby korzystać z ulgi, trzeba wcześniej zarejestrować kartę płatniczą i potwierdzić uprawnienia w Punkcie Obsługi Klienta.",
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/jak-kupic-bilet-jednorazowy/",
+      "quote": "tak, by całkowita sumaryczna opłata nie przekroczyła ceny biletu 24-godzinnego"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].notes.pl",
+      "value": "Płacąc zbliżeniowo bez wybierania biletu (Smart Taryfa BKM) zapłacisz za dobę nie więcej niż za bilet 24-godzinny. Aby korzystać z ulgi, trzeba wcześniej zarejestrować kartę płatniczą i potwierdzić uprawnienia w Punkcie Obsługi Klienta.",
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/jak-kupic-bilet-jednorazowy/",
+      "quote": "tak, by całkowita sumaryczna opłata nie przekroczyła ceny biletu 24-godzinnego"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].notes.pl",
+      "value": "Płacąc zbliżeniowo bez wybierania biletu (Smart Taryfa BKM) zapłacisz za dobę nie więcej niż za bilet 24-godzinny. Aby korzystać z ulgi, trzeba wcześniej zarejestrować kartę płatniczą i potwierdzić uprawnienia w Punkcie Obsługi Klienta.",
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/jak-kupic-bilet-jednorazowy/",
+      "quote": "tak, by całkowita sumaryczna opłata nie przekroczyła ceny biletu 24-godzinnego"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[29].notes.pl",
+      "value": "Na okaziciela: jedna cena dla wszystkich, bez dokumentowania prawa do ulgi.",
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "Bilet na okaziciela nie wymaga dokumentowania uprawnień do ulgi."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[30].notes.pl",
+      "value": "Na okaziciela: jedna cena dla wszystkich, bez dokumentowania prawa do ulgi.",
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "Bilet na okaziciela nie wymaga dokumentowania uprawnień do ulgi."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[31].notes.pl",
+      "value": "Na okaziciela: jedna cena dla wszystkich, bez dokumentowania prawa do ulgi.",
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "Bilet na okaziciela nie wymaga dokumentowania uprawnień do ulgi."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[32].notes.pl",
+      "value": "Na okaziciela: jedna cena dla wszystkich, bez dokumentowania prawa do ulgi.",
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "Bilet na okaziciela nie wymaga dokumentowania uprawnień do ulgi."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[33].notes.pl",
+      "value": "Na okaziciela: jedna cena dla wszystkich, bez dokumentowania prawa do ulgi.",
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "Bilet na okaziciela nie wymaga dokumentowania uprawnień do ulgi."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[34].notes.pl",
+      "value": "Na okaziciela: jedna cena dla wszystkich, bez dokumentowania prawa do ulgi.",
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "Bilet na okaziciela nie wymaga dokumentowania uprawnień do ulgi."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[35].notes.pl",
+      "value": "Na okaziciela: jedna cena dla wszystkich, bez dokumentowania prawa do ulgi.",
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "Bilet na okaziciela nie wymaga dokumentowania uprawnień do ulgi."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[36].notes.pl",
+      "value": "Na okaziciela: jedna cena dla wszystkich, bez dokumentowania prawa do ulgi.",
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "Bilet na okaziciela nie wymaga dokumentowania uprawnień do ulgi."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[37].notes.pl",
+      "value": "Na okaziciela: jedna cena dla wszystkich, bez dokumentowania prawa do ulgi.",
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "Bilet na okaziciela nie wymaga dokumentowania uprawnień do ulgi."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[38].notes.pl",
+      "value": "Dla grupy uczniów szkół podstawowych z opiekunem (nauczycielem), łącznie do 30 osób.",
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "liczącą łącznie nie więcej niż 30 osób"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[39].notes.pl",
+      "value": "Dla grupy liczącej łącznie nie więcej niż 5 osób.",
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "uprawnia on grupę liczącą łącznie nie więcej niż 5 osób"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[40].notes.pl",
+      "value": "Dla mieszkańców Białegostoku po 60. roku życia z dochodem poniżej kryterium pomocy społecznej (wymagane zaświadczenie MOPR).",
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "których dochód jest niższy od kryterium dochodowego obowiązującego przy udzielaniu świadczeń z pomocy społecznej."
+    },
+    {
+      "file": "tickets",
+      "path": "luggage[2].feeText.pl",
+      "value": "jak bilet jednorazowy normalny na danej trasie",
+      "url": "https://komunikacja.bialystok.pl/pl/bilety/cennik-biletow/",
+      "quote": "Opłata za przewóz zwierząt nie trzymanych na rękach wynosi równowartość biletu jednorazowego normalnego obowiązującego na trasie przejazdu."
+    }
+  ]
+}

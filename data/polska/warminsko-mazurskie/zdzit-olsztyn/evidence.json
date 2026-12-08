@@ -1,0 +1,404 @@
+{
+  "verifiedAt": "2026-12-07",
+  "facts": [
+    {
+      "file": "tickets",
+      "path": "tickets[0].priceNormal",
+      "value": 3.4,
+      "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/",
+      "quote": "1 | 15-minutowy | 3,40 zł | 1,70 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].priceReduced",
+      "value": 1.7,
+      "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/",
+      "quote": "1 | 15-minutowy | 3,40 zł | 1,70 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].priceNormal",
+      "value": 4,
+      "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/",
+      "quote": "2 | 45-minutowy / jednorazowy | – | – | 4,00 zł | 2,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].priceReduced",
+      "value": 2,
+      "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/",
+      "quote": "2 | 45-minutowy / jednorazowy | – | – | 4,00 zł | 2,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].priceNormal",
+      "value": 7,
+      "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/",
+      "quote": "3 | 90-minutowy | – | – | 7,00 zł | 3,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].priceReduced",
+      "value": 3.5,
+      "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/",
+      "quote": "3 | 90-minutowy | – | – | 7,00 zł | 3,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].priceNormal",
+      "value": 15,
+      "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/",
+      "quote": "1 | 24-godzinny | 15,00 zł | 7,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].priceReduced",
+      "value": 7.5,
+      "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/",
+      "quote": "1 | 24-godzinny | 15,00 zł | 7,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].priceNormal",
+      "value": 16,
+      "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/",
+      "quote": "1 | 24-godzinny | 15,00 zł | 7,50 zł | 16,00 zł | 8,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].priceReduced",
+      "value": 8,
+      "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/",
+      "quote": "1 | 24-godzinny | 15,00 zł | 7,50 zł | 16,00 zł | 8,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].priceNormal",
+      "value": 30,
+      "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/",
+      "quote": "2 | 72-godzinny | 30,00 zł | 15,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].priceReduced",
+      "value": 15,
+      "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/",
+      "quote": "2 | 72-godzinny | 30,00 zł | 15,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[6].priceNormal",
+      "value": 32,
+      "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/",
+      "quote": "2 | 72-godzinny | 30,00 zł | 15,00 zł | 32,00 zł | 16,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[6].priceReduced",
+      "value": 16,
+      "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/",
+      "quote": "2 | 72-godzinny | 30,00 zł | 15,00 zł | 32,00 zł | 16,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[7].priceNormal",
+      "value": 40,
+      "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/",
+      "quote": "do godz. 23:59 w niedzielę) * | – | – | 40,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].priceNormal",
+      "value": 130,
+      "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/",
+      "quote": "1 | 30 – dniowy imienny | 130,00 zł | 65,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].priceReduced",
+      "value": 65,
+      "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/",
+      "quote": "1 | 30 – dniowy imienny | 130,00 zł | 65,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[9].priceNormal",
+      "value": 140,
+      "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/",
+      "quote": "1 | 30 – dniowy imienny | 130,00 zł | 65,00 zł | 140,00 zł | 70,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[9].priceReduced",
+      "value": 70,
+      "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/",
+      "quote": "1 | 30 – dniowy imienny | 130,00 zł | 65,00 zł | 140,00 zł | 70,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[10].priceNormal",
+      "value": 100,
+      "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/",
+      "quote": "1 | 30 – dniowy imienny | 130,00 zł | 65,00 zł | 140,00 zł | 70,00 zł | 100,00 zł | 50,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[10].priceReduced",
+      "value": 50,
+      "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/",
+      "quote": "1 | 30 – dniowy imienny | 130,00 zł | 65,00 zł | 140,00 zł | 70,00 zł | 100,00 zł | 50,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[11].priceNormal",
+      "value": 170,
+      "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/",
+      "quote": "2 | 30 – dniowy na okaziciela | 170,00 zł | 85,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[11].priceReduced",
+      "value": 85,
+      "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/",
+      "quote": "2 | 30 – dniowy na okaziciela | 170,00 zł | 85,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[12].priceNormal",
+      "value": 380,
+      "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/",
+      "quote": "3 | 90 – dniowy imienny | 380,00 zł | 190,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[12].priceReduced",
+      "value": 190,
+      "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/",
+      "quote": "3 | 90 – dniowy imienny | 380,00 zł | 190,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[13].priceNormal",
+      "value": 400,
+      "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/",
+      "quote": "3 | 90 – dniowy imienny | 380,00 zł | 190,00 zł | 400,00 zł | 200,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[13].priceReduced",
+      "value": 200,
+      "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/",
+      "quote": "3 | 90 – dniowy imienny | 380,00 zł | 190,00 zł | 400,00 zł | 200,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[14].priceNormal",
+      "value": 500,
+      "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/",
+      "quote": "4 | 90 – dniowy na okaziciela | 500,00 zł | 250,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[14].priceReduced",
+      "value": 250,
+      "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/",
+      "quote": "4 | 90 – dniowy na okaziciela | 500,00 zł | 250,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[15].priceNormal",
+      "value": 90,
+      "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/",
+      "quote": "1 | 30 – dniowy imienny Olsztyniaka | 90,00 zł | 45,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[15].priceReduced",
+      "value": 45,
+      "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/",
+      "quote": "1 | 30 – dniowy imienny Olsztyniaka | 90,00 zł | 45,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[16].priceReduced",
+      "value": 160,
+      "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/",
+      "quote": "2 | 30 – dniowy imienny Dużej Rodziny | ———- | 160,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[17].priceNormal",
+      "value": 260,
+      "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/",
+      "quote": "3 | 90 – dniowy imienny Olsztyniaka | 260,00 zł | 130,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[17].priceReduced",
+      "value": 130,
+      "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/",
+      "quote": "3 | 90 – dniowy imienny Olsztyniaka | 260,00 zł | 130,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[0]",
+      "value": "paper-unvalidated",
+      "url": "https://zdzit.olsztyn.eu/pytania-i-odpowiedzi/",
+      "quote": "automatach w pojazdach (tylko bilety wymagające kasowania)"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].pairs[0]",
+      "value": "city-card-period",
+      "url": "https://kartamiejska.olsztyn.eu/Info",
+      "quote": "Wsiadając do autobusu posiadając bilet 30 dniowy lub miesięczny nie trzeba zbliżać OKM do czytnika kasownika"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].type",
+      "value": "machine",
+      "url": "https://zdzit.olsztyn.eu/biletomaty/",
+      "quote": "Automat biletowy w pełni zastępuje „tradycyjną” kasę."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].type",
+      "value": "app",
+      "url": "https://olsztyn.eu/o-olsztynie/aktualnosci/article/startuje-aplikacja-nasz-olsztyn-17779.html",
+      "quote": "Dzięki niej kupisz bilety komunikacji miejskiej"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].type",
+      "value": "app",
+      "url": "https://zdzit.olsztyn.eu/bilety-w-aplikacjach-mobilnych/",
+      "quote": "oraz poprzez aplikacje mobilne, takie jak: moBILET, zBiletem.pl i SkyCash."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].type",
+      "value": "metrokarta",
+      "url": "https://zdzit.olsztyn.eu/biletomaty/",
+      "quote": "bilety elektroniczne (miesięczne, 30-dniowe,3-miesięczne i roczne) kodowane na Olsztyńskiej Karcie Miejskiej (OKM)"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].type",
+      "value": "office",
+      "url": "https://zdzit.olsztyn.eu/punkty-obslugi-klienta/",
+      "quote": "Głównym zadaniem punktów jest sprzedaż biletów."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].channels[0]",
+      "value": "machine-print-unvalidated-ticket",
+      "url": "https://zdzit.olsztyn.eu/biletomaty/",
+      "quote": "Pasażer ma możliwość zakupu wszystkich rodzajów biletów obowiązujących w komunikacji miejskiej"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].channels[1]",
+      "value": "machine-vehicle-print-unvalidated-ticket",
+      "url": "https://zdzit.olsztyn.eu/pytania-i-odpowiedzi/",
+      "quote": "automatach w pojazdach (tylko bilety wymagające kasowania)"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].channels[0]",
+      "value": "app-third-party-active-on-purchase",
+      "url": "https://mobilet.eu/pl/miasta/olsztyn/",
+      "quote": "Bilet aktywuje się natychmiast"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].channels[0]",
+      "value": "city-card-office-or-machine",
+      "url": "https://zdzit.olsztyn.eu/biletomaty/",
+      "quote": "możliwość zakupu w biletomacie karty OKM na okaziciela i jej natychmiastowe doładowanie"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].params.servicePoint.pl",
+      "value": "Punktu Obsługi Klienta ZDZiT",
+      "url": "https://kartamiejska.olsztyn.eu/Info/WydanieKarty",
+      "quote": "w Punktach Obsługi Klienta ZDZiT"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].params.infoUrl",
+      "value": "https://kartamiejska.olsztyn.eu/Info/WydanieKarty",
+      "url": "https://kartamiejska.olsztyn.eu/Info/WydanieKarty",
+      "quote": "Wniosek o wydanie karty można wypełnić i złożyć na dwa sposoby"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].params.cityCard.pl",
+      "value": "Olsztyńską Kartę Miejską",
+      "url": "https://zdzit.olsztyn.eu/biletomaty/",
+      "quote": "kodowane na Olsztyńskiej Karcie Miejskiej (OKM)"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].channels[0]",
+      "value": "office",
+      "url": "https://zdzit.olsztyn.eu/punkty-obslugi-klienta/",
+      "quote": "Zapraszamy do Punktów Obsługi Klienta. Głównym zadaniem punktów jest sprzedaż biletów."
+    },
+    {
+      "file": "zones",
+      "path": "items[0].name.pl",
+      "value": "Strefa 1",
+      "url": "https://gminadywity.pl/zmiana-taryfy-oplat-za-bilety-komunikacji-miejskiej-od-1-wrzesnia-2026",
+      "quote": "Strefa 1 obejmuje obszar Gminy Olsztyn"
+    },
+    {
+      "file": "zones",
+      "path": "items[1].name.pl",
+      "value": "Strefa 2",
+      "url": "https://gminadywity.pl/zmiana-taryfy-oplat-za-bilety-komunikacji-miejskiej-od-1-wrzesnia-2026",
+      "quote": "strefa 2 obejmuje gminy, które przystąpiły do porozumień międzygminnych"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].pairs[0]",
+      "value": "paper-unvalidated-timed",
+      "url": "https://zdzit.olsztyn.eu/pytania-i-odpowiedzi/",
+      "quote": "Podczas kasowania, na bilecie został nadrukowany kod- ciąg cyfr."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].pairs[1]",
+      "value": "app-period",
+      "url": "https://mobilet.eu/pl/miasta/olsztyn/",
+      "quote": "W aplikacji Mobilet kupisz bilety okresowe ZDZiT: 30-dniowy i 90-dniowy."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[15].notes.pl",
+      "value": "Bilet mieszkańca: dla osób mieszkających w Olsztynie, które rozliczają PIT w urzędzie skarbowym w Olsztynie.",
+      "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/",
+      "quote": "bilet mieszkańca – dotyczy podatników, którzy zamieszkują na terenie Olsztyna i rozliczają się z podatku dochodowego od osób fizycznych w Urzędzie Skarbowym w Olsztynie."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[17].notes.pl",
+      "value": "Bilet mieszkańca: dla osób mieszkających w Olsztynie, które rozliczają PIT w urzędzie skarbowym w Olsztynie.",
+      "url": "https://zdzit.olsztyn.eu/taryfa-biletowa/",
+      "quote": "bilet mieszkańca – dotyczy podatników, którzy zamieszkują na terenie Olsztyna i rozliczają się z podatku dochodowego od osób fizycznych w Urzędzie Skarbowym w Olsztynie."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[16].notes.pl",
+      "value": "Dla rodzin z Olsztyna z co najmniej 3 dzieci; potrzebna Olsztyńska Karta Dużej Rodziny i wniosek w Punkcie Obsługi Klienta.",
+      "url": "https://zdzit.olsztyn.eu/bilet-duzej-rodziny/",
+      "quote": "przysługują rodzinom wielodzietnym zamieszkałym w Olsztynie, mającym na utrzymaniu 3 lub więcej dzieci do 18 roku życia"
+    },
+    {
+      "file": "operator",
+      "path": "servicePoint.pl",
+      "value": "ul. Knosały 3/5B, pon.–pt. 8:00–15:30",
+      "url": "https://zdzit.olsztyn.eu/punkty-obslugi-klienta/",
+      "quote": "ul. Knosały 3/5 B | ►czynny w dni robocze (od poniedziałku do piątku) w godz. 8.00 – 15.30"
+    }
+  ]
+}

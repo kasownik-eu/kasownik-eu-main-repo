@@ -1,0 +1,237 @@
+{
+  "verifiedAt": "2026-12-07",
+  "facts": [
+    {
+      "file": "zones",
+      "path": "items[0].name.pl",
+      "value": "Strefa miejska",
+      "url": "https://mzk-gorzow.com.pl/cennik.html",
+      "xpath": "//section[@id='wcag_content']",
+      "quote": "Bilety za przejazd w granicach administracyjnych miasta Gorzowa Wlkp. oraz do miejscowości: Baczyna, Czechów, Chwalęcice, Łagodzin, Wawrów:"
+    },
+    {
+      "file": "zones",
+      "path": "items[1].name.pl",
+      "value": "Strefa pozamiejska",
+      "url": "https://mzk-gorzow.com.pl/cennik.html",
+      "xpath": "//section[@id='wcag_content']",
+      "quote": "Za przejazd na liniach normalnych poza granicami administracyjnymi Gorzowa Wlkp."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].priceNormal",
+      "value": 5,
+      "url": "https://mzk-gorzow.com.pl/cennik.html",
+      "xpath": "//section[@id='wcag_content']",
+      "quote": "Bilet jednorazowy | 5,00 zł | 2,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].priceReduced",
+      "value": 2.5,
+      "url": "https://mzk-gorzow.com.pl/cennik.html",
+      "xpath": "//section[@id='wcag_content']",
+      "quote": "Bilet jednorazowy | 5,00 zł | 2,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].priceNormal",
+      "value": 10,
+      "url": "https://mzk-gorzow.com.pl/cennik.html",
+      "xpath": "//section[@id='wcag_content']",
+      "quote": "Wawrów: Rodzaj biletu: | Normalny | Ulgowy Bilet jednorazowy | 10,00 zł | 5,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].priceReduced",
+      "value": 5,
+      "url": "https://mzk-gorzow.com.pl/cennik.html",
+      "xpath": "//section[@id='wcag_content']",
+      "quote": "Wawrów: Rodzaj biletu: | Normalny | Ulgowy Bilet jednorazowy | 10,00 zł | 5,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].priceNormal",
+      "value": 10,
+      "url": "https://mzk-gorzow.com.pl/cennik.html",
+      "xpath": "//section[@id='wcag_content']",
+      "quote": "Za przejazd na liniach specjalnych: Rodzaj biletu: | Normalny | Ulgowy Bilet jednorazowy | 10,00 zł | 5,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].priceReduced",
+      "value": 5,
+      "url": "https://mzk-gorzow.com.pl/cennik.html",
+      "xpath": "//section[@id='wcag_content']",
+      "quote": "Za przejazd na liniach specjalnych: Rodzaj biletu: | Normalny | Ulgowy Bilet jednorazowy | 10,00 zł | 5,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].priceNormal",
+      "value": 46,
+      "url": "https://mzk-gorzow.com.pl/cennik.html",
+      "xpath": "//section[@id='wcag_content']",
+      "quote": "Bilet siedmiodniowy | 46,00 zł | 23,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].priceReduced",
+      "value": 23,
+      "url": "https://mzk-gorzow.com.pl/cennik.html",
+      "xpath": "//section[@id='wcag_content']",
+      "quote": "Bilet siedmiodniowy | 46,00 zł | 23,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].priceNormal",
+      "value": 90,
+      "url": "https://mzk-gorzow.com.pl/cennik.html",
+      "xpath": "//section[@id='wcag_content']",
+      "quote": "Bilet czternastodniowy | 90,00 zł | 45,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].priceReduced",
+      "value": 45,
+      "url": "https://mzk-gorzow.com.pl/cennik.html",
+      "xpath": "//section[@id='wcag_content']",
+      "quote": "Bilet czternastodniowy | 90,00 zł | 45,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].priceNormal",
+      "value": 154,
+      "url": "https://mzk-gorzow.com.pl/cennik.html",
+      "xpath": "//section[@id='wcag_content']",
+      "quote": "Bilet miesięczny imienny | 154,00 zł | 77,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].priceReduced",
+      "value": 77,
+      "url": "https://mzk-gorzow.com.pl/cennik.html",
+      "xpath": "//section[@id='wcag_content']",
+      "quote": "Bilet miesięczny imienny | 154,00 zł | 77,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[6].priceNormal",
+      "value": 434,
+      "url": "https://mzk-gorzow.com.pl/cennik.html",
+      "xpath": "//section[@id='wcag_content']",
+      "quote": "Bilet trzymiesięczny | 434,00 zł | 217,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[6].priceReduced",
+      "value": 217,
+      "url": "https://mzk-gorzow.com.pl/cennik.html",
+      "xpath": "//section[@id='wcag_content']",
+      "quote": "Bilet trzymiesięczny | 434,00 zł | 217,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[7].priceNormal",
+      "value": 164,
+      "url": "https://mzk-gorzow.com.pl/cennik.html",
+      "xpath": "//section[@id='wcag_content']",
+      "quote": "Bilet czternastodniowy imienny | 164,00 zł | 82,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[7].priceReduced",
+      "value": 82,
+      "url": "https://mzk-gorzow.com.pl/cennik.html",
+      "xpath": "//section[@id='wcag_content']",
+      "quote": "Bilet czternastodniowy imienny | 164,00 zł | 82,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].priceNormal",
+      "value": 306,
+      "url": "https://mzk-gorzow.com.pl/cennik.html",
+      "xpath": "//section[@id='wcag_content']",
+      "quote": "Bilet miesięczny imienny | 306,00 zł | 153,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].priceReduced",
+      "value": 153,
+      "url": "https://mzk-gorzow.com.pl/cennik.html",
+      "xpath": "//section[@id='wcag_content']",
+      "quote": "Bilet miesięczny imienny | 306,00 zł | 153,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[0]",
+      "value": "paper-unvalidated",
+      "url": "https://mzk-gorzow.com.pl/cennik.html",
+      "xpath": "//section[@id='wcag_content']",
+      "quote": "Pasażer jest zobowiązany skasować bilet niezwłocznie po wejściu do pojazdu."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[1]",
+      "value": "vehicle-validated",
+      "url": "https://mzk-gorzow.com.pl/biletomaty.html",
+      "xpath": "//section[@id='wcag_content']",
+      "quote": "Jak zakupić bilet skasowany?"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[2]",
+      "value": "app-activate-in-vehicle",
+      "url": "https://mzk-gorzow.com.pl/dystrybucja-biletow.html",
+      "xpath": "//section[@id='wcag_content']",
+      "quote": "Bilet można kupić wcześniej, ale staje się on ważny dopiero po zeskanowaniu kodu QR"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].pairs[0]",
+      "value": "app-period",
+      "url": "https://mzk-gorzow.com.pl/komunikaty/zmiany-w-sprzedazy-i-korzystaniu-z-biletow-komunikacji-miejskiej-od-2026-roku-pytania-i-odpowiedzi.html",
+      "xpath": "//section[@id='wcag_content']",
+      "quote": "Bilety jednorazowe i okresowe (siedmiodniowy, czternastodniowy, miesięczny i trzymiesięczny) będzie można kupić w aplikacji moBILET."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].type",
+      "value": "machine",
+      "url": "https://mzk-gorzow.com.pl/dystrybucja-biletow.html",
+      "xpath": "//section[@id='wcag_content']",
+      "quote": "Automaty biletowe zainstalowane są we wszystkich autobusach i tramwajach"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].channels[0]",
+      "value": "machine-vehicle-print-unvalidated-ticket",
+      "url": "https://mzk-gorzow.com.pl/biletomaty.html",
+      "xpath": "//section[@id='wcag_content']",
+      "quote": "Jak zakupić bilet do skasowania?"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].channels[1]",
+      "value": "machine-vehicle-print-validated-ticket",
+      "url": "https://mzk-gorzow.com.pl/biletomaty.html",
+      "xpath": "//section[@id='wcag_content']",
+      "quote": "Jak zakupić bilet skasowany?"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].type",
+      "value": "app",
+      "url": "https://mzk-gorzow.com.pl/komunikaty/zmiany-w-sprzedazy-i-korzystaniu-z-biletow-komunikacji-miejskiej-od-2026-roku-pytania-i-odpowiedzi.html",
+      "xpath": "//section[@id='wcag_content']",
+      "quote": "bilety elektroniczne w Gorzowie Wielkopolskim będą dostępne tylko w aplikacji moBILET."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].channels[0]",
+      "value": "app-third-party-activate-in-vehicle",
+      "url": "https://mzk-gorzow.com.pl/dystrybucja-biletow.html",
+      "xpath": "//section[@id='wcag_content']",
+      "quote": "Bilet można kupić wcześniej, ale staje się on ważny dopiero po zeskanowaniu kodu QR"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "slug": "rzeszow",
+    "name": {
+      "pl": "Rzeszów",
+      "en": "Rzeszow"
+    },
+    "primary": true
+  },
+  {
+    "slug": "boguchwala",
+    "name": {
+      "pl": "Boguchwała"
+    }
+  },
+  {
+    "slug": "glogow-malopolski",
+    "name": {
+      "pl": "Głogów Małopolski"
+    }
+  },
+  {
+    "slug": "krasne",
+    "name": {
+      "pl": "Krasne"
+    }
+  },
+  {
+    "slug": "lubenia",
+    "name": {
+      "pl": "Lubenia"
+    }
+  },
+  {
+    "slug": "swilcza",
+    "name": {
+      "pl": "Świlcza"
+    }
+  },
+  {
+    "slug": "trzebownisko",
+    "name": {
+      "pl": "Trzebownisko"
+    }
+  },
+  {
+    "slug": "tyczyn",
+    "name": {
+      "pl": "Tyczyn"
+    }
+  }
+]

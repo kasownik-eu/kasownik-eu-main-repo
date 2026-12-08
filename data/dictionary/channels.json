@@ -113,6 +113,46 @@
     ]
   },
   {
+    "key": "machine-vehicle-print-check-validation-ticket",
+    "channel": "machine-vehicle",
+    "title": {
+      "pl": "Automat w pojeździe, sprawdź skasowanie",
+      "en": "Machine on board, check validation"
+    },
+    "useWhen": {
+      "pl": "Automat w pojeździe drukuje bilet, a operator nie podaje, czy jest on skasowany od razu.",
+      "en": "The on-board machine prints a ticket and the operator does not say whether it is already validated."
+    },
+    "doNotUseWhen": {
+      "pl": "Operator podaje, że bilet jest skasowany od razu (użyj machine-vehicle-print-validated-ticket) albo że trzeba go skasować (użyj machine-vehicle-print-unvalidated-ticket).",
+      "en": "The operator says the ticket is validated at purchase (use machine-vehicle-print-validated-ticket) or that it must be validated (use machine-vehicle-print-unvalidated-ticket)."
+    },
+    "context": "The ticket machine is on board and it is unknown whether its printed ticket is already validated. The passenger looks for a printed validation date and time; if missing, they ask the driver and validate in the on-board validator if needed.",
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Poszukaj automatu wewnątrz pojazdu.",
+          "en": "Look for a ticket machine inside the vehicle."
+        }
+      },
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Kup bilet w automacie biletowym.",
+          "en": "Buy a ticket at the ticket machine."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Sprawdź, czy na bilecie jest data i godzina skasowania. Jeśli ich nie ma, zapytaj kierowcę, czy bilet trzeba skasować. Jeśli tak, skasuj go w kasowniku w pojeździe.",
+          "en": "Check that the ticket shows the validation date and time. If not, ask the driver whether you need to validate it. If so, validate it in the on-board validator."
+        }
+      }
+    ]
+  },
+  {
     "key": "office",
     "channel": "office",
     "title": {
@@ -838,6 +878,66 @@
         "text": {
           "pl": "Bilet jest ważny od wybranej daty.",
           "en": "The ticket is valid from the chosen date."
+        }
+      }
+    ]
+  },
+  {
+    "key": "app-operator-start-stop",
+    "channel": "app-operator",
+    "title": {
+      "pl": "Aplikacja operatora: Start/Stop",
+      "en": "Operator's app: Start/Stop"
+    },
+    "useWhen": {
+      "pl": "Aplikacja operatora ma przejazd Start/Stop (check-in/check-out): rozpoczęcie w pojeździe i zakończenie w aplikacji, a opłata jest naliczana automatycznie.",
+      "en": "The operator's app offers a Start/Stop (check-in/check-out) ride: started in the vehicle and ended in the app, with the fare calculated automatically."
+    },
+    "doNotUseWhen": {
+      "pl": "Zwykły bilet kupowany w aplikacji (wybierz inny klucz app-operator-*) albo Start/Stop kartą lub telefonem w kasowniku (użyj contactless-start-stop).",
+      "en": "A regular ticket bought in the app (pick another app-operator-* key) or Start/Stop by card or phone on the validator (use contactless-start-stop)."
+    },
+    "context": "Placeholders are filled from data, keep them unchanged: <webShopUrl> is a URL. Step 1 has variants for an operator with only the app or only a website. Highest fare = the most expensive fare for the ride (e.g. to the end of the line), worded neutrally, charged when the passenger does not end the ride.",
+    "params": [
+      "webShopUrl"
+    ],
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Przed wejściem do pojazdu pobierz aplikację albo wejdź na stronę <webShopUrl> i zaloguj się lub załóż konto.",
+          "en": "Before boarding, download the app or go to <webShopUrl> and log in or create an account."
+        },
+        "variants": [
+          {
+            "only": "app",
+            "text": {
+              "pl": "Przed wejściem do pojazdu pobierz aplikację i zaloguj się lub załóż konto.",
+              "en": "Before boarding, download the app and log in or create an account."
+            }
+          },
+          {
+            "only": "web",
+            "text": {
+              "pl": "Przed wejściem do pojazdu wejdź na stronę <webShopUrl> i zaloguj się lub załóż konto.",
+              "en": "Before boarding, go to <webShopUrl> and log in or create an account."
+            }
+          }
+        ],
+        "context": "Default text is for an operator offering both the app and a website; variants apply when only one is offered."
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Po wejściu do pojazdu rozpocznij przejazd w aplikacji i zeskanuj kod QR w pojeździe.",
+          "en": "After boarding, start the ride in the app and scan the QR code in the vehicle."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Przy wysiadaniu zakończ przejazd w aplikacji. Opłata zostanie naliczona automatycznie. Jeśli nie zakończysz przejazdu, zostanie pobrana najwyższa opłata za przejazd.",
+          "en": "When you get off, end the ride in the app. The fare is calculated automatically. If you do not end the ride, the highest fare will be charged."
         }
       }
     ]
