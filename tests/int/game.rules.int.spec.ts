@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { recordScore } from '@/game/core/highScore'
 import { addObstacle, isDeadly, isWater, touches } from '@/game/core/obstacles'
 import { mulberry32 } from '@/game/core/rng'
-import { obstacleSpacing, speeds, trainSpeed } from '@/game/core/speed'
+import { obstacleSpacing, slowRatio, speeds, trainSpeed } from '@/game/core/speed'
 import { isSlowed, structures } from '@/game/core/structures'
 import { carPieces, createState, LIFE_EVERY, pointerDown, pointerMove, pointerUp, respawn, step, type GameState } from '@/game/core/state'
 import { appendQuad, createTrack, pointAt, trackEnd, trackLength } from '@/game/core/track'
@@ -376,6 +376,12 @@ describe('train speed', () => {
 
   it('never falls behind the board, slowed or not', () => {
     for (const n of [0, 10, 1000]) expect(trainSpeed(n, 0, true, t)).toBeGreaterThan(speeds(n, t).scroll)
+  })
+
+  it('is held back by bridges and tunnels less as the coins add up', () => {
+    expect(slowRatio(0, t)).toBe(t.slowRatio)
+    expect(slowRatio(t.scrollFullAt / 2, t)).toBeCloseTo((t.slowRatio + t.slowRatioMax) / 2, 5)
+    expect(slowRatio(1e9, t)).toBe(t.slowRatioMax)
   })
 
   it('does not jump over a tree or a coin when fast', () => {

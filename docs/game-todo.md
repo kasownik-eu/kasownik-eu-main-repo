@@ -42,7 +42,7 @@ Trigger listeners must not import game code, so other pages do not download it.
 All numbers are in `tuning` in `src/game/modes/tram.ts`.
 
 - [ ] Board speed (`scrollBase` 177, `scrollMax` 324, `scrollFullAt` 150)
-- [ ] Train speed (`followDelay` 0.15 s, `respawnRamp` 3 s, `trainMax` 1100, floor `trainRatio` 3, on bridges and tunnels `slowRatio` 1.6)
+- [ ] Train speed (`followDelay` 0.15 s, `respawnRamp` 3 s, `trainMax` 1100, floor `trainRatio` 3, on bridges and tunnels `slowRatio` 1.6 rising to `slowRatioMax` 3 at 150 coins)
 - [ ] Coin frequency (`coinSpacing`, now 170); check for coins that cannot be reached
 - [ ] Time after the first touch before an undrawn tram hits the top (about 2 s)
 - [ ] Hard zigzags make tight bends: cap the curvature?

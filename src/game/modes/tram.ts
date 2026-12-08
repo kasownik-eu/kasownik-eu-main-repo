@@ -75,6 +75,7 @@ export const tramMode: GameMode = {
     trainMax: 1100,
     respawnRamp: 3,
     slowRatio: 1.6,
+    slowRatioMax: 3,
     coinRadius: 14,
     pickupSlack: 22,
     coinSpacing: 170,

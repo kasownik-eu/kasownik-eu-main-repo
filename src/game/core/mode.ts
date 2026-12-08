@@ -42,8 +42,10 @@ export type Tuning = {
   trainMax: number
   // Seconds to get back to full speed after a respawn
   respawnRamp: number
-  // While the front half of the train is on a bridge or in a tunnel: this multiple of the scroll speed (> 1 for the same reason)
+  // While the front half of the train is on a bridge or in a tunnel: this multiple of the scroll speed (> 1 for the same reason).
+  // It grows evenly from slowRatio (no coins) to slowRatioMax (scrollFullAt coins)
   slowRatio: number
+  slowRatioMax: number
   coinRadius: number
   // Extra reach around the locomotive when picking a coin up
   pickupSlack: number
