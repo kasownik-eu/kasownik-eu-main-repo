@@ -1,9 +1,19 @@
 import type { GameMode } from '../core/mode'
-import { isDeadly, isWater, type Obstacle, type ObstacleKind } from '../core/obstacles'
+import { isDeadly, isWater, type Obstacle, type ObstacleKind, type Obstacles } from '../core/obstacles'
 import { carPieces, type GameState } from '../core/state'
 import { structures, type Structure } from '../core/structures'
 import { indexAt, pointAt, type TrackPoint } from '../core/track'
 import type { Sprite, Sprites } from './sprites'
+
+// A canvas of its own, in CSS px, for art that is drawn once and stamped every frame
+const offscreen = (width: number, height: number, dpr: number) => {
+  const canvas = document.createElement('canvas')
+  canvas.width = Math.ceil(width * dpr)
+  canvas.height = Math.ceil(height * dpr)
+  const ctx = canvas.getContext('2d')!
+  ctx.scale(dpr, dpr)
+  return { canvas, ctx }
+}
 
 // Polyline through the points that are on screen (a run is broken where the track leaves the view)
 const trace = (ctx: CanvasRenderingContext2D, pts: TrackPoint[], lo: number, hi: number) => {
@@ -144,7 +154,6 @@ const noise = (a: number, b: number) => {
 }
 
 const relief = (ctx: CanvasRenderingContext2D, state: GameState, mountains: Obstacle[], mode: GameMode) => {
-  if (!mountains.length) return
   const T = mode.tuning.tile
   // The board's sides count as mountain
   const on = (x: number, y: number) =>
@@ -165,33 +174,113 @@ const relief = (ctx: CanvasRenderingContext2D, state: GameState, mountains: Obst
     }
 }
 
+// A mountain never changes while it scrolls by, and is hundreds of shapes: each one is painted once and kept as an
+// image. Mountains never share or touch rows, so a run of rows with mountain tiles is one of them
+type Painted = { canvas: HTMLCanvasElement; x: number; y: number; width: number; dpr: number; tiles: Set<Obstacle> }
+// Per board (a new game has a new one), keyed by the bottom row, which stays as upper rows are forgotten
+const painted = new WeakMap<Obstacles, Map<number, Painted>>()
+// How far summits stick out of their tiles, above and to the sides
+const SPILL = { top: 20, side: 8 }
+
+const paint = (state: GameState, tiles: Obstacle[], mode: GameMode, dpr: number): Painted => {
+  const T = mode.tuning.tile
+  const cols = tiles.map((o) => o.col)
+  const rows = tiles.map((o) => o.row)
+  const x = Math.min(...cols) * T - SPILL.side
+  const y = Math.min(...rows) * T - SPILL.top
+  const width = (Math.max(...cols) + 1) * T + SPILL.side - x
+  const height = (Math.max(...rows) + 1) * T + 2 - y
+  const { canvas, ctx } = offscreen(width, height, dpr)
+  ctx.translate(-x, -y)
+  ground(ctx, state, tiles, (kind) => kind === 'mountain', mode)
+  ctx.fillStyle = mode.track.mountain
+  ctx.fill()
+  relief(ctx, state, tiles, mode)
+  return { canvas, x, y, width: state.width, dpr, tiles: new Set(tiles) }
+}
+
+const mountains = (ctx: CanvasRenderingContext2D, state: GameState, mode: GameMode, lo: number, hi: number) => {
+  const T = mode.tuning.tile
+  const dpr = ctx.getTransform().a
+  const all = [...state.obstacles.values()].filter((o) => o.kind === 'mountain').sort((a, b) => a.row - b.row)
+  const groups: Obstacle[][] = []
+  for (const o of all) {
+    const group = groups[groups.length - 1]
+    if (group && o.row - group[group.length - 1].row <= 1) group.push(o)
+    else groups.push([o])
+  }
+  const before = painted.get(state.obstacles)
+  const after = new Map<number, Painted>()
+  for (const tiles of groups) {
+    const bottom = tiles[tiles.length - 1].row
+    let image = before?.get(bottom)
+    // Repainted when tiles on screen are cleared (a respawn) or the board or the screen changes; rows forgotten above
+    // the screen do not matter
+    if (image) {
+      const current = new Set(tiles)
+      const stale =
+        image.width !== state.width ||
+        image.dpr !== dpr ||
+        tiles.some((o) => !image!.tiles.has(o)) ||
+        [...image.tiles].some((o) => !current.has(o) && (o.row + 1) * T >= state.scrollY)
+      if (stale) image = undefined
+    }
+    const visible = tiles[0].row * T - SPILL.top < hi && (bottom + 1) * T > lo
+    if (!image && visible) image = paint(state, tiles, mode, dpr)
+    if (!image) continue
+    after.set(bottom, image)
+    if (!visible) continue
+    // On whole device pixels, or the image would blur as it scrolls
+    const top = state.scrollY + Math.round((image.y - state.scrollY) * dpr) / dpr
+    ctx.drawImage(image.canvas, image.x, top, image.canvas.width / dpr, image.canvas.height / dpr)
+  }
+  painted.set(state.obstacles, after)
+}
+
 // Rows of small crests drifting sideways over all the water at once. Everything is in board coordinates and clipped to
 // the water, so the waves run on across tile seams and stop at the banks. `time` is in seconds
 const WAVE = { row: 13, length: 28, height: 2.5, speed: 14 }
+// Room for a crest and the width of its line
+const STRIP = WAVE.height * 2 + 4
+
+// One row of crests, a wavelength wider than the board at each end. Stroking hundreds of curves every frame drops
+// frames, so it is done once and the row is stamped wherever one is needed
+let strip: { key: string; canvas: HTMLCanvasElement } | null = null
+const waveStrip = (width: number, colour: string, dpr: number) => {
+  const key = `${width} ${colour} ${dpr}`
+  if (strip?.key === key) return strip.canvas
+  const { canvas, ctx } = offscreen(width + 2 * WAVE.length, STRIP, dpr)
+  ctx.strokeStyle = colour
+  ctx.lineWidth = 2
+  ctx.lineCap = 'round'
+  ctx.beginPath()
+  // One crest per wavelength, with flat water between two
+  for (let x = 0; x < width + 2 * WAVE.length; x += WAVE.length) {
+    ctx.moveTo(x, STRIP / 2)
+    ctx.quadraticCurveTo(x + WAVE.length / 4, STRIP / 2 - WAVE.height * 2, x + WAVE.length / 2, STRIP / 2)
+  }
+  ctx.stroke()
+  strip = { key, canvas }
+  return canvas
+}
+
 const waves = (ctx: CanvasRenderingContext2D, state: GameState, water: Obstacle[], mode: GameMode, time: number) => {
   if (!water.length) return
   const T = mode.tuning.tile
+  const dpr = ctx.getTransform().a
+  const row = waveStrip(state.width, mode.track.wave, dpr)
   ctx.save()
   ground(ctx, state, water, isWater, mode)
   ctx.clip()
-  const xs = water.map((o) => o.col * T)
   const ys = water.map((o) => o.row * T)
-  const left = Math.min(...xs)
-  const right = Math.max(...xs) + T
-  ctx.strokeStyle = mode.track.wave
-  ctx.lineWidth = 2
-  ctx.beginPath()
-  for (let row = Math.floor(Math.min(...ys) / WAVE.row); row * WAVE.row < Math.max(...ys) + T; row++) {
+  for (let i = Math.floor(Math.min(...ys) / WAVE.row); i * WAVE.row < Math.max(...ys) + T; i++) {
     // Neighbouring rows drift opposite ways, and each one bobs a little out of step with the next
-    const shift = time * WAVE.speed * (row % 2 ? 1 : -1) + row * 11
-    const y = row * WAVE.row + Math.sin(time * 1.5 + row) * 1.5
-    // One crest per wavelength, with flat water between two
-    for (let x = Math.floor((left - shift) / WAVE.length) * WAVE.length + shift; x < right; x += WAVE.length) {
-      ctx.moveTo(x, y)
-      ctx.quadraticCurveTo(x + WAVE.length / 4, y - WAVE.height * 2, x + WAVE.length / 2, y)
-    }
+    const shift = time * WAVE.speed * (i % 2 ? 1 : -1) + i * 11
+    const y = i * WAVE.row + Math.sin(time * 1.5 + i) * 1.5
+    // Between one wavelength left of the board and its edge
+    const x = (((shift % WAVE.length) + WAVE.length) % WAVE.length) - WAVE.length
+    ctx.drawImage(row, x, y - STRIP / 2, row.width / dpr, row.height / dpr)
   }
-  ctx.stroke()
   ctx.restore()
 }
 
@@ -307,11 +396,7 @@ export const drawGame = (
   }
   if (sprites) for (const p of pieces) if (onTop(p.d)) drawCar(ctx, sprite(p.i), state, p.d)
 
-  const mountains = visible.filter((o) => o.kind === 'mountain')
-  ground(ctx, state, mountains, (kind) => kind === 'mountain', mode)
-  ctx.fillStyle = style.mountain
-  ctx.fill()
-  relief(ctx, state, mountains, mode)
+  mountains(ctx, state, mode, lo, hi)
   for (const s of built) if (s.kind === 'tunnel') draw(s)
   ctx.restore()
 }
