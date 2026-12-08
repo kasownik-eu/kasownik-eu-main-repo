@@ -74,9 +74,7 @@ export type Tuning = {
   signalSpacing: number
   redShare: number
   signalReach: number
-  // A green one speeds the game up as much as signalBoost coins would, for good. At full speed it multiplies the speed
-  // by fastFactor for powerUpDuration seconds instead
-  signalBoost: number
+  // A green one multiplies the speed by fastFactor for powerUpDuration seconds
   fastFactor: number
 }
 

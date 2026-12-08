@@ -34,7 +34,7 @@ Trigger listeners must not import game code, so other pages do not download it.
     - [x] Kasownik (validator) collectible - game decelerate for 10 seconds
     - [x] Tickets - immortality for 10 seconds (like getting star in Mario)
 - [x] Bad collectibles:
-  - [x] Green semaphore - board accelerates (on cap it accelerates only for 10 seconds, no info for user)
+  - [x] Green semaphore - 45% faster for 10 seconds, no info for user
   - [x] Red semaphore - immediate dead
 - [x] Hearts - three lives per game, one more every 100 coins
 
@@ -49,7 +49,7 @@ All numbers are in `tuning` in `src/game/modes/tram.ts`.
 - [X] Board speed (`scrollBase` 177, `scrollMax` 324, `scrollFullAt` 150)
 - [X] Train speed (`followDelay` 0.15 s, `respawnRamp` 3 s, `trainMax` 1100, floor `trainRatio` 3, on bridges and tunnels `slowRatio` 1.6 rising to `slowRatioMax` 3 at 150 coins)
 - [X] Coin frequency (`coinSpacing`, now 170); check for coins that cannot be reached
-- [ ] Semaphores (`signalSpacing` 1800, `redShare` 0.5, `signalReach` 16, `signalBoost` 10 coins, `fastFactor` 1.25)
+- [ ] Semaphores (`signalSpacing` 1800, `redShare` 0.5, `signalReach` 16, `fastFactor` 1.45)
 - [ ] Time after the first touch before an undrawn tram hits the top (about 2 s)
 - [ ] Hard zigzags make tight bends: cap the curvature?
 - [X] Power-ups (`powerUpSpacing` 4500, `powerUpDuration` 10 s, `slowFactor` 0.55, `slowRecovery` 2 s); a ticket does not save the front from the top edge

@@ -62,8 +62,7 @@ export type GameState = {
   starFor: number
   signals: Signal[]
   nextSignalY: number
-  // Green semaphores: coins' worth of speed gained for good, and seconds left of going over full speed
-  boost: number
+  // Seconds left of a green semaphore's speed-up
   fastFor: number
   obstacles: Obstacles
   nextObstacleY: number
@@ -98,7 +97,6 @@ export const createState = (width: number, height: number, rng: Rng): GameState 
     starFor: 0,
     signals: [],
     nextSignalY: height * 2.5,
-    boost: 0,
     fastFor: 0,
     obstacles: new Map(),
     // Below the first screen: obstacles scroll into view, never appear in it
@@ -227,12 +225,11 @@ export const step = (state: GameState, dt: number, mode: GameMode) => {
   if (state.phase !== 'running') return
   const { tuning } = mode
   // After a respawn the game starts at the speed of a new one and works back up; the train slows with the board
-  const pace = state.score + state.boost
-  const full = scrollSpeed(pace, tuning)
+  const full = scrollSpeed(state.score, tuning)
   const warm = 1 - (state.warmup / tuning.respawnRamp) * (1 - tuning.scrollBase / full)
   // A validator slows board and train alike, and lets go gradually
   const brake = (1 - tuning.slowFactor) * Math.min(1, state.slowFor / tuning.slowRecovery)
-  // Going over full speed eases off the same way. It also scales board and train alike
+  // A green semaphore speeds up board and train alike, and eases off the same way
   const rush = 1 + (tuning.fastFactor - 1) * Math.min(1, state.fastFor / tuning.slowRecovery)
   const ease = warm * (1 - brake) * rush
   const scroll = full * ease
@@ -297,7 +294,7 @@ export const step = (state: GameState, dt: number, mode: GameMode) => {
   const end = trackLength(state.track)
   const built = structures(state.track, state.obstacles, tuning)
   const slowed = isSlowed(built, state.headD, trainLength(state, mode))
-  const target = Math.min(end, state.headD + trainSpeed(pace, end - state.headD, slowed, tuning) * ease * dt)
+  const target = Math.min(end, state.headD + trainSpeed(state.score, end - state.headD, slowed, tuning) * ease * dt)
 
   // Drive there in sub-steps. Only the locomotive picks coins up: its nose or its middle
   let crashed = false
@@ -318,7 +315,6 @@ export const step = (state: GameState, dt: number, mode: GameMode) => {
     state.signals = state.signals.filter((s) => {
       if (Math.hypot(nose.x - s.x, nose.y - s.y) >= tuning.signalReach) return true
       if (s.kind === 'red') stopped ||= state.starFor <= 0
-      else if (state.score + state.boost < tuning.scrollFullAt) state.boost += tuning.signalBoost
       else state.fastFor = tuning.powerUpDuration
       return false
     })

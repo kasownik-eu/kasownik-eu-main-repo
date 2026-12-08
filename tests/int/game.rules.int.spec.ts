@@ -224,20 +224,15 @@ describe('semaphores', () => {
     expect(state.signals).toHaveLength(0)
   })
 
-  it('green speeds the game up for good, without coins or wagons', () => {
+  it.each([0, t.scrollFullAt])('green speeds up for a while only, without coins or wagons (%i coins)', (score) => {
     const state = running()
+    state.score = score
+    const normal = speeds(score, t).scroll
     meet(state, 'green')
-    expect(state).toMatchObject({ boost: t.signalBoost, fastFor: 0, score: 0, wagons: 0 })
-    expect(moved(state)).toBeCloseTo(speeds(t.signalBoost, t).scroll, 5)
-  })
-
-  it('at full speed green goes over it for a while only', () => {
-    const state = running()
-    state.score = t.scrollFullAt
-    meet(state, 'green')
-    expect(moved(state)).toBeCloseTo(t.scrollMax * t.fastFactor, 5)
+    expect(state).toMatchObject({ score, wagons: 0 })
+    expect(moved(state)).toBeCloseTo(normal * t.fastFactor, 5)
     for (let s = 0; s < t.powerUpDuration; s += dt) moved(state)
-    expect(moved(state)).toBeCloseTo(t.scrollMax, 5)
+    expect(moved(state)).toBeCloseTo(normal, 5)
   })
 
   it('are never put on the track already drawn, and a respawn clears those by the nose', () => {
