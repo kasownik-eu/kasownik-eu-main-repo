@@ -22,6 +22,8 @@ const SPACING = 8
 // The starter stub ends this far down the screen, leaving the rest free to draw on
 const START = 0.28
 export const LIVES = 3
+// A respawn clears every obstacle this many tiles around the new nose
+const CLEARING = 2
 // Every this many coins earn one more life, with no limit
 export const LIFE_EVERY = 50
 
@@ -121,10 +123,14 @@ export const respawn = (state: GameState, mode: GameMode) => {
   state.stroke = null
   state.pointer = null
   state.phase = 'idle'
-  // Nothing may kill the new train where it stands: no tree on its track, no coin already at the top
+  // Room to set off: nothing at all around the nose. Nothing may kill the new train where it stands either: no tree
+  // further up its track, no coin already at the top
+  const nose = trackEnd(track)
   for (const [key, o] of state.obstacles) {
     const alone: Obstacles = new Map([[key, o]])
-    if (isDeadly(o.kind) && track.pts.some((p) => touches(alone, p, tuning.hitRadius, tuning.tile, isDeadly)))
+    const near = touches(alone, nose, CLEARING * tuning.tile, tuning.tile, () => true)
+    const onTrack = isDeadly(o.kind) && track.pts.some((p) => touches(alone, p, tuning.hitRadius, tuning.tile, isDeadly))
+    if (near || onTrack)
       state.obstacles.delete(key)
   }
   state.coins = state.coins.filter((c) => c.y > state.scrollY + state.height * START)

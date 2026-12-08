@@ -151,6 +151,8 @@ describe('lives', () => {
     const end = scrollY + H * 0.28
     addObstacle(state.obstacles, Math.floor(W / 2 / T), Math.floor(end / T), 'tree')
     addObstacle(state.obstacles, 0, Math.floor(end / T), 'tree')
+    // Within two tiles of the new nose even water goes
+    addObstacle(state.obstacles, Math.floor((W / 2 + 1.5 * T) / T), Math.floor(end / T), 'lake')
     state.coins = [
       { x: 50, y: scrollY + 5 },
       { x: 50, y: scrollY + H - 50 },
