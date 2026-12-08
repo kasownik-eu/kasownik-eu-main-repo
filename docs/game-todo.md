@@ -49,9 +49,9 @@ All numbers are in `tuning` in `src/game/modes/tram.ts`.
 - [X] Board speed (`scrollBase` 177, `scrollMax` 324, `scrollFullAt` 150)
 - [X] Train speed (`followDelay` 0.15 s, `respawnRamp` 3 s, `trainMax` 1100, floor `trainRatio` 3, on bridges and tunnels `slowRatio` 1.6 rising to `slowRatioMax` 3 at 150 coins)
 - [X] Coin frequency (`coinSpacing`, now 170); check for coins that cannot be reached
-- [ ] Semaphores (`signalSpacing` 1800, `redShare` 0.5, `signalReach` 16, `fastFactor` 1.45)
-- [ ] Time after the first touch before an undrawn tram hits the top (about 2 s)
-- [ ] Hard zigzags make tight bends: cap the curvature?
+- [X] Semaphores (`signalSpacing` 1800, `redShare` 0.5, `signalReach` 16, `fastFactor` 1.45)
+- [X] Time after the first touch before an undrawn tram hits the top (about 2 s)
+- [X] Hard zigzags make tight bends: cap the curvature?
 - [X] Power-ups (`powerUpSpacing` 4500, `powerUpDuration` 10 s, `slowFactor` 0.55, `slowRecovery` 2 s); a ticket does not save the front from the top edge
 - [X] Obstacle frequency and size (`obstacleSpacing`, `obstacleSpacingMin`, `obstacleRamp`, `tile`, `hitRadius`; weights in `src/game/core/obstacles.ts`)
 
