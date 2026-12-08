@@ -59,8 +59,12 @@ export const tramMode: GameMode = {
     background: '#ffffff',
     dot: '#e3e6ec',
     water: '#8cc7ea',
+    wave: '#cbe8f8',
     mountain: '#a89f91',
-    peak: '#d9d4cc',
+    slope: '#bfb7aa',
+    slopeShade: '#857b6d',
+    snow: '#ffffff',
+    snowShade: '#dde3ea',
   },
   tuning: {
     scrollBase: 84,

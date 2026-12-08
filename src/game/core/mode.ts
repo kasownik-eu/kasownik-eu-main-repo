@@ -20,8 +20,13 @@ export type TrackStyle = {
   dot: string
   // Obstacle tiles
   water: string
+  wave: string
   mountain: string
-  peak: string
+  // Lit and shaded side of a summit, and its snow
+  slope: string
+  slopeShade: string
+  snow: string
+  snowShade: string
 }
 
 // Every number a designer will want to tweak. Speeds are px per second, lengths px.

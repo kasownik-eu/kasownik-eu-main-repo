@@ -1,5 +1,5 @@
 import type { GameMode } from '../core/mode'
-import { isDeadly, isWater, type Obstacle } from '../core/obstacles'
+import { isDeadly, isWater, type Obstacle, type ObstacleKind } from '../core/obstacles'
 import { carPieces, type GameState } from '../core/state'
 import { structures, type Structure } from '../core/structures'
 import { indexAt, pointAt, type TrackPoint } from '../core/track'
@@ -75,24 +75,124 @@ const tunnel = (ctx: CanvasRenderingContext2D, pts: TrackPoint[], mode: GameMode
   ctx.lineCap = 'round'
 }
 
-// Water and mountain tiles fill their cell, so neighbours merge into one shape
-const ground = (ctx: CanvasRenderingContext2D, o: Obstacle, mode: GameMode) => {
+// Outline of all the water or all the mountain tiles: neighbours merge into one shape, whose corners are rounded both
+// ways, outwards and into the steps. Beyond the sides of the board counts as more of the same, so nothing is rounded there
+const CORNERS = [[-1, -1], [1, -1], [1, 1], [-1, 1]]
+const ground = (
+  ctx: CanvasRenderingContext2D,
+  state: GameState,
+  tiles: Obstacle[],
+  match: (kind: ObstacleKind) => boolean,
+  mode: GameMode,
+) => {
   const T = mode.tuning.tile
-  const x = o.col * T
-  const y = o.row * T
-  if (isWater(o.kind)) {
-    ctx.fillStyle = mode.track.water
-    ctx.fillRect(x, y, T + 0.5, T + 0.5)
-    return
+  const R = T * 0.4
+  const filled = (col: number, row: number) => {
+    if (col < 0 || col * T >= state.width) return true
+    const found = state.obstacles.get(`${col},${row}`)
+    return !!found && match(found.kind)
   }
-  ctx.fillStyle = mode.track.mountain
-  ctx.fillRect(x, y, T + 0.5, T + 0.5)
-  ctx.fillStyle = mode.track.peak
   ctx.beginPath()
-  ctx.moveTo(x + T * 0.2, y + T * 0.75)
-  ctx.lineTo(x + T * 0.5, y + T * 0.2)
-  ctx.lineTo(x + T * 0.8, y + T * 0.75)
+  for (const { col, row } of tiles) {
+    const x = col * T
+    const y = row * T
+    const [tl, tr, br, bl] = CORNERS.map(([dx, dy]) => (filled(col + dx, row) || filled(col, row + dy) ? 0 : R))
+    // A hair larger than the tile, so no seam shows between neighbours
+    ctx.roundRect(x, y, T + 0.5, T + 0.5, [tl, tr, br, bl])
+    for (const [dx, dy] of CORNERS) {
+      if (!filled(col + dx, row) || !filled(col, row + dy) || filled(col + dx, row + dy)) continue
+      // A step: fill the inner corner of the empty tile with a curve
+      const cx = x + (dx > 0 ? T : 0)
+      const cy = y + (dy > 0 ? T : 0)
+      // Wound clockwise like the rectangles, or overlapping parts would cancel out
+      const [ax, ay, bx, by] = dx * dy > 0 ? [dx * R, 0, 0, dy * R] : [0, dy * R, dx * R, 0]
+      ctx.moveTo(cx, cy)
+      ctx.lineTo(cx + ax, cy + ay)
+      ctx.quadraticCurveTo(cx, cy, cx + bx, cy + by)
+      ctx.closePath()
+    }
+  }
+}
+
+const shape = (ctx: CanvasRenderingContext2D, colour: string, draw: () => void) => {
+  ctx.fillStyle = colour
+  ctx.beginPath()
+  draw()
   ctx.fill()
+}
+
+// A sharp summit with a lit and a shaded face under a snow cap
+const summit = (ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, mode: GameMode) => {
+  const face = (colour: string, points: [number, number][]) =>
+    shape(ctx, colour, () => {
+      // Given as fractions of the width from the middle and of the height from the foot
+      for (const [px, py] of points) ctx.lineTo(x + px * w, y - py * h)
+    })
+  face(mode.track.slope, [[0, 1], [-0.5, 0], [0.07, 0]])
+  face(mode.track.slopeShade, [[0, 1], [0.07, 0], [0.5, 0]])
+  face(mode.track.snow, [[0, 1], [-0.18, 0.64], [-0.07, 0.7], [0, 0.58], [0.04, 0.68]])
+  face(mode.track.snowShade, [[0, 1], [0.04, 0.68], [0.1, 0.62], [0.18, 0.64]])
+}
+
+// The relief is a repeating pattern fixed to the board: staggered rows of summits, drawn from the far one to the near
+// one, so each hides the foot of the one behind (2.5D)
+const RIDGE = { step: 44, row: 26, width: 62, height: 44 }
+// The same place always looks the same
+const noise = (a: number, b: number) => {
+  const n = Math.sin(a * 127.1 + b * 311.7) * 43758.5453
+  return n - Math.floor(n)
+}
+
+const relief = (ctx: CanvasRenderingContext2D, state: GameState, mountains: Obstacle[], mode: GameMode) => {
+  if (!mountains.length) return
+  const T = mode.tuning.tile
+  // The board's sides count as mountain
+  const on = (x: number, y: number) =>
+    state.obstacles.get(`${Math.floor(Math.max(0, Math.min(state.width - 1, x)) / T)},${Math.floor(y / T)}`)?.kind ===
+    'mountain'
+  const rows = mountains.map((o) => o.row)
+  const bottom = (Math.max(...rows) + 1) * T
+  for (let j = Math.floor((Math.min(...rows) * T) / RIDGE.row); j * RIDGE.row < bottom; j++)
+    for (let i = 0; i * RIDGE.step < state.width + RIDGE.step; i++) {
+      const size = 0.75 + noise(i, j) * 0.35
+      const w = RIDGE.width * size
+      const h = RIDGE.height * size
+      const x = i * RIDGE.step + (j % 2 ? RIDGE.step / 2 : 0) + (noise(j, i) - 0.5) * 8
+      const y = j * RIDGE.row
+      // The foot stays on the mountain, sideways too; only a tip may stick out at the far side
+      if (!on(x, y) || !on(x - w * 0.4, y) || !on(x + w * 0.4, y) || !on(x, y - h * 0.65)) continue
+      summit(ctx, x, y, w, h, mode)
+    }
+}
+
+// Rows of small crests drifting sideways over all the water at once. Everything is in board coordinates and clipped to
+// the water, so the waves run on across tile seams and stop at the banks. `time` is in seconds
+const WAVE = { row: 13, length: 28, height: 2.5, speed: 14 }
+const waves = (ctx: CanvasRenderingContext2D, state: GameState, water: Obstacle[], mode: GameMode, time: number) => {
+  if (!water.length) return
+  const T = mode.tuning.tile
+  ctx.save()
+  ground(ctx, state, water, isWater, mode)
+  ctx.clip()
+  const xs = water.map((o) => o.col * T)
+  const ys = water.map((o) => o.row * T)
+  const left = Math.min(...xs)
+  const right = Math.max(...xs) + T
+  ctx.strokeStyle = mode.track.wave
+  ctx.lineWidth = 2
+  ctx.beginPath()
+  for (let row = Math.floor(Math.min(...ys) / WAVE.row); row * WAVE.row < Math.max(...ys) + T; row++) {
+    // Neighbouring rows drift opposite ways, and each one bobs a little out of step with the next
+    const shift = time * WAVE.speed * (row % 2 ? 1 : -1) + row * 11
+    const y = row * WAVE.row + Math.sin(time * 1.5 + row) * 1.5
+    // One crest per wavelength, with flat water between two
+    for (let x = Math.floor((left - shift) / WAVE.length) * WAVE.length + shift; x < right; x += WAVE.length) {
+      ctx.moveTo(x, y)
+      ctx.quadraticCurveTo(x + WAVE.length / 4, y - WAVE.height * 2, x + WAVE.length / 2, y)
+    }
+  }
+  ctx.stroke()
+  ctx.restore()
 }
 
 // A piece rests on two wheelsets: both stay on the rails and the body lies along the line between them
@@ -116,6 +216,7 @@ export const drawGame = (
   state: GameState,
   mode: GameMode,
   sprites: Sprites | null,
+  time = 0,
 ) => {
   const { width, height, scrollY, track } = state
   const style = mode.track
@@ -140,7 +241,11 @@ export const drawGame = (
     const y = o.row * mode.tuning.tile
     return y < hi && y + mode.tuning.tile > lo
   })
-  for (const o of visible) if (isWater(o.kind)) ground(ctx, o, mode)
+  const water = visible.filter((o) => isWater(o.kind))
+  ground(ctx, state, water, isWater, mode)
+  ctx.fillStyle = style.water
+  ctx.fill()
+  waves(ctx, state, water, mode, time)
 
   // Sleepers, then rails
   ctx.strokeStyle = style.sleeper
@@ -202,7 +307,11 @@ export const drawGame = (
   }
   if (sprites) for (const p of pieces) if (onTop(p.d)) drawCar(ctx, sprite(p.i), state, p.d)
 
-  for (const o of visible) if (o.kind === 'mountain') ground(ctx, o, mode)
+  const mountains = visible.filter((o) => o.kind === 'mountain')
+  ground(ctx, state, mountains, (kind) => kind === 'mountain', mode)
+  ctx.fillStyle = style.mountain
+  ctx.fill()
+  relief(ctx, state, mountains, mode)
   for (const s of built) if (s.kind === 'tunnel') draw(s)
   ctx.restore()
 }

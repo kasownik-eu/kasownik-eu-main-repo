@@ -87,6 +87,8 @@ export default function GameCanvas({ mode = tramMode }: { mode?: GameMode }) {
     const observer = new ResizeObserver(fit)
     observer.observe(canvas)
 
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)')
+
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame)
       const s = state.current
@@ -120,7 +122,7 @@ export default function GameCanvas({ mode = tramMode }: { mode?: GameMode }) {
       }
       const dpr = window.devicePixelRatio || 1
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      drawGame(ctx, s, mode, sprites.current)
+      drawGame(ctx, s, mode, sprites.current, still.matches ? 0 : now / 1000)
       setHud((h) =>
         h.phase === s.phase && h.score === s.score && h.lives === s.lives
           ? h
