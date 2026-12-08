@@ -38,3 +38,4 @@ jobs:
           restore-keys: og-
       - run: npm run build # also validates data/ and draws the Open Graph images
       - run: npm run check:og
+      - run: npm run check:llm

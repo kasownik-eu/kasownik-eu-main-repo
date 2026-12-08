@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button'
 import { Link, usePathname } from '@/i18n/navigation'
 import { type RegionSlugs, translateParams } from '@/i18n/regionSlugs'
 import { type Locale, routing } from '@/i18n/routing'
+import { PRIVACY_PATHNAME } from '@/lib/links'
 
 type Href = React.ComponentProps<typeof Link>['href']
 
@@ -30,10 +31,13 @@ export function LanguageSwitcher({ regions }: { regions: RegionSlugs }) {
           render={
             <Link
               href={
-                {
-                  pathname,
-                  params: translateParams(params, regions, locale, code) ?? params,
-                } as Href
+                // The privacy policy has no other language: switching there goes to the home page
+                (pathname as string).replace(/\/$/, '') === PRIVACY_PATHNAME && code !== locale
+                  ? '/'
+                  : ({
+                      pathname,
+                      params: translateParams(params, regions, locale, code) ?? params,
+                    } as Href)
               }
               locale={code}
               lang={code}

@@ -12,7 +12,7 @@ A static site: `npm run build` turns the JSON files in `data/` into plain HTML i
 server; any static file host can serve `out/`. Content is edited in git.
 
 ## Quick start
-Node `^22.23.4` or `>=24.22.1` (see `engines`). No `.env` is needed to run the site (it only configures the operator checker).
+Node `^22.23.4` or `>=24.22.1` (see `engines`). No `.env` is needed to run the site (it configures the operator checker and the privacy policy values).
 
 ```bash
 git clone <repo> && cd transport-helper
@@ -24,7 +24,7 @@ npm run dev     # http://localhost:3000
 `public/og/` (Open Graph images). The first start draws all of them (about a minute for ~340 files), later starts take
 a second because only new or changed images are drawn. Then open `/pl/miasta/`.
 
-Before a PR (the same as CI): `npm run validate:data && npm run lint && npm run test:int && npm run build && npm run check:og`.
+Before a PR (the same as CI): `npm run validate:data && npm run lint && npm run test:int && npm run build && npm run check:og && npm run check:llm`.
 
 ## Content
 
@@ -120,6 +120,15 @@ Each city and operator page has its own 1200×630 `og:image` and 1200×600 `twit
 does not fit stops the build with `OG image generation failed for <locale>/<type>/<slug>`: shorten the operator's
 `displayName` (required in `operator.json`) or the text it names. Rules, spec and troubleshooting: [og/README.md](og/README.md).
 
+## For language models (LLM output)
+
+The site is readable by agents without scraping HTML: `/llms.txt` (index, <https://llmstxt.org>), a Markdown twin of every
+city and operator page at `<page URL>index.html.md`, `/pl/llms-full.txt` and `/en/llms-full.txt` (all operators in one file),
+`/robots.txt` (everything allowed, AI crawlers included) and `/sitemap.xml` (with hreflang). All of it is generated at
+build time from `data/` by route handlers and metadata files in `src/app/` (code in `src/llm/`), so it never drifts from
+the pages; `npm run check:llm` verifies `out/`. The host must serve `.md` as `text/markdown; charset=utf-8` (the
+`Dockerfile` does).
+
 ## Operator research (Claude Code)
 
 `/operator-research <operator website URL>` (skill in `.claude/skills/operator-research/`) researches an operator and
@@ -165,5 +174,7 @@ or CI. A stale operator is researched again with `/operator-research`. Design no
 | `OLLAMA_MODEL`, `OLLAMA_BASE_URL`, `OLLAMA_THINK`, `OLLAMA_TEMPERATURE`, `OLLAMA_SEED`, `OLLAMA_NUM_CTX`, `OLLAMA_NUM_PREDICT`, `OLLAMA_TIMEOUT_MS`, `OLLAMA_MAX_RETRIES`, `OLLAMA_RETRY_DELAY_MS` | Optional overrides; defaults in `src/check/llm/ollama-cloud/config.ts`                   |
 | `OLLAMA_LOCAL_MODEL`, `OLLAMA_LOCAL_BASE_URL`, `OLLAMA_LOCAL_THINK`, `OLLAMA_LOCAL_TEMPERATURE`, `OLLAMA_LOCAL_SEED`, `OLLAMA_LOCAL_NUM_CTX`, `OLLAMA_LOCAL_NUM_PREDICT`, `OLLAMA_LOCAL_TIMEOUT_MS`, `OLLAMA_LOCAL_MAX_RETRIES`, `OLLAMA_LOCAL_RETRY_DELAY_MS` | `ollama-local` provider (no API key): the model you pulled with `ollama pull` (default `qwen3:8b`), server URL (default `http://localhost:11434`) and optional overrides; defaults in `src/check/llm/ollama-local/config.ts` |
 | `CHECK_CACHE_DIR` | Downloaded page cache and report, default `.tmp/check` (git-ignored) |
+| `ADMIN_NAME`, `ADMIN_FIRM`, `ADMIN_ADDRESS`, `ADMIN_NIP`, `ADMIN_REGON`, `ADMIN_EMAIL`, `AI_PROVIDER`, `RETENTION_REPORTS`, `RETENTION_LOGS`, `PRIVACY_POLICY_UPDATED_AT` | Privacy policy texts, read at build time (GitHub: variables of the `develop` / `main` environments); unset = example data from `src/legal/privacyPolicy.ts` |
+| `SITE_URL` | Public origin used in absolute URLs, read at build time; default `http://localhost:3000` (deploy workflows: `https://kasownik.eu`) |
 | `CONTENT_DIR` | Content folder for the build and the checker, default `data/` |
 

@@ -6,7 +6,9 @@ import { getRegionSlugs } from '@/content'
 import type { cityHref, operatorHref } from '@/i18n/hrefs'
 import { getPathname } from '@/i18n/navigation'
 import { translateParams } from '@/i18n/regionSlugs'
+import { PRIVACY_PATHNAME } from '@/lib/links'
 import { routing, type Locale } from '@/i18n/routing'
+import { MARKDOWN_FILE, MARKDOWN_TYPE } from '@/llm/files'
 import { ogMetadata, type OgInput } from '@/og/meta'
 
 // One place that builds the metadata of every page, so none of them forgets a tag. A page's `openGraph` replaces the
@@ -14,7 +16,7 @@ import { ogMetadata, type OgInput } from '@/og/meta'
 // og:title, og:description, og:site_name, og:locale and the picture.
 
 export type Route =
-  | { pathname: '/' | '/cities' | '/operators' }
+  | { pathname: '/' | '/cities' | '/operators' | typeof PRIVACY_PATHNAME }
   | ReturnType<typeof cityHref>
   | ReturnType<typeof operatorHref>
 
@@ -36,6 +38,10 @@ type Options = {
   // ISO date the content was last checked against the official pages. With it the page is an `article` (LinkedIn and
   // Facebook read the publication date from article:* tags); without it, a plain `website`
   date?: string | null
+  // The page has a Markdown twin (<URL>index.html.md) for language models: advertised as <link rel="alternate">
+  markdown?: boolean
+  // Languages the page exists in, when not all of them
+  locales?: readonly Locale[]
 }
 
 export const pageMetadata = async ({
@@ -45,6 +51,8 @@ export const pageMetadata = async ({
   description,
   picture,
   date,
+  markdown,
+  locales = routing.locales,
 }: Options): Promise<Metadata> => {
   const og = await getTranslations({ locale, namespace: 'Og' })
   const slogan = og('slogan')
@@ -70,7 +78,8 @@ export const pageMetadata = async ({
     authors: [{ name: SITE_AUTHOR, url: SITE_URL }],
     alternates: {
       canonical: url,
-      languages: Object.fromEntries(routing.locales.map((l) => [l, pageUrl(routeIn(l), l)])),
+      languages: Object.fromEntries(locales.map((l) => [l, pageUrl(routeIn(l), l)])),
+      ...(markdown ? { types: { [MARKDOWN_TYPE]: `${url}${MARKDOWN_FILE}` } } : {}),
     },
     openGraph: {
       ...(date
@@ -81,7 +90,7 @@ export const pageMetadata = async ({
       description,
       siteName: SITE_AUTHOR,
       locale: OG_LOCALE[locale],
-      alternateLocale: routing.locales.filter((l) => l !== locale).map((l) => OG_LOCALE[l]),
+      alternateLocale: locales.filter((l) => l !== locale).map((l) => OG_LOCALE[l]),
       ...images.openGraph,
     },
     twitter: { title, description, ...images.twitter },

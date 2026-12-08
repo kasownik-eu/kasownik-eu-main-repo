@@ -18,8 +18,12 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # The site's variables (SITE_URL, privacy policy values) are saved on this GitHub environment
+    environment: develop
     env:
       NEXT_TELEMETRY_DISABLED: '1'
+      # Public origin in canonical, og:image, sitemap and llms.txt; the environment variable of GitHub overrides it
+      SITE_URL: ${{ vars.SITE_URL || 'https://kasownik.eu' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -36,7 +40,20 @@ jobs:
           key: og-${{ github.sha }}
           restore-keys: og-
       - run: npm run build # also validates data/ and draws the Open Graph images
+        env:
+          # Privacy policy values: repository Settings > Environments > develop > Environment variables
+          ADMIN_NAME: ${{ vars.ADMIN_NAME }}
+          ADMIN_FIRM: ${{ vars.ADMIN_FIRM }}
+          ADMIN_ADDRESS: ${{ vars.ADMIN_ADDRESS }}
+          ADMIN_NIP: ${{ vars.ADMIN_NIP }}
+          ADMIN_REGON: ${{ vars.ADMIN_REGON }}
+          ADMIN_EMAIL: ${{ vars.ADMIN_EMAIL }}
+          AI_PROVIDER: ${{ vars.AI_PROVIDER }}
+          RETENTION_REPORTS: ${{ vars.RETENTION_REPORTS }}
+          RETENTION_LOGS: ${{ vars.RETENTION_LOGS }}
+          PRIVACY_POLICY_UPDATED_AT: ${{ vars.PRIVACY_POLICY_UPDATED_AT }}
       - run: npm run check:og
+      - run: npm run check:llm
 
       - name: Smoke test
         working-directory: out

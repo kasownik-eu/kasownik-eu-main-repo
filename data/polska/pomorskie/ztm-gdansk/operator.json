@@ -14,7 +14,8 @@
     "alt": {
       "pl": "Logo ZTM Gdańsk",
       "en": "ZTM Gdansk logo"
-    }
+    },
+    "background": "dark"
   },
   "description": {
     "pl": "Zarząd Transportu Miejskiego w Gdańsku organizuje komunikację miejską w Gdańsku i gminach sąsiednich. Planuje linie autobusowe i tramwajowe, układa rozkłady jazdy i prowadzi sprzedaż biletów.",
