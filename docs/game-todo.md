@@ -22,24 +22,35 @@ Trigger listeners must not import game code, so other pages do not download it.
 ## Gameplay
 
 - [ ] Discuss the speed limit and the curve (`scrollMax`, `scrollGain`)
-- [ ] Kasownik (validator) collectible
-- [ ] Tickets: count only after validation
-- [ ] Fare inspector (kanar) hazard
+- [x] Obstacles 
+  - [x] trees, buildings as single tile - touch = dead
+  - [x] lake as multiple tiles - touch = bridge
+  - [x] river as single tile, but go with multiple tiles in a row - touch = bridge
+  - [x] mountains as multiple tiles (cross or square) - touch = tunnel
 - [ ] Other modes (train, bus): own vehicle, road, coins (`GameMode` in `src/game/core/mode.ts`)
-- [ ] High score in `localStorage`
+- [x] High score in `localStorage`
+- [ ] Good collectibles:
+    - [ ] Kasownik (validator) collectible - game decelerate for 10 seconds
+    - [ ] Tickets - immortality for 10 seconds
+- [ ] Bad collectibles:
+  - [ ] Green semaphore - vehicle accelerates
+  - [ ] Red semaphore - dead
+- [x] Hearts - three lives per game, one more every 50 coins
 
 ## Playtest
 
 All numbers are in `tuning` in `src/game/modes/tram.ts`.
 
-- [ ] Train speed (`trainRatio`, now 3)
+- [ ] Board speed (`scrollBase` 84, `scrollMax` 276)
+- [ ] Train speed (`followDelay` 0.15 s, `respawnRamp` 3 s, `trainMax` 900, floor `trainRatio` 3, on bridges and tunnels `slowRatio` 1.6)
 - [ ] Coin frequency (`coinSpacing`, now 170); check for coins that cannot be reached
 - [ ] Time after the first touch before an undrawn tram hits the top (about 2 s)
 - [ ] Hard zigzags make tight bends: cap the curvature?
+- [ ] Obstacle frequency and size (`obstacleSpacing`, `obstacleSpacingMin`, `obstacleRamp`, `tile`, `hitRadius`; weights in `src/game/core/obstacles.ts`)
 
 ## Polish
 
-- [ ] Tunnel art (rough; the viaduct reads fine)
+- [x] Tunnel art (one look for crossings and mountains)
 - [ ] Sound (Web Audio) and particles
 - [ ] Keep the page out of a sitemap, if one is added
 

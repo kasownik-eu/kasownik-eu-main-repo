@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest'
 
+import { recordScore } from '@/game/core/highScore'
+import { addObstacle, isDeadly, isWater, touches } from '@/game/core/obstacles'
 import { mulberry32 } from '@/game/core/rng'
-import { speeds } from '@/game/core/speed'
-import { carPieces, createState, pointerDown, pointerMove, pointerUp, step, type GameState } from '@/game/core/state'
+import { obstacleSpacing, speeds, trainSpeed } from '@/game/core/speed'
+import { isSlowed, structures } from '@/game/core/structures'
+import { carPieces, createState, LIFE_EVERY, pointerDown, pointerMove, pointerUp, respawn, step, type GameState } from '@/game/core/state'
 import { appendQuad, createTrack, pointAt, trackEnd, trackLength } from '@/game/core/track'
 import { tramMode as mode } from '@/game/modes/tram'
 
@@ -12,6 +15,7 @@ const running = (): GameState => {
   const state = createState(W, H, mulberry32(7))
   state.phase = 'running'
   state.nextCoinY = 1e9 // no random coins unless a test places them
+  state.nextObstacleY = 1e9
   return state
 }
 const dt = 1 / 60
@@ -36,6 +40,7 @@ describe('step', () => {
   it('waits for the first stroke, then the train rides along the track', () => {
     const state = createState(W, H, mulberry32(1))
     state.nextCoinY = 1e9
+    state.nextObstacleY = 1e9
     const head = state.headD
     step(state, dt, mode)
     expect(state.headD).toBe(head)
@@ -69,7 +74,7 @@ describe('step', () => {
     const state = running()
     state.scrollY = pointAt(state.track, state.headD).y + 1
     step(state, 0, mode)
-    expect(state.phase).toBe('over')
+    expect(state.phase).toBe('dead')
     expect(state.reason).toBe('front')
   })
 
@@ -88,7 +93,7 @@ describe('step', () => {
     const state = running()
     state.coins.push({ x: 50, y: state.scrollY + mode.tuning.coinRadius - 1 })
     step(state, 0, mode)
-    expect(state.phase).toBe('over')
+    expect(state.phase).toBe('dead')
     expect(state.reason).toBe('coin')
   })
 
@@ -109,6 +114,95 @@ describe('step', () => {
     const length = trackLength(state.track)
     for (let i = 0; i < 120; i++) step(state, dt, mode)
     expect(trackLength(state.track)).toBeGreaterThan(length)
+  })
+})
+
+describe('lives', () => {
+  const crashFront = (state: GameState) => {
+    state.scrollY = pointAt(state.track, state.headD).y + 1
+    step(state, 0, mode)
+  }
+
+  it('three per game; the last one ends it', () => {
+    const state = running()
+    expect(state.lives).toBe(3)
+    for (const left of [2, 1]) {
+      crashFront(state)
+      expect(state).toMatchObject({ phase: 'dead', lives: left })
+      pointerDown(state, 100, 300)
+      expect(state.phase).toBe('dead')
+      respawn(state, mode)
+      state.phase = 'running'
+    }
+    crashFront(state)
+    expect(state).toMatchObject({ phase: 'over', lives: 0 })
+    respawn(state, mode)
+    expect(state.phase).toBe('over')
+  })
+
+  it('respawn puts the train back on screen and keeps the board, the coins and the wagons', () => {
+    const state = running()
+    state.score = 40
+    crashFront(state)
+    // More than fit between the top edge and the end of the new track
+    state.wagons = 8
+    const { scrollY } = state
+    const T = mode.tuning.tile
+    const end = scrollY + H * 0.28
+    addObstacle(state.obstacles, Math.floor(W / 2 / T), Math.floor(end / T), 'tree')
+    addObstacle(state.obstacles, 0, Math.floor(end / T), 'tree')
+    state.coins = [
+      { x: 50, y: scrollY + 5 },
+      { x: 50, y: scrollY + H - 50 },
+    ]
+    respawn(state, mode)
+    expect(state).toMatchObject({ phase: 'idle', score: 40, wagons: 8, scrollY, lives: 2 })
+    expect(trackEnd(state.track)).toMatchObject({ x: W / 2, y: end })
+    expect(state.obstacles.size).toBe(1)
+    expect(state.coins).toHaveLength(1)
+    state.phase = 'running'
+    step(state, 0, mode)
+    expect(state).toMatchObject({ phase: 'running', wagons: 8 })
+  })
+
+  it('starts gently after a respawn and is back at full speed a few seconds later', () => {
+    const state = running()
+    state.score = 50
+    crashFront(state)
+    respawn(state, mode)
+    state.phase = 'running'
+    const moved = () => {
+      const before = state.scrollY
+      // Keep the train and its track out of harm's way
+      state.track = createTrack({ x: W / 2, y: before }, { x: W / 2, y: before + 5000 })
+      state.headD = 500
+      step(state, dt, mode)
+      return (state.scrollY - before) / dt
+    }
+    expect(moved()).toBeCloseTo(mode.tuning.scrollBase, 0)
+    for (let t = 0; t < mode.tuning.respawnRamp; t += dt) moved()
+    expect(moved()).toBeCloseTo(speeds(50, mode.tuning).scroll, 5)
+  })
+
+  it('remembers the best score, and does without storage', () => {
+    const data = new Map<string, string>()
+    const storage = () =>
+      ({ getItem: (k: string) => data.get(k) ?? null, setItem: (k: string, v: string) => data.set(k, v) }) as unknown as Storage
+    expect(recordScore('tram', 12, storage)).toEqual({ best: 12, isRecord: true })
+    expect(recordScore('tram', 7, storage)).toEqual({ best: 12, isRecord: false })
+    const blocked = () => {
+      throw new Error('blocked')
+    }
+    expect(recordScore('tram', 3, blocked)).toEqual({ best: 3, isRecord: false })
+  })
+
+  it('every LIFE_EVERY-th coin adds a life, also above three', () => {
+    const state = running()
+    state.score = LIFE_EVERY - 1
+    const nose = pointAt(state.track, state.headD)
+    state.coins.push({ x: nose.x, y: nose.y })
+    step(state, 0, mode)
+    expect(state.lives).toBe(4)
   })
 })
 
@@ -178,5 +272,175 @@ describe('crossings', () => {
     const track = createTrack({ x: 200, y: 0 }, { x: 200, y: 300 })
     appendQuad(track, { x: 200, y: 400 }, { x: 200, y: 500 }, mulberry32(5))
     expect(track.crossings).toHaveLength(0)
+  })
+})
+
+describe('obstacles', () => {
+  const T = mode.tuning.tile
+  const underNose = (state: GameState) => {
+    const nose = pointAt(state.track, state.headD)
+    return [Math.floor(nose.x / T), Math.floor(nose.y / T)] as const
+  }
+
+  it.each(['tree', 'building'] as const)('the nose touching a %s ends the run', (kind) => {
+    const state = running()
+    // The stub runs down the middle of the board: centre it in a column, so the nose is well inside the tile
+    state.track = createTrack({ x: 5.5 * T, y: -500 }, { x: 5.5 * T, y: 4.5 * T })
+    state.headD = trackLength(state.track)
+    addObstacle(state.obstacles, ...underNose(state), kind)
+    step(state, 0, mode)
+    expect(state.phase).toBe('dead')
+    expect(state.reason).toBe('obstacle')
+  })
+
+  it.each(['lake', 'river', 'mountain'] as const)('a %s is crossed without harm', (kind) => {
+    const state = running()
+    addObstacle(state.obstacles, ...underNose(state), kind)
+    step(state, 0, mode)
+    expect(state.phase).toBe('running')
+  })
+
+  it('nothing deadly is put on track drawn out of sight below the screen', () => {
+    for (let seed = 1; seed <= 15; seed++) {
+      const state = createState(W, H, mulberry32(seed))
+      state.phase = 'running'
+      // Zigzag far below the bottom edge
+      for (let i = 0; i < 12; i++) {
+        pointerDown(state, i % 2 ? 20 : W - 20, H + 100 + i * 80)
+        pointerUp(state)
+      }
+      for (let screen = 0; screen <= 2; screen++) {
+        state.scrollY = screen * H
+        step(state, 0, mode)
+        state.phase = 'running'
+        const hit = state.track.pts.some((p) => touches(state.obstacles, p, mode.tuning.hitRadius, T, isDeadly))
+        expect(hit).toBe(false)
+      }
+    }
+  })
+
+  it('a tree is hit where it is drawn, not at the corner of its tile', () => {
+    const state = running()
+    addObstacle(state.obstacles, 2, 2, 'tree')
+    expect(touches(state.obstacles, { x: 2 * T + 1, y: 2 * T + 1 }, 7, T, isDeadly)).toBe(false)
+    expect(touches(state.obstacles, { x: 2 * T - 5, y: 2.5 * T }, 9, T, isDeadly)).toBe(true)
+  })
+
+  it('one reaching the top edge is only forgotten', () => {
+    const state = running()
+    addObstacle(state.obstacles, 0, -3, 'tree')
+    step(state, 0, mode)
+    expect(state.phase).toBe('running')
+    expect(state.obstacles.size).toBe(0)
+  })
+
+  it('come from below the first screen, and no coin is blocked by them', () => {
+    const kinds = new Set<string>()
+    for (let seed = 1; seed <= 40; seed++) {
+      const state = createState(W, H, mulberry32(seed))
+      state.phase = 'running'
+      step(state, 0, mode)
+      for (const o of state.obstacles.values()) expect(o.row * T).toBeGreaterThanOrEqual(H)
+      // Fly over a long stretch of board: the track is irrelevant here
+      for (let screen = 1; screen <= 10; screen++) {
+        state.coins = []
+        state.phase = 'running'
+        state.scrollY = screen * H
+        state.nextCoinY = Math.max(state.nextCoinY, state.scrollY + 100)
+        step(state, 0, mode)
+        for (const o of state.obstacles.values()) kinds.add(o.kind)
+        for (const c of state.coins) {
+          const reach = mode.tuning.coinRadius + mode.tuning.pickupSlack
+          expect(touches(state.obstacles, c, reach, T, isDeadly)).toBe(false)
+          expect(touches(state.obstacles, c, mode.tuning.coinRadius, T, (k) => k === 'mountain')).toBe(false)
+        }
+      }
+    }
+    expect([...kinds].sort()).toEqual(['building', 'lake', 'mountain', 'river', 'tree'])
+    expect(isWater('river')).toBe(true)
+  })
+})
+
+describe('train speed', () => {
+  const t = mode.tuning
+  const straight = (to: number) => createTrack({ x: 220, y: -500 }, { x: 220, y: to })
+
+  it('catches up with a long stroke in well under a second', () => {
+    const state = running()
+    state.track = straight(600)
+    state.headD = 696
+    for (let i = 0; i < 45; i++) step(state, dt, mode)
+    expect(trackLength(state.track) - state.headD).toBeLessThan(20)
+  })
+
+  it('never falls behind the board, slowed or not', () => {
+    for (const n of [0, 10, 1000]) expect(trainSpeed(n, 0, true, t)).toBeGreaterThan(speeds(n, t).scroll)
+  })
+
+  it('does not jump over a tree or a coin when fast', () => {
+    const state = running()
+    state.track = straight(600)
+    state.headD = 600
+    addObstacle(state.obstacles, 5, 4, 'tree')
+    state.coins.push({ x: 220, y: 130 })
+    step(state, 0.2, mode)
+    expect(state.reason).toBe('obstacle')
+    expect(state.score).toBe(1)
+  })
+
+  it.each(['river', 'mountain'] as const)('is held back by a %s while its front half is on it', (kind) => {
+    const obstacles = new Map()
+    for (let row = 5; row < 9; row++) addObstacle(obstacles, 5, row, kind)
+    const list = structures(straight(600), obstacles, t)
+    expect(list).toHaveLength(1)
+    // The track starts at y = -500, the tiles span y = 200..360: d = 700..860
+    expect(isSlowed(list, 690, 100)).toBe(false)
+    expect(isSlowed(list, 710, 100)).toBe(true)
+    expect(isSlowed(list, 900, 100)).toBe(true)
+    expect(isSlowed(list, 920, 100)).toBe(false)
+    // A longer train pays for longer
+    expect(isSlowed(list, 920, 200)).toBe(true)
+  })
+
+  it('stays one tunnel when the track wobbles along the edge of the mountain', () => {
+    const obstacles = new Map()
+    for (let row = 4; row < 10; row++) addObstacle(obstacles, 5, row, 'mountain')
+    const edge = 5 * t.tile
+    const track = createTrack({ x: edge + 2, y: -500 }, { x: edge + 2, y: 600 })
+    // Every few points slip just outside the tile
+    track.pts.forEach((p, i) => (p.x = i % 8 < 3 ? edge - 2 : edge + 2))
+    expect(structures(track, obstacles, t)).toHaveLength(1)
+  })
+
+  it('keeps two mountains apart', () => {
+    const obstacles = new Map()
+    for (const row of [4, 8]) addObstacle(obstacles, 5, row, 'mountain')
+    expect(structures(straight(600), obstacles, t)).toHaveLength(2)
+  })
+
+  it('joins a crossing tunnel and the mountain right after it', () => {
+    const obstacles = new Map()
+    for (let row = 6; row < 9; row++) addObstacle(obstacles, 5, row, 'mountain')
+    const track = straight(600)
+    // The mountain starts at d = 740; the crossing tunnel ends 15 px before
+    const lowerD = 725 - t.crossingRadius
+    track.crossings.push({ x: 220, y: lowerD - 500, kind: 'tunnel', upperD: 100, lowerD })
+    const list = structures(track, obstacles, t)
+    expect(list).toHaveLength(1)
+    expect(isSlowed(list, list[0].toD + 60, 100)).toBe(false)
+  })
+
+  it('is held back by a crossing too', () => {
+    const track = straight(600)
+    track.crossings.push({ x: 220, y: 200, kind: 'viaduct', upperD: 700, lowerD: 900 })
+    const list = structures(track, new Map(), t)
+    expect(isSlowed(list, 700, 100)).toBe(true)
+    expect(isSlowed(list, 800, 100)).toBe(false)
+  })
+
+  it('obstacles get denser the longer the run, down to a floor', () => {
+    expect(obstacleSpacing(0, t)).toBe(t.obstacleSpacing)
+    expect(obstacleSpacing(t.obstacleRamp, t)).toBeLessThan(t.obstacleSpacing)
+    expect(obstacleSpacing(1e9, t)).toBe(t.obstacleSpacingMin)
   })
 })

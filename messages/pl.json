@@ -398,7 +398,14 @@
     "restart": "Od nowa",
     "score": "Monety: {score}",
     "gameOver": "Koniec gry",
-    "gameOverBody": "Zebrane monety: {score}. Przód tramwaju albo moneta dotknęły górnej krawędzi.",
-    "playAgain": "Zagraj jeszcze raz"
+    "gameOverBody": "Zebrane monety: {score}. {reason, select, obstacle {Tramwaj uderzył w przeszkodę.} coin {Moneta dotknęła górnej krawędzi.} other {Przód tramwaju dotknął górnej krawędzi.}}",
+    "playAgain": "Zagraj jeszcze raz",
+    "lives": "{lives, plural, one {# życie} few {# życia} many {# żyć} other {# życia}}",
+    "lifeLost": "Tracisz życie",
+    "lifeLostBody": "{reason, select, obstacle {Tramwaj uderzył w przeszkodę.} coin {Moneta dotknęła górnej krawędzi.} other {Przód tramwaju dotknął górnej krawędzi.}} Pozostałe życia: {lives}.",
+    "tryAgain": "Spróbuj ponownie",
+    "nextLife": "Następne ♥ za {coins, plural, one {# monetę} few {# monety} many {# monet} other {# monety}}",
+    "best": "Twój rekord: {score}",
+    "newRecord": "Nowy rekord: {score}!"
   }
 }

@@ -398,7 +398,14 @@
     "restart": "Restart",
     "score": "Coins: {score}",
     "gameOver": "Game over",
-    "gameOverBody": "Coins collected: {score}. The front of the tram or a coin touched the top edge.",
-    "playAgain": "Play again"
+    "gameOverBody": "Coins collected: {score}. {reason, select, obstacle {The tram hit an obstacle.} coin {A coin touched the top edge.} other {The front of the tram touched the top edge.}}",
+    "playAgain": "Play again",
+    "lives": "{lives, plural, one {# life} other {# lives}}",
+    "lifeLost": "You lost a life",
+    "lifeLostBody": "{reason, select, obstacle {The tram hit an obstacle.} coin {A coin touched the top edge.} other {The front of the tram touched the top edge.}} {lives, plural, one {# life} other {# lives}} left.",
+    "tryAgain": "Try again",
+    "nextLife": "Next ♥ in {coins, plural, one {# coin} other {# coins}}",
+    "best": "Your best: {score}",
+    "newRecord": "New record: {score}!"
   }
 }

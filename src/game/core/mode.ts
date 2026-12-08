@@ -12,13 +12,16 @@ export type TrackStyle = {
   rail: string
   railGap: string
   sleeper: string
-  // Crossings: the mound over a tunnel, its portals, and the deck of a viaduct
-  hill: string
+  // Bridges and tunnels: portals of a tunnel, deck of a bridge (a tunnel's cover is the mountain colour)
   portal: string
   deck: string
   deckEdge: string
   background: string
   dot: string
+  // Obstacle tiles
+  water: string
+  mountain: string
+  peak: string
 }
 
 // Every number a designer will want to tweak. Speeds are px per second, lengths px.
@@ -29,8 +32,15 @@ export type Tuning = {
   scrollMax: number
   // The first this many coins do not change the speed
   speedUpAfter: number
-  // The train drives this many times faster than the board scrolls (must be > 1, or drawing straight down loses)
+  // The slowest the train drives, as a multiple of the scroll speed (must be > 1, or drawing straight down loses)
   trainRatio: number
+  // It chases the end of the drawing: speed = track still ahead / followDelay (seconds), never above trainMax
+  followDelay: number
+  trainMax: number
+  // Seconds to get back to full speed after a respawn
+  respawnRamp: number
+  // While the front half of the train is on a bridge or in a tunnel: this multiple of the scroll speed (> 1 for the same reason)
+  slowRatio: number
   coinRadius: number
   // Extra reach around the locomotive when picking a coin up
   pickupSlack: number
@@ -40,6 +50,15 @@ export type Tuning = {
   carGap: number
   // Half the length of a tunnel / viaduct along the track
   crossingRadius: number
+  // Side of one obstacle tile
+  tile: number
+  // Scroll distance between two obstacle features (±30 %). It shrinks as the run goes on, halving the first time
+  // after obstacleRamp px of board, but never below obstacleSpacingMin
+  obstacleSpacing: number
+  obstacleSpacingMin: number
+  obstacleRamp: number
+  // How close the middle of the nose may get to a tree or a building
+  hitRadius: number
 }
 
 export type GameMode = {
@@ -48,6 +67,9 @@ export type GameMode = {
   locomotive: SpriteDef[]
   wagon: SpriteDef
   coin: SpriteDef
+  // Deadly obstacles, one tile each
+  tree: SpriteDef
+  building: SpriteDef
   track: TrackStyle
   tuning: Tuning
 }

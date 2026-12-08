@@ -1,5 +1,7 @@
 import type { GameMode } from '../core/mode'
+import { isDeadly, isWater, type Obstacle } from '../core/obstacles'
 import { carPieces, type GameState } from '../core/state'
+import { structures, type Structure } from '../core/structures'
 import { indexAt, pointAt, type TrackPoint } from '../core/track'
 import type { Sprite, Sprites } from './sprites'
 
@@ -30,9 +32,67 @@ const rails = (ctx: CanvasRenderingContext2D, pts: TrackPoint[], mode: GameMode,
   ctx.stroke()
 }
 
-const slice = (state: GameState, distance: number, radius: number) => {
+// The track between two distances
+const slice = (state: GameState, fromD: number, toD: number) => {
   const { pts } = state.track
-  return pts.slice(indexAt(pts, distance - radius), indexAt(pts, distance + radius) + 2)
+  return pts.slice(indexAt(pts, fromD), indexAt(pts, toD) + 2)
+}
+
+const bridge = (ctx: CanvasRenderingContext2D, pts: TrackPoint[], mode: GameMode) => {
+  ctx.lineCap = 'butt'
+  for (const [colour, width] of [
+    [mode.track.deckEdge, 24],
+    [mode.track.deck, 18],
+  ] as const) {
+    ctx.strokeStyle = colour
+    ctx.lineWidth = width
+    trace(ctx, pts, -Infinity, Infinity)
+    ctx.stroke()
+  }
+  ctx.lineCap = 'round'
+  rails(ctx, pts, mode, -Infinity, Infinity)
+}
+
+// A dashed line shows the way through, between a portal at each end
+const tunnel = (ctx: CanvasRenderingContext2D, pts: TrackPoint[], mode: GameMode, s: Structure) => {
+  ctx.lineCap = 'butt'
+  ctx.setLineDash([6, 8])
+  ctx.strokeStyle = mode.track.portal
+  ctx.lineWidth = 3
+  trace(ctx, pts, -Infinity, Infinity)
+  ctx.stroke()
+  ctx.setLineDash([])
+  ctx.lineWidth = 7
+  ctx.beginPath()
+  // No far portal while the way out is not drawn yet
+  for (const p of s.open ? [pts[0]] : [pts[0], pts[pts.length - 1]]) {
+    const nx = -Math.sin(p.angle) * 14
+    const ny = Math.cos(p.angle) * 14
+    ctx.moveTo(p.x - nx, p.y - ny)
+    ctx.lineTo(p.x + nx, p.y + ny)
+  }
+  ctx.stroke()
+  ctx.lineCap = 'round'
+}
+
+// Water and mountain tiles fill their cell, so neighbours merge into one shape
+const ground = (ctx: CanvasRenderingContext2D, o: Obstacle, mode: GameMode) => {
+  const T = mode.tuning.tile
+  const x = o.col * T
+  const y = o.row * T
+  if (isWater(o.kind)) {
+    ctx.fillStyle = mode.track.water
+    ctx.fillRect(x, y, T + 0.5, T + 0.5)
+    return
+  }
+  ctx.fillStyle = mode.track.mountain
+  ctx.fillRect(x, y, T + 0.5, T + 0.5)
+  ctx.fillStyle = mode.track.peak
+  ctx.beginPath()
+  ctx.moveTo(x + T * 0.2, y + T * 0.75)
+  ctx.lineTo(x + T * 0.5, y + T * 0.2)
+  ctx.lineTo(x + T * 0.8, y + T * 0.75)
+  ctx.fill()
 }
 
 // A piece rests on two wheelsets: both stay on the rails and the body lies along the line between them
@@ -49,7 +109,8 @@ const drawCar = (ctx: CanvasRenderingContext2D, sprite: Sprite, state: GameState
 }
 
 // One frame, in CSS px (the context is already scaled by the pixel ratio). Draw order makes the crossings read
-// right: track, cars (those not on a top strand), tunnel mounds / viaduct decks, then the cars on top strands.
+// right: water, track, bridges, trees and buildings, coins, cars (those not on a top strand), tunnels / bridges of crossings,
+// the cars on top strands, and last the mountains, which hide whatever is inside them.
 export const drawGame = (
   ctx: CanvasRenderingContext2D,
   state: GameState,
@@ -75,6 +136,12 @@ export const drawGame = (
   for (let y = Math.floor(lo / 80) * 80; y < hi; y += 80)
     for (let x = 40; x < width; x += 80) ctx.fillRect(x - 1.5, y - 1.5, 3, 3)
 
+  const visible = [...state.obstacles.values()].filter((o) => {
+    const y = o.row * mode.tuning.tile
+    return y < hi && y + mode.tuning.tile > lo
+  })
+  for (const o of visible) if (isWater(o.kind)) ground(ctx, o, mode)
+
   // Sleepers, then rails
   ctx.strokeStyle = style.sleeper
   ctx.lineWidth = 3
@@ -88,6 +155,25 @@ export const drawGame = (
   }
   ctx.stroke()
   rails(ctx, track.pts, mode, lo, hi)
+  const built = structures(track, state.obstacles, mode.tuning)
+  const draw = (s: Structure) => {
+    // Only the visible points of it
+    const pts = slice(state, s.fromD, s.toD).filter((p) => p.y > lo - R && p.y < hi + R)
+    if (!pts.length) return
+    if (s.kind === 'bridge') bridge(ctx, pts, mode)
+    else tunnel(ctx, pts, mode, s)
+  }
+  // Bridges lie under the cars; the deck of a viaduct is laid again below, over the strand it spans
+  for (const s of built) if (s.kind === 'bridge') draw(s)
+
+  // Trees and buildings stand up from the ground, so they hide the track behind them; the train is drawn later, to
+  // keep the crash visible
+  if (sprites)
+    for (const o of visible) {
+      if (!isDeadly(o.kind)) continue
+      const sprite = o.kind === 'tree' ? sprites.tree : sprites.building
+      ctx.drawImage(sprite.canvas, o.col * sprite.width, o.row * sprite.height, sprite.width, sprite.height)
+    }
 
   if (sprites) for (const c of state.coins) {
     if (c.y < lo || c.y > hi) continue
@@ -102,33 +188,21 @@ export const drawGame = (
 
   for (const c of track.crossings) {
     if (c.y < lo - R || c.y > hi + R) continue
-    if (c.kind === 'tunnel') {
-      // A mound over the lower strand with a dark portal at each end; the upper strand runs over it
-      const under = slice(state, c.lowerD, R)
-      ctx.strokeStyle = style.hill
+    if (c.kind === 'viaduct') bridge(ctx, slice(state, c.upperD - R, c.upperD + R), mode)
+    else {
+      // No mountain hides the lower strand here, so the tunnel brings its own cover; the upper strand runs over it
+      ctx.lineCap = 'butt'
+      ctx.strokeStyle = style.mountain
       ctx.lineWidth = 30
-      trace(ctx, under, -Infinity, Infinity)
+      trace(ctx, slice(state, c.lowerD - R, c.lowerD + R), -Infinity, Infinity)
       ctx.stroke()
-      ctx.fillStyle = style.portal
-      for (const p of [under[0], under[under.length - 1]]) {
-        ctx.beginPath()
-        ctx.arc(p.x, p.y, 8, 0, Math.PI * 2)
-        ctx.fill()
-      }
-    } else {
-      // A bridge deck under the upper strand
-      const over = slice(state, c.upperD, R)
-      ctx.strokeStyle = style.deckEdge
-      ctx.lineWidth = 22
-      trace(ctx, over, -Infinity, Infinity)
-      ctx.stroke()
-      ctx.strokeStyle = style.deck
-      ctx.lineWidth = 17
-      trace(ctx, over, -Infinity, Infinity)
-      ctx.stroke()
+      ctx.lineCap = 'round'
+      rails(ctx, slice(state, c.upperD - R, c.upperD + R), mode, lo, hi)
     }
-    rails(ctx, slice(state, c.upperD, R), mode, -Infinity, Infinity)
   }
   if (sprites) for (const p of pieces) if (onTop(p.d)) drawCar(ctx, sprite(p.i), state, p.d)
+
+  for (const o of visible) if (o.kind === 'mountain') ground(ctx, o, mode)
+  for (const s of built) if (s.kind === 'tunnel') draw(s)
   ctx.restore()
 }
