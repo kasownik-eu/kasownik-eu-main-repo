@@ -60,7 +60,6 @@ All numbers are in `tuning` in `src/game/modes/tram.ts`.
 - [x] Tunnel art (one look for crossings and mountains)
 - [x] Animated waves on water (still with reduced motion)
 - [x] 2.5D mountains (snowy ridge); rounded edges of water and mountains
-- [ ] Particles
 - [X] Sound: see "Sound" below
 - [x] Keep the page out of a sitemap, if one is added
 
@@ -100,4 +99,4 @@ Requirements:
 
 ## Tooling
 
-- [ ] E2E needs full Chromium locally: `npx playwright install chromium`
+- [x] E2E needs full Chromium locally: `npx playwright install chromium`

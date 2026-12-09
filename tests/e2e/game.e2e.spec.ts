@@ -36,7 +36,8 @@ for (const [locale, url, restart, play, tryAgain, playAgain] of [
       for (let i = 1; i <= 20; i++)
         await page.mouse.move(x + Math.sin(i / 3) * 60, box.y + box.height * 0.8 + i * 6)
       await page.mouse.up()
-      await expect(canvas).toHaveAttribute('data-state', 'running')
+      // No check for the transient 'running' state: the run can end before a poll sees it. Losing a life
+      // proves the stroke started the run
       await expect(canvas).toHaveAttribute('data-lives', String(left), { timeout: 30_000 })
       if (!left) break
       await expect(canvas).toHaveAttribute('data-state', 'dead')
