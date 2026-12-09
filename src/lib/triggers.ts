@@ -24,15 +24,17 @@ export function konami() {
   }
 }
 
-// Feed it the time of every click; true on the `count`th one with no pause longer than `gap` ms between them
-export function clickStreak(count = 5, gap = 1000) {
+// Feed it the time of every click; true on the `count`th one with no pause longer than `gap` ms between them.
+// `left()` is how many more clicks are needed (for a countdown hint)
+export function clickStreak(count = 5, gap = 2000) {
   let clicks = 0
   let last = -Infinity
-  return (time: number) => {
+  const click = (time: number) => {
     clicks = time - last > gap ? 1 : clicks + 1
     last = time
     if (clicks < count) return false
     clicks = 0
     return true
   }
+  return Object.assign(click, { left: () => count - clicks })
 }

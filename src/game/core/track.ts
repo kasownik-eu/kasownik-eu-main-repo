@@ -42,7 +42,11 @@ export const createTrack = (from: Point, to: Point): Track => {
   const angle = Math.atan2(to.y - from.y, to.x - from.x)
   const count = Math.max(1, Math.round(length / STEP))
   for (let i = 0; i <= count; i++)
-    push(track, { x: from.x + ((to.x - from.x) * i) / count, y: from.y + ((to.y - from.y) * i) / count }, angle)
+    push(
+      track,
+      { x: from.x + ((to.x - from.x) * i) / count, y: from.y + ((to.y - from.y) * i) / count },
+      angle,
+    )
   return track
 }
 
@@ -147,7 +151,10 @@ export const appendCubic = (track: Track, c1: Point, c2: Point, to: Point, rng: 
 // The same for a quadratic Bézier with one control point
 export const appendQuad = (track: Track, control: Point, to: Point, rng: Rng) => {
   const start = trackEnd(track)
-  const towards = (p: Point) => ({ x: p.x + ((control.x - p.x) * 2) / 3, y: p.y + ((control.y - p.y) * 2) / 3 })
+  const towards = (p: Point) => ({
+    x: p.x + ((control.x - p.x) * 2) / 3,
+    y: p.y + ((control.y - p.y) * 2) / 3,
+  })
   appendCubic(track, towards(start), towards(to), to, rng)
 }
 

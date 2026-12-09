@@ -329,6 +329,7 @@
     }
   },
   "SiteFooter": {
+    "clicksLeft": "Press {count} more {count, plural, one {time} other {times}}",
     "privacyPolicy": "Privacy policy (in Polish)",
     "reportError": "Report an error"
   },
@@ -408,6 +409,8 @@
     "slow": "Validated! Slow motion: {seconds} s",
     "invincible": "Ticket! Invincible: {seconds} s",
     "play": "Play",
+    "soundOn": "Sound is on, turn it off",
+    "soundOff": "Sound is off, turn it on",
     "close": "Close the game",
     "resume": "Touch or click to continue",
     "rotate": "Turn your phone upright"

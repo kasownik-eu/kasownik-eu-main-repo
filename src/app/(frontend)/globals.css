@@ -5,6 +5,18 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* Footer platform hint: a quick shine on the ticket and the coin every 6 s */
+  --animate-pickup-glint: pickup-glint 6s ease-in-out infinite;
+  @keyframes pickup-glint {
+    0%,
+    88%,
+    100% {
+      filter: none;
+    }
+    94% {
+      filter: brightness(1.7) drop-shadow(0 0 2px #fff3b0);
+    }
+  }
   --font-heading: var(--font-sans);
   --font-sans: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);

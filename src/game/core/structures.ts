@@ -37,7 +37,8 @@ const merge = (pieces: Structure[], gap: number, end: number) => {
   const latest: Partial<Record<Structure['kind'], Structure>> = {}
   for (const piece of pieces.sort((a, b) => a.fromD - b.fromD)) {
     const previous = latest[piece.kind]
-    if (previous && piece.fromD - previous.toD < gap) previous.toD = Math.max(previous.toD, piece.toD)
+    if (previous && piece.fromD - previous.toD < gap)
+      previous.toD = Math.max(previous.toD, piece.toD)
     else merged.push((latest[piece.kind] = piece))
   }
   // Only a piece over a tile can reach the very end of the track and still go on
