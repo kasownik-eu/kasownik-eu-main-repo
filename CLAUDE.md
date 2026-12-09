@@ -33,6 +33,12 @@ The site is also published for language models; everything is generated at build
 - Not exposed: `evidence.json` (per-fact quotes); the twins list `sources` and `verifiedAt`. The host must serve `.md` as `text/markdown; charset=utf-8` (the nginx config in `Dockerfile`).
 - `npm run check:llm` (after `build`, in CI next to `check:og`): twins and `<link>` tags exist, `llms.txt`/`llms-full.txt` links resolve in `out/`, the sitemap lists exactly the exported pages (noindex ones, like the game, are left out). Tests: `tests/int/llm.int.spec.ts`.
 
+## Server-side statistics (the beacon)
+Visit statistics are counted by the host's server (`mydevil-deployment/analytics`: cookie-less, anonymous daily visitor id, provider switchable by one variable), not by the site. The server sees a page only when the browser loads the document; inside the site the Next router swaps pages without a request (and prefetches ~20 pages' HTML and ~50 RSC `.txt` payloads in the background, which are not page views). So after every client-side page change `src/components/site/PageBeacon.tsx` (mounted in `LocaleLayout`) asks for a 1x1 image, `PAGE_BEACON_PATH` (`src/config/site.ts`, file `public/dot.gif`), and the server reads the page from its `Referer`.
+- Keep it that way: no first-render request (the document request counts that page), a unique query per request (otherwise the browser answers from memory cache), `referrerPolicy = 'same-origin'`. No cookies, nothing stored on the device, nothing leaves the site: do not add anything that does without changing the privacy policy.
+- The path must equal `ANALYTICS_BEACON_PATH` in mydevil-deployment (default `/dot.gif`); changing one side silently stops the counting of soft navigation.
+- Tests: `tests/int/pageBeacon.int.spec.ts` and an e2e test in `tests/e2e/frontend.e2e.spec.ts`.
+
 ## Templates and blocks (how pages are rendered)
 Every page is a template: `templates/<page>/<name>.json` (`page` = `home`, `city`, `operator`, `cities`, `operators`) listing blocks in four slots — `top` (above `<main>`, breadcrumbs), `hero` (full-width bands at the start of `<main>`), `main` (content column), `bottom` (full width, footers). `src/blocks/RenderTemplate.tsx` renders them; pages in `_views/` only build the context and pick the template.
 - A block is `{ "type": "<blockType>", ...settings }`. Types, the pages each is allowed on and their settings (strict Zod) live in `src/blocks/schema.ts` (no React); components in `src/blocks/*Block(s).tsx`, mapped in `src/blocks/registry.tsx`.
