@@ -1005,8 +1005,8 @@
       "en": "A long-term ticket on the city card: written on the card, or bought on an account whose identifier is the city card, with no writing onto the card (a named ticket too - it is simply the city card)."
     },
     "doNotUseWhen": {
-      "pl": "Bilet jednorazowy lub czasowy na karcie.",
-      "en": "A single or time ticket on the card."
+      "pl": "Bilet jednorazowy lub czasowy na karcie albo bilet okresowy, przy którym każdy przejazd rejestruje się zbliżeniem karty przy wejściu (użyj city-card-register-entry).",
+      "en": "A single or time ticket on the card, or a period ticket where each ride is registered by tapping the card on entry (use city-card-register-entry)."
     },
     "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. A named ticket on a card is simply the city card.",
     "action": {
@@ -1028,6 +1028,46 @@
         "text": {
           "pl": "Bilet jest ważny od daty początku.",
           "en": "The ticket is valid from the start date."
+        }
+      }
+    ]
+  },
+  {
+    "key": "city-card-register-entry",
+    "ticketType": "period",
+    "medium": "cityCard",
+    "title": {
+      "pl": "Karta miejska, bilet długookresowy z rejestracją przejazdu",
+      "en": "City card, long-term ticket with ride registration"
+    },
+    "useWhen": {
+      "pl": "Bilet długookresowy na karcie miejskiej, przy którym każdy przejazd trzeba zarejestrować, zbliżając kartę do kasownika przy wejściu (bez zbliżania przy wyjściu).",
+      "en": "A long-term ticket on the city card where each ride must be registered by tapping the card on the validator when boarding (no tap when leaving)."
+    },
+    "doNotUseWhen": {
+      "pl": "Bilet okresowy nie wymaga zbliżania karty (użyj city-card-period) albo karta jest zbliżana także przy wyjściu (użyj city-card-start-stop).",
+      "en": "The period ticket needs no tap (use city-card-period) or the card is also tapped when leaving (use city-card-start-stop)."
+    },
+    "context": "Ticket card text: \"action\" is 2-5 words, \"when\" a short phrase, \"steps\" the step-by-step list. The ticket is already on the card (or on the account of the card); the passenger only registers the ride on entry.",
+    "action": {
+      "pl": "Zbliż kartę miejską przy wejściu",
+      "en": "Tap your city card when boarding"
+    },
+    "when": {
+      "pl": "Po wejściu do pojazdu",
+      "en": "After boarding"
+    },
+    "steps": [
+      {
+        "text": {
+          "pl": "Po wejściu do pojazdu zbliż kartę miejską do kasownika.",
+          "en": "After boarding, tap your city card on the validator."
+        }
+      },
+      {
+        "text": {
+          "pl": "Bilet jest ważny tylko z zarejestrowanym przejazdem.",
+          "en": "The ticket is valid only with a registered ride."
         }
       }
     ]

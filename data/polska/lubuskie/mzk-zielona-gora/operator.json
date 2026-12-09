@@ -1,0 +1,156 @@
+{
+  "name": "Miejski Zakład Komunikacji Sp. z o.o. w Zielonej Górze",
+  "displayName": {
+    "pl": "MZK Zielona Góra"
+  },
+  "shortName": "MZK",
+  "label": {
+    "pl": "Przewoźnik miejski · Zielona Góra",
+    "en": "City carrier · Zielona Góra"
+  },
+  "logo": {
+    "file": "logo.svg",
+    "alt": {
+      "pl": "Logo MZK Zielona Góra",
+      "en": "MZK Zielona Góra logo"
+    }
+  },
+  "description": {
+    "pl": "Miejski Zakład Komunikacji Sp. z o.o. obsługuje autobusy miejskie w Zielonej Górze i w gminie Zabór. Odpowiada za przewozy, sprzedaż biletów i system biletu elektronicznego (Zielonogórska Karta Miejska).",
+    "en": "Miejski Zakład Komunikacji Sp. z o.o. runs the city buses in Zielona Góra and in the Zabór municipality. It is responsible for the services, ticket sales and the electronic ticket system (Zielonogórska Karta Miejska)."
+  },
+  "pageDescription": {
+    "pl": "MZK Zielona Góra: ceny biletów w strefach A i B, zakup w automacie, punkcie sprzedaży i na e-karcie oraz skasowanie biletu krok po kroku. Bagaż i kontakt.",
+    "en": "MZK Zielona Góra: ticket prices in zones A and B, buying at machines, sales points and on the e-card, and validating step by step. Luggage and contact."
+  },
+  "websiteUrl": "https://www.mzk.zgora.pl/",
+  "timetableUrl": "https://rozklad.mzk.zgora.pl/",
+  "transportModes": [
+    "bus"
+  ],
+  "currency": "PLN",
+  "servicePoint": {
+    "pl": "Centrum Przesiadkowe, ul. Bema 5, pon.–pt. 6:00–18:00",
+    "en": "Transfer Centre, 5 Bema St, Mon–Fri 6:00–18:00"
+  },
+  "paymentInfo": {
+    "pl": "bilon w automatach w autobusach, karta płatnicza w punktach sprzedaży i części automatów stacjonarnych, e-karta",
+    "en": "coins in on-board machines, card at sales points and some stop machines, e-card"
+  },
+  "hotline": "+48 68 45 20 450",
+  "verifiedAt": "2026-12-09",
+  "sources": {
+    "aiAssisted": true,
+    "items": [
+      {
+        "label": {
+          "pl": "Oficjalna strona",
+          "en": "Official website"
+        },
+        "url": "https://www.mzk.zgora.pl/"
+      },
+      {
+        "label": {
+          "pl": "Cennik",
+          "en": "Price list"
+        },
+        "url": "https://www.mzk.zgora.pl/cennik"
+      },
+      {
+        "label": {
+          "pl": "Punkty sprzedaży biletów",
+          "en": "Ticket sales points"
+        },
+        "url": "https://www.mzk.zgora.pl/punkty-sprzedazy-biletow"
+      },
+      {
+        "label": {
+          "pl": "Wykaz automatów",
+          "en": "Ticket machines"
+        },
+        "url": "https://www.mzk.zgora.pl/wykaz-automatow"
+      },
+      {
+        "label": {
+          "pl": "Aplikacje mobilne",
+          "en": "Mobile apps"
+        },
+        "url": "https://www.mzk.zgora.pl/aplikacje-mobilne"
+      },
+      {
+        "label": {
+          "pl": "Zielonogórska Karta Miejska",
+          "en": "Zielonogórska Karta Miejska"
+        },
+        "url": "https://biletelektroniczny.mzk.zgora.pl/ZKM"
+      },
+      {
+        "label": {
+          "pl": "Regulamin przewozu (PDF)",
+          "en": "Conditions of carriage (PDF)"
+        },
+        "url": "https://www.mzk.zgora.pl/storage/website/regulamin_przewozow_gmrye.pdf"
+      },
+      {
+        "label": {
+          "pl": "Kontakt",
+          "en": "Contact"
+        },
+        "url": "https://www.mzk.zgora.pl/kontakt"
+      }
+    ]
+  },
+  "tariffSources": [
+    {
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a"
+    },
+    {
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-b"
+    },
+    {
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a-b"
+    },
+    {
+      "url": "https://www.mzk.zgora.pl/cennik/wszystkie-strefy"
+    }
+  ],
+  "luggageSources": [
+    {
+      "url": "https://www.mzk.zgora.pl/storage/website/regulamin_przewozow_gmrye.pdf"
+    }
+  ],
+  "purchaseSources": [
+    {
+      "url": "https://www.mzk.zgora.pl/punkty-sprzedazy-biletow"
+    },
+    {
+      "url": "https://www.mzk.zgora.pl/wykaz-automatow"
+    },
+    {
+      "url": "https://www.mzk.zgora.pl/aplikacje-mobilne"
+    },
+    {
+      "url": "https://www.mzk.zgora.pl/pamietaj-ze"
+    },
+    {
+      "url": "https://biletelektroniczny.mzk.zgora.pl/ZKM"
+    },
+    {
+      "url": "https://biletelektroniczny.mzk.zgora.pl/ZKM/JakUzyskac"
+    },
+    {
+      "url": "https://biletelektroniczny.mzk.zgora.pl/ZKM/Doladowanie"
+    }
+  ],
+  "zoneSources": [
+    {
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a"
+    },
+    {
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-b"
+    },
+    {
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a-b"
+    }
+  ]
+}
