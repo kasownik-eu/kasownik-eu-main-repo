@@ -329,6 +329,7 @@
     }
   },
   "SiteFooter": {
+    "clicksLeft": "Kliknij jeszcze {count} {count, plural, one {raz} few {razy} many {razy} other {razy}}",
     "privacyPolicy": "Polityka prywatności",
     "reportError": "Zgłoś błąd"
   },

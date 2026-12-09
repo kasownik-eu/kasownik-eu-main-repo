@@ -55,8 +55,9 @@ export type GameEvent =
 export type GameState = {
   phase: Phase
   events: GameEvent[]
-  // Bridges and tunnels already heard being built, by kind and the tile where they start
-  built: Set<string>
+  // Bridges and tunnels already heard being drawn, as stretches of the track. Distances never shift, unlike where a
+  // structure seems to start while it is still growing or merging with a neighbour
+  built: { kind: 'bridge' | 'tunnel'; fromD: number; toD: number }[]
   // Why the last life was lost
   reason: 'front' | 'obstacle' | 'signal' | null
   width: number
@@ -98,7 +99,7 @@ export const createState = (width: number, height: number, rng: Rng): GameState 
   return {
     phase: 'idle',
     events: [],
-    built: new Set(),
+    built: [],
     reason: null,
     width,
     height,
@@ -345,12 +346,18 @@ export const step = (state: GameState, dt: number, mode: GameMode) => {
 
   const end = trackLength(state.track)
   const built = structures(state.track, state.obstacles, tuning)
-  // A bridge or a tunnel is heard when it is built, that is when the track first runs over water, a mountain or itself
+  // A bridge or a tunnel is heard once, when the player draws it, not when the train gets there. One that is still
+  // growing or merges with a neighbour overlaps what was heard already, so it stays quiet
   for (const b of built) {
-    const start = pointAt(state.track, b.fromD)
-    const key = `${b.kind}:${Math.floor(start.x / tuning.tile)},${Math.floor(start.y / tuning.tile)}`
-    if (state.built.has(key)) continue
-    state.built.add(key)
+    const heard = state.built.find(
+      (h) => h.kind === b.kind && h.fromD <= b.toD && b.fromD <= h.toD,
+    )
+    if (heard) {
+      heard.fromD = Math.min(heard.fromD, b.fromD)
+      heard.toD = Math.max(heard.toD, b.toD)
+      continue
+    }
+    state.built.push({ kind: b.kind, fromD: b.fromD, toD: b.toD })
     state.events.push(b.kind)
   }
   const slowed = isSlowed(built, state.headD, trainLength(state, mode))

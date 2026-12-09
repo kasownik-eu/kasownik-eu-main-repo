@@ -329,6 +329,7 @@
     }
   },
   "SiteFooter": {
+    "clicksLeft": "Press {count} more {count, plural, one {time} other {times}}",
     "privacyPolicy": "Privacy policy (in Polish)",
     "reportError": "Report an error"
   },

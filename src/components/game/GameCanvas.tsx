@@ -43,6 +43,8 @@ const MAX_FRAME = 0.1
 const TIMER_GAP = 22
 // On touch screens the pen draws this far above the finger, so the finger does not hide it
 const PEN_OFFSET = 60
+// The content is drawn at this scale, so the same board shows more of the world
+const ZOOM = 0.75
 // A phone held sideways is too low to play on: the game waits (the same query shows the notice below)
 const SIDEWAYS = '(orientation: landscape) and (pointer: coarse) and (max-height: 500px)'
 
@@ -95,7 +97,8 @@ export default function GameCanvas({
     const canvas = canvasRef.current
     if (!canvas) return
     // Layout size: unlike the bounding box, not affected by the opening animation
-    const { clientWidth: width, clientHeight: height } = canvas
+    const width = canvas.clientWidth / ZOOM
+    const height = canvas.clientHeight / ZOOM
     held.current = false
     setWaiting(false)
     stateRef.current = createState(width, height, mulberry32((Math.random() * 2 ** 32) >>> 0))
@@ -126,11 +129,13 @@ export default function GameCanvas({
 
     const fit = () => {
       const dpr = window.devicePixelRatio || 1
-      const { clientWidth: width, clientHeight: height } = canvas
-      if (!width || !height || sideways.matches) return
-      canvas.width = Math.round(width * dpr)
-      canvas.height = Math.round(height * dpr)
-      rasterizeMode(mode, dpr).then((s) => (sprites.current = s))
+      const { clientWidth, clientHeight } = canvas
+      if (!clientWidth || !clientHeight || sideways.matches) return
+      const width = clientWidth / ZOOM
+      const height = clientHeight / ZOOM
+      canvas.width = Math.round(clientWidth * dpr)
+      canvas.height = Math.round(clientHeight * dpr)
+      rasterizeMode(mode, dpr * ZOOM).then((s) => (sprites.current = s))
       if (!stateRef.current) restart()
       else {
         stateRef.current.width = width
@@ -177,8 +182,8 @@ export default function GameCanvas({
         // Above and right of the cursor, so a finger does not cover it, and never off the board
         setPop({
           key: earned,
-          x: Math.max(0, Math.min(s.width - 80, cursor.current.x + 16)),
-          y: Math.max(0, Math.min(s.height - 40, cursor.current.y - 56)),
+          x: Math.max(0, Math.min((s.width - 80) * ZOOM, cursor.current.x * ZOOM + 16)),
+          y: Math.max(0, Math.min((s.height - 40) * ZOOM, cursor.current.y * ZOOM - 56)),
         })
       }
       if (s.phase === 'over' && recorded.current !== s) {
@@ -186,15 +191,16 @@ export default function GameCanvas({
         setResult(recordScore(mode.id, s.score))
       }
       const dpr = window.devicePixelRatio || 1
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      ctx.setTransform(dpr * ZOOM, 0, 0, dpr * ZOOM, 0, 0)
       drawGame(ctx, s, mode, sprites.current, still.matches ? 0 : now / 1000)
       const timers = timersRef.current
       if (timers && (s.slowFor > 0 || s.starFor > 0)) {
         const nose = pointAt(s.track, s.headD)
         const { offsetWidth: w, offsetHeight: h } = timers
         // Right of the nose, or left of it near the right edge, and never off the board
-        const x = nose.x + TIMER_GAP + w > s.width ? nose.x - TIMER_GAP - w : nose.x + TIMER_GAP
-        const y = Math.max(0, Math.min(s.height - h, nose.y - s.scrollY - h / 2))
+        const noseX = nose.x * ZOOM
+        const x = noseX + TIMER_GAP + w > s.width * ZOOM ? noseX - TIMER_GAP - w : noseX + TIMER_GAP
+        const y = Math.max(0, Math.min(s.height * ZOOM - h, (nose.y - s.scrollY) * ZOOM - h / 2))
         timers.style.transform = `translate(${x}px, ${y}px)`
       }
       // Whole seconds, so the HUD is not redrawn every frame
@@ -249,7 +255,10 @@ export default function GameCanvas({
   const at = (clientX: number, clientY: number) => {
     const rect = canvasRef.current!.getBoundingClientRect()
     const offset = touch.current ? PEN_OFFSET : 0
-    return { x: clientX - rect.left, y: Math.max(0, clientY - rect.top - offset) }
+    return {
+      x: (clientX - rect.left) / ZOOM,
+      y: Math.max(0, clientY - rect.top - offset) / ZOOM,
+    }
   }
   const onDown = (event: React.PointerEvent<HTMLDivElement>) => {
     if (!stateRef.current) return
@@ -277,34 +286,40 @@ export default function GameCanvas({
   return (
     <div className="flex h-full flex-col gap-2">
       {/* Above the board, not on it: the top edge is where the game is lost */}
-      <div className="flex items-start justify-between gap-2">
-        <div className="flex h-14 flex-wrap content-start items-center gap-1 overflow-hidden">
-          <Badge className="text-base" aria-live="off">
+      <div className="flex items-center justify-between gap-1">
+        <div className="flex min-w-0 items-center gap-1">
+          <Badge className="h-8 px-3 text-base" aria-live="off">
             {t('score', { score: hud.score })}
           </Badge>
-          <Badge variant="secondary" className="gap-1 text-base">
-            <Heart className="fill-red-600 text-red-600" aria-hidden />
-            <span aria-hidden>{hud.lives}</span>
-            <span className="sr-only">{t('lives', { lives: hud.lives })}</span>
-          </Badge>
-          <Badge variant="outline">
-            {t('nextLife', { coins: LIFE_EVERY - (hud.score % LIFE_EVERY) })}
+          <Badge variant="secondary" className="relative h-8 gap-1 px-3 text-base">
+            {/* The tile fills up on the way to the next heart */}
+            <span
+              aria-hidden
+              className="absolute inset-y-0 left-0 bg-red-600/25 transition-[width] duration-300"
+              style={{ width: `${((hud.score % LIFE_EVERY) / LIFE_EVERY) * 100}%` }}
+            />
+            <Heart className="relative fill-red-600 text-red-600" aria-hidden />
+            <span className="relative" aria-hidden>
+              {hud.lives}
+            </span>
+            <span className="sr-only">
+              {t('lives', { lives: hud.lives })}.{' '}
+              {t('nextLife', { coins: LIFE_EVERY - (hud.score % LIFE_EVERY) })}
+            </span>
           </Badge>
         </div>
-        <div className="flex h-14 shrink-0 flex-col items-end gap-1">
-          <div className="flex gap-1">
-            <Button variant="outline" onClick={restart}>
-              {t('restart')}
-            </Button>
-            <Button variant="outline" size="icon" aria-pressed={muted} onClick={toggleMuted}>
-              {muted ? <VolumeX aria-hidden /> : <Volume2 aria-hidden />}
-              <span className="sr-only">{t(muted ? 'soundOff' : 'soundOn')}</span>
-            </Button>
-            <DialogClose render={<Button variant="outline" size="icon" />}>
-              <X aria-hidden />
-              <span className="sr-only">{t('close')}</span>
-            </DialogClose>
-          </div>
+        <div className="flex shrink-0 gap-1">
+          <Button variant="outline" onClick={restart}>
+            {t('restart')}
+          </Button>
+          <Button variant="outline" size="icon" aria-pressed={muted} onClick={toggleMuted}>
+            {muted ? <VolumeX aria-hidden /> : <Volume2 aria-hidden />}
+            <span className="sr-only">{t(muted ? 'soundOff' : 'soundOn')}</span>
+          </Button>
+          <DialogClose render={<Button variant="outline" size="icon" />}>
+            <X aria-hidden />
+            <span className="sr-only">{t('close')}</span>
+          </DialogClose>
         </div>
       </div>
       {/* On touch screens the room under the board lets the finger go low enough for the pen to reach its bottom */}
