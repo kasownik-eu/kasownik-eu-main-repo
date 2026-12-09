@@ -4,6 +4,7 @@
     "privacyDescription": "Privacy policy of Kasownik.eu: who the data controller is, which data we process, why, for how long and what rights you have.",
     "siteTitle": "Kasownik",
     "cityTitle": "{city} — tickets and public transport",
+    "cityTitleInRegion": "{city} ({region}) — tickets and public transport",
     "citiesTitle": "Cities",
     "operatorTitle": "{operator} — tickets and public transport",
     "operatorsTitle": "Operators",

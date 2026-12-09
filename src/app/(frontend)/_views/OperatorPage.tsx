@@ -31,7 +31,7 @@ export const operatorPage = (locale: Locale) => ({
     return pageMetadata({
       locale,
       route: operatorHref(operator.params),
-      title: t('operatorTitle', { operator: operator.name }),
+      title: t('operatorTitle', { operator: operator.displayName }),
       description:
         operator.pageDescription ??
         (places
@@ -62,7 +62,7 @@ export const operatorPage = (locale: Locale) => ({
           data={contentPageJsonLd({
             locale,
             url,
-            name: tMeta('operatorTitle', { operator: operator.name }),
+            name: tMeta('operatorTitle', { operator: operator.displayName }),
             verifiedAt: operator.verifiedAt,
             about: { type: 'Organization', name: operator.displayName, url: operator.websiteUrl },
             sources: operator.sources?.items?.map((item) => item.url),

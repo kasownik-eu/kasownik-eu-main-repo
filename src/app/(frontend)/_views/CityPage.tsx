@@ -4,7 +4,7 @@ import React from 'react'
 
 import { RenderTemplate } from '@/blocks/RenderTemplate'
 import { JsonLd } from '@/components/site/JsonLd'
-import { getCity, getCityParams, getOperator, getTemplate } from '@/content'
+import { getCity, getCityParams, getOperator, getTemplate, hasNamesake } from '@/content'
 import { cityHref, type CityParams } from '@/i18n/hrefs'
 import type { Locale } from '@/i18n/routing'
 import { contentPageJsonLd } from '@/seo/jsonLd'
@@ -13,6 +13,16 @@ import { pageMetadata, pageUrl } from '@/seo/pageMetadata'
 type Props = {
   params: Promise<CityParams>
 }
+
+// Same-name cities elsewhere in Poland get their region in the title, so no two pages share one
+const cityTitle = (
+  t: Awaited<ReturnType<typeof getTranslations<'Metadata'>>>,
+  city: NonNullable<ReturnType<typeof getCity>>,
+  locale: Locale,
+) =>
+  city.region && hasNamesake(city, locale)
+    ? t('cityTitleInRegion', { city: city.name, region: city.region })
+    : t('cityTitle', { city: city.name })
 
 // The city is an entry point: the primary operator's content and template fill it, other operators show as related
 export const cityPage = (locale: Locale) => ({
@@ -30,7 +40,7 @@ export const cityPage = (locale: Locale) => ({
     return pageMetadata({
       locale,
       route: cityHref(city.params),
-      title: t('cityTitle', { city: city.name }),
+      title: cityTitle(t, city, locale),
       description: t('cityDescription', { city: city.name, operators }),
       picture: { type: 'city', slug: city.id, name: city.name },
       date: city.verifiedAt,
@@ -59,7 +69,7 @@ export const cityPage = (locale: Locale) => ({
           data={contentPageJsonLd({
             locale,
             url,
-            name: tMeta('cityTitle', { city: city.name }),
+            name: cityTitle(tMeta, city, locale),
             verifiedAt: city.verifiedAt, // as article:modified_time and the sitemap: the latest of its operators
             about: { type: 'City', name: city.name },
             sources: operator.sources?.items?.map((item) => item.url),

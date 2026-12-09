@@ -321,6 +321,15 @@ export const getOperatorSummaries = (locale: Locale): OperatorSummary[] =>
 export const getCityParams = (locale: Locale): CityParams[] =>
   [...getCatalog().cities.values()].map((city) => cityParams(city, locale))
 
+// Another city with the same name in the same language (e.g. Michałowice in two voivodeships): its page title needs the
+// region, or both pages would share one title
+export const hasNamesake = (city: CityRef, locale: Locale): boolean => {
+  let same = 0
+  for (const other of getCatalog().cities.values())
+    if (pickLocale(other.name, locale) === city.name && ++same > 1) return true
+  return false
+}
+
 export const getCity = (params: CityParams, locale: Locale): CityView | null => {
   const { cities, operators } = getCatalog()
   // `params` are the URL segments of `locale`
