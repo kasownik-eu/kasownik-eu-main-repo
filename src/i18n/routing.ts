@@ -12,6 +12,10 @@ export const routing = defineRouting({
     },
     // A city: the country and voivodeship folders, then its slug from cities.json (`_2`, `_3`… for namesakes)
     '/[country]/[voivodeship]/[city]': '/[country]/[voivodeship]/[city]',
+    '/game': {
+      pl: '/gra',
+      en: '/game',
+    },
     '/operators': {
       pl: '/przewoznicy',
       en: '/operators',

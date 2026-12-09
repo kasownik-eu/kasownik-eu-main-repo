@@ -1,3 +1,4 @@
+import 'dotenv/config' // SITE_URL from .env, as `next build` reads it; must stay the first import
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 

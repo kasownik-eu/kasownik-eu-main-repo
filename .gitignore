@@ -59,3 +59,4 @@ node_modules/
 
 # generated Open Graph images (npm run prebuild)
 /public/og/
+/AGENTS.md

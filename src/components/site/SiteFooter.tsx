@@ -1,4 +1,5 @@
-import { REPORT_URL } from '@/lib/links'
+import { PRIVACY_HREF, REPORT_URL } from '@/lib/links'
+import { useTranslations } from 'next-intl'
 import React from 'react'
 
 import { Button } from '@/components/ui/button'
@@ -14,6 +15,8 @@ type Props = {
 
 // Black site footer: tram strip, the page's note and one yellow action button
 export function SiteFooter({ children, actionLabel, actionHref = REPORT_URL }: Props) {
+  const t = useTranslations('SiteFooter')
+
   return (
     <footer className="chrome mt-16 pb-8">
       <TramStrip />
@@ -26,6 +29,15 @@ export function SiteFooter({ children, actionLabel, actionHref = REPORT_URL }: P
         >
           {actionLabel}
         </Button>
+      </div>
+      <div className="mx-auto mt-4 flex w-full max-w-6xl px-4 text-sm sm:justify-end sm:px-6">
+        <a
+          href={PRIVACY_HREF}
+          hrefLang="pl"
+          className="inline-flex min-h-11 items-center underline underline-offset-3 hover:text-primary"
+        >
+          {t('privacyPolicy')}
+        </a>
       </div>
     </footer>
   )

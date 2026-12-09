@@ -1,6 +1,14 @@
 'use client'
 
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
+
+import { toast } from 'sonner'
+import { useTranslations } from 'next-intl'
+
+import { Toaster } from '@/components/ui/sonner'
+import { useRouter } from '@/i18n/navigation'
+import { svgDataUri, coinSvg, ticketSvg } from '@/lib/pickupSvgs'
+import { clickStreak } from '@/lib/triggers'
 
 // Tram track along the top of the black footer, with a stop platform; the tram rolls in to the platform
 // once the track is fully in view.
@@ -15,6 +23,11 @@ const FRICTION_MS = 450
 const MAX_SPEED = 4
 const MIN_SPEED = 0.02
 const SAMPLE_MS = 100
+const STREAK_COUNT = 5
+// Longest pause between two clicks that still counts as one streak
+const STREAK_GAP_MS = 2000
+const PLATFORM_TOAST = 'platform-clicks'
+const PLATFORM_CLICKED = 'platform-clicked'
 
 export function Tram({
   className,
@@ -61,7 +74,15 @@ export function Tram({
 }
 export function TramStrip() {
   const ref = useRef<HTMLDivElement>(null)
+  const router = useRouter()
+  const t = useTranslations('SiteFooter')
+  const [streak] = useState(() => clickStreak(STREAK_COUNT, STREAK_GAP_MS))
   const x = useRef<number | null>(null) // px from the left edge; null = parked at the platform
+
+  useEffect(() => {
+    // The glint hint stops for good after the first click on the platform (data attribute: no state, no hydration mismatch)
+    if (localStorage.getItem(PLATFORM_CLICKED) && ref.current) ref.current.dataset.hinted = 'true'
+  }, [])
 
   useEffect(() => {
     const track = ref.current
@@ -201,15 +222,50 @@ export function TramStrip() {
     <div
       ref={ref}
       aria-hidden="true"
-      className="group/track relative mb-6 h-[26px] touch-pan-y overflow-hidden select-none print:hidden"
+      className="group/track relative mb-6 h-8 touch-pan-y overflow-hidden select-none print:hidden"
     >
       {/* sleepers */}
       <div className="absolute inset-x-0 top-0 h-3.5 bg-[repeating-linear-gradient(90deg,var(--rail)_0_4px,transparent_4px_16px)]" />
       {/* rails */}
       <div className="absolute inset-x-0 top-[3px] h-0.5 bg-primary" />
       <div className="absolute inset-x-0 top-[9px] h-0.5 bg-primary" />
-      {/* platform under the stopped tram */}
-      <div className="absolute top-4 left-[calc(62%-16px)] h-2.5 w-36 border-t-2 border-primary bg-platform" />
+      {/* platform under the stopped tram; 5 quick clicks open the hidden game (the pseudo-element makes it
+          easier to hit with a finger) */}
+      <div
+        data-platform
+        onClick={(event) => {
+          localStorage.setItem(PLATFORM_CLICKED, '1')
+          if (ref.current) ref.current.dataset.hinted = 'true'
+          if (streak(event.timeStamp)) {
+            toast.dismiss(PLATFORM_TOAST)
+            router.push('/game')
+          } else if (streak.left() < STREAK_COUNT - 1) {
+            // Not on the first click, so a stray one reveals nothing
+            toast(t('clicksLeft', { count: streak.left() }), {
+              id: PLATFORM_TOAST,
+              duration: STREAK_GAP_MS,
+              position: 'bottom-center',
+            })
+          }
+        }}
+        className="group/platform absolute top-4 left-[calc(62%-16px)] flex h-4 w-36 cursor-pointer items-center gap-1 border-t-2 border-primary bg-platform pl-4 transition-[filter] hover:brightness-125 before:absolute before:inset-x-0 before:-top-4 before:bottom-0"
+      >
+        {/* a ticket and a coin lying on the platform, with a glint now and then until the first click */}
+        {[
+          { src: ticketSvg, delay: '' },
+          { src: coinSvg, delay: '[animation-delay:400ms]' },
+        ].map(({ src, delay }) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            key={delay}
+            src={svgDataUri(src)}
+            alt=""
+            draggable={false}
+            className={`size-3.5 transition-transform group-hover/platform:-translate-y-px motion-safe:animate-pickup-glint group-data-[hinted=true]/track:animate-none ${delay}`}
+          />
+        ))}
+      </div>
+      <Toaster />
       <Tram
         main
         style={{ left: 'var(--tram-x, 62%)' }}
