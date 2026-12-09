@@ -71,7 +71,7 @@ Web Audio, no library. Sounds are picked by the owner and attached one by one; e
 | # | Event | Kind | File | Status |
 |---|-------|------|------|--------|
 | 1 | Plus one life (heart, every 100 coins) | one-shot | `1+life.ogg` | [x] wired |
-| 2 | Coin collected | one-shot (short, played often: avoid fatigue, maybe vary pitch) | | [ ] |
+| 2 | Coin collected | one-shot (short, played often: avoid fatigue, maybe vary pitch) | `coin.ogg` | [x] wired |
 | 3 | Kasownik collected | one-shot (no loop: requirement changed) | `kasownik.ogg` | [x] wired |
 | 4 | Ticket collected and working (immortality) | loop until the power-up ends | | [ ] |
 | 5 | Green semaphore collected | one-shot | | [ ] |

@@ -3,6 +3,7 @@ import type { GameEvent } from '@/game/core/state'
 // One file per event; an event without a file is silent (files arrive one by one, see docs/game-todo.md)
 const FILES: Partial<Record<GameEvent, string>> = {
   life: '1+life.ogg',
+  coin: 'coin.ogg',
   validator: 'kasownik.ogg',
   red: 'red_semaphore.ogg',
 }
