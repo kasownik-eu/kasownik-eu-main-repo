@@ -6,7 +6,6 @@ import React from 'react'
 import '../globals.css'
 
 import { KonamiTrigger } from '@/components/site/KonamiTrigger'
-import { PageBeacon } from '@/components/site/PageBeacon'
 import { SiteHeader } from '@/components/site/SiteHeader'
 import { getSearchSource } from '@/content'
 import { SearchSourceProvider } from '@/search/useSearch'
@@ -54,7 +53,6 @@ export const localeLayout = (locale: Locale) => ({
               <SiteHeader />
               {children}
               <KonamiTrigger />
-              <PageBeacon />
             </SearchSourceProvider>
           </NextIntlClientProvider>
         </body>
