@@ -71,7 +71,7 @@ Work **in this order**, because later steps depend on earlier ones (tickets need
 
 1. **Operator info**: the `operator.json` header (`name`, `displayName`, `shortName`, `label`, `description`, `websiteUrl`,
    `timetableUrl`, `transportModes`, `currency`, `hotline`, `servicePoint`, `paymentInfo`, `logo`; see reference.md).
-   `pageDescription` (the page's meta/og description, 100–200 characters, advertising everything the page offers) is the exception to this
+   `pageDescription` (the page's meta/og description, 120–160 characters, written for search: see "Writing `pageDescription` for search" in reference.md) is the exception to this
    order: write it **after step 6**, when you know what the page contains (see reference.md).
    A phone number or address published on the operator's official contact page is trusted: it needs no evidence quote.
    **The operator's own numbers come first** for `hotline`: when the contact page lists both the operator's own line

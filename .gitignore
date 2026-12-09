@@ -60,3 +60,6 @@ node_modules/
 # generated Open Graph images (npm run prebuild)
 /public/og/
 /AGENTS.md
+
+# IndexNow key, written by prebuild from INDEXNOW_KEY
+/public/indexnow-key.txt

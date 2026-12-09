@@ -9,7 +9,8 @@ const locale = 'pl'
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'NotFound' })
-  return { title: t('metaTitle') }
+  // One 404.html for every unknown URL: never worth indexing
+  return { title: t('metaTitle'), robots: { index: false, follow: true } }
 }
 
 // Bypasses the locale layouts, so it renders the same shell (header, fonts, providers) itself
