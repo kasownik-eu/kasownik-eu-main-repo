@@ -3,10 +3,12 @@ import { notFound } from 'next/navigation'
 import React from 'react'
 
 import { RenderTemplate } from '@/blocks/RenderTemplate'
+import { JsonLd } from '@/components/site/JsonLd'
 import { getCity, getCityParams, getOperator, getTemplate } from '@/content'
 import { cityHref, type CityParams } from '@/i18n/hrefs'
 import type { Locale } from '@/i18n/routing'
-import { pageMetadata } from '@/seo/pageMetadata'
+import { contentPageJsonLd } from '@/seo/jsonLd'
+import { pageMetadata, pageUrl } from '@/seo/pageMetadata'
 
 type Props = {
   params: Promise<CityParams>
@@ -45,11 +47,34 @@ export const cityPage = (locale: Locale) => ({
     // Every listed operator exists: the content loader rejects dangling references
     const [operator, ...sameCity] = city.operators.map((slug) => getOperator(slug, locale)!)
 
+    const [t, tMeta] = await Promise.all([
+      getTranslations({ locale, namespace: 'CityPage' }),
+      getTranslations({ locale, namespace: 'Metadata' }),
+    ])
+    const url = pageUrl(cityHref(city.params), locale)
+
     return (
-      <RenderTemplate
-        template={getTemplate('city', operator.templates.city)}
-        ctx={{ page: 'city', locale, city, operator, sameCity }}
-      />
+      <>
+        <JsonLd
+          data={contentPageJsonLd({
+            locale,
+            url,
+            name: tMeta('cityTitle', { city: city.name }),
+            verifiedAt: operator.verifiedAt,
+            about: { type: 'City', name: city.name },
+            sources: operator.sources?.items?.map((item) => item.url),
+            // The same trail as the visible breadcrumbs (the country step links to the same list)
+            breadcrumbs: [
+              { name: t('cities'), url: pageUrl({ pathname: '/cities' }, locale) },
+              { name: city.name, url },
+            ],
+          })}
+        />
+        <RenderTemplate
+          template={getTemplate('city', operator.templates.city)}
+          ctx={{ page: 'city', locale, city, operator, sameCity }}
+        />
+      </>
     )
   },
 })

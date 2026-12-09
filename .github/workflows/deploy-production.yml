@@ -24,6 +24,11 @@ jobs:
       NEXT_TELEMETRY_DISABLED: '1'
       # Public origin in canonical, og:image, sitemap and llms.txt; the environment variable of GitHub overrides it
       SITE_URL: ${{ vars.SITE_URL || 'https://kasownik.eu' }}
+      # Search engine ownership tags (optional, a DNS TXT record is the main route) and the IndexNow key:
+      # repository Settings > Environments > main > Environment variables. See docs/seo-launch.md
+      GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+      BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
+      INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -54,6 +59,7 @@ jobs:
           PRIVACY_POLICY_UPDATED_AT: ${{ vars.PRIVACY_POLICY_UPDATED_AT }}
       - run: npm run check:og
       - run: npm run check:llm
+      - run: npm run check:seo
 
       - name: Smoke test
         working-directory: out

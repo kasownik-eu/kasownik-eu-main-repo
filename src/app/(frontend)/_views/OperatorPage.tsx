@@ -3,10 +3,12 @@ import { notFound } from 'next/navigation'
 import React from 'react'
 
 import { RenderTemplate } from '@/blocks/RenderTemplate'
+import { JsonLd } from '@/components/site/JsonLd'
 import { getOperator, getOperatorParams, getTemplate } from '@/content'
 import { operatorHref, type OperatorParams } from '@/i18n/hrefs'
 import type { Locale } from '@/i18n/routing'
-import { pageMetadata } from '@/seo/pageMetadata'
+import { contentPageJsonLd } from '@/seo/jsonLd'
+import { pageMetadata, pageUrl } from '@/seo/pageMetadata'
 
 type Props = {
   params: Promise<OperatorParams>
@@ -48,11 +50,33 @@ export const operatorPage = (locale: Locale) => ({
     const operator = getOperator(slug, locale, country)
     if (!operator) notFound()
 
+    const [t, tMeta] = await Promise.all([
+      getTranslations({ locale, namespace: 'CityPage' }),
+      getTranslations({ locale, namespace: 'Metadata' }),
+    ])
+    const url = pageUrl(operatorHref(operator.params), locale)
+
     return (
-      <RenderTemplate
-        template={getTemplate('operator', operator.templates.operator)}
-        ctx={{ page: 'operator', locale, operator }}
-      />
+      <>
+        <JsonLd
+          data={contentPageJsonLd({
+            locale,
+            url,
+            name: tMeta('operatorTitle', { operator: operator.name }),
+            verifiedAt: operator.verifiedAt,
+            about: { type: 'Organization', name: operator.displayName, url: operator.websiteUrl },
+            sources: operator.sources?.items?.map((item) => item.url),
+            breadcrumbs: [
+              { name: t('operators'), url: pageUrl({ pathname: '/operators' }, locale) },
+              { name: operator.name, url },
+            ],
+          })}
+        />
+        <RenderTemplate
+          template={getTemplate('operator', operator.templates.operator)}
+          ctx={{ page: 'operator', locale, operator }}
+        />
+      </>
     )
   },
 })

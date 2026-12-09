@@ -12,6 +12,7 @@ import { SearchSourceProvider } from '@/search/useSearch'
 import { SITE_URL } from '@/config/site'
 import type { Locale } from '@/i18n/routing'
 import { ogMetadata } from '@/og/meta'
+import { siteWideMetadata } from '@/seo/siteMetadata'
 
 const roboto = Roboto({
   subsets: ['latin', 'latin-ext'],
@@ -37,6 +38,7 @@ export const localeLayout = (locale: Locale) => ({
       metadataBase: new URL(SITE_URL),
       title: t('siteTitle'),
       ...images,
+      ...siteWideMetadata(),
       other: { 'text-scale': 'scale' },
     }
   },
