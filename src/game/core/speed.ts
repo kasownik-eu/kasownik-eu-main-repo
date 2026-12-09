@@ -8,7 +8,8 @@ export const scrollSpeed = (coins: number, t: Tuning) =>
   t.scrollBase + (t.scrollMax - t.scrollBase) * progress(coins, t)
 
 // Bridges and tunnels hold the train back less and less: late in a run the challenge is the obstacles
-export const slowRatio = (coins: number, t: Tuning) => t.slowRatio + (t.slowRatioMax - t.slowRatio) * progress(coins, t)
+export const slowRatio = (coins: number, t: Tuning) =>
+  t.slowRatio + (t.slowRatioMax - t.slowRatio) * progress(coins, t)
 
 export const speeds = (coins: number, t: Tuning) => {
   const scroll = scrollSpeed(coins, t)

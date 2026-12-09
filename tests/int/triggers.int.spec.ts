@@ -20,6 +20,12 @@ describe('game triggers', () => {
   it('needs 5 quick clicks', () => {
     const click = clickStreak()
     expect([0, 100, 200, 300, 400].map(click)).toEqual([false, false, false, false, true])
-    expect([5000, 5100, 5200, 5300, 7000].map(click)).not.toContain(true)
+    expect([5000, 5100, 5200, 5300, 7500].map(click)).not.toContain(true)
+  })
+
+  it('counts the clicks left, starting over after a pause', () => {
+    const click = clickStreak()
+    const left = [0, 100, 200, 5000].map((t) => (click(t), click.left()))
+    expect(left).toEqual([4, 3, 2, 4])
   })
 })

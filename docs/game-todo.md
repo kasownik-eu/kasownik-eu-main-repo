@@ -60,9 +60,43 @@ All numbers are in `tuning` in `src/game/modes/tram.ts`.
 - [x] Tunnel art (one look for crossings and mountains)
 - [x] Animated waves on water (still with reduced motion)
 - [x] 2.5D mountains (snowy ridge); rounded edges of water and mountains
-- [ ] Sound (Web Audio) and particles
+- [X] Sound: see "Sound" below
 - [x] Keep the page out of a sitemap, if one is added
+
+## Sound
+
+Web Audio, no library. Sounds are picked by the owner and attached one by one; each row is filled in when its file arrives (format, source/licence, file in `public/game/audio/`). One-shots can overlap; loops start with the power-up and stop when it ends (also on pause, game over and mute).
+
+| # | Event | Kind | File | Status |
+|---|-------|------|------|--------|
+| 1 | Plus one life (heart, every 100 coins) | one-shot | `1+life.wav` (placeholder) | [x] wired |
+| 2 | Coin collected | one-shot (short, played often: avoid fatigue, maybe vary pitch) | `coin.wav` (placeholder) | [x] wired |
+| 3 | Kasownik collected | one-shot (no loop: requirement changed) | `kasownik.wav` (placeholder) | [x] wired |
+| 4 | Ticket collected and working (immortality) | loop while the effect lasts (not restarted by a second ticket; stops on pause, death, game over) | `ticket.wav` (placeholder) | [x] wired |
+| 5 | Green semaphore collected | one-shot | `green_semaphore.wav` (placeholder) | [x] wired |
+| 6 | Red semaphore collected (the one that kills; a red one knocked down by a ticket is silent) | one-shot | `red_semaphore.wav` (placeholder) | [x] wired |
+| 7 | Tram touches the top bar | one-shot (death cause, game over follows) | `top_bar_dead.wav` (placeholder) | [x] wired |
+| 8 | Tram hits a tree or building | one-shot (death cause, game over follows; a life lost only plays this) | `obstacle_dead.wav` (placeholder) | [x] wired |
+| 9 | Building a bridge (optional) | one-shot when it is built (the track is laid over water, a mountain or itself), not when the nose enters | `bridge.wav` (placeholder) | [x] wired |
+| 10 | Building a tunnel (optional) | one-shot when it is built (the track is laid over water, a mountain or itself), not when the nose enters | `tunnel.wav` (placeholder) | [x] wired |
+| 12 | Tram smashes a tree or building on a ticket | one-shot | `obstacle_ticket_mode.wav` (placeholder) | [x] wired |
+| 11 | Game over (last life lost) | one-shot, after the cause sound | `game_over.wav` (placeholder) | [x] wired |
+
+Decisions:
+
+- Power-up loops never overlap: only the most recently collected power-up (kasownik or ticket) plays its loop; the other one is silent.
+- Picking up the same power-up again (e.g. a second ticket while one is active) does not restart its loop; it runs on until the timer ends.
+- Three death sounds: red semaphore (6), top bar (7) and game over (11). Each cause keeps its own sound; game over (11) is the end-of-run sound, played after the cause sound when the run ends (assumed: it follows, it does not replace). A tree or building hit (8) that only costs a life plays just 8.
+
+Requirements:
+
+- [x] A mute button (in the game header next to restart and close, `src/game/audio/mute.ts`), choice saved in `localStorage`, default on
+- [x] Mute button label and aria text in `messages/{pl,en}.json`
+- [x] The `AudioContext` is created or resumed on the first user gesture (the Play button), browsers block it before
+- [x] Audio code in `src/game/audio/sounds.ts` (`play`, `setMuted`, `unlock`); the pure core only pushes `GameEvent`s to `state.events`, the canvas drains them each frame. Event without a file is silent; loops (`startLoop`, `stopLoop`) come with the ticket sound, if it still loops
+- [x] Sounds are loaded only with the game chunk, not on other pages
+- [x] Pause on tab switch also pauses the loops
 
 ## Tooling
 
-- [ ] E2E needs full Chromium locally: `npx playwright install chromium`
+- [x] E2E needs full Chromium locally: `npx playwright install chromium`
