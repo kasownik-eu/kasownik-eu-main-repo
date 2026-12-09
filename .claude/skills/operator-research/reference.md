@@ -11,7 +11,7 @@ Texts marked `{pl, en}` are `{ "pl": "…", "en": "…" }`: Polish is required, 
 | `shortName` | The abbreviation the operator itself uses (`ZDMiKP`, `ZTM`, `MPK`), otherwise `null`. |
 | `label` | `{pl, en}`, 2–4 words on the operator's role, optionally `· <city>`. Typical values: `Organizator transportu` / `Transport authority` (sets routes, fares, tickets), `Przewoźnik miejski` / `City carrier` (runs vehicles), `Przewoźnik regionalny` / `Regional carrier`, `Związek komunalny` / `Municipal transport union`, `Gminna komunikacja` / `Municipal bus service`. |
 | `description` | `{pl, en}`, 2–3 plain sentences: who it is, which area it serves, which vehicles / what it is responsible for (routes, tickets). No marketing, no prices, no dates that will go stale. |
-| `pageDescription` | `{pl, en}`, **100–200 characters each** (the schema rejects anything else): the text of the operator page's `<meta name="description">`, `og:description` and `twitter:description`, i.e. what a search result or a link preview of the page says. LinkedIn warns below 100 characters. It **advertises the whole page**, not the carrier: it names the operator (`displayName` + city), says what the visitor finds (ticket prices, where and how to buy, how to validate a ticket step by step, zones if the operator has them, contact) and uses only what the page really contains (no zones sentence for an operator with `zones.enabled: false`). Active voice, one or two sentences, no quotation marks or emoji, no marketing superlatives, no prices and no dates (they go stale; the page date is `verifiedAt`). Write `pl` and `en` as two natural texts, not a word-for-word translation. Example: `MZK Opole: aktualne ceny biletów, zakup w aplikacji, automacie i u kierowcy oraz skasowanie biletu krok po kroku. Strefy, zasady przewozu bagażu i kontakt.` (count the characters: `node -e 'console.log(process.argv[1].length)' "<text>"`). Write it **last**, after `tickets.json`, `purchase.json` and `zones.json`, so it matches what is on the page. Without it the page uses a generic sentence. |
+| `pageDescription` | `{pl, en}`, **aim for 120–160 characters each** (the schema accepts 100–200, but search results cut the text at about 155–160 characters on desktop and about 120 on mobile; a longer text is truncated and its tail is wasted, so everything that matters goes first; see "Writing `pageDescription` for search" below): the text of the operator page's `<meta name="description">`, `og:description` and `twitter:description`, i.e. what a search result or a link preview of the page says. LinkedIn warns below 100 characters. It **advertises the whole page**, not the carrier: it names the operator (`displayName` + city), says what the visitor finds (ticket prices, where and how to buy, how to validate a ticket step by step, zones if the operator has them, contact) and uses only what the page really contains (no zones sentence for an operator with `zones.enabled: false`). Active voice, one or two sentences, no quotation marks or emoji, no marketing superlatives, no prices and no dates (they go stale; the page date is `verifiedAt`). Write `pl` and `en` as two natural texts, not a word-for-word translation. Example: `MZK Opole: aktualne ceny biletów, zakup w aplikacji, automacie i u kierowcy oraz skasowanie biletu krok po kroku. Strefy, zasady przewozu bagażu i kontakt.` (count the characters: `node -e 'console.log(process.argv[1].length)' "<text>"`). Write it **last**, after `tickets.json`, `purchase.json` and `zones.json`, so it matches what is on the page. Without it the page uses a generic sentence. |
 | `websiteUrl` | Home page, `https://`, canonical host (follow redirects). |
 | `timetableUrl` | Official timetable / journey planner page of the operator, else `null`. |
 | `transportModes` | Only values from the context's `transportModes` (`tram`, `bus`, `metro`, `train`, `trolleybus`, `ferry`), only modes the operator's tickets cover; order: most important first. Night buses, minibuses and replacement buses are `bus`; water trams are `ferry`. |
@@ -20,6 +20,30 @@ Texts marked `{pl, en}` are `{ "pl": "…", "en": "…" }`: Polish is required, 
 | `servicePoint` | `{pl, en}`, the main customer service point: address and opening hours in one line, e.g. `ul. Toruńska 174, pon.–pt. 7:00–18:00` / `174 Toruńska St, Mon–Fri 7:00–18:00`. |
 | `paymentInfo` | `{pl, en}`, short list of accepted ways to pay, e.g. `gotówka, karta, BLIK, aplikacja` / `cash, card, BLIK, app`. |
 | `logo` | `{ "file": "logo.svg", "alt": { "pl": "Logo ZDMiKP", "en": "ZDMiKP logo" } }`; the file must exist in `images/`. |
+
+### Writing `pageDescription` for search
+
+The description is what people read in Google and in AI answers before they open the page. It is not a ranking factor by
+itself, but it decides whether the result is clicked. Rules:
+
+- **120–160 characters.** The first 120 must carry the message; the rest is a bonus that may be cut. Count with `node -e`.
+- **Start with `displayName`** (it is the name people search for, e.g. `MPK Wrocław`), then a colon and what the page answers.
+- **Use the words people type**, naturally: `ceny biletów`, `gdzie kupić bilet`, `jak skasować bilet`, `strefy`; in English
+  `ticket prices`, `where to buy`, `how to validate`. Name the real channels the page covers (the app by name, machines,
+  card at the validator, kiosk). Never repeat a word to stuff keywords: one mention of each idea.
+- **Say only what the page contains.** No zones sentence when `zones.enabled` is false; no channel the operator lacks.
+- **Unique among operators.** What differs between operators is the channel names (`mobiWAWA`, `URBANCARD`, `KMK`, the card
+  name), the zones (`Strefy I–III`) and the special rule (`Start/Stop`): use those. Do not copy another operator's sentence with
+  the name swapped. Check with `npm run research:context` or by grepping the other `pageDescription`s.
+- **Terms**: the glossary applies (`automat biletowy`, `kasownik`, `skasować`; never `biletomat`, even if the operator uses it).
+  English: `validate`, `ticket machine`.
+- **No** prices, dates, superlatives, quotation marks, emoji, calls like "Sprawdź teraz!".
+- Write `pl` and `en` for the same intent, each as natural text (the English one is for English searches, not a translation exercise).
+- **Check** (do it before finishing): length 120–160 in both languages; starts with `displayName`; the first 120 characters
+  already say prices + where to buy + how to validate; no `biletomat`; not equal to any other operator's text.
+
+`displayName` is also the SEO name of the operator, so besides the Open Graph rules it must be **what people search**
+(`MPK Kraków`, `ZTM Warszawa`, not the legal name).
 
 ## Operator slug (discover)
 

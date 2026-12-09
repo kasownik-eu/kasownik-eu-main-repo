@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 
 import { getCity, getCityParams, getOperator, getOperatorParams, getRegionSlugs } from '@/content'
+import { SITE_NOINDEX } from '@/config/site'
 import { cityHref, operatorHref } from '@/i18n/hrefs'
 import { routing, type Locale } from '@/i18n/routing'
 import { pageUrl, type Route } from '@/seo/pageMetadata'
@@ -14,6 +15,9 @@ export const dynamic = 'force-static'
 type Entry = MetadataRoute.Sitemap[number]
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  // Staging: every page is noindex, so the sitemap lists nothing
+  if (SITE_NOINDEX) return []
+
   const main = routing.defaultLocale
   const entries: Entry[] = []
   const add = (route: (locale: Locale) => Route, lastModified?: string | null) => {
@@ -22,7 +26,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
         url: pageUrl(route(locale), locale),
         ...(lastModified ? { lastModified } : {}),
         alternates: {
-          languages: Object.fromEntries(routing.locales.map((l) => [l, pageUrl(route(l), l)])),
+          languages: {
+            ...Object.fromEntries(routing.locales.map((l) => [l, pageUrl(route(l), l)])),
+            'x-default': pageUrl(route(main), main),
+          },
         },
       })
     }

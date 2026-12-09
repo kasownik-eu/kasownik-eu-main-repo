@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 
-import { SITE_AUTHOR, SITE_URL } from '@/config/site'
+import { SITE_AUTHOR, SITE_NOINDEX, SITE_URL } from '@/config/site'
 import { getRegionSlugs } from '@/content'
 import type { cityHref, operatorHref } from '@/i18n/hrefs'
 import { getPathname } from '@/i18n/navigation'
@@ -40,7 +40,7 @@ type Options = {
   date?: string | null
   // The page has a Markdown twin (<URL>index.html.md) for language models: advertised as <link rel="alternate">
   markdown?: boolean
-  // Hidden pages (the game) stay out of search results
+  // Hidden pages (the game) stay out of search results; on staging (SITE_NOINDEX) every page does
   noindex?: boolean
   // Languages the page exists in, when not all of them
   locales?: readonly Locale[]
@@ -78,11 +78,18 @@ export const pageMetadata = async ({
   return {
     title,
     description,
-    ...(noindex ? { robots: { index: false, follow: false } } : {}),
+    ...(noindex || SITE_NOINDEX ? { robots: { index: false, follow: false } } : {}),
     authors: [{ name: SITE_AUTHOR, url: SITE_URL }],
     alternates: {
       canonical: url,
-      languages: Object.fromEntries(locales.map((l) => [l, pageUrl(routeIn(l), l)])),
+      languages: {
+        ...Object.fromEntries(locales.map((l) => [l, pageUrl(routeIn(l), l)])),
+        // A page that exists in several languages names the default one for everybody else; a one-language page
+        // (the privacy policy) has nothing to choose between
+        ...(locales.length > 1 && locales.includes(routing.defaultLocale)
+          ? { 'x-default': pageUrl(routeIn(routing.defaultLocale), routing.defaultLocale) }
+          : {}),
+      },
       ...(markdown ? { types: { [MARKDOWN_TYPE]: `${url}${MARKDOWN_FILE}` } } : {}),
     },
     openGraph: {

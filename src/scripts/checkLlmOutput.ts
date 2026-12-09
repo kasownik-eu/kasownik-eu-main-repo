@@ -2,7 +2,7 @@ import 'dotenv/config' // SITE_URL from .env, as `next build` reads it; must sta
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 
-import { SITE_URL } from '@/config/site'
+import { SITE_NOINDEX, SITE_URL } from '@/config/site'
 import { getCityParams, getOperatorParams } from '@/content'
 import { cityHref, operatorHref } from '@/i18n/hrefs'
 import { routing } from '@/i18n/routing'
@@ -43,7 +43,8 @@ const linksIn = (text: string) => [...text.matchAll(siteLink)].map((match) => ma
 const robots = read(path.join(out, 'robots.txt'))
 if (!robots) fail('robots.txt is missing')
 else {
-  if (!robots.includes(`Sitemap: ${SITE_URL}/sitemap.xml`))
+  // Staging (SITE_NOINDEX): every page is noindex, so there is no sitemap line and the sitemap is empty
+  if (!SITE_NOINDEX && !robots.includes(`Sitemap: ${SITE_URL}/sitemap.xml`))
     fail('robots.txt does not name the sitemap')
   if (/^\s*Disallow:\s*\/\s*$/m.test(robots)) fail('robots.txt blocks the whole site')
 }

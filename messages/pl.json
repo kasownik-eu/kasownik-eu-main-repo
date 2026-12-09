@@ -4,6 +4,7 @@
     "privacyDescription": "Polityka prywatności serwisu Kasownik.eu: kto jest administratorem danych, jakie dane przetwarzamy, po co, jak długo i jakie masz prawa.",
     "siteTitle": "Kasownik",
     "cityTitle": "{city} — bilety i transport miejski",
+    "cityTitleInRegion": "{city} ({region}) — bilety i transport miejski",
     "citiesTitle": "Miasta",
     "operatorTitle": "{operator} — bilety i transport miejski",
     "operatorsTitle": "Przewoźnicy",
