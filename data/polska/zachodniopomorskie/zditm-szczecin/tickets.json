@@ -1,0 +1,842 @@
+{
+  "tickets": [
+    {
+      "category": "single",
+      "name": {
+        "pl": "15-minutowy",
+        "en": "15-minute"
+      },
+      "validity": {
+        "pl": "15 minut",
+        "en": "15 minutes"
+      },
+      "scope": {
+        "pl": "Cała sieć, bez linii turystycznych",
+        "en": "Whole network, excluding tourist lines"
+      },
+      "priceNormal": 3,
+      "priceReduced": 1.5,
+      "whereToBuy": {
+        "pl": "automat biletowy, kasa biletowa ZDiTM, punkt sprzedaży, aplikacja, Szczecińska Karta Aglomeracyjna (e-portmonetka)",
+        "en": "ticket machine, ZDiTM ticket office, point of sale, app, Szczecin Agglomeration Card (e-wallet)"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "app-activate-in-vehicle",
+        "vehicle-validated",
+        "city-card-start-stop"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "30-minutowy",
+        "en": "30-minute"
+      },
+      "validity": {
+        "pl": "30 minut",
+        "en": "30 minutes"
+      },
+      "scope": {
+        "pl": "Cała sieć, bez linii turystycznych",
+        "en": "Whole network, excluding tourist lines"
+      },
+      "priceNormal": 4,
+      "priceReduced": 2,
+      "whereToBuy": {
+        "pl": "automat biletowy, kasa biletowa ZDiTM, punkt sprzedaży, aplikacja, Szczecińska Karta Aglomeracyjna (e-portmonetka)",
+        "en": "ticket machine, ZDiTM ticket office, point of sale, app, Szczecin Agglomeration Card (e-wallet)"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "app-activate-in-vehicle",
+        "vehicle-validated",
+        "city-card-start-stop"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "60-minutowy",
+        "en": "60-minute"
+      },
+      "validity": {
+        "pl": "60 minut",
+        "en": "60 minutes"
+      },
+      "scope": {
+        "pl": "Cała sieć, bez linii turystycznych",
+        "en": "Whole network, excluding tourist lines"
+      },
+      "priceNormal": 6,
+      "priceReduced": 3,
+      "whereToBuy": {
+        "pl": "automat biletowy, kasa biletowa ZDiTM, punkt sprzedaży, aplikacja, Szczecińska Karta Aglomeracyjna (e-portmonetka)",
+        "en": "ticket machine, ZDiTM ticket office, point of sale, app, Szczecin Agglomeration Card (e-wallet)"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "app-activate-in-vehicle",
+        "vehicle-validated",
+        "city-card-start-stop"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "120-minutowy",
+        "en": "120-minute"
+      },
+      "validity": {
+        "pl": "120 minut",
+        "en": "120 minutes"
+      },
+      "scope": {
+        "pl": "Cała sieć, bez linii turystycznych",
+        "en": "Whole network, excluding tourist lines"
+      },
+      "priceNormal": 7,
+      "priceReduced": 3.5,
+      "whereToBuy": {
+        "pl": "automat biletowy, kasa biletowa ZDiTM, punkt sprzedaży, aplikacja, Szczecińska Karta Aglomeracyjna (e-portmonetka)",
+        "en": "ticket machine, ZDiTM ticket office, point of sale, app, Szczecin Agglomeration Card (e-wallet)"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "app-activate-in-vehicle",
+        "vehicle-validated",
+        "city-card-start-stop"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Pospieszny 15-minutowy",
+        "en": "Express 15-minute"
+      },
+      "validity": {
+        "pl": "15 minut",
+        "en": "15 minutes"
+      },
+      "scope": {
+        "pl": "Linie pospieszne, bez linii turystycznych",
+        "en": "Express lines, excluding tourist lines"
+      },
+      "priceNormal": 6,
+      "priceReduced": 3,
+      "whereToBuy": {
+        "pl": "automat biletowy, kasa biletowa ZDiTM, punkt sprzedaży",
+        "en": "ticket machine, ZDiTM ticket office, point of sale"
+      },
+      "pairs": [
+        "paper-unvalidated"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Pospieszny 30-minutowy",
+        "en": "Express 30-minute"
+      },
+      "validity": {
+        "pl": "30 minut",
+        "en": "30 minutes"
+      },
+      "scope": {
+        "pl": "Linie pospieszne, bez linii turystycznych",
+        "en": "Express lines, excluding tourist lines"
+      },
+      "priceNormal": 8,
+      "priceReduced": 4,
+      "whereToBuy": {
+        "pl": "automat biletowy, kasa biletowa ZDiTM, punkt sprzedaży",
+        "en": "ticket machine, ZDiTM ticket office, point of sale"
+      },
+      "pairs": [
+        "paper-unvalidated"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Pospieszny 60-minutowy",
+        "en": "Express 60-minute"
+      },
+      "validity": {
+        "pl": "60 minut",
+        "en": "60 minutes"
+      },
+      "scope": {
+        "pl": "Linie pospieszne, bez linii turystycznych",
+        "en": "Express lines, excluding tourist lines"
+      },
+      "priceNormal": 12,
+      "priceReduced": 6,
+      "whereToBuy": {
+        "pl": "automat biletowy, kasa biletowa ZDiTM, punkt sprzedaży",
+        "en": "ticket machine, ZDiTM ticket office, point of sale"
+      },
+      "pairs": [
+        "paper-unvalidated"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Karnet 10 przejazdów, 15 minut",
+        "en": "10-ride pass, 15 minutes"
+      },
+      "validity": {
+        "pl": "10 przejazdów po 15 minut",
+        "en": "10 rides of 15 minutes"
+      },
+      "scope": {
+        "pl": "Cała sieć, bez linii turystycznych",
+        "en": "Whole network, excluding tourist lines"
+      },
+      "priceNormal": 27,
+      "priceReduced": 13.5,
+      "whereToBuy": {
+        "pl": "kasa biletowa ZDiTM, punkt sprzedaży",
+        "en": "ZDiTM ticket office, point of sale"
+      },
+      "pairs": [
+        "paper-unvalidated"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Karnet 10 przejazdów, 30 minut",
+        "en": "10-ride pass, 30 minutes"
+      },
+      "validity": {
+        "pl": "10 przejazdów po 30 minut",
+        "en": "10 rides of 30 minutes"
+      },
+      "scope": {
+        "pl": "Cała sieć, bez linii turystycznych",
+        "en": "Whole network, excluding tourist lines"
+      },
+      "priceNormal": 36,
+      "priceReduced": 18,
+      "whereToBuy": {
+        "pl": "kasa biletowa ZDiTM, punkt sprzedaży",
+        "en": "ZDiTM ticket office, point of sale"
+      },
+      "pairs": [
+        "paper-unvalidated"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Karnet 10 przejazdów, 60 minut",
+        "en": "10-ride pass, 60 minutes"
+      },
+      "validity": {
+        "pl": "10 przejazdów po 60 minut",
+        "en": "10 rides of 60 minutes"
+      },
+      "scope": {
+        "pl": "Cała sieć, bez linii turystycznych",
+        "en": "Whole network, excluding tourist lines"
+      },
+      "priceNormal": 54,
+      "priceReduced": 27,
+      "whereToBuy": {
+        "pl": "kasa biletowa ZDiTM, punkt sprzedaży",
+        "en": "ZDiTM ticket office, point of sale"
+      },
+      "pairs": [
+        "paper-unvalidated"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Karnet pospieszny 10 przejazdów, 15 minut",
+        "en": "Express 10-ride pass, 15 minutes"
+      },
+      "validity": {
+        "pl": "10 przejazdów po 15 minut",
+        "en": "10 rides of 15 minutes"
+      },
+      "scope": {
+        "pl": "Linie pospieszne, bez linii turystycznych",
+        "en": "Express lines, excluding tourist lines"
+      },
+      "priceNormal": 54,
+      "priceReduced": 27,
+      "whereToBuy": {
+        "pl": "kasa biletowa ZDiTM, punkt sprzedaży",
+        "en": "ZDiTM ticket office, point of sale"
+      },
+      "pairs": [
+        "paper-unvalidated"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Karnet pospieszny 10 przejazdów, 30 minut",
+        "en": "Express 10-ride pass, 30 minutes"
+      },
+      "validity": {
+        "pl": "10 przejazdów po 30 minut",
+        "en": "10 rides of 30 minutes"
+      },
+      "scope": {
+        "pl": "Linie pospieszne, bez linii turystycznych",
+        "en": "Express lines, excluding tourist lines"
+      },
+      "priceNormal": 72,
+      "priceReduced": 36,
+      "whereToBuy": {
+        "pl": "kasa biletowa ZDiTM, punkt sprzedaży",
+        "en": "ZDiTM ticket office, point of sale"
+      },
+      "pairs": [
+        "paper-unvalidated"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Karnet pospieszny 10 przejazdów, 60 minut",
+        "en": "Express 10-ride pass, 60 minutes"
+      },
+      "validity": {
+        "pl": "10 przejazdów po 60 minut",
+        "en": "10 rides of 60 minutes"
+      },
+      "scope": {
+        "pl": "Linie pospieszne, bez linii turystycznych",
+        "en": "Express lines, excluding tourist lines"
+      },
+      "priceNormal": 108,
+      "priceReduced": 54,
+      "whereToBuy": {
+        "pl": "kasa biletowa ZDiTM, punkt sprzedaży",
+        "en": "ZDiTM ticket office, point of sale"
+      },
+      "pairs": [
+        "paper-unvalidated"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "Dobowy (24 godziny)",
+        "en": "24-hour"
+      },
+      "validity": {
+        "pl": "24 godziny",
+        "en": "24 hours"
+      },
+      "scope": {
+        "pl": "Cała sieć, bez linii turystycznych",
+        "en": "Whole network, excluding tourist lines"
+      },
+      "priceNormal": 15,
+      "priceReduced": 7.5,
+      "whereToBuy": {
+        "pl": "automat biletowy, kasa biletowa ZDiTM, punkt sprzedaży",
+        "en": "ticket machine, ZDiTM ticket office, point of sale"
+      },
+      "pairs": [
+        "paper-unvalidated-timed",
+        "vehicle-validated-timed"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "5-dobowy (120 godzin)",
+        "en": "5-day (120 hours)"
+      },
+      "validity": {
+        "pl": "120 godzin",
+        "en": "120 hours"
+      },
+      "scope": {
+        "pl": "Cała sieć, bez linii turystycznych",
+        "en": "Whole network, excluding tourist lines"
+      },
+      "priceNormal": 46,
+      "priceReduced": 23,
+      "whereToBuy": {
+        "pl": "automat biletowy, kasa biletowa ZDiTM, punkt sprzedaży",
+        "en": "ticket machine, ZDiTM ticket office, point of sale"
+      },
+      "pairs": [
+        "paper-unvalidated-timed",
+        "vehicle-validated-timed"
+      ]
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "10-dobowy (240 godzin)",
+        "en": "10-day (240 hours)"
+      },
+      "validity": {
+        "pl": "240 godzin",
+        "en": "240 hours"
+      },
+      "scope": {
+        "pl": "Cała sieć, bez linii turystycznych",
+        "en": "Whole network, excluding tourist lines"
+      },
+      "priceNormal": 75,
+      "priceReduced": 37.5,
+      "whereToBuy": {
+        "pl": "automat biletowy na przystanku, kasa biletowa ZDiTM, punkt sprzedaży",
+        "en": "stop ticket machine, ZDiTM ticket office, point of sale"
+      },
+      "pairs": [
+        "paper-unvalidated-timed"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "Rodzinny weekendowy – wielodniowy",
+        "en": "Family weekend multi-day"
+      },
+      "validity": {
+        "pl": "weekend lub dni wolne od pracy",
+        "en": "weekend or days off work"
+      },
+      "scope": {
+        "pl": "Linie dzienne, bez linii turystycznych",
+        "en": "Day lines, excluding tourist lines"
+      },
+      "priceNormal": 21,
+      "whereToBuy": {
+        "pl": "automat biletowy, kasa biletowa ZDiTM, punkt sprzedaży",
+        "en": "ticket machine, ZDiTM ticket office, point of sale"
+      },
+      "pairs": [
+        "paper-unvalidated-timed",
+        "vehicle-validated-timed"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Grupowy do 15 osób + 1 opiekun",
+        "en": "Group of up to 15 people + 1 carer"
+      },
+      "validity": {
+        "pl": "1 godzina",
+        "en": "1 hour"
+      },
+      "scope": {
+        "pl": "Cała sieć, bez linii turystycznych",
+        "en": "Whole network, excluding tourist lines"
+      },
+      "priceNormal": 26,
+      "whereToBuy": {
+        "pl": "automat biletowy, kasa biletowa ZDiTM, punkt sprzedaży",
+        "en": "ticket machine, ZDiTM ticket office, point of sale"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "vehicle-validated"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Grupowy do 25 osób + 2 opiekunów",
+        "en": "Group of up to 25 people + 2 carers"
+      },
+      "validity": {
+        "pl": "1 godzina",
+        "en": "1 hour"
+      },
+      "scope": {
+        "pl": "Cała sieć, bez linii turystycznych",
+        "en": "Whole network, excluding tourist lines"
+      },
+      "priceNormal": 37,
+      "whereToBuy": {
+        "pl": "automat biletowy, kasa biletowa ZDiTM, punkt sprzedaży",
+        "en": "ticket machine, ZDiTM ticket office, point of sale"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "vehicle-validated"
+      ]
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "Turystyczny",
+        "en": "Tourist"
+      },
+      "validity": {
+        "pl": "wakacyjne linie turystyczne",
+        "en": "summer tourist lines"
+      },
+      "scope": {
+        "pl": "Linie turystyczne 0, 50 i 100",
+        "en": "Tourist lines 0, 50 and 100"
+      },
+      "priceNormal": 5,
+      "priceReduced": 3.7
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny imienny na jedną linię zwykłą dzienną",
+        "en": "Monthly named, one regular day line"
+      },
+      "validity": {
+        "pl": "1 miesiąc",
+        "en": "1 month"
+      },
+      "scope": {
+        "pl": "Jedna wybrana linia zwykła dzienna",
+        "en": "One chosen regular day line"
+      },
+      "priceNormal": 80,
+      "priceReduced": 40,
+      "whereToBuy": {
+        "pl": "kasa biletowa ZDiTM, biletomat stacjonarny, strona internetowa SKA, aplikacja",
+        "en": "ZDiTM ticket office, stationary ticket machine, SKA website, app"
+      },
+      "pairs": [
+        "paper-period-named",
+        "app-period",
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny imienny sieciowy, linie zwykłe dzienne i nocne",
+        "en": "Monthly named network, regular day and night lines"
+      },
+      "validity": {
+        "pl": "1 miesiąc",
+        "en": "1 month"
+      },
+      "scope": {
+        "pl": "Linie zwykłe dzienne i nocne, bez linii turystycznych",
+        "en": "Regular day and night lines, excluding tourist lines"
+      },
+      "priceNormal": 100,
+      "priceReduced": 50,
+      "whereToBuy": {
+        "pl": "kasa biletowa ZDiTM, biletomat stacjonarny, strona internetowa SKA, aplikacja",
+        "en": "ZDiTM ticket office, stationary ticket machine, SKA website, app"
+      },
+      "pairs": [
+        "paper-period-named",
+        "app-period",
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny imienny na jedną linię pospieszną",
+        "en": "Monthly named, one express line"
+      },
+      "validity": {
+        "pl": "1 miesiąc",
+        "en": "1 month"
+      },
+      "scope": {
+        "pl": "Jedna wybrana linia pospieszna",
+        "en": "One chosen express line"
+      },
+      "priceNormal": 90,
+      "priceReduced": 45,
+      "whereToBuy": {
+        "pl": "kasa biletowa ZDiTM, biletomat stacjonarny, strona internetowa SKA, aplikacja",
+        "en": "ZDiTM ticket office, stationary ticket machine, SKA website, app"
+      },
+      "pairs": [
+        "paper-period-named",
+        "app-period",
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny imienny sieciowy, wszystkie linie",
+        "en": "Monthly named network, all lines"
+      },
+      "validity": {
+        "pl": "1 miesiąc",
+        "en": "1 month"
+      },
+      "scope": {
+        "pl": "Wszystkie linie, bez linii turystycznych",
+        "en": "All lines, excluding tourist lines"
+      },
+      "priceNormal": 140,
+      "priceReduced": 70,
+      "whereToBuy": {
+        "pl": "kasa biletowa ZDiTM, biletomat stacjonarny, strona internetowa SKA, aplikacja",
+        "en": "ZDiTM ticket office, stationary ticket machine, SKA website, app"
+      },
+      "pairs": [
+        "paper-period-named",
+        "app-period",
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny sieciowy na okaziciela",
+        "en": "Monthly network, bearer"
+      },
+      "validity": {
+        "pl": "1 miesiąc",
+        "en": "1 month"
+      },
+      "scope": {
+        "pl": "Wszystkie linie, bez linii turystycznych",
+        "en": "All lines, excluding tourist lines"
+      },
+      "priceNormal": 150,
+      "whereToBuy": {
+        "pl": "kasa biletowa ZDiTM, biletomat stacjonarny",
+        "en": "ZDiTM ticket office, stationary ticket machine"
+      },
+      "pairs": [
+        "paper-period-bearer",
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Trzymiesięczny imienny na jedną linię zwykłą dzienną",
+        "en": "Three-month named, one regular day line"
+      },
+      "validity": {
+        "pl": "3 miesiące",
+        "en": "3 months"
+      },
+      "scope": {
+        "pl": "Jedna wybrana linia zwykła dzienna",
+        "en": "One chosen regular day line"
+      },
+      "priceNormal": 220,
+      "priceReduced": 110,
+      "whereToBuy": {
+        "pl": "kasa biletowa ZDiTM, biletomat stacjonarny, strona internetowa SKA, aplikacja",
+        "en": "ZDiTM ticket office, stationary ticket machine, SKA website, app"
+      },
+      "pairs": [
+        "paper-period-named",
+        "app-period",
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Trzymiesięczny imienny sieciowy, linie zwykłe dzienne i nocne",
+        "en": "Three-month named network, regular day and night lines"
+      },
+      "validity": {
+        "pl": "3 miesiące",
+        "en": "3 months"
+      },
+      "scope": {
+        "pl": "Linie zwykłe dzienne i nocne, bez linii turystycznych",
+        "en": "Regular day and night lines, excluding tourist lines"
+      },
+      "priceNormal": 278,
+      "priceReduced": 139,
+      "whereToBuy": {
+        "pl": "kasa biletowa ZDiTM, biletomat stacjonarny, strona internetowa SKA, aplikacja",
+        "en": "ZDiTM ticket office, stationary ticket machine, SKA website, app"
+      },
+      "pairs": [
+        "paper-period-named",
+        "app-period",
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Trzymiesięczny imienny na jedną linię pospieszną",
+        "en": "Three-month named, one express line"
+      },
+      "validity": {
+        "pl": "3 miesiące",
+        "en": "3 months"
+      },
+      "scope": {
+        "pl": "Jedna wybrana linia pospieszna",
+        "en": "One chosen express line"
+      },
+      "priceNormal": 248,
+      "priceReduced": 124,
+      "whereToBuy": {
+        "pl": "kasa biletowa ZDiTM, biletomat stacjonarny, strona internetowa SKA, aplikacja",
+        "en": "ZDiTM ticket office, stationary ticket machine, SKA website, app"
+      },
+      "pairs": [
+        "paper-period-named",
+        "app-period",
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Trzymiesięczny imienny sieciowy, wszystkie linie",
+        "en": "Three-month named network, all lines"
+      },
+      "validity": {
+        "pl": "3 miesiące",
+        "en": "3 months"
+      },
+      "scope": {
+        "pl": "Wszystkie linie, bez linii turystycznych",
+        "en": "All lines, excluding tourist lines"
+      },
+      "priceNormal": 400,
+      "priceReduced": 200,
+      "whereToBuy": {
+        "pl": "kasa biletowa ZDiTM, biletomat stacjonarny, strona internetowa SKA, aplikacja",
+        "en": "ZDiTM ticket office, stationary ticket machine, SKA website, app"
+      },
+      "pairs": [
+        "paper-period-named",
+        "app-period",
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Senior 6-miesięczny",
+        "en": "Senior 6-month"
+      },
+      "validity": {
+        "pl": "6 miesięcy",
+        "en": "6 months"
+      },
+      "scope": {
+        "pl": "Wszystkie linie, bez linii turystycznych",
+        "en": "All lines, excluding tourist lines"
+      },
+      "priceNormal": 60
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Senior 12-miesięczny",
+        "en": "Senior 12-month"
+      },
+      "validity": {
+        "pl": "12 miesięcy",
+        "en": "12 months"
+      },
+      "scope": {
+        "pl": "Wszystkie linie, bez linii turystycznych",
+        "en": "All lines, excluding tourist lines"
+      },
+      "priceNormal": 105
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Aktywizujący bezrobotnych",
+        "en": "For the unemployed"
+      },
+      "validity": {
+        "pl": "1 miesiąc",
+        "en": "1 month"
+      },
+      "scope": {
+        "pl": "Linie zwykłe dzienne, pon.–sob.",
+        "en": "Regular day lines, Mon–Sat"
+      },
+      "priceNormal": 65
+    }
+  ],
+  "luggage": [
+    {
+      "type": "luggage",
+      "item": {
+        "pl": "Bagaż",
+        "en": "Luggage"
+      },
+      "note": {
+        "pl": "do 100×50×100 cm",
+        "en": "up to 100×50×100 cm"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
+      },
+      "conditions": {
+        "pl": "Suma wymiarów do 250 cm. Większe rzeczy są zabronione i podlegają opłacie dodatkowej.",
+        "en": "Sum of dimensions up to 250 cm. Larger items are not allowed and incur an additional fee."
+      }
+    },
+    {
+      "type": "bike",
+      "item": {
+        "pl": "Rower",
+        "en": "Bike"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
+      },
+      "conditions": {
+        "pl": "Limit wymiarów bagażu nie dotyczy rowerów.",
+        "en": "The luggage size limit does not apply to bikes."
+      }
+    },
+    {
+      "type": "pet",
+      "item": {
+        "pl": "Pies i inne zwierzęta domowe",
+        "en": "Dogs and other pets"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
+      },
+      "conditions": {
+        "pl": "Pies na smyczy i w kagańcu, inne zwierzęta w klatce. Nie sadzaj zwierzęcia na siedzeniu.",
+        "en": "Dogs on a lead and muzzled, other animals in a cage. Do not put the animal on a seat."
+      }
+    },
+    {
+      "type": "stroller",
+      "item": {
+        "pl": "Wózek dziecięcy i inwalidzki",
+        "en": "Stroller and wheelchair"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
+      },
+      "conditions": {
+        "pl": "Limit wymiarów bagażu nie dotyczy wózków.",
+        "en": "The luggage size limit does not apply to strollers and wheelchairs."
+      }
+    }
+  ],
+  "rulesNote": {
+    "pl": "Bilet czasowy jest ważny od chwili skasowania. Bilet z automatu w pojeździe jest już skasowany, a bilet z automatu stacjonarnego skasuj po wejściu do pojazdu.",
+    "en": "A time ticket is valid from the moment it is validated. A ticket from a vehicle machine is already validated; validate a stationary machine ticket after boarding."
+  },
+  "rulesUrl": "https://www.zditm.szczecin.pl/pl/pasazer/przepisy"
+}

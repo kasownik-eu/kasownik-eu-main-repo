@@ -1,0 +1,36 @@
+{
+  "enabled": true,
+  "items": [
+    {
+      "name": {
+        "pl": "Strefa I",
+        "en": "Zone I"
+      },
+      "covers": {
+        "pl": "Obszar miasta Torunia",
+        "en": "The area of the city of Toruń"
+      }
+    },
+    {
+      "name": {
+        "pl": "Strefa II",
+        "en": "Zone II"
+      },
+      "covers": {
+        "pl": "Gminy sąsiadujące obsługiwane przez MZK: Lubicz, Obrowo i Zławieś Wielka",
+        "en": "Neighbouring municipalities served by MZK: Lubicz, Obrowo and Zławieś Wielka"
+      }
+    }
+  ],
+  "diagram": {
+    "type": "rings"
+  },
+  "noteTitle": {
+    "pl": "Bilet na właściwą strefę",
+    "en": "A ticket for the right zone"
+  },
+  "note": {
+    "pl": "Jeśli masz ważny bilet na jedną strefę, skasuj bilet na drugą strefę najpóźniej na przystanku granicznym.",
+    "en": "If you hold a ticket valid in one zone, validate the ticket for the other zone at the latest at the border stop."
+  }
+}

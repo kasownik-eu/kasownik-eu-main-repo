@@ -1,0 +1,15 @@
+[
+  {
+    "slug": "zielona-gora",
+    "name": {
+      "pl": "Zielona Góra"
+    },
+    "primary": true
+  },
+  {
+    "slug": "zabor",
+    "name": {
+      "pl": "Zabór"
+    }
+  }
+]

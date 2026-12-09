@@ -1,0 +1,593 @@
+{
+  "verifiedAt": "2026-12-09",
+  "facts": [
+    {
+      "file": "tickets",
+      "path": "tickets[0].priceNormal",
+      "value": 5,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "1) 60 minut I + II 5,00 zł 2,50 zł 4,60 zł 2,30 zł 4,20 zł 2,10 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].priceReduced",
+      "value": 2.5,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "1) 60 minut I + II 5,00 zł 2,50 zł 4,60 zł 2,30 zł 4,20 zł 2,10 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].notes.pl",
+      "value": "Bilet mobilny i elektroniczny (na Karcie Miejskiej): 4,60 zł normalny, 2,30 zł ulgowy.",
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "1) 60 minut I + II 5,00 zł 2,50 zł 4,60 zł 2,30 zł 4,20 zł 2,10 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].priceNormal",
+      "value": 8,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "2) 90 minut I + II 8,00 zł 4,00 zł 7,60 zł 3,80 zł 7,20 zł 3,60 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].priceReduced",
+      "value": 4,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "2) 90 minut I + II 8,00 zł 4,00 zł 7,60 zł 3,80 zł 7,20 zł 3,60 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].notes.pl",
+      "value": "Bilet mobilny i elektroniczny (na Karcie Miejskiej): 7,60 zł normalny, 3,80 zł ulgowy.",
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "2) 90 minut I + II 8,00 zł 4,00 zł 7,60 zł 3,80 zł 7,20 zł 3,60 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].priceNormal",
+      "value": 16,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "1) Bilet dobowy - uprawnia do wielokrotnych I + II 16,00 zł 8,00 zł 15,00 zł 7,50 zł 14,00 zł 7,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].priceReduced",
+      "value": 8,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "1) Bilet dobowy - uprawnia do wielokrotnych I + II 16,00 zł 8,00 zł 15,00 zł 7,50 zł 14,00 zł 7,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].notes.pl",
+      "value": "Bilet mobilny i elektroniczny (na Karcie Miejskiej): 15,00 zł normalny, 7,50 zł ulgowy.",
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "1) Bilet dobowy - uprawnia do wielokrotnych I + II 16,00 zł 8,00 zł 15,00 zł 7,50 zł 14,00 zł 7,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].priceNormal",
+      "value": 13,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "2) Rodzinny – uprawnia 1-2 osoby dorosłe podróżujące I 13,00 zł - 12,00 zł - 11,00 zł -"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].notes.pl",
+      "value": "Bilet mobilny i elektroniczny (na Karcie Miejskiej): 12,00 zł normalny.",
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "2) Rodzinny – uprawnia 1-2 osoby dorosłe podróżujące I 13,00 zł - 12,00 zł - 11,00 zł -"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].priceNormal",
+      "value": 18,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "3) Weekendowy – uprawnia 1-2 osoby dorosłe do I 18,00 zł - 17,00 zł - 16,00 zł -"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].notes.pl",
+      "value": "Bilet mobilny i elektroniczny (na Karcie Miejskiej): 17,00 zł normalny.",
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "3) Weekendowy – uprawnia 1-2 osoby dorosłe do I 18,00 zł - 17,00 zł - 16,00 zł -"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].priceNormal",
+      "value": 50,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "4) Bilet tygodniowy - uprawnia 1 osobę do I + II 50,00 zł 25,00 zł 47,00 zł 23,50 zł 46,00 zł 23,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].priceReduced",
+      "value": 25,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "4) Bilet tygodniowy - uprawnia 1 osobę do I + II 50,00 zł 25,00 zł 47,00 zł 23,50 zł 46,00 zł 23,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].notes.pl",
+      "value": "Bilet mobilny i elektroniczny (na Karcie Miejskiej): 47,00 zł normalny, 23,50 zł ulgowy.",
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "4) Bilet tygodniowy - uprawnia 1 osobę do I + II 50,00 zł 25,00 zł 47,00 zł 23,50 zł 46,00 zł 23,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[6].priceNormal",
+      "value": 52,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "5) Bilet grupowy - uprawnia grupę liczącą do 15 osób I 52,00 zł 52,00 zł 50,00 zł 50,00 zł 48,00 zł 48,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[6].priceReduced",
+      "value": 52,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "5) Bilet grupowy - uprawnia grupę liczącą do 15 osób I 52,00 zł 52,00 zł 50,00 zł 50,00 zł 48,00 zł 48,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[6].notes.pl",
+      "value": "Bilet mobilny i elektroniczny (na Karcie Miejskiej): 50,00 zł normalny, 50,00 zł ulgowy.",
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "5) Bilet grupowy - uprawnia grupę liczącą do 15 osób I 52,00 zł 52,00 zł 50,00 zł 50,00 zł 48,00 zł 48,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[7].priceNormal",
+      "value": 52,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "I 52,00 zł 26,00 zł 87,00 zł 43,50 zł 218,00 zł 109,00 zł 174,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[7].priceReduced",
+      "value": 26,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "I 52,00 zł 26,00 zł 87,00 zł 43,50 zł 218,00 zł 109,00 zł 174,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].priceNormal",
+      "value": 87,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "I 52,00 zł 26,00 zł 87,00 zł 43,50 zł 218,00 zł 109,00 zł 174,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].priceReduced",
+      "value": 43.5,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "I 52,00 zł 26,00 zł 87,00 zł 43,50 zł 218,00 zł 109,00 zł 174,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[9].priceNormal",
+      "value": 218,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "I 52,00 zł 26,00 zł 87,00 zł 43,50 zł 218,00 zł 109,00 zł 174,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[9].priceReduced",
+      "value": 109,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "I 52,00 zł 26,00 zł 87,00 zł 43,50 zł 218,00 zł 109,00 zł 174,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[10].priceReduced",
+      "value": 174,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "I 52,00 zł 26,00 zł 87,00 zł 43,50 zł 218,00 zł 109,00 zł 174,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[11].priceNormal",
+      "value": 53,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "I 53,00 zł 26,50 zł 88,00 zł 44,00 zł 220,00 zł 110,00 zł 176,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[11].priceReduced",
+      "value": 26.5,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "I 53,00 zł 26,50 zł 88,00 zł 44,00 zł 220,00 zł 110,00 zł 176,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[12].priceNormal",
+      "value": 88,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "I 53,00 zł 26,50 zł 88,00 zł 44,00 zł 220,00 zł 110,00 zł 176,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[12].priceReduced",
+      "value": 44,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "I 53,00 zł 26,50 zł 88,00 zł 44,00 zł 220,00 zł 110,00 zł 176,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[13].priceNormal",
+      "value": 220,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "I 53,00 zł 26,50 zł 88,00 zł 44,00 zł 220,00 zł 110,00 zł 176,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[13].priceReduced",
+      "value": 110,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "I 53,00 zł 26,50 zł 88,00 zł 44,00 zł 220,00 zł 110,00 zł 176,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[14].priceReduced",
+      "value": 176,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "I 53,00 zł 26,50 zł 88,00 zł 44,00 zł 220,00 zł 110,00 zł 176,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[15].priceNormal",
+      "value": 65,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "I 65,00 zł 32,50 zł 108,00 zł 54,00 zł 270,00 zł 135,00 zł 216,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[15].priceReduced",
+      "value": 32.5,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "I 65,00 zł 32,50 zł 108,00 zł 54,00 zł 270,00 zł 135,00 zł 216,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[16].priceNormal",
+      "value": 108,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "I 65,00 zł 32,50 zł 108,00 zł 54,00 zł 270,00 zł 135,00 zł 216,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[16].priceReduced",
+      "value": 54,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "I 65,00 zł 32,50 zł 108,00 zł 54,00 zł 270,00 zł 135,00 zł 216,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[17].priceNormal",
+      "value": 270,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "I 65,00 zł 32,50 zł 108,00 zł 54,00 zł 270,00 zł 135,00 zł 216,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[17].priceReduced",
+      "value": 135,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "I 65,00 zł 32,50 zł 108,00 zł 54,00 zł 270,00 zł 135,00 zł 216,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[18].priceReduced",
+      "value": 216,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "I 65,00 zł 32,50 zł 108,00 zł 54,00 zł 270,00 zł 135,00 zł 216,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[19].priceNormal",
+      "value": 73,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "I i II 73,00 zł 36,50 zł 121,00 zł 60,50 zł 304,00 zł 152,00 zł 242,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[19].priceReduced",
+      "value": 36.5,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "I i II 73,00 zł 36,50 zł 121,00 zł 60,50 zł 304,00 zł 152,00 zł 242,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[20].priceNormal",
+      "value": 121,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "I i II 73,00 zł 36,50 zł 121,00 zł 60,50 zł 304,00 zł 152,00 zł 242,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[20].priceReduced",
+      "value": 60.5,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "I i II 73,00 zł 36,50 zł 121,00 zł 60,50 zł 304,00 zł 152,00 zł 242,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[21].priceNormal",
+      "value": 304,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "I i II 73,00 zł 36,50 zł 121,00 zł 60,50 zł 304,00 zł 152,00 zł 242,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[21].priceReduced",
+      "value": 152,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "I i II 73,00 zł 36,50 zł 121,00 zł 60,50 zł 304,00 zł 152,00 zł 242,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[22].priceReduced",
+      "value": 242,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "I i II 73,00 zł 36,50 zł 121,00 zł 60,50 zł 304,00 zł 152,00 zł 242,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[23].priceNormal",
+      "value": 95,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "I i II 95,00 zł 47,50 zł 156,00 zł 78,00 zł 392,00 zł 196,00 zł 312,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[23].priceReduced",
+      "value": 47.5,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "I i II 95,00 zł 47,50 zł 156,00 zł 78,00 zł 392,00 zł 196,00 zł 312,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[24].priceNormal",
+      "value": 156,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "I i II 95,00 zł 47,50 zł 156,00 zł 78,00 zł 392,00 zł 196,00 zł 312,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[24].priceReduced",
+      "value": 78,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "I i II 95,00 zł 47,50 zł 156,00 zł 78,00 zł 392,00 zł 196,00 zł 312,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[25].priceNormal",
+      "value": 392,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "I i II 95,00 zł 47,50 zł 156,00 zł 78,00 zł 392,00 zł 196,00 zł 312,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[25].priceReduced",
+      "value": 196,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "I i II 95,00 zł 47,50 zł 156,00 zł 78,00 zł 392,00 zł 196,00 zł 312,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[26].priceReduced",
+      "value": 312,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "I i II 95,00 zł 47,50 zł 156,00 zł 78,00 zł 392,00 zł 196,00 zł 312,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[27].priceNormal",
+      "value": 220,
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf",
+      "quote": "I i II - - 220,00 zł - - - -"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[0]",
+      "value": "paper-unvalidated",
+      "url": "https://bip.torun.pl/attachments/download/50587",
+      "quote": "Bilet papierowy, o którym mowa w ust. 1, należy skasować niezwłocznie po wejściu do pojazdu lub dokonaniu transakcji zakupu w pojeździe"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[1]",
+      "value": "app-active-on-purchase",
+      "url": "https://torun.pl/pl/kup-bilet-przez-komorke",
+      "quote": "Niezwłocznie po wejściu do pojazdu należy uruchomić aplikację w telefonie komórkowym i wybrać odpowiedni bilet z wyświetlanej w telefonie listy, a następnie go skasować (zakupić)."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[2]",
+      "value": "city-card-tap",
+      "url": "https://mzk-torun.pl/bilety/torunska-karta-miejska-jo",
+      "quote": "WAŻNE! Z portmonetki zapłacisz za bilety kupowane przez aplikację mobilną, w kasownikach zamontowanych w pojazdach komunikacji miejskiej oraz w stacjonarnych i mobilnych biletomatach."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].pairs[0]",
+      "value": "paper-unvalidated-timed",
+      "url": "https://bip.torun.pl/attachments/download/50587",
+      "quote": "Bilety czasowe, dobowe, tygodniowe, rodzinne, weekendowe i grupowe kasuje się jednokrotnie, wyłącznie po wejściu do pierwszego pojazdu"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].pairs[1]",
+      "value": "app-active-on-purchase-timed",
+      "url": "https://torun.pl/pl/kup-bilet-przez-komorke",
+      "quote": "Niezwłocznie po wejściu do pojazdu należy uruchomić aplikację w telefonie komórkowym i wybrać odpowiedni bilet z wyświetlanej w telefonie listy, a następnie go skasować (zakupić)."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].pairs[2]",
+      "value": "city-card-tap-timed",
+      "url": "https://mzk-torun.pl/bilety/torunska-karta-miejska-jo",
+      "quote": "WAŻNE! Z portmonetki zapłacisz za bilety kupowane przez aplikację mobilną, w kasownikach zamontowanych w pojazdach komunikacji miejskiej oraz w stacjonarnych i mobilnych biletomatach."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[7].pairs[0]",
+      "value": "city-card-period",
+      "url": "https://bip.torun.pl/attachments/download/50587",
+      "quote": "za pośrednictwem Systemu Karty Miejskiej „JO” (Bilet elektroniczny) lub jednej z dostępnych aplikacji mobilnych (Bilet mobilny)"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[7].pairs[1]",
+      "value": "app-period",
+      "url": "https://bip.torun.pl/attachments/download/50587",
+      "quote": "za pośrednictwem Systemu Karty Miejskiej „JO” (Bilet elektroniczny) lub jednej z dostępnych aplikacji mobilnych (Bilet mobilny)"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].type",
+      "value": "machine",
+      "url": "https://mzk-torun.pl/bilety/torunska-karta-miejska-jo",
+      "quote": "w stacjonarnych i mobilnych biletomatach"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].channels[0]",
+      "value": "machine-print-unvalidated-ticket",
+      "url": "https://bip.torun.pl/attachments/download/50587",
+      "quote": "Bilet papierowy na przejazd nabywa się przed rozpoczęciem podróży w zewnętrznej sieci sprzedaży, w POK, w Biletomatach stacjonarnych lub mobilnych"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].channels[1]",
+      "value": "machine-vehicle-print-unvalidated-ticket",
+      "url": "https://bip.torun.pl/attachments/download/50587",
+      "quote": "Bilet papierowy, o którym mowa w ust. 1, należy skasować niezwłocznie po wejściu do pojazdu lub dokonaniu transakcji zakupu w pojeździe"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].type",
+      "value": "office",
+      "url": "https://mzk-torun.pl/bilety/punkty-sprzedazy-biletow",
+      "quote": "ul. Legionów 220 56 612 18 43 | 8:00 - 15:45(przerwa 12:00 - 12:15) | 9:00 - 16:45(przerwa 12:00 - 12:15)"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].channels[0]",
+      "value": "office",
+      "url": "https://mzk-torun.pl/bilety/punkty-sprzedazy-biletow",
+      "quote": "ul. Legionów 220 56 612 18 43 | 8:00 - 15:45(przerwa 12:00 - 12:15) | 9:00 - 16:45(przerwa 12:00 - 12:15)"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].channels[1]",
+      "value": "partner-shop",
+      "url": "https://bip.torun.pl/attachments/download/50587",
+      "quote": "Bilet papierowy na przejazd nabywa się przed rozpoczęciem podróży w zewnętrznej sieci sprzedaży"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].type",
+      "value": "app",
+      "url": "https://torun.pl/pl/kup-bilet-przez-komorke",
+      "quote": "Pobierz aplikację JO-TORUŃ ze sklepu Google Play"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].channels[0]",
+      "value": "app-operator-active-on-purchase",
+      "url": "https://torun.pl/pl/kup-bilet-przez-komorke",
+      "quote": "Niezwłocznie po wejściu do pojazdu należy uruchomić aplikację w telefonie komórkowym i wybrać odpowiedni bilet z wyświetlanej w telefonie listy, a następnie go skasować (zakupić)."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].params.access",
+      "value": "both",
+      "url": "https://mzk-torun.pl/bilety/torunska-karta-miejska-jo",
+      "quote": "portal użytkownika jo-torun.pl"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].params.webShopUrl",
+      "value": "https://jo-torun.pl/",
+      "url": "https://mzk-torun.pl/bilety/torunska-karta-miejska-jo",
+      "quote": "Przejdź do www.jo-torun.pl"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].type",
+      "value": "app",
+      "url": "https://torun.pl/pl/kup-bilet-przez-komorke",
+      "quote": "Inne aplikacje oferujące bilety komunikacji miejskiej w Toruniu"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].channels[0]",
+      "value": "app-third-party-active-on-purchase",
+      "url": "https://torun.pl/pl/kup-bilet-przez-komorke",
+      "quote": "Niezwłocznie po wejściu do pojazdu należy uruchomić aplikację w telefonie komórkowym i wybrać odpowiedni bilet z wyświetlanej w telefonie listy"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].type",
+      "value": "metrokarta",
+      "url": "https://mzk-torun.pl/bilety/torunska-karta-miejska-jo",
+      "quote": "możliwość zakupu elektronicznych biletów komunikacji miejskiej w Toruniu"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].channels[0]",
+      "value": "city-card-office-or-machine",
+      "url": "https://mzk-torun.pl/bilety/torunska-karta-miejska-jo",
+      "quote": "osobiście w Punkcie Obsługi Klienta"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].params.servicePoint.pl",
+      "value": "Punktu Obsługi Klienta",
+      "url": "https://mzk-torun.pl/bilety/torunska-karta-miejska-jo",
+      "quote": "osobiście w Punkcie Obsługi Klienta"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].params.infoUrl",
+      "value": "https://mzk-torun.pl/bilety/torunska-karta-miejska-jo",
+      "url": "https://mzk-torun.pl/bilety/torunska-karta-miejska-jo",
+      "quote": "JEDNA KARTA - WIELE MOŻLIWOŚCI!"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].params.cityCard.pl",
+      "value": "Toruńską Kartę Miejską JO",
+      "url": "https://mzk-torun.pl/bilety/torunska-karta-miejska-jo",
+      "quote": "CO DAJE CI KARTA MIEJSKA “JO”?:"
+    },
+    {
+      "file": "tickets",
+      "path": "luggage[1].feeText.pl",
+      "value": "dwukrotność ceny biletu normalnego",
+      "url": "https://torun.pl/pl/oplaty-za-przejazdy",
+      "quote": "Przewóz bagażu nie podlega opłacie, za wyjątkiem roweru, za który obowiązuje dwukrotność ceny za bilet normalny za przewóz jednej osoby na danej linii."
+    },
+    {
+      "file": "tickets",
+      "path": "luggage[2].feeText.pl",
+      "value": "cena biletu normalnego; małe zwierzę trzymane na rękach bezpłatnie",
+      "url": "https://torun.pl/pl/oplaty-za-przejazdy",
+      "quote": "Opłacie za przewóz podlegają zwierzęta inne niż małe trzymane na rękach. Cenę za przewóz zwierząt, innych niż małe zwierzęta trzymane na rękach, ustala się w wysokości odpowiadającej cenie biletu normalnego za przewóz jednej osoby na danej linii."
+    },
+    {
+      "file": "zones",
+      "path": "items[0].name.pl",
+      "value": "Strefa I",
+      "url": "https://torun.pl/pl/strefy-taryfowe",
+      "quote": "Strefa I - obejmuje obszar miasta Torunia"
+    },
+    {
+      "file": "zones",
+      "path": "items[1].name.pl",
+      "value": "Strefa II",
+      "url": "https://torun.pl/pl/strefy-taryfowe",
+      "quote": "Strefa II - obejmuje obszar gmin sąsiadujących, obsługiwanych przez toruński MZK - są to gminy: Lubicz, Obrowo oraz Zławieś Wielka"
+    }
+  ]
+}

@@ -1,0 +1,761 @@
+{
+  "verifiedAt": "2026-12-09",
+  "facts": [
+    {
+      "file": "tickets",
+      "path": "tickets[0].priceNormal",
+      "value": 3.4,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/",
+      "quote": "Bilet 20-minutowy strefa 1+2 normalny 3,40 zł ulgowy 1,70 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].priceReduced",
+      "value": 1.7,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/",
+      "quote": "Bilet 20-minutowy strefa 1+2 normalny 3,40 zł ulgowy 1,70 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].priceNormal",
+      "value": 4.4,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/",
+      "quote": "Bilet jednorazowy 75-minutowy strefa 1 normalny 4,40 zł ulgowy 2,20 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].priceReduced",
+      "value": 2.2,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/",
+      "quote": "Bilet jednorazowy 75-minutowy strefa 1 normalny 4,40 zł ulgowy 2,20 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].priceNormal",
+      "value": 7,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/",
+      "quote": "Bilet jednorazowy 90-minutowy strefa 1+2 normalny 7 zł ulgowy 3,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].priceReduced",
+      "value": 3.5,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/",
+      "quote": "Bilet jednorazowy 90-minutowy strefa 1+2 normalny 7 zł ulgowy 3,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].priceReduced",
+      "value": 22,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/",
+      "quote": "Bilet grupowy 75-minutowy strefa 1 10 osób ulgowy 22 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].priceNormal",
+      "value": 15,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/",
+      "quote": "Bilet dobowy (24h) strefa 1 normalny 15 zł ulgowy 7,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].priceReduced",
+      "value": 7.5,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/",
+      "quote": "Bilet dobowy (24h) strefa 1 normalny 15 zł ulgowy 7,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].priceNormal",
+      "value": 26,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/",
+      "quote": "Bilet dobowy (24h) strefa 1+2 normalny 26 zł ulgowy 13 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].priceReduced",
+      "value": 13,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/",
+      "quote": "Bilet dobowy (24h) strefa 1+2 normalny 26 zł ulgowy 13 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[6].priceNormal",
+      "value": 36,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/",
+      "quote": "Bilet 3-dniowy (72h) strefa 1 normalny 36 zł ulgowy 18 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[6].priceReduced",
+      "value": 18,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/",
+      "quote": "Bilet 3-dniowy (72h) strefa 1 normalny 36 zł ulgowy 18 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[7].priceNormal",
+      "value": 57,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/",
+      "quote": "Bilet 3-dniowy (72h) strefa 1+2 normalny 57 zł ulgowy 28,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[7].priceReduced",
+      "value": 28.5,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/",
+      "quote": "Bilet 3-dniowy (72h) strefa 1+2 normalny 57 zł ulgowy 28,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].priceNormal",
+      "value": 24,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/",
+      "quote": "Bilet weekendowy strefa 1+2 normalny 24 zł ulgowy 12 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].priceReduced",
+      "value": 12,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/",
+      "quote": "Bilet weekendowy strefa 1+2 normalny 24 zł ulgowy 12 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[9].priceNormal",
+      "value": 40,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/",
+      "quote": "Bilet weekendowy grupowy strefa 1+2 5 osób normalny 40 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[10].priceNormal",
+      "value": 110,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Imienny 30-dniowy strefa: 1 normalny: 110 zł ulgowy: 55 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[10].priceReduced",
+      "value": 55,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Imienny 30-dniowy strefa: 1 normalny: 110 zł ulgowy: 55 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[11].priceNormal",
+      "value": 112,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Imienny 30-dniowy strefa: 2 normalny: 112 zł ulgowy: 56 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[11].priceReduced",
+      "value": 56,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Imienny 30-dniowy strefa: 2 normalny: 112 zł ulgowy: 56 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[12].priceNormal",
+      "value": 180,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Imienny 30-dniowy strefa: 1+2 normalny: 180 zł ulgowy: 90 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[12].priceReduced",
+      "value": 90,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Imienny 30-dniowy strefa: 1+2 normalny: 180 zł ulgowy: 90 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[13].priceNormal",
+      "value": 98,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Warszawiaka 30-dniowy strefa: 1+2 normalny: 98 zł ulgowy: 49 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[13].priceReduced",
+      "value": 49,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Warszawiaka 30-dniowy strefa: 1+2 normalny: 98 zł ulgowy: 49 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[14].priceReduced",
+      "value": 49,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Bilet Młodego Warszawiaka strefa: 1+2 – ulgowy: 49 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[15].priceNormal",
+      "value": 230,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Na okaziciela 30-dniowy strefa: 1+2 normalny: 230 zł ulgowy: 115 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[15].priceReduced",
+      "value": 115,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Na okaziciela 30-dniowy strefa: 1+2 normalny: 230 zł ulgowy: 115 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[16].priceNormal",
+      "value": 280,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Imienny 90-dniowy strefa: 1 normalny: 280 zł ulgowy: 140 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[16].priceReduced",
+      "value": 140,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Imienny 90-dniowy strefa: 1 normalny: 280 zł ulgowy: 140 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[17].priceNormal",
+      "value": 282,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Imienny 90-dniowy strefa: 2 normalny: 282 zł ulgowy: 141 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[17].priceReduced",
+      "value": 141,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Imienny 90-dniowy strefa: 2 normalny: 282 zł ulgowy: 141 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[18].priceNormal",
+      "value": 460,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Imienny 90-dniowy strefa: 1+2 normalny: 460 zł ulgowy: 230 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[18].priceReduced",
+      "value": 230,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Imienny 90-dniowy strefa: 1+2 normalny: 460 zł ulgowy: 230 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[19].priceNormal",
+      "value": 250,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Warszawiaka 90-dniowy strefa: 1+2 normalny: 250 zł ulgowy: 125 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[19].priceReduced",
+      "value": 125,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Warszawiaka 90-dniowy strefa: 1+2 normalny: 250 zł ulgowy: 125 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[20].priceReduced",
+      "value": 125,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Bilet Młodego Warszawiaka strefa: 1+2 – ulgowy: 125 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[21].priceNormal",
+      "value": 600,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Na okaziciela 90-dniowy strefa: 1+2 normalny: 600 zł ulgowy: 300 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[21].priceReduced",
+      "value": 300,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Na okaziciela 90-dniowy strefa: 1+2 normalny: 600 zł ulgowy: 300 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[22].priceNormal",
+      "value": 98,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Imienny 30-dniowy Warszawa+ I próg dofinansowania strefa: 2 normalny: 98 zł ulgowy: 49 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[22].priceReduced",
+      "value": 49,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Imienny 30-dniowy Warszawa+ I próg dofinansowania strefa: 2 normalny: 98 zł ulgowy: 49 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[22].notes.pl",
+      "value": "Oferta Warszawa+ dla pasażerów rozliczających się z podatków w gminie, która podpisała porozumienie z ZTM.",
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "WARSZAWA+ to oferta dla pasażerów rozliczających się z podatków w gminie, która podpisała porozumienie z Zarządem Transportu Miejskiego."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[23].priceNormal",
+      "value": 166,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Imienny 30-dniowy Warszawa+ I próg dofinansowania strefa: 1+2 normalny: 166 zł ulgowy: 83 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[23].priceReduced",
+      "value": 83,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Imienny 30-dniowy Warszawa+ I próg dofinansowania strefa: 1+2 normalny: 166 zł ulgowy: 83 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[23].notes.pl",
+      "value": "Oferta Warszawa+ dla pasażerów rozliczających się z podatków w gminie, która podpisała porozumienie z ZTM.",
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "WARSZAWA+ to oferta dla pasażerów rozliczających się z podatków w gminie, która podpisała porozumienie z Zarządem Transportu Miejskiego."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[24].priceNormal",
+      "value": 82,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Imienny 30-dniowy Warszawa+ II próg dofinansowania strefa: 2 normalny: 82 zł ulgowy: 41 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[24].priceReduced",
+      "value": 41,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Imienny 30-dniowy Warszawa+ II próg dofinansowania strefa: 2 normalny: 82 zł ulgowy: 41 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[24].notes.pl",
+      "value": "Oferta Warszawa+ dla pasażerów rozliczających się z podatków w gminie, która podpisała porozumienie z ZTM.",
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "WARSZAWA+ to oferta dla pasażerów rozliczających się z podatków w gminie, która podpisała porozumienie z Zarządem Transportu Miejskiego."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[25].priceNormal",
+      "value": 150,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Imienny 30-dniowy Warszawa+ II próg dofinansowania strefa: 1+2 normalny: 150 zł ulgowy: 75 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[25].priceReduced",
+      "value": 75,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Imienny 30-dniowy Warszawa+ II próg dofinansowania strefa: 1+2 normalny: 150 zł ulgowy: 75 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[25].notes.pl",
+      "value": "Oferta Warszawa+ dla pasażerów rozliczających się z podatków w gminie, która podpisała porozumienie z ZTM.",
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "WARSZAWA+ to oferta dla pasażerów rozliczających się z podatków w gminie, która podpisała porozumienie z Zarządem Transportu Miejskiego."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[26].priceNormal",
+      "value": 72,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Imienny 30-dniowy Warszawa+ III próg dofinansowania strefa: 2 normalny: 72 zł ulgowy: 36 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[26].priceReduced",
+      "value": 36,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Imienny 30-dniowy Warszawa+ III próg dofinansowania strefa: 2 normalny: 72 zł ulgowy: 36 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[26].notes.pl",
+      "value": "Oferta Warszawa+ dla pasażerów rozliczających się z podatków w gminie, która podpisała porozumienie z ZTM.",
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "WARSZAWA+ to oferta dla pasażerów rozliczających się z podatków w gminie, która podpisała porozumienie z Zarządem Transportu Miejskiego."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[27].priceNormal",
+      "value": 120,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Imienny 30-dniowy Warszawa+ III próg dofinansowania strefa: 1+2 normalny: 120 zł ulgowy: 60 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[27].priceReduced",
+      "value": 60,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Imienny 30-dniowy Warszawa+ III próg dofinansowania strefa: 1+2 normalny: 120 zł ulgowy: 60 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[27].notes.pl",
+      "value": "Oferta Warszawa+ dla pasażerów rozliczających się z podatków w gminie, która podpisała porozumienie z ZTM.",
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "WARSZAWA+ to oferta dla pasażerów rozliczających się z podatków w gminie, która podpisała porozumienie z Zarządem Transportu Miejskiego."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[28].priceNormal",
+      "value": 250,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Imienny 90-dniowy Warszawa+ I próg dofinansowania strefa: 2 normalny: 250 zł ulgowy: 125 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[28].priceReduced",
+      "value": 125,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Imienny 90-dniowy Warszawa+ I próg dofinansowania strefa: 2 normalny: 250 zł ulgowy: 125 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[28].notes.pl",
+      "value": "Oferta Warszawa+ dla pasażerów rozliczających się z podatków w gminie, która podpisała porozumienie z ZTM.",
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "WARSZAWA+ to oferta dla pasażerów rozliczających się z podatków w gminie, która podpisała porozumienie z Zarządem Transportu Miejskiego."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[29].priceNormal",
+      "value": 406,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Imienny 90-dniowy Warszawa+ I próg dofinansowania strefa: 1+2 normalny: 406 zł ulgowy: 203 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[29].priceReduced",
+      "value": 203,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Imienny 90-dniowy Warszawa+ I próg dofinansowania strefa: 1+2 normalny: 406 zł ulgowy: 203 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[29].notes.pl",
+      "value": "Oferta Warszawa+ dla pasażerów rozliczających się z podatków w gminie, która podpisała porozumienie z ZTM.",
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "WARSZAWA+ to oferta dla pasażerów rozliczających się z podatków w gminie, która podpisała porozumienie z Zarządem Transportu Miejskiego."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[30].priceNormal",
+      "value": 237,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Imienny 90-dniowy Warszawa+ II próg dofinansowania strefa: 2 normalny: 237 zł ulgowy: 118,5 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[30].priceReduced",
+      "value": 118.5,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Imienny 90-dniowy Warszawa+ II próg dofinansowania strefa: 2 normalny: 237 zł ulgowy: 118,5 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[30].notes.pl",
+      "value": "Oferta Warszawa+ dla pasażerów rozliczających się z podatków w gminie, która podpisała porozumienie z ZTM.",
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "WARSZAWA+ to oferta dla pasażerów rozliczających się z podatków w gminie, która podpisała porozumienie z Zarządem Transportu Miejskiego."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[31].priceNormal",
+      "value": 390,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Imienny 90-dniowy Warszawa+ II próg dofinansowania strefa: 1+2 normalny: 390 zł ulgowy: 195 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[31].priceReduced",
+      "value": 195,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Imienny 90-dniowy Warszawa+ II próg dofinansowania strefa: 1+2 normalny: 390 zł ulgowy: 195 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[31].notes.pl",
+      "value": "Oferta Warszawa+ dla pasażerów rozliczających się z podatków w gminie, która podpisała porozumienie z ZTM.",
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "WARSZAWA+ to oferta dla pasażerów rozliczających się z podatków w gminie, która podpisała porozumienie z Zarządem Transportu Miejskiego."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[32].priceNormal",
+      "value": 212,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Imienny 90-dniowy Warszawa+ III próg dofinansowania strefa: 2 normalny: 212 zł ulgowy: 106 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[32].priceReduced",
+      "value": 106,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Imienny 90-dniowy Warszawa+ III próg dofinansowania strefa: 2 normalny: 212 zł ulgowy: 106 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[32].notes.pl",
+      "value": "Oferta Warszawa+ dla pasażerów rozliczających się z podatków w gminie, która podpisała porozumienie z ZTM.",
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "WARSZAWA+ to oferta dla pasażerów rozliczających się z podatków w gminie, która podpisała porozumienie z Zarządem Transportu Miejskiego."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[33].priceNormal",
+      "value": 330,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Imienny 90-dniowy Warszawa+ III próg dofinansowania strefa: 1+2 normalny: 330 zł ulgowy: 165 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[33].priceReduced",
+      "value": 165,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Imienny 90-dniowy Warszawa+ III próg dofinansowania strefa: 1+2 normalny: 330 zł ulgowy: 165 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[33].notes.pl",
+      "value": "Oferta Warszawa+ dla pasażerów rozliczających się z podatków w gminie, która podpisała porozumienie z ZTM.",
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "WARSZAWA+ to oferta dla pasażerów rozliczających się z podatków w gminie, która podpisała porozumienie z Zarządem Transportu Miejskiego."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[34].priceReduced",
+      "value": 99,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Bilet roczny strefa: 1+2 ulgowy: 99 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[35].priceReduced",
+      "value": 50,
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Roczny bilet seniora strefa: 1+2 ulgowy: 50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[35].notes.pl",
+      "value": "Bilet imienny dla osób, które ukończyły 65 lat, ważny z dokumentem tożsamości.",
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Bilet ważny jest z dokumentem tożsamości potwierdzającym wiek pasażera"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[0]",
+      "value": "paper-unvalidated",
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/",
+      "quote": "Skasuj bilet od razu po wejściu do pojazdu, a w przypadku metra w bramce wejściowej na peron lub w kasowniku przy windzie."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[2]",
+      "value": "vehicle-validated",
+      "url": "https://www.wtp.waw.pl/gdzie-kupic-bilet/biletomaty/",
+      "quote": "Bilety 20-minutowe oraz jednorazowe przesiadkowe 75- i 90- minutowe sprzedawane w tych automatach biletowych są już skasowane i ważne od chwili zakupu."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].pairs[0]",
+      "value": "paper-unvalidated-timed",
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/",
+      "quote": "Skasuj bilet od razu po wejściu do pojazdu, a w przypadku metra w bramce wejściowej na peron lub w kasowniku przy windzie."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[10].pairs[0]",
+      "value": "city-card-period",
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",
+      "quote": "Bilet 30-dniowy imienny kodowany wyłącznie na Warszawskiej Karcie Miejskiej lub innych dopuszczalnych nośnikach."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[1]",
+      "value": "app-scan-qr",
+      "url": "https://www.wtp.waw.pl/gdzie-kupic-bilet/u-innych-operatorow/zasady-kupowania-biletow-przez-komorke/",
+      "quote": "Skasowanie biletu z aplikacji to zeskanowanie kodu QR."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].pairs[1]",
+      "value": "app-scan-qr-timed",
+      "url": "https://www.wtp.waw.pl/gdzie-kupic-bilet/u-innych-operatorow/zasady-kupowania-biletow-przez-komorke/",
+      "quote": "Skasowanie biletu z aplikacji to zeskanowanie kodu QR."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].pairs[2]",
+      "value": "vehicle-validated-timed",
+      "url": "https://www.wtp.waw.pl/gdzie-kupic-bilet/",
+      "quote": "Biletomaty znajdują się we wszystkich pojazdach, w okolicach przystanków i stacji metra"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[10].pairs[1]",
+      "value": "app-period",
+      "url": "https://www.wtp.waw.pl/gdzie-kupic-bilet/aplikacja-mobiwawa/",
+      "quote": "Aplikacja mobiWAWA umożliwia zakup biletów 30- oraz 90-dniowych, normalnych lub ulgowych zarówno na 1, 2 jak i 1+2 strefę biletową"
+    },
+    {
+      "file": "tickets",
+      "path": "luggage[0].feeText.pl",
+      "value": "bezpłatnie",
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/",
+      "quote": "Przewóz zwierząt i bagażu jest bezpłatny"
+    },
+    {
+      "file": "tickets",
+      "path": "luggage[1].feeText.pl",
+      "value": "bezpłatnie",
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/",
+      "quote": "Przewóz zwierząt i bagażu jest bezpłatny"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].type",
+      "value": "machine",
+      "url": "https://www.wtp.waw.pl/gdzie-kupic-bilet/",
+      "quote": "Biletomaty znajdują się we wszystkich pojazdach, w okolicach przystanków i stacji metra"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].channels[0]",
+      "value": "machine-print-unvalidated-ticket",
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/",
+      "quote": "Skasuj bilet od razu po wejściu do pojazdu, a w przypadku metra w bramce wejściowej na peron lub w kasowniku przy windzie."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].channels[1]",
+      "value": "machine-vehicle-print-validated-ticket",
+      "url": "https://www.wtp.waw.pl/gdzie-kupic-bilet/biletomaty/",
+      "quote": "Bilety 20-minutowe oraz jednorazowe przesiadkowe 75- i 90- minutowe sprzedawane w tych automatach biletowych są już skasowane i ważne od chwili zakupu."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].type",
+      "value": "app",
+      "url": "https://www.wtp.waw.pl/gdzie-kupic-bilet/",
+      "quote": "W aplikacji dostępne są wybrane bilety długookresowe"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].channels[0]",
+      "value": "app-operator-scan-qr",
+      "url": "https://www.wtp.waw.pl/gdzie-kupic-bilet/aplikacja-mobiwawa/",
+      "quote": "Bilety czasowe i krótkookresowe (na okaziciela) należy aktywować wybierając opcję „Aktywuj bilet”, a następnie skanując kod QR służący do aktywacji biletów."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].channels[1]",
+      "value": "app-operator-period",
+      "url": "https://www.wtp.waw.pl/gdzie-kupic-bilet/aplikacja-mobiwawa/",
+      "quote": "Aplikacja mobiWAWA umożliwia zakup biletów 30- oraz 90-dniowych, normalnych lub ulgowych zarówno na 1, 2 jak i 1+2 strefę biletową"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].params.access",
+      "value": "app",
+      "url": "https://www.wtp.waw.pl/gdzie-kupic-bilet/aplikacja-mobiwawa/",
+      "quote": "Do kupienia biletu służy opcja „Kup bilet”."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].type",
+      "value": "metrokarta",
+      "url": "https://www.wtp.waw.pl/gdzie-kupic-bilet/biletomaty/",
+      "quote": "bilety długookresowe imienne kodowane m.in. na Warszawskiej Karcie Miejskiej, karcie PKO BP, Elektronicznej Legitymacji Studenckiej i Elektronicznej Legitymacji Doktoranckiej"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].channels[0]",
+      "value": "city-card-office-or-machine",
+      "url": "https://www.wtp.waw.pl/gdzie-kupic-bilet/biletomaty/",
+      "quote": "bilety długookresowe imienne kodowane m.in. na Warszawskiej Karcie Miejskiej, karcie PKO BP, Elektronicznej Legitymacji Studenckiej i Elektronicznej Legitymacji Doktoranckiej"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].params.servicePoint.pl",
+      "value": "Punktu Obsługi Pasażera",
+      "url": "https://www.wtp.waw.pl/gdzie-kupic-bilet/",
+      "quote": "W Punkcie Obsługi Pasażerów"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].params.infoUrl",
+      "value": "https://www.wtp.waw.pl/warszawska-karta-miejska/",
+      "url": "https://www.wtp.waw.pl/warszawska-karta-miejska/",
+      "quote": "JAK OTRZYMAĆ WKM?"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].params.cityCard.pl",
+      "value": "Warszawską Kartę Miejską",
+      "url": "https://www.wtp.waw.pl/warszawska-karta-miejska/",
+      "quote": "Warszawska Karta Miejska, w skrócie nazywana WKM, to karta z nadrukowanym imieniem i nazwiskiem oraz aktualnym zdjęciem"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].type",
+      "value": "office",
+      "url": "https://www.wtp.waw.pl/gdzie-kupic-bilet/",
+      "quote": "Stacjonarne punkty sprzedaży w biletomatach Mennica i MERA, Punktach Obsługi Pasażerów ZTM, kioskach i innych punktach sprzedaży"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].channels[0]",
+      "value": "office",
+      "url": "https://www.wtp.waw.pl/gdzie-kupic-bilet/",
+      "quote": "Stacjonarne punkty sprzedaży w biletomatach Mennica i MERA, Punktach Obsługi Pasażerów ZTM, kioskach i innych punktach sprzedaży"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].channels[1]",
+      "value": "partner-shop",
+      "url": "https://www.wtp.waw.pl/gdzie-kupic-bilet/",
+      "quote": "Stacjonarne punkty sprzedaży w biletomatach Mennica i MERA, Punktach Obsługi Pasażerów ZTM, kioskach i innych punktach sprzedaży"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].type",
+      "value": "app",
+      "url": "https://www.wtp.waw.pl/gdzie-kupic-bilet/u-innych-operatorow/",
+      "quote": "Zakup biletu na komunikację organizowaną przez Zarząd Transportu Miejskiego w Warszawie przy użyciu telefonu komórkowego jest możliwy za pośrednictwem aplikacji dostarczonych przez liczne firmy."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].channels[0]",
+      "value": "app-third-party-scan-qr",
+      "url": "https://www.wtp.waw.pl/gdzie-kupic-bilet/u-innych-operatorow/zasady-kupowania-biletow-przez-komorke/",
+      "quote": "Skasowanie biletu z aplikacji to zeskanowanie kodu QR."
+    },
+    {
+      "file": "zones",
+      "path": "items[0].name.pl",
+      "value": "Strefa 1",
+      "url": "https://www.wtp.waw.pl/mapy-schematy/granice-stref-biletowych/",
+      "quote": "W strefie 1 można podróżować z biletami ZTM przeznaczonymi dla strefy 1 lub 1 i 2."
+    },
+    {
+      "file": "zones",
+      "path": "items[1].name.pl",
+      "value": "Strefa 2",
+      "url": "https://www.wtp.waw.pl/mapy-schematy/granice-stref-biletowych/",
+      "quote": "W strefie 2 należy się poruszać tylko z biletami przeznaczonymi dla strefy 2 lub 1 i 2."
+    }
+  ]
+}

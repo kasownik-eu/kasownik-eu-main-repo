@@ -1,0 +1,27 @@
+[
+  {
+    "slug": "torun",
+    "name": {
+      "pl": "Toruń"
+    },
+    "primary": true
+  },
+  {
+    "slug": "lubicz",
+    "name": {
+      "pl": "Lubicz"
+    }
+  },
+  {
+    "slug": "obrowo",
+    "name": {
+      "pl": "Obrowo"
+    }
+  },
+  {
+    "slug": "zlawies-wielka",
+    "name": {
+      "pl": "Zławieś Wielka"
+    }
+  }
+]
