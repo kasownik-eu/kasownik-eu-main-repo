@@ -37,13 +37,25 @@ export type Signal = Coin & { kind: 'green' | 'red' }
 // Things the player should hear. The core only reports them; `events` is drained by whoever plays sound
 // (`red`, `top` and `crash` are the causes of a lost life, `over` follows when it was the last one)
 export type GameEvent =
-  'life' | 'coin' | 'validator' | 'ticket' | 'green' | 'red' | 'top' | 'crash' | 'over'
+  | 'life'
+  | 'coin'
+  | 'validator'
+  | 'ticket'
+  | 'green'
+  | 'red'
+  | 'top'
+  | 'crash'
+  | 'over'
+  | 'bridge'
+  | 'tunnel'
 
 // Everything is in world coordinates: x across, y downward along the route. The screen shows the slice
 // [scrollY, scrollY + height]; the camera creeps down, so everything on screen drifts up.
 export type GameState = {
   phase: Phase
   events: GameEvent[]
+  // Bridges and tunnels already heard being built, by kind and the tile where they start
+  built: Set<string>
   // Why the last life was lost
   reason: 'front' | 'obstacle' | 'signal' | null
   width: number
@@ -85,6 +97,7 @@ export const createState = (width: number, height: number, rng: Rng): GameState 
   return {
     phase: 'idle',
     events: [],
+    built: new Set(),
     reason: null,
     width,
     height,
@@ -331,6 +344,14 @@ export const step = (state: GameState, dt: number, mode: GameMode) => {
 
   const end = trackLength(state.track)
   const built = structures(state.track, state.obstacles, tuning)
+  // A bridge or a tunnel is heard when it is built, that is when the track first runs over water, a mountain or itself
+  for (const b of built) {
+    const start = pointAt(state.track, b.fromD)
+    const key = `${b.kind}:${Math.floor(start.x / tuning.tile)},${Math.floor(start.y / tuning.tile)}`
+    if (state.built.has(key)) continue
+    state.built.add(key)
+    state.events.push(b.kind)
+  }
   const slowed = isSlowed(built, state.headD, trainLength(state, mode))
   const target = Math.min(
     end,

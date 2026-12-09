@@ -162,6 +162,11 @@ export default function GameCanvas({
         for (const event of s.events) audio.current?.play(event)
         s.events.length = 0
       }
+      // The ticket sounds while its effect lasts, and not while the game waits
+      audio.current?.loop(
+        'ticket',
+        s.starFor > 0 && s.phase === 'running' && !paused.current && !held.current,
+      )
       if (game !== s) {
         game = s
         hearts = Math.floor(s.score / LIFE_EVERY)

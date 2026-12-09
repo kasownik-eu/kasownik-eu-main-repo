@@ -646,4 +646,14 @@ describe('sound events', () => {
     expect(state.phase).toBe('over')
     expect(state.events.slice(-2)).toEqual(['red', 'over'])
   })
+
+  it('reports a bridge once, when the track is laid over water', () => {
+    const state = running()
+    const p = pointAt(state.track, state.headD + 20)
+    const T = mode.tuning.tile
+    addObstacle(state.obstacles, Math.floor(p.x / T), Math.floor(p.y / T), 'lake')
+    step(state, dt, mode)
+    for (let i = 0; i < 40; i++) step(state, dt, mode)
+    expect(state.events.filter((e) => e === 'bridge')).toHaveLength(1)
+  })
 })

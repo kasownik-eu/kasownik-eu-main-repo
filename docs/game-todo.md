@@ -70,17 +70,17 @@ Web Audio, no library. Sounds are picked by the owner and attached one by one; e
 
 | # | Event | Kind | File | Status |
 |---|-------|------|------|--------|
-| 1 | Plus one life (heart, every 100 coins) | one-shot | `1+life.ogg` | [x] wired |
-| 2 | Coin collected | one-shot (short, played often: avoid fatigue, maybe vary pitch) | `coin.ogg` | [x] wired |
-| 3 | Kasownik collected | one-shot (no loop: requirement changed) | `kasownik.ogg` | [x] wired |
-| 4 | Ticket collected and working (immortality) | loop until the power-up ends | | [ ] |
-| 5 | Green semaphore collected | one-shot | | [ ] |
-| 6 | Red semaphore collected (the one that kills; a red one knocked down by a ticket is silent) | one-shot | `red_semaphore.ogg` | [x] wired |
-| 7 | Tram touches the top bar | one-shot | | [ ] |
-| 8 | Tram hits a tree or building | one-shot | | [ ] |
-| 9 | Building a bridge (optional) | one-shot or short loop while on the bridge | | [ ] |
-| 10 | Building a tunnel (optional) | one-shot or short loop while in the tunnel | | [ ] |
-| 11 | Game over (last life lost, red semaphore) | one-shot | | [ ] |
+| 1 | Plus one life (heart, every 100 coins) | one-shot | `1+life.wav` (placeholder) | [x] wired |
+| 2 | Coin collected | one-shot (short, played often: avoid fatigue, maybe vary pitch) | `coin.wav` (placeholder) | [x] wired |
+| 3 | Kasownik collected | one-shot (no loop: requirement changed) | `kasownik.wav` (placeholder) | [x] wired |
+| 4 | Ticket collected and working (immortality) | loop while the effect lasts (not restarted by a second ticket; stops on pause, death, game over) | `ticket.wav` (placeholder) | [x] wired |
+| 5 | Green semaphore collected | one-shot | `green_semaphore.wav` (placeholder) | [x] wired |
+| 6 | Red semaphore collected (the one that kills; a red one knocked down by a ticket is silent) | one-shot | `red_semaphore.wav` (placeholder) | [x] wired |
+| 7 | Tram touches the top bar | one-shot (death cause, game over follows) | `top_bar_dead.wav` (placeholder) | [x] wired |
+| 8 | Tram hits a tree or building | one-shot (death cause, game over follows; a life lost only plays this) | `obstacle_dead.wav` (placeholder) | [x] wired |
+| 9 | Building a bridge (optional) | one-shot when it is built (the track is laid over water, a mountain or itself), not when the nose enters | `bridge.wav` (placeholder) | [x] wired |
+| 10 | Building a tunnel (optional) | one-shot when it is built (the track is laid over water, a mountain or itself), not when the nose enters | `tunnel.wav` (placeholder) | [x] wired |
+| 11 | Game over (last life lost) | one-shot, after the cause sound | `game_over.wav` (placeholder) | [x] wired |
 
 Decisions:
 
