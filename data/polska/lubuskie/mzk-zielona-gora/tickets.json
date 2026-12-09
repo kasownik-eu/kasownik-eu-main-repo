@@ -1,0 +1,794 @@
+{
+  "tickets": [
+    {
+      "category": "single",
+      "name": {
+        "pl": "Jednorazowy papierowy (Strefa A)",
+        "en": "Single paper (Zone A)"
+      },
+      "validity": {
+        "pl": "60 minut od skasowania",
+        "en": "60 minutes from validation"
+      },
+      "scope": {
+        "pl": "Strefa A",
+        "en": "Zone A"
+      },
+      "priceNormal": 3,
+      "priceReduced": 1.5,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży",
+        "en": "ticket machine, sales point"
+      },
+      "pairs": [
+        "paper-unvalidated"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "Dobowy 24-godzinny papierowy (Strefa A)",
+        "en": "24-hour paper (Zone A)"
+      },
+      "validity": {
+        "pl": "24 godziny",
+        "en": "24 hours"
+      },
+      "scope": {
+        "pl": "Strefa A",
+        "en": "Zone A"
+      },
+      "priceNormal": 12,
+      "priceReduced": 6,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży",
+        "en": "ticket machine, sales point"
+      },
+      "pairs": [
+        "paper-unvalidated-timed"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Portmonetka: krótki przejazd do 2 przystanków (Strefa A)",
+        "en": "Purse: short ride up to 2 stops (Zone A)"
+      },
+      "validity": {
+        "pl": "1 przejazd",
+        "en": "1 ride"
+      },
+      "scope": {
+        "pl": "Strefa A",
+        "en": "Zone A"
+      },
+      "priceNormal": 1,
+      "priceReduced": 1,
+      "whereToBuy": {
+        "pl": "e-karta (punkt obsługi, strona internetowa, terminal doładowań)",
+        "en": "e-card (service point, website, top-up terminal)"
+      },
+      "pairs": [
+        "city-card-start-stop"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Portmonetka: od 3 do 8 przystanków (Strefa A)",
+        "en": "Purse: 3 to 8 stops (Zone A)"
+      },
+      "validity": {
+        "pl": "1 przejazd",
+        "en": "1 ride"
+      },
+      "scope": {
+        "pl": "Strefa A",
+        "en": "Zone A"
+      },
+      "priceNormal": 2.6,
+      "priceReduced": 1.3,
+      "whereToBuy": {
+        "pl": "e-karta (punkt obsługi, strona internetowa, terminal doładowań)",
+        "en": "e-card (service point, website, top-up terminal)"
+      },
+      "pairs": [
+        "city-card-start-stop"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Portmonetka: powyżej 8 przystanków (Strefa A)",
+        "en": "Purse: over 8 stops (Zone A)"
+      },
+      "validity": {
+        "pl": "1 przejazd",
+        "en": "1 ride"
+      },
+      "scope": {
+        "pl": "Strefa A",
+        "en": "Zone A"
+      },
+      "whereToBuy": {
+        "pl": "e-karta (punkt obsługi, strona internetowa, terminal doładowań)",
+        "en": "e-card (service point, website, top-up terminal)"
+      },
+      "pairs": [
+        "city-card-start-stop"
+      ],
+      "notes": {
+        "pl": "Za każdy kolejny przystanek 4 gr (ulgowy 2 gr), najwyżej 3,00 zł (ulgowy 1,50 zł).",
+        "en": "Each further stop costs 4 gr (reduced 2 gr), up to 3.00 PLN (reduced 1.50 PLN)."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy imienny, 30 przejazdów (Strefa A)",
+        "en": "Period named, 30 rides (Zone A)"
+      },
+      "validity": {
+        "pl": "30 dni lub 30 przejazdów",
+        "en": "30 days or 30 rides"
+      },
+      "scope": {
+        "pl": "Strefa A",
+        "en": "Zone A"
+      },
+      "priceNormal": 60,
+      "priceReduced": 30,
+      "whereToBuy": {
+        "pl": "e-karta (punkt obsługi, strona internetowa, terminal doładowań)",
+        "en": "e-card (service point, website, top-up terminal)"
+      },
+      "pairs": [
+        "city-card-register-entry"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy imienny, 90 przejazdów (Strefa A)",
+        "en": "Period named, 90 rides (Zone A)"
+      },
+      "validity": {
+        "pl": "30 dni lub 90 przejazdów",
+        "en": "30 days or 90 rides"
+      },
+      "scope": {
+        "pl": "Strefa A",
+        "en": "Zone A"
+      },
+      "priceNormal": 76,
+      "priceReduced": 38,
+      "whereToBuy": {
+        "pl": "e-karta (punkt obsługi, strona internetowa, terminal doładowań)",
+        "en": "e-card (service point, website, top-up terminal)"
+      },
+      "pairs": [
+        "city-card-register-entry"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy imienny, bez limitu, 30 dni (bilet mobilny) (Strefa A)",
+        "en": "Period named, unlimited, 30 days (mobile ticket) (Zone A)"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefa A",
+        "en": "Zone A"
+      },
+      "priceNormal": 90,
+      "priceReduced": 45,
+      "whereToBuy": {
+        "pl": "e-karta (punkt obsługi, strona internetowa, terminal doładowań)",
+        "en": "e-card (service point, website, top-up terminal)"
+      },
+      "pairs": [
+        "city-card-register-entry"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy imienny, bez limitu, 90 dni (Strefa A)",
+        "en": "Period named, unlimited, 90 days (Zone A)"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefa A",
+        "en": "Zone A"
+      },
+      "priceNormal": 260,
+      "priceReduced": 130,
+      "whereToBuy": {
+        "pl": "e-karta (punkt obsługi, strona internetowa, terminal doładowań)",
+        "en": "e-card (service point, website, top-up terminal)"
+      },
+      "pairs": [
+        "city-card-register-entry"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy na okaziciela, bez limitu, 30 dni (Strefa A)",
+        "en": "Period bearer, unlimited, 30 days (Zone A)"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefa A",
+        "en": "Zone A"
+      },
+      "priceNormal": 200,
+      "whereToBuy": {
+        "pl": "e-karta (punkt obsługi, strona internetowa, terminal doładowań)",
+        "en": "e-card (service point, website, top-up terminal)"
+      },
+      "pairs": [
+        "city-card-register-entry"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Studencki (semestr) (Strefa A)",
+        "en": "Student (semester) (Zone A)"
+      },
+      "validity": {
+        "pl": "1 semestr",
+        "en": "1 semester"
+      },
+      "scope": {
+        "pl": "Strefa A",
+        "en": "Zone A"
+      },
+      "priceReduced": 170,
+      "whereToBuy": {
+        "pl": "e-karta (punkt obsługi, strona internetowa, terminal doładowań)",
+        "en": "e-card (service point, website, top-up terminal)"
+      },
+      "pairs": [
+        "city-card-register-entry"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Jednorazowy papierowy (Strefa B)",
+        "en": "Single paper (Zone B)"
+      },
+      "validity": {
+        "pl": "1 przejazd",
+        "en": "1 ride"
+      },
+      "scope": {
+        "pl": "Strefa B",
+        "en": "Zone B"
+      },
+      "priceNormal": 3.4,
+      "priceReduced": 1.7,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży",
+        "en": "ticket machine, sales point"
+      },
+      "pairs": [
+        "paper-unvalidated"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Portmonetka: krótki przejazd do 2 przystanków (Strefa B)",
+        "en": "Purse: short ride up to 2 stops (Zone B)"
+      },
+      "validity": {
+        "pl": "1 przejazd",
+        "en": "1 ride"
+      },
+      "scope": {
+        "pl": "Strefa B",
+        "en": "Zone B"
+      },
+      "priceNormal": 1.3,
+      "priceReduced": 1.3,
+      "whereToBuy": {
+        "pl": "e-karta (punkt obsługi, strona internetowa, terminal doładowań)",
+        "en": "e-card (service point, website, top-up terminal)"
+      },
+      "pairs": [
+        "city-card-start-stop"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Portmonetka: od 3 do 8 przystanków (Strefa B)",
+        "en": "Purse: 3 to 8 stops (Zone B)"
+      },
+      "validity": {
+        "pl": "1 przejazd",
+        "en": "1 ride"
+      },
+      "scope": {
+        "pl": "Strefa B",
+        "en": "Zone B"
+      },
+      "priceNormal": 3.2,
+      "priceReduced": 1.6,
+      "whereToBuy": {
+        "pl": "e-karta (punkt obsługi, strona internetowa, terminal doładowań)",
+        "en": "e-card (service point, website, top-up terminal)"
+      },
+      "pairs": [
+        "city-card-start-stop"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Portmonetka: powyżej 8 przystanków (Strefa B)",
+        "en": "Purse: over 8 stops (Zone B)"
+      },
+      "validity": {
+        "pl": "1 przejazd",
+        "en": "1 ride"
+      },
+      "scope": {
+        "pl": "Strefa B",
+        "en": "Zone B"
+      },
+      "whereToBuy": {
+        "pl": "e-karta (punkt obsługi, strona internetowa, terminal doładowań)",
+        "en": "e-card (service point, website, top-up terminal)"
+      },
+      "pairs": [
+        "city-card-start-stop"
+      ],
+      "notes": {
+        "pl": "Za każdy kolejny przystanek 4 gr (ulgowy 2 gr), najwyżej 3,40 zł (ulgowy 1,70 zł).",
+        "en": "Each further stop costs 4 gr (reduced 2 gr), up to 3.40 PLN (reduced 1.70 PLN)."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy imienny, 30 przejazdów (Strefa B)",
+        "en": "Period named, 30 rides (Zone B)"
+      },
+      "validity": {
+        "pl": "30 dni lub 30 przejazdów",
+        "en": "30 days or 30 rides"
+      },
+      "scope": {
+        "pl": "Strefa B",
+        "en": "Zone B"
+      },
+      "priceNormal": 64,
+      "priceReduced": 32,
+      "whereToBuy": {
+        "pl": "e-karta (punkt obsługi, strona internetowa, terminal doładowań)",
+        "en": "e-card (service point, website, top-up terminal)"
+      },
+      "pairs": [
+        "city-card-register-entry"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy imienny, 50 przejazdów (Strefa B)",
+        "en": "Period named, 50 rides (Zone B)"
+      },
+      "validity": {
+        "pl": "30 dni lub 50 przejazdów",
+        "en": "30 days or 50 rides"
+      },
+      "scope": {
+        "pl": "Strefa B",
+        "en": "Zone B"
+      },
+      "priceNormal": 76,
+      "priceReduced": 38,
+      "whereToBuy": {
+        "pl": "e-karta (punkt obsługi, strona internetowa, terminal doładowań)",
+        "en": "e-card (service point, website, top-up terminal)"
+      },
+      "pairs": [
+        "city-card-register-entry"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy imienny, 80 przejazdów (Strefa B)",
+        "en": "Period named, 80 rides (Zone B)"
+      },
+      "validity": {
+        "pl": "30 dni lub 80 przejazdów",
+        "en": "30 days or 80 rides"
+      },
+      "scope": {
+        "pl": "Strefa B",
+        "en": "Zone B"
+      },
+      "priceNormal": 84,
+      "priceReduced": 42,
+      "whereToBuy": {
+        "pl": "e-karta (punkt obsługi, strona internetowa, terminal doładowań)",
+        "en": "e-card (service point, website, top-up terminal)"
+      },
+      "pairs": [
+        "city-card-register-entry"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy imienny, bez limitu, 30 dni (Strefa B)",
+        "en": "Period named, unlimited, 30 days (Zone B)"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefa B",
+        "en": "Zone B"
+      },
+      "priceNormal": 114,
+      "priceReduced": 57,
+      "whereToBuy": {
+        "pl": "e-karta (punkt obsługi, strona internetowa, terminal doładowań)",
+        "en": "e-card (service point, website, top-up terminal)"
+      },
+      "pairs": [
+        "city-card-register-entry"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Jednorazowy papierowy (Strefa A+B)",
+        "en": "Single paper (Zone A+B)"
+      },
+      "validity": {
+        "pl": "1 przejazd",
+        "en": "1 ride"
+      },
+      "scope": {
+        "pl": "Strefa A+B",
+        "en": "Zone A+B"
+      },
+      "priceNormal": 4.4,
+      "priceReduced": 2.2,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży",
+        "en": "ticket machine, sales point"
+      },
+      "pairs": [
+        "paper-unvalidated"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Portmonetka: krótki przejazd do 2 przystanków (Strefa A+B)",
+        "en": "Purse: short ride up to 2 stops (Zone A+B)"
+      },
+      "validity": {
+        "pl": "1 przejazd",
+        "en": "1 ride"
+      },
+      "scope": {
+        "pl": "Strefa A+B",
+        "en": "Zone A+B"
+      },
+      "priceNormal": 2,
+      "priceReduced": 2,
+      "whereToBuy": {
+        "pl": "e-karta (punkt obsługi, strona internetowa, terminal doładowań)",
+        "en": "e-card (service point, website, top-up terminal)"
+      },
+      "pairs": [
+        "city-card-start-stop"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Portmonetka: od 3 do 8 przystanków (Strefa A+B)",
+        "en": "Purse: 3 to 8 stops (Zone A+B)"
+      },
+      "validity": {
+        "pl": "1 przejazd",
+        "en": "1 ride"
+      },
+      "scope": {
+        "pl": "Strefa A+B",
+        "en": "Zone A+B"
+      },
+      "priceNormal": 4,
+      "priceReduced": 2,
+      "whereToBuy": {
+        "pl": "e-karta (punkt obsługi, strona internetowa, terminal doładowań)",
+        "en": "e-card (service point, website, top-up terminal)"
+      },
+      "pairs": [
+        "city-card-start-stop"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Portmonetka: powyżej 8 przystanków (Strefa A+B)",
+        "en": "Purse: over 8 stops (Zone A+B)"
+      },
+      "validity": {
+        "pl": "1 przejazd",
+        "en": "1 ride"
+      },
+      "scope": {
+        "pl": "Strefa A+B",
+        "en": "Zone A+B"
+      },
+      "whereToBuy": {
+        "pl": "e-karta (punkt obsługi, strona internetowa, terminal doładowań)",
+        "en": "e-card (service point, website, top-up terminal)"
+      },
+      "pairs": [
+        "city-card-start-stop"
+      ],
+      "notes": {
+        "pl": "Za każdy kolejny przystanek 4 gr (ulgowy 2 gr), najwyżej 4,40 zł (ulgowy 2,20 zł).",
+        "en": "Each further stop costs 4 gr (reduced 2 gr), up to 4.40 PLN (reduced 2.20 PLN)."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy imienny, bez przesiadki w strefie A (Strefa A+B)",
+        "en": "Period named, no transfer in zone A (Zone A+B)"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefa A+B",
+        "en": "Zone A+B"
+      },
+      "priceNormal": 130,
+      "priceReduced": 65,
+      "whereToBuy": {
+        "pl": "e-karta (punkt obsługi, strona internetowa, terminal doładowań)",
+        "en": "e-card (service point, website, top-up terminal)"
+      },
+      "pairs": [
+        "city-card-register-entry"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy imienny, z przesiadką, 45 przejazdów w strefie A (Strefa A+B)",
+        "en": "Period named, with transfer, 45 rides in zone A (Zone A+B)"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefa A+B",
+        "en": "Zone A+B"
+      },
+      "priceNormal": 140,
+      "priceReduced": 70,
+      "whereToBuy": {
+        "pl": "e-karta (punkt obsługi, strona internetowa, terminal doładowań)",
+        "en": "e-card (service point, website, top-up terminal)"
+      },
+      "pairs": [
+        "city-card-register-entry"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy imienny, z przesiadką, 90 przejazdów w strefie A (Strefa A+B)",
+        "en": "Period named, with transfer, 90 rides in zone A (Zone A+B)"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefa A+B",
+        "en": "Zone A+B"
+      },
+      "priceNormal": 160,
+      "priceReduced": 80,
+      "whereToBuy": {
+        "pl": "e-karta (punkt obsługi, strona internetowa, terminal doładowań)",
+        "en": "e-card (service point, website, top-up terminal)"
+      },
+      "pairs": [
+        "city-card-register-entry"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Okresowy imienny, z przesiadką, bez limitu (Strefa A+B)",
+        "en": "Period named, with transfer, unlimited (Zone A+B)"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefa A+B",
+        "en": "Zone A+B"
+      },
+      "priceNormal": 180,
+      "priceReduced": 90,
+      "whereToBuy": {
+        "pl": "e-karta (punkt obsługi, strona internetowa, terminal doładowań)",
+        "en": "e-card (service point, website, top-up terminal)"
+      },
+      "pairs": [
+        "city-card-register-entry"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Studencki (semestr) (Strefa A+B)",
+        "en": "Student (semester) (Zone A+B)"
+      },
+      "validity": {
+        "pl": "1 semestr",
+        "en": "1 semester"
+      },
+      "scope": {
+        "pl": "Strefa A+B",
+        "en": "Zone A+B"
+      },
+      "priceReduced": 320,
+      "whereToBuy": {
+        "pl": "e-karta (punkt obsługi, strona internetowa, terminal doładowań)",
+        "en": "e-card (service point, website, top-up terminal)"
+      },
+      "pairs": [
+        "city-card-register-entry"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "Dobowy 24-godzinny papierowy (Wszystkie strefy)",
+        "en": "24-hour paper (All zones)"
+      },
+      "validity": {
+        "pl": "24 godziny",
+        "en": "24 hours"
+      },
+      "scope": {
+        "pl": "Wszystkie strefy",
+        "en": "All zones"
+      },
+      "priceNormal": 20,
+      "priceReduced": 10,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży",
+        "en": "ticket machine, sales point"
+      },
+      "pairs": [
+        "paper-unvalidated-timed"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Sieciowy imienny, bez limitu, 30 dni (Wszystkie strefy)",
+        "en": "Network named, unlimited, 30 days (All zones)"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Wszystkie strefy",
+        "en": "All zones"
+      },
+      "priceNormal": 360,
+      "priceReduced": 180,
+      "whereToBuy": {
+        "pl": "e-karta (punkt obsługi, strona internetowa, terminal doładowań)",
+        "en": "e-card (service point, website, top-up terminal)"
+      },
+      "pairs": [
+        "city-card-register-entry"
+      ]
+    }
+  ],
+  "luggage": [
+    {
+      "type": "luggage",
+      "item": {
+        "pl": "Bagaż",
+        "en": "Luggage"
+      },
+      "note": {
+        "pl": "o ile nie utrudnia przejścia",
+        "en": "if it does not block the aisle"
+      },
+      "conditions": {
+        "pl": "Bagażu nie wolno kłaść na siedzeniach. Za jego ustawienie i nadzór odpowiada pasażer.",
+        "en": "Luggage must not be placed on seats. The passenger is responsible for securing and supervising it."
+      }
+    },
+    {
+      "type": "bike",
+      "item": {
+        "pl": "Rower",
+        "en": "Bicycle"
+      },
+      "note": {
+        "pl": "jeden rower w autobusie",
+        "en": "one bicycle per bus"
+      },
+      "conditions": {
+        "pl": "W dni robocze 7:00–10:00 i 13:00–17:00 przewóz roweru jest zabroniony. Rower stoi obok automatu biletowego w środkowej części pojazdu.",
+        "en": "Bicycles are banned on weekdays 7:00–10:00 and 13:00–17:00. The bicycle goes next to the ticket machine in the middle of the vehicle."
+      }
+    },
+    {
+      "type": "pet",
+      "item": {
+        "pl": "Zwierzęta",
+        "en": "Animals"
+      },
+      "note": {
+        "pl": "małe zwierzęta, psy",
+        "en": "small animals, dogs"
+      },
+      "conditions": {
+        "pl": "Pies musi być na smyczy i w kagańcu (poza szczeniakami i małymi psami), a pasażer musi mieć świadectwo szczepienia przeciw wściekliźnie.",
+        "en": "A dog must be on a lead and muzzled (except puppies and small dogs), and the passenger must carry a rabies vaccination certificate."
+      }
+    },
+    {
+      "type": "stroller",
+      "item": {
+        "pl": "Wózek dziecięcy",
+        "en": "Pram / stroller"
+      },
+      "note": {
+        "pl": "w wyznaczonym miejscu",
+        "en": "in the designated place"
+      },
+      "conditions": {
+        "pl": "Wózek przewozi się obok automatu biletowego, przypięty paskami przy poręczy. Dziecko niezapięte w wózku szelkami opiekun wyjmuje z wózka.",
+        "en": "A pram goes next to the ticket machine, strapped to the rail. A child not harnessed in the pram is taken out by the carer."
+      }
+    }
+  ],
+  "rulesNote": {
+    "pl": "Bagaż, rower i zwierzęta przewozi się według regulaminu przewozu; w tabelach cen nie ma opłat za bagaż. Opłata za jazdę bez ważnego biletu wynosi 90 zł (165 zł po 7 dniach).",
+    "en": "Luggage, bicycles and animals travel under the conditions of carriage; the price lists have no luggage fees. Travelling without a valid ticket costs 90 PLN (165 PLN after 7 days)."
+  },
+  "rulesUrl": "https://www.mzk.zgora.pl/regulamin-przewozow"
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "slug": "szczecin",
+    "name": {
+      "pl": "Szczecin"
+    },
+    "primary": true
+  },
+  {
+    "slug": "dobra-szczecinska",
+    "name": {
+      "pl": "Dobra (Szczecińska)"
+    }
+  },
+  {
+    "slug": "kolbaskowo",
+    "name": {
+      "pl": "Kołbaskowo"
+    }
+  },
+  {
+    "slug": "police",
+    "name": {
+      "pl": "Police"
+    }
+  }
+]

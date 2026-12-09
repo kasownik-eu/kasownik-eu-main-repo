@@ -1,0 +1,185 @@
+{
+  "name": "Zarząd Transportu Miejskiego w Warszawie",
+  "displayName": {
+    "pl": "ZTM Warszawa"
+  },
+  "shortName": "ZTM",
+  "label": {
+    "pl": "Organizator transportu · Warszawa",
+    "en": "Transport authority · Warsaw"
+  },
+  "logo": {
+    "file": "logo.svg",
+    "alt": {
+      "pl": "Logo ZTM Warszawa (Warszawski Transport Publiczny)",
+      "en": "ZTM Warszawa (Warsaw Public Transport) logo"
+    }
+  },
+  "description": {
+    "pl": "Zarząd Transportu Miejskiego w Warszawie organizuje komunikację miejską w Warszawie i na liniach do sąsiednich gmin: metro, tramwaje, autobusy i pociągi SKM. Ustala rozkłady jazdy i taryfę oraz prowadzi sprzedaż biletów.",
+    "en": "The Warsaw Public Transport Authority (ZTM) organises public transport in Warsaw and on lines to neighbouring municipalities: metro, trams, buses and SKM trains. It sets timetables and fares and sells tickets."
+  },
+  "pageDescription": {
+    "pl": "ZTM Warszawa: aktualne ceny biletów, zakup w biletomacie, aplikacji i Punkcie Obsługi Pasażerów oraz skasowanie biletu. Strefy, bagaż i kontakt.",
+    "en": "ZTM Warszawa: current ticket prices, buying at machines, in the mobiWAWA app and at service points, and how to validate. Zones, luggage and contact."
+  },
+  "websiteUrl": "https://www.wtp.waw.pl/",
+  "timetableUrl": "https://www.wtp.waw.pl/rozklady-jazdy/",
+  "transportModes": [
+    "metro",
+    "tram",
+    "bus",
+    "train"
+  ],
+  "currency": "PLN",
+  "paymentInfo": {
+    "pl": "gotówka, karta płatnicza (biletomaty), aplikacja mobiWAWA",
+    "en": "cash, payment card (ticket machines), mobiWAWA app"
+  },
+  "hotline": "+48 22 459 41 00",
+  "servicePoint": {
+    "pl": "ul. Grochowska 316/320, pon.–pt. 7:00–19:00",
+    "en": "316/320 Grochowska St, Mon–Fri 7:00–19:00"
+  },
+  "verifiedAt": "2026-12-09",
+  "sources": {
+    "items": [
+      {
+        "label": {
+          "pl": "Oficjalna strona",
+          "en": "Official website"
+        },
+        "url": "https://www.wtp.waw.pl/"
+      },
+      {
+        "label": {
+          "pl": "Ceny i rodzaje biletów",
+          "en": "Ticket prices and types"
+        },
+        "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/"
+      },
+      {
+        "label": {
+          "pl": "Bilety długookresowe",
+          "en": "Long-term tickets"
+        },
+        "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/"
+      },
+      {
+        "label": {
+          "pl": "Gdzie kupić bilet",
+          "en": "Where to buy a ticket"
+        },
+        "url": "https://www.wtp.waw.pl/gdzie-kupic-bilet/"
+      },
+      {
+        "label": {
+          "pl": "Biletomaty",
+          "en": "Ticket machines"
+        },
+        "url": "https://www.wtp.waw.pl/gdzie-kupic-bilet/biletomaty/"
+      },
+      {
+        "label": {
+          "pl": "Aplikacja mobiWAWA",
+          "en": "mobiWAWA app"
+        },
+        "url": "https://www.wtp.waw.pl/gdzie-kupic-bilet/aplikacja-mobiwawa/"
+      },
+      {
+        "label": {
+          "pl": "Warszawska Karta Miejska",
+          "en": "Warszawska Karta Miejska"
+        },
+        "url": "https://www.wtp.waw.pl/warszawska-karta-miejska/"
+      },
+      {
+        "label": {
+          "pl": "Bilet przez komórkę",
+          "en": "Tickets by phone"
+        },
+        "url": "https://www.wtp.waw.pl/gdzie-kupic-bilet/u-innych-operatorow/"
+      },
+      {
+        "label": {
+          "pl": "Zasady kupowania biletów przez komórkę",
+          "en": "Rules for buying tickets by phone"
+        },
+        "url": "https://www.wtp.waw.pl/gdzie-kupic-bilet/u-innych-operatorow/zasady-kupowania-biletow-przez-komorke/"
+      },
+      {
+        "label": {
+          "pl": "Granice stref biletowych",
+          "en": "Ticket zone borders"
+        },
+        "url": "https://www.wtp.waw.pl/mapy-schematy/granice-stref-biletowych/"
+      },
+      {
+        "label": {
+          "pl": "Punkty Obsługi Pasażerów",
+          "en": "Passenger Service Points"
+        },
+        "url": "https://www.wtp.waw.pl/punkty-obslugi/"
+      },
+      {
+        "label": {
+          "pl": "Kontakt",
+          "en": "Contact"
+        },
+        "url": "https://www.wtp.waw.pl/kontakt/"
+      },
+      {
+        "label": {
+          "pl": "Przepisy i regulaminy",
+          "en": "Regulations"
+        },
+        "url": "https://www.wtp.waw.pl/przepisy-i-regulaminy/"
+      }
+    ],
+    "aiAssisted": true
+  },
+  "tariffSources": [
+    {
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/"
+    },
+    {
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/"
+    }
+  ],
+  "luggageSources": [
+    {
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/"
+    },
+    {
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/"
+    }
+  ],
+  "purchaseSources": [
+    {
+      "url": "https://www.wtp.waw.pl/gdzie-kupic-bilet/"
+    },
+    {
+      "url": "https://www.wtp.waw.pl/gdzie-kupic-bilet/biletomaty/"
+    },
+    {
+      "url": "https://www.wtp.waw.pl/gdzie-kupic-bilet/aplikacja-mobiwawa/"
+    },
+    {
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/"
+    },
+    {
+      "url": "https://www.wtp.waw.pl/warszawska-karta-miejska/"
+    },
+    {
+      "url": "https://www.wtp.waw.pl/gdzie-kupic-bilet/u-innych-operatorow/"
+    },
+    {
+      "url": "https://www.wtp.waw.pl/gdzie-kupic-bilet/u-innych-operatorow/zasady-kupowania-biletow-przez-komorke/"
+    }
+  ],
+  "zoneSources": [
+    {
+      "url": "https://www.wtp.waw.pl/mapy-schematy/granice-stref-biletowych/"
+    }
+  ]
+}

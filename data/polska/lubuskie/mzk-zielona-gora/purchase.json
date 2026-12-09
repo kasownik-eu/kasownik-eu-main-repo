@@ -1,0 +1,71 @@
+[
+  {
+    "type": "machine",
+    "subtitle": {
+      "pl": "automaty w każdym autobusie i stacjonarne na niektórych przystankach",
+      "en": "machines on every bus and stationary ones at some stops"
+    },
+    "validation": [
+      "punch"
+    ],
+    "channels": [
+      "machine-print-unvalidated-ticket",
+      "machine-vehicle-print-unvalidated-ticket"
+    ]
+  },
+  {
+    "type": "office",
+    "subtitle": {
+      "pl": "Centrum Obsługi Klienta (ul. Bema 5) i Punkt Obsługi Klienta (ul. Chemiczna 8)",
+      "en": "Customer Service Centre (5 Bema St) and Customer Service Point (8 Chemiczna St)"
+    },
+    "validation": [
+      "punch"
+    ],
+    "channels": [
+      "office"
+    ]
+  },
+  {
+    "type": "app",
+    "title": {
+      "pl": "Inne aplikacje",
+      "en": "Other apps"
+    },
+    "subtitle": {
+      "pl": "aplikacje podmiotów trzecich; MZK nie ma własnej aplikacji",
+      "en": "third-party apps; MZK has no app of its own"
+    },
+    "channels": [
+      "app-third-party-active-on-purchase"
+    ]
+  },
+  {
+    "type": "metrokarta",
+    "title": {
+      "pl": "Zielonogórska Karta Miejska",
+      "en": "Zielonogórska Karta Miejska"
+    },
+    "subtitle": {
+      "pl": "e-karta: portmonetka i bilety okresowe",
+      "en": "e-card: purse and period tickets"
+    },
+    "validation": [
+      "tap"
+    ],
+    "channels": [
+      "city-card-office-or-machine"
+    ],
+    "params": {
+      "servicePoint": {
+        "pl": "Punktu Obsługi Klienta (POK) lub Centrum Obsługi Klienta (COK)",
+        "en": "a Customer Service Point (POK) or Customer Service Centre (COK)"
+      },
+      "infoUrl": "https://biletelektroniczny.mzk.zgora.pl/ZKM/JakUzyskac",
+      "cityCard": {
+        "pl": "Zielonogórską Kartę Miejską (e-kartę)",
+        "en": "a Zielonogórska Karta Miejska (e-card)"
+      }
+    }
+  }
+]

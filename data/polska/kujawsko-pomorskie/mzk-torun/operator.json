@@ -1,0 +1,153 @@
+{
+  "name": "Miejski Zakład Komunikacji w Toruniu Sp. z o.o.",
+  "displayName": {
+    "pl": "MZK Toruń"
+  },
+  "shortName": "MZK",
+  "label": {
+    "pl": "Przewoźnik miejski · Toruń",
+    "en": "City carrier · Toruń"
+  },
+  "logo": {
+    "file": "logo.png",
+    "alt": {
+      "pl": "Logo MZK Toruń",
+      "en": "MZK Toruń logo"
+    }
+  },
+  "description": {
+    "pl": "Miejski Zakład Komunikacji w Toruniu wozi pasażerów tramwajami i autobusami po Toruniu oraz po sąsiednich gminach Lubicz, Obrowo i Zławieś Wielka. Przewozy zamawia Gmina Miasta Toruń, która ustala też ceny biletów.",
+    "en": "Miejski Zakład Komunikacji in Toruń runs trams and buses in Toruń and the neighbouring municipalities of Lubicz, Obrowo and Zławieś Wielka. The services are commissioned by the City of Toruń, which also sets ticket prices."
+  },
+  "pageDescription": {
+    "pl": "MZK Toruń: ceny biletów, zakup w biletomacie, aplikacji i na Karcie Miejskiej JO oraz skasowanie biletu krok po kroku. Strefy, zasady przewozu bagażu i kontakt.",
+    "en": "MZK Toruń: ticket prices, buying at machines, in apps and on the JO city card, and validating step by step. Fare zones, luggage rules and contact details."
+  },
+  "websiteUrl": "https://mzk-torun.pl/",
+  "timetableUrl": "https://mzk-torun.pl/polaczenia/rozklady-jazdy",
+  "transportModes": [
+    "tram",
+    "bus"
+  ],
+  "currency": "PLN",
+  "paymentInfo": {
+    "pl": "aplikacja, wirtualna portmonetka JO; w portalu jo-torun.pl karta płatnicza, BLIK, przelew",
+    "en": "app, JO virtual wallet; card, BLIK or transfer in the jo-torun.pl portal"
+  },
+  "hotline": "+48 56 612 18 07",
+  "servicePoint": {
+    "pl": "Biuro Obsługi Klienta, ul. Legionów 220, pon.–pt. 8:00–16:00",
+    "en": "Customer Service Office, 220 Legionów St, Mon–Fri 8:00–16:00"
+  },
+  "verifiedAt": "2026-12-09",
+  "sources": {
+    "items": [
+      {
+        "label": {
+          "pl": "Oficjalna strona",
+          "en": "Official website"
+        },
+        "url": "https://mzk-torun.pl/"
+      },
+      {
+        "label": {
+          "pl": "Cennik aktualny (PDF)",
+          "en": "Current price list (PDF)"
+        },
+        "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf"
+      },
+      {
+        "label": {
+          "pl": "Opłaty za przejazdy",
+          "en": "Fares"
+        },
+        "url": "https://torun.pl/pl/oplaty-za-przejazdy"
+      },
+      {
+        "label": {
+          "pl": "Strefy taryfowe",
+          "en": "Fare zones"
+        },
+        "url": "https://torun.pl/pl/strefy-taryfowe"
+      },
+      {
+        "label": {
+          "pl": "Punkty sprzedaży biletów",
+          "en": "Ticket sales points"
+        },
+        "url": "https://mzk-torun.pl/bilety/punkty-sprzedazy-biletow"
+      },
+      {
+        "label": {
+          "pl": "Toruńska Karta Miejska JO",
+          "en": "Toruń City Card JO"
+        },
+        "url": "https://mzk-torun.pl/bilety/torunska-karta-miejska-jo"
+      },
+      {
+        "label": {
+          "pl": "Kup bilet przez komórkę",
+          "en": "Buy a ticket by phone"
+        },
+        "url": "https://torun.pl/pl/kup-bilet-przez-komorke"
+      },
+      {
+        "label": {
+          "pl": "Regulamin przewozu (DOCX)",
+          "en": "Conditions of carriage (DOCX)"
+        },
+        "url": "https://bip.torun.pl/attachments/download/50587"
+      },
+      {
+        "label": {
+          "pl": "Kontakt",
+          "en": "Contact"
+        },
+        "url": "https://mzk-torun.pl/kontakt"
+      },
+      {
+        "label": {
+          "pl": "Biuro Obsługi Klienta",
+          "en": "Customer Service Office"
+        },
+        "url": "https://mzk-torun.pl/kontaktu/biuro-obslugi-klienta"
+      }
+    ],
+    "aiAssisted": true
+  },
+  "tariffSources": [
+    {
+      "url": "https://pliki.jo-torun.pl/Cennik_aktualny.pdf"
+    },
+    {
+      "url": "https://torun.pl/pl/oplaty-za-przejazdy"
+    }
+  ],
+  "luggageSources": [
+    {
+      "url": "https://torun.pl/pl/oplaty-za-przejazdy"
+    }
+  ],
+  "purchaseSources": [
+    {
+      "url": "https://mzk-torun.pl/bilety/torunska-karta-miejska-jo"
+    },
+    {
+      "url": "https://mzk-torun.pl/bilety/punkty-sprzedazy-biletow"
+    },
+    {
+      "url": "https://torun.pl/pl/kup-bilet-przez-komorke"
+    },
+    {
+      "url": "https://bip.torun.pl/attachments/download/50587"
+    }
+  ],
+  "zoneSources": [
+    {
+      "url": "https://torun.pl/pl/strefy-taryfowe"
+    },
+    {
+      "url": "https://torun.pl/pl/oplaty-za-przejazdy"
+    }
+  ]
+}

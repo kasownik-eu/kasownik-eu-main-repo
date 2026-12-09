@@ -1,0 +1,36 @@
+{
+  "enabled": true,
+  "items": [
+    {
+      "name": {
+        "pl": "Strefa A",
+        "en": "Zone A"
+      },
+      "covers": {
+        "pl": "Miasto Zielona Góra",
+        "en": "The city of Zielona Góra"
+      }
+    },
+    {
+      "name": {
+        "pl": "Strefa B",
+        "en": "Zone B"
+      },
+      "covers": {
+        "pl": "Miejscowości podmiejskie w gminie Zabór",
+        "en": "Suburban localities in the Zabór municipality"
+      }
+    }
+  ],
+  "diagram": {
+    "type": "rings"
+  },
+  "noteTitle": {
+    "pl": "Strefa A+B",
+    "en": "Zone A+B"
+  },
+  "note": {
+    "pl": "Bilet A+B obowiązuje na obszarze gminy Zabór: na przejazd z Zielonej Góry do miejscowości w gminie i z powrotem.",
+    "en": "The A+B ticket covers the Zabór municipality: travel from Zielona Góra to localities in the municipality and back."
+  }
+}

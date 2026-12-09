@@ -1,0 +1,509 @@
+{
+  "verifiedAt": "2026-12-09",
+  "facts": [
+    {
+      "file": "tickets",
+      "path": "tickets[0].priceNormal",
+      "value": 3,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a",
+      "quote": "jednorazowy - jednoprzejazdowy (z możliwością przesiadek w ciągu 60 minut od skasowania) | 3,00 | 1,50"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].priceReduced",
+      "value": 1.5,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a",
+      "quote": "jednorazowy - jednoprzejazdowy (z możliwością przesiadek w ciągu 60 minut od skasowania) | 3,00 | 1,50"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].priceNormal",
+      "value": 12,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a",
+      "quote": "dobowy 24-godzinny | 12,00 | 6,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].priceReduced",
+      "value": 6,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a",
+      "quote": "dobowy 24-godzinny | 12,00 | 6,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].priceNormal",
+      "value": 1,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a",
+      "quote": "krótki przejazd do 2 przystanków | 1,00 | 1,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].priceReduced",
+      "value": 1,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a",
+      "quote": "krótki przejazd do 2 przystanków | 1,00 | 1,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].priceNormal",
+      "value": 2.6,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a",
+      "quote": "od 3 do 8 przystanków | 2,60 | 1,30"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].priceReduced",
+      "value": 1.3,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a",
+      "quote": "od 3 do 8 przystanków | 2,60 | 1,30"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].notes.pl",
+      "value": "Za każdy kolejny przystanek 4 gr (ulgowy 2 gr), najwyżej 3,00 zł (ulgowy 1,50 zł).",
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a",
+      "quote": "powyżej 8 przystanków za każdy następny przejechany przystanek | 4 gr(maks. 3,00 zł) | 2 gr(maks. 1,50 zł)"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].pairs[0]",
+      "value": "city-card-register-entry",
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a",
+      "quote": "Korzystając z e-karty z kontraktem biletu okresowego lub uprawnieniem do bezpłatnego przejazdu należy w momencie wejścia do pojazdu zbliżyć e-kartę do kasownika/czytnika w celu zarejestrowania przejazdu."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].priceNormal",
+      "value": 60,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a",
+      "quote": "30-przejazdowy imienny bilet 30-dniowy* | 60,00 | 30,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].priceReduced",
+      "value": 30,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a",
+      "quote": "30-przejazdowy imienny bilet 30-dniowy* | 60,00 | 30,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[6].priceNormal",
+      "value": 76,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a",
+      "quote": "90-przejazdowy imienny bilet 30-dniowy* | 76,00 | 38,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[6].priceReduced",
+      "value": 38,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a",
+      "quote": "90-przejazdowy imienny bilet 30-dniowy* | 76,00 | 38,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[7].priceNormal",
+      "value": 90,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a",
+      "quote": "bez limitu ilości przejazdów imienny bilet 30-dniowy (BILET MOBILNY) | 90,00 | 45,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[7].priceReduced",
+      "value": 45,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a",
+      "quote": "bez limitu ilości przejazdów imienny bilet 30-dniowy (BILET MOBILNY) | 90,00 | 45,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].priceNormal",
+      "value": 260,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a",
+      "quote": "bez limitu ilości przejazdów imienny bilet 90-dniowy | 260,00 | 130,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].priceReduced",
+      "value": 130,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a",
+      "quote": "bez limitu ilości przejazdów imienny bilet 90-dniowy | 260,00 | 130,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[9].priceNormal",
+      "value": 200,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a",
+      "quote": "bez limitu ilości przejazdów na okaziciela bilet 30-dniowy | 200,00 | -"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[10].priceReduced",
+      "value": 170,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a",
+      "quote": "bilet studencki - ważny jeden semestr(I semestr 01.10.-15.02. roku następnego, II semestr 16.02.-30.06.) | - | 170,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[11].priceNormal",
+      "value": 3.4,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-b",
+      "quote": "jednorazowy-jednoprzejazdowy | 3,40 | 1,70"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[11].priceReduced",
+      "value": 1.7,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-b",
+      "quote": "jednorazowy-jednoprzejazdowy | 3,40 | 1,70"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[12].priceNormal",
+      "value": 1.3,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-b",
+      "quote": "krótki przejazd do 2 przystanków | 1,30 | 1,30"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[12].priceReduced",
+      "value": 1.3,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-b",
+      "quote": "krótki przejazd do 2 przystanków | 1,30 | 1,30"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[13].priceNormal",
+      "value": 3.2,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-b",
+      "quote": "od 3 do 8 przystanków | 3,20 | 1,60"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[13].priceReduced",
+      "value": 1.6,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-b",
+      "quote": "od 3 do 8 przystanków | 3,20 | 1,60"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[14].notes.pl",
+      "value": "Za każdy kolejny przystanek 4 gr (ulgowy 2 gr), najwyżej 3,40 zł (ulgowy 1,70 zł).",
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-b",
+      "quote": "powyżej 8 przystanków za każdy następny przejechany przystanek | 4 gr(maks. 3,40 zł) | 2 gr(maks. 1,70 zł)"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[15].priceNormal",
+      "value": 64,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-b",
+      "quote": "30-przejazdowy imienny bilet 30-dniowy* | 64,00 | 32,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[15].priceReduced",
+      "value": 32,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-b",
+      "quote": "30-przejazdowy imienny bilet 30-dniowy* | 64,00 | 32,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[16].priceNormal",
+      "value": 76,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-b",
+      "quote": "50-przejazdowy imienny bilet 30-dniowy* | 76,00 | 38,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[16].priceReduced",
+      "value": 38,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-b",
+      "quote": "50-przejazdowy imienny bilet 30-dniowy* | 76,00 | 38,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[17].priceNormal",
+      "value": 84,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-b",
+      "quote": "80-przejazdowy imienny bilet 30-dniowy* | 84,00 | 42,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[17].priceReduced",
+      "value": 42,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-b",
+      "quote": "80-przejazdowy imienny bilet 30-dniowy* | 84,00 | 42,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[18].priceNormal",
+      "value": 114,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-b",
+      "quote": "bez limitu ilości przejazdów imienny bilet 30-dniowy | 114,00 | 57,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[18].priceReduced",
+      "value": 57,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-b",
+      "quote": "bez limitu ilości przejazdów imienny bilet 30-dniowy | 114,00 | 57,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[19].priceNormal",
+      "value": 4.4,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a-b",
+      "quote": "jednorazowy-jednoprzejazdowy | 4,40 | 2,20"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[19].priceReduced",
+      "value": 2.2,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a-b",
+      "quote": "jednorazowy-jednoprzejazdowy | 4,40 | 2,20"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[20].priceNormal",
+      "value": 2,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a-b",
+      "quote": "krótki przejazd do 2 przystanków | 2,00 | 2,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[20].priceReduced",
+      "value": 2,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a-b",
+      "quote": "krótki przejazd do 2 przystanków | 2,00 | 2,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[21].priceNormal",
+      "value": 4,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a-b",
+      "quote": "od 3 do 8 przystanków | 4,00 | 2,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[21].priceReduced",
+      "value": 2,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a-b",
+      "quote": "od 3 do 8 przystanków | 4,00 | 2,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[22].notes.pl",
+      "value": "Za każdy kolejny przystanek 4 gr (ulgowy 2 gr), najwyżej 4,40 zł (ulgowy 2,20 zł).",
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a-b",
+      "quote": "powyżej 8 przystanków za każdy następny przejechany przystanek | 4 gr(maks. 4,40 zł) | 2 gr(maks. 2,20 zł)"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[23].priceNormal",
+      "value": 130,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a-b",
+      "quote": "bez możliwości przesiadki w miejskiej strefie biletowej imienny bilet 30-dniowy | 130,00 | 65,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[23].priceReduced",
+      "value": 65,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a-b",
+      "quote": "bez możliwości przesiadki w miejskiej strefie biletowej imienny bilet 30-dniowy | 130,00 | 65,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[24].priceNormal",
+      "value": 140,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a-b",
+      "quote": "z możliwością przesiadki w miejskiej strefie biletowej w tym 45 przejazdów na liniach miejskich imienny bilet 30-dniowy | 140,00 | 70,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[24].priceReduced",
+      "value": 70,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a-b",
+      "quote": "z możliwością przesiadki w miejskiej strefie biletowej w tym 45 przejazdów na liniach miejskich imienny bilet 30-dniowy | 140,00 | 70,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[25].priceNormal",
+      "value": 160,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a-b",
+      "quote": "z możliwością przesiadki w miejskiej strefie biletowej w tym 90 przejazdów na liniach miejskich imienny bilet 30-dniowy | 160,00 | 80,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[25].priceReduced",
+      "value": 80,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a-b",
+      "quote": "z możliwością przesiadki w miejskiej strefie biletowej w tym 90 przejazdów na liniach miejskich imienny bilet 30-dniowy | 160,00 | 80,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[26].priceNormal",
+      "value": 180,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a-b",
+      "quote": "z możliwością przesiadki w miejskiej strefie biletowej bez limitu ilości przejazdów na liniach miejskich imienny bilet 30-dniowy | 180,00 | 90,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[26].priceReduced",
+      "value": 90,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a-b",
+      "quote": "z możliwością przesiadki w miejskiej strefie biletowej bez limitu ilości przejazdów na liniach miejskich imienny bilet 30-dniowy | 180,00 | 90,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[27].priceReduced",
+      "value": 320,
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a-b",
+      "quote": "bilet studencki - ważny jeden semestr(I semestr 01.10.-15.02. roku następnego, II semestr 16.02.-30.06.) | - | 320,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[28].priceNormal",
+      "value": 20,
+      "url": "https://www.mzk.zgora.pl/cennik/wszystkie-strefy",
+      "quote": "dobowy 24-godzinny we wszystkich strefach | 20,00 | 10,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[28].priceReduced",
+      "value": 10,
+      "url": "https://www.mzk.zgora.pl/cennik/wszystkie-strefy",
+      "quote": "dobowy 24-godzinny we wszystkich strefach | 20,00 | 10,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[29].priceNormal",
+      "value": 360,
+      "url": "https://www.mzk.zgora.pl/cennik/wszystkie-strefy",
+      "quote": "bez limitu ilości przejazdów sieciowy bilet imienny 30-dniowy obowiązujący we wszystkich strefach biletowych | 360,00 | 180,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[29].priceReduced",
+      "value": 180,
+      "url": "https://www.mzk.zgora.pl/cennik/wszystkie-strefy",
+      "quote": "bez limitu ilości przejazdów sieciowy bilet imienny 30-dniowy obowiązujący we wszystkich strefach biletowych | 360,00 | 180,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[0]",
+      "value": "paper-unvalidated",
+      "url": "https://www.mzk.zgora.pl/pamietaj-ze",
+      "quote": "W czasie kupowania biletu z automatu, a następnie kasowania go należy zawsze drugą ręką przytrzymać się za poręcz lub poprosić o asekurację współpasażera."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].pairs[0]",
+      "value": "paper-unvalidated-timed",
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a",
+      "quote": "dobowy 24-godzinny | 12,00 | 6,00"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].pairs[0]",
+      "value": "city-card-start-stop",
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a",
+      "quote": "a w momencie wyjścia należy ponownie zbliżyć e-kartę do kasownika/czytnika w celu wyrejestrowania przejazdu"
+    },
+    {
+      "file": "zones",
+      "path": "items[0].name.pl",
+      "value": "Strefa A",
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-a",
+      "quote": "Strefa biletowa A obejmuje obszar Miasta Zielona Góra"
+    },
+    {
+      "file": "zones",
+      "path": "items[1].name.pl",
+      "value": "Strefa B",
+      "url": "https://www.mzk.zgora.pl/cennik/strefa-b",
+      "quote": "Strefa biletowa B, obowiązuje poza granicami Miasta Zielona Góra, obejmująca przejazdy na terenie miejscowości podmiejskiej w gminie Zabór."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].type",
+      "value": "machine",
+      "url": "https://www.mzk.zgora.pl/punkty-sprzedazy-biletow",
+      "quote": "Bilety jednorazowe papierowe na przejazdy autobusami MZK można kupić w automatach biletowych"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].channels[0]",
+      "value": "machine-print-unvalidated-ticket",
+      "url": "https://www.mzk.zgora.pl/punkty-sprzedazy-biletow",
+      "quote": "w automatach stacjonarnych umieszczonych na niektórych przystankach"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].channels[1]",
+      "value": "machine-vehicle-print-unvalidated-ticket",
+      "url": "https://www.mzk.zgora.pl/punkty-sprzedazy-biletow",
+      "quote": "umieszczonych w każdym autobusie MZK"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].type",
+      "value": "office",
+      "url": "https://www.mzk.zgora.pl/punkty-sprzedazy-biletow",
+      "quote": "Punkt Sprzedaży Biletów MZK Sp. z o.o."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].channels[0]",
+      "value": "office",
+      "url": "https://www.mzk.zgora.pl/punkty-sprzedazy-biletow",
+      "quote": "ul. Bema 5, tel. 68 45 19 584 (od poniedziałku do piątku w godz.: 6.00 - 18.00, w soboty nieczynne)"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].type",
+      "value": "app",
+      "url": "https://www.mzk.zgora.pl/aplikacje-mobilne",
+      "quote": "Aplikacje mobilne należą do podmiotów trzecich, MZK nie posiada własnych aplikacji mobilnych."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].channels[0]",
+      "value": "app-third-party-active-on-purchase",
+      "url": "https://www.mzk.zgora.pl/aplikacje-mobilne",
+      "quote": "Zakup biletów poprzez aplikacje mobilne"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].type",
+      "value": "metrokarta",
+      "url": "https://biletelektroniczny.mzk.zgora.pl/ZKM",
+      "quote": "Zielonogórska Karta Miejska (ZKM / e-karta) jest własnością miasta Zielona Góra."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].channels[0]",
+      "value": "city-card-office-or-machine",
+      "url": "https://biletelektroniczny.mzk.zgora.pl/ZKM/Doladowanie",
+      "quote": "Doładowanie e-karty odbywa się w POK lub COK, poprzez stronę internetową"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].params.servicePoint.pl",
+      "value": "Punktu Obsługi Klienta (POK) lub Centrum Obsługi Klienta (COK)",
+      "url": "https://biletelektroniczny.mzk.zgora.pl/ZKM/JakUzyskac",
+      "quote": "Wniosek o wydanie e-karty należy złożyć w POK lub COK."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].params.infoUrl",
+      "value": "https://biletelektroniczny.mzk.zgora.pl/ZKM/JakUzyskac",
+      "url": "https://biletelektroniczny.mzk.zgora.pl/ZKM/JakUzyskac",
+      "quote": "Jak uzyskać e-kartę"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].params.cityCard.pl",
+      "value": "Zielonogórską Kartę Miejską (e-kartę)",
+      "url": "https://biletelektroniczny.mzk.zgora.pl/ZKM",
+      "quote": "Zielonogórska Karta Miejska (ZKM / e-karta)"
+    }
+  ]
+}

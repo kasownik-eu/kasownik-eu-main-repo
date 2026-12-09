@@ -1,0 +1,106 @@
+[
+  {
+    "slug": "warszawa",
+    "name": {
+      "pl": "Warszawa",
+      "en": "Warsaw"
+    },
+    "primary": true
+  },
+  {
+    "slug": "izabelin",
+    "name": {
+      "pl": "Izabelin"
+    }
+  },
+  {
+    "slug": "jozefow",
+    "name": {
+      "pl": "Józefów"
+    }
+  },
+  {
+    "slug": "konstancin-jeziorna",
+    "name": {
+      "pl": "Konstancin-Jeziorna"
+    }
+  },
+  {
+    "slug": "lesznowola",
+    "name": {
+      "pl": "Lesznowola"
+    }
+  },
+  {
+    "slug": "lomianki",
+    "name": {
+      "pl": "Łomianki"
+    }
+  },
+  {
+    "slug": "marki",
+    "name": {
+      "pl": "Marki"
+    }
+  },
+  {
+    "slug": "michalowice",
+    "name": {
+      "pl": "Michałowice"
+    }
+  },
+  {
+    "slug": "ozarow-mazowiecki",
+    "name": {
+      "pl": "Ożarów Mazowiecki"
+    }
+  },
+  {
+    "slug": "piaseczno",
+    "name": {
+      "pl": "Piaseczno"
+    }
+  },
+  {
+    "slug": "radzymin",
+    "name": {
+      "pl": "Radzymin"
+    }
+  },
+  {
+    "slug": "raszyn",
+    "name": {
+      "pl": "Raszyn"
+    }
+  },
+  {
+    "slug": "stare-babice",
+    "name": {
+      "pl": "Stare Babice"
+    }
+  },
+  {
+    "slug": "sulejowek",
+    "name": {
+      "pl": "Sulejówek"
+    }
+  },
+  {
+    "slug": "wiazowna",
+    "name": {
+      "pl": "Wiązowna"
+    }
+  },
+  {
+    "slug": "zabki",
+    "name": {
+      "pl": "Ząbki"
+    }
+  },
+  {
+    "slug": "zielonka",
+    "name": {
+      "pl": "Zielonka"
+    }
+  }
+]
