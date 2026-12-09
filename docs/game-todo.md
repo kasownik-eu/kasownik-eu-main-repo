@@ -60,8 +60,43 @@ All numbers are in `tuning` in `src/game/modes/tram.ts`.
 - [x] Tunnel art (one look for crossings and mountains)
 - [x] Animated waves on water (still with reduced motion)
 - [x] 2.5D mountains (snowy ridge); rounded edges of water and mountains
-- [ ] Sound (Web Audio) and particles
+- [ ] Particles
+- [ ] Sound: see "Sound" below
 - [x] Keep the page out of a sitemap, if one is added
+
+## Sound
+
+Web Audio, no library. Sounds are picked by the owner and attached one by one; each row is filled in when its file arrives (format, source/licence, file in `public/game/audio/`). One-shots can overlap; loops start with the power-up and stop when it ends (also on pause, game over and mute).
+
+| # | Event | Kind | File | Status |
+|---|-------|------|------|--------|
+| 1 | Plus one life (heart, every 100 coins) | one-shot | | [ ] |
+| 2 | Coin collected | one-shot (short, played often: avoid fatigue, maybe vary pitch) | | [ ] |
+| 3 | Kasownik collected | loop until the power-up ends | | [ ] |
+| 4 | Ticket collected and working (immortality) | loop until the power-up ends | | [ ] |
+| 5 | Green semaphore collected | one-shot | | [ ] |
+| 6 | Red semaphore collected | one-shot | | [ ] |
+| 7 | Tram touches the top bar | one-shot | | [ ] |
+| 8 | Tram hits a tree or building | one-shot | | [ ] |
+| 9 | Building a bridge (optional) | one-shot or short loop while on the bridge | | [ ] |
+| 10 | Building a tunnel (optional) | one-shot or short loop while in the tunnel | | [ ] |
+| 11 | Game over (last life lost, red semaphore) | one-shot | | [ ] |
+
+Decisions:
+
+- Power-up loops never overlap: only the most recently collected power-up (kasownik or ticket) plays its loop; the other one is silent.
+- Picking up the same power-up again (e.g. a second ticket while one is active) does not restart its loop; it runs on until the timer ends.
+- Three death sounds: red semaphore (6), top bar (7) and game over (11). Each cause keeps its own sound; game over (11) is the end-of-run sound, played after the cause sound when the run ends (assumed: it follows, it does not replace). A tree or building hit (8) that only costs a life plays just 8.
+
+Requirements:
+
+- [x] A mute button (in the game header next to restart and close, `src/game/audio/mute.ts`), choice saved in `localStorage`, default on
+- [x] Mute button label and aria text in `messages/{pl,en}.json`
+- [ ] The `AudioContext` is created or resumed on the first user gesture (the Play button), browsers block it before
+- [ ] Audio code lives in `src/game/` behind a tiny interface (`play(event)`, `startLoop`, `stopLoop`, `setMuted`) so the pure core only emits events and stays testable
+- [ ] Sounds are loaded only with the game chunk, not on other pages
+- [ ] Pause on tab switch also pauses the loops
+- [ ] Respect `prefers-reduced-motion`? (not required for sound, decide)
 
 ## Tooling
 

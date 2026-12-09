@@ -408,6 +408,8 @@
     "slow": "Skasowane! Zwalniamy: {seconds} s",
     "invincible": "Bilet! Nieśmiertelność: {seconds} s",
     "play": "Graj",
+    "soundOn": "Dźwięk włączony, wyłącz",
+    "soundOff": "Dźwięk wyłączony, włącz",
     "close": "Zamknij grę",
     "resume": "Dotknij lub kliknij, aby grać dalej",
     "rotate": "Obróć telefon pionowo"

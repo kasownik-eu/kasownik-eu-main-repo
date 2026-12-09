@@ -1,6 +1,6 @@
 'use client'
 
-import { Heart, Hourglass, Ticket, X } from 'lucide-react'
+import { Heart, Hourglass, Ticket, Volume2, VolumeX, X } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import React, { type RefObject, useCallback, useEffect, useRef, useState } from 'react'
 
@@ -14,6 +14,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
+import { loadMuted, saveMuted } from '@/game/audio/mute'
 import { recordScore, type Result } from '@/game/core/highScore'
 import type { GameMode } from '@/game/core/mode'
 import { mulberry32 } from '@/game/core/rng'
@@ -68,6 +69,15 @@ export default function GameCanvas({
   const sprites = useRef<Sprites | null>(null)
   const timersRef = useRef<HTMLDivElement>(null)
   const paused = useRef(false)
+  // No server render (GameLoader), so the saved choice can be read right away
+  const [muted, setMuted] = useState(loadMuted)
+  const mutedRef = useRef(muted)
+  const toggleMuted = () => {
+    const next = !muted
+    mutedRef.current = next
+    setMuted(next)
+    saveMuted(next)
+  }
   // A run that was closed halfway waits for the next touch
   const held = useRef(false)
   const [waiting, setWaiting] = useState(false)
@@ -265,6 +275,10 @@ export default function GameCanvas({
           <div className="flex gap-1">
             <Button variant="outline" onClick={restart}>
               {t('restart')}
+            </Button>
+            <Button variant="outline" size="icon" aria-pressed={muted} onClick={toggleMuted}>
+              {muted ? <VolumeX aria-hidden /> : <Volume2 aria-hidden />}
+              <span className="sr-only">{t(muted ? 'soundOff' : 'soundOn')}</span>
             </Button>
             <DialogClose render={<Button variant="outline" size="icon" />}>
               <X aria-hidden />
