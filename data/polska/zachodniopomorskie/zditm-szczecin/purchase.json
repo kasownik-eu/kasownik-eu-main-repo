@@ -1,0 +1,88 @@
+[
+  {
+    "type": "machine",
+    "subtitle": {
+      "pl": "biletomaty stacjonarne na przystankach i biletomaty w pojazdach",
+      "en": "stationary ticket machines at stops and machines on board"
+    },
+    "validation": [
+      "punch"
+    ],
+    "channels": [
+      "machine-print-unvalidated-ticket",
+      "machine-vehicle-print-validated-ticket"
+    ]
+  },
+  {
+    "type": "app",
+    "subtitle": {
+      "pl": "Mobilna Karta Miejska",
+      "en": "Mobilna Karta Miejska"
+    },
+    "validation": [
+      "qr"
+    ],
+    "channels": [
+      "app-operator-activate-in-vehicle"
+    ],
+    "params": {
+      "access": "app"
+    }
+  },
+  {
+    "type": "app",
+    "title": {
+      "pl": "Inne aplikacje",
+      "en": "Other apps"
+    },
+    "subtitle": {
+      "pl": "moBiLET, SkyCash, zbiletem, Jakdojade",
+      "en": "moBiLET, SkyCash, zbiletem, Jakdojade"
+    },
+    "validation": [
+      "qr"
+    ],
+    "channels": [
+      "app-third-party-activate-in-vehicle"
+    ]
+  },
+  {
+    "type": "metrokarta",
+    "title": {
+      "pl": "Szczecińska Karta Aglomeracyjna (SKA)",
+      "en": "Szczecin Agglomeration Card (SKA)"
+    },
+    "subtitle": {
+      "pl": "karta z e-portmonetką i biletami okresowymi",
+      "en": "card with an e-wallet and period tickets"
+    },
+    "validation": [
+      "tap"
+    ],
+    "channels": [
+      "city-card-office-or-machine"
+    ],
+    "params": {
+      "servicePoint": {
+        "pl": "Punktu Obsługi Klientów",
+        "en": "a Customer Service Point"
+      },
+      "infoUrl": "https://www.zditm.szczecin.pl/pl/pasazer/szczecinska-karta-aglomeracyjna/jak-uzyskac-karte-ska",
+      "cityCard": {
+        "pl": "Szczecińską Kartę Aglomeracyjną (SKA)",
+        "en": "a Szczecin Agglomeration Card (SKA)"
+      }
+    }
+  },
+  {
+    "type": "office",
+    "subtitle": {
+      "pl": "kasy biletowe ZDiTM i punkty prywatne",
+      "en": "ZDiTM ticket offices and private points of sale"
+    },
+    "channels": [
+      "office",
+      "partner-shop"
+    ]
+  }
+]

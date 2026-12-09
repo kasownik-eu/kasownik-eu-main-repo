@@ -1,0 +1,192 @@
+{
+  "name": "Zarząd Dróg i Transportu Miejskiego w Szczecinie",
+  "displayName": {
+    "pl": "ZDiTM Szczecin"
+  },
+  "shortName": "ZDiTM",
+  "label": {
+    "pl": "Organizator transportu · Szczecin",
+    "en": "Transport authority · Szczecin"
+  },
+  "logo": {
+    "file": "logo.svg",
+    "alt": {
+      "pl": "Logo ZDiTM Szczecin",
+      "en": "ZDiTM Szczecin logo"
+    }
+  },
+  "description": {
+    "pl": "Zarząd Dróg i Transportu Miejskiego w Szczecinie organizuje komunikację tramwajową i autobusową w Szczecinie oraz na liniach do Polic i sąsiednich gmin. Ustala rozkłady jazdy i prowadzi sprzedaż biletów.",
+    "en": "ZDiTM Szczecin organises tram and bus transport in Szczecin and on lines to Police and neighbouring municipalities. It sets timetables and sells tickets."
+  },
+  "pageDescription": {
+    "pl": "ZDiTM Szczecin: ceny biletów, zakup w biletomacie, aplikacji i kasie oraz kasowanie biletu krok po kroku. Zasady przewozu bagażu, zwierząt i kontakt.",
+    "en": "ZDiTM Szczecin: ticket prices, how to buy at machines, in apps and ticket offices, and how to validate step by step. Luggage and pet rules and contact."
+  },
+  "websiteUrl": "https://www.zditm.szczecin.pl/pl",
+  "timetableUrl": "https://www.zditm.szczecin.pl/pl/pasazer/rozklady-jazdy",
+  "transportModes": [
+    "tram",
+    "bus"
+  ],
+  "currency": "PLN",
+  "paymentInfo": {
+    "pl": "gotówka, karta płatnicza, aplikacja, e-portmonetka SKA",
+    "en": "cash, payment card, app, SKA e-wallet"
+  },
+  "hotline": "+48 91 48 00 401",
+  "servicePoint": {
+    "pl": "ul. Klonowica 5, pon.–pt. 7:30–15:15",
+    "en": "5 Klonowica St, Mon–Fri 7:30–15:15"
+  },
+  "verifiedAt": "2026-12-09",
+  "sources": {
+    "items": [
+      {
+        "label": {
+          "pl": "Oficjalna strona",
+          "en": "Official website"
+        },
+        "url": "https://www.zditm.szczecin.pl/pl"
+      },
+      {
+        "label": {
+          "pl": "Bilety jednorazowe",
+          "en": "Single tickets"
+        },
+        "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe"
+      },
+      {
+        "label": {
+          "pl": "Bilety okresowe",
+          "en": "Period tickets"
+        },
+        "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-okresowe"
+      },
+      {
+        "label": {
+          "pl": "Kasy biletowe",
+          "en": "Ticket offices"
+        },
+        "url": "https://www.zditm.szczecin.pl/pl/pasazer/sprzedaz-biletow/kasy-biletowe"
+      },
+      {
+        "label": {
+          "pl": "Biletomaty stacjonarne",
+          "en": "Stationary ticket machines"
+        },
+        "url": "https://www.zditm.szczecin.pl/pl/pasazer/sprzedaz-biletow/biletomaty-stacjonarne"
+      },
+      {
+        "label": {
+          "pl": "Biletomaty w pojazdach",
+          "en": "Ticket machines on board"
+        },
+        "url": "https://www.zditm.szczecin.pl/pl/pasazer/sprzedaz-biletow/biletomaty-w-pojazdach"
+      },
+      {
+        "label": {
+          "pl": "Kasowniki do biletów elektronicznych",
+          "en": "Validators for e-tickets"
+        },
+        "url": "https://www.zditm.szczecin.pl/pl/pasazer/sprzedaz-biletow/kasowniki"
+      },
+      {
+        "label": {
+          "pl": "Mobilna Karta Miejska",
+          "en": "Mobilna Karta Miejska"
+        },
+        "url": "https://www.zditm.szczecin.pl/pl/pasazer/mobilna-karta-miejska"
+      },
+      {
+        "label": {
+          "pl": "Jak uzyskać kartę SKA",
+          "en": "How to get a SKA card"
+        },
+        "url": "https://www.zditm.szczecin.pl/pl/pasazer/szczecinska-karta-aglomeracyjna/jak-uzyskac-karte-ska"
+      },
+      {
+        "label": {
+          "pl": "Gdzie doładować kartę SKA",
+          "en": "Where to top up a SKA card"
+        },
+        "url": "https://www.zditm.szczecin.pl/pl/pasazer/szczecinska-karta-aglomeracyjna/gdzie-doladowac-karte-ska"
+      },
+      {
+        "label": {
+          "pl": "Przewóz bagażu",
+          "en": "Luggage"
+        },
+        "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/przewoz-bagazu"
+      },
+      {
+        "label": {
+          "pl": "Przewóz zwierząt",
+          "en": "Pets"
+        },
+        "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/przewoz-zwierzat"
+      },
+      {
+        "label": {
+          "pl": "Przepisy",
+          "en": "Regulations"
+        },
+        "url": "https://www.zditm.szczecin.pl/pl/pasazer/przepisy"
+      },
+      {
+        "label": {
+          "pl": "Kontakt",
+          "en": "Contact"
+        },
+        "url": "https://www.zditm.szczecin.pl/pl/zditm/kontakt"
+      }
+    ],
+    "aiAssisted": true
+  },
+  "tariffSources": [
+    {
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe"
+    },
+    {
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-okresowe"
+    }
+  ],
+  "luggageSources": [
+    {
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/przewoz-bagazu"
+    },
+    {
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/przewoz-zwierzat"
+    }
+  ],
+  "purchaseSources": [
+    {
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe"
+    },
+    {
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-okresowe"
+    },
+    {
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/sprzedaz-biletow/kasy-biletowe"
+    },
+    {
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/sprzedaz-biletow/biletomaty-stacjonarne"
+    },
+    {
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/sprzedaz-biletow/biletomaty-w-pojazdach"
+    },
+    {
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/sprzedaz-biletow/kasowniki"
+    },
+    {
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/mobilna-karta-miejska"
+    },
+    {
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/szczecinska-karta-aglomeracyjna/gdzie-doladowac-karte-ska"
+    },
+    {
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/szczecinska-karta-aglomeracyjna/jak-uzyskac-karte-ska"
+    }
+  ],
+  "zoneSources": []
+}

@@ -1,0 +1,771 @@
+{
+  "tickets": [
+    {
+      "category": "single",
+      "name": {
+        "pl": "60 minut",
+        "en": "60-minute"
+      },
+      "validity": {
+        "pl": "60 minut",
+        "en": "60 minutes"
+      },
+      "scope": {
+        "pl": "Strefy I i II",
+        "en": "Zones I and II"
+      },
+      "priceNormal": 5,
+      "priceReduced": 2.5,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, aplikacja, Karta Miejska JO",
+        "en": "ticket machine, sales point, app, JO city card"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "app-active-on-purchase",
+        "city-card-tap"
+      ],
+      "notes": {
+        "pl": "Bilet mobilny i elektroniczny (na Karcie Miejskiej): 4,60 zł normalny, 2,30 zł ulgowy.",
+        "en": "Mobile and electronic ticket (on the city card): PLN 4,60 full, PLN 2,30 reduced."
+      }
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "90 minut",
+        "en": "90-minute"
+      },
+      "validity": {
+        "pl": "90 minut",
+        "en": "90 minutes"
+      },
+      "scope": {
+        "pl": "Strefy I i II",
+        "en": "Zones I and II"
+      },
+      "priceNormal": 8,
+      "priceReduced": 4,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, aplikacja, Karta Miejska JO",
+        "en": "ticket machine, sales point, app, JO city card"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "app-active-on-purchase",
+        "city-card-tap"
+      ],
+      "notes": {
+        "pl": "Bilet mobilny i elektroniczny (na Karcie Miejskiej): 7,60 zł normalny, 3,80 zł ulgowy.",
+        "en": "Mobile and electronic ticket (on the city card): PLN 7,60 full, PLN 3,80 reduced."
+      }
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "Dobowy",
+        "en": "24-hour"
+      },
+      "validity": {
+        "pl": "24 godziny",
+        "en": "24 hours"
+      },
+      "scope": {
+        "pl": "Strefy I i II",
+        "en": "Zones I and II"
+      },
+      "priceNormal": 16,
+      "priceReduced": 8,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, aplikacja, Karta Miejska JO",
+        "en": "ticket machine, sales point, app, JO city card"
+      },
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-active-on-purchase-timed",
+        "city-card-tap-timed"
+      ],
+      "notes": {
+        "pl": "Bilet mobilny i elektroniczny (na Karcie Miejskiej): 15,00 zł normalny, 7,50 zł ulgowy.",
+        "en": "Mobile and electronic ticket (on the city card): PLN 15,00 full, PLN 7,50 reduced."
+      }
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "Rodzinny",
+        "en": "Family"
+      },
+      "validity": {
+        "pl": "dzień skasowania (w weekend i święta także następny)",
+        "en": "day of validation (also the next day on weekends and holidays)"
+      },
+      "scope": {
+        "pl": "Strefa I",
+        "en": "Zone I"
+      },
+      "priceNormal": 13,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, aplikacja, Karta Miejska JO",
+        "en": "ticket machine, sales point, app, JO city card"
+      },
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-active-on-purchase-timed",
+        "city-card-tap-timed"
+      ],
+      "notes": {
+        "pl": "Bilet mobilny i elektroniczny (na Karcie Miejskiej): 12,00 zł normalny.",
+        "en": "Mobile and electronic ticket (on the city card): PLN 12,00 full."
+      }
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "Weekendowy",
+        "en": "Weekend"
+      },
+      "validity": {
+        "pl": "sobota i niedziela lub święta (2 dni)",
+        "en": "Saturday and Sunday or holidays (2 days)"
+      },
+      "scope": {
+        "pl": "Strefa I",
+        "en": "Zone I"
+      },
+      "priceNormal": 18,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, aplikacja, Karta Miejska JO",
+        "en": "ticket machine, sales point, app, JO city card"
+      },
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-active-on-purchase-timed",
+        "city-card-tap-timed"
+      ],
+      "notes": {
+        "pl": "Bilet mobilny i elektroniczny (na Karcie Miejskiej): 17,00 zł normalny.",
+        "en": "Mobile and electronic ticket (on the city card): PLN 17,00 full."
+      }
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "Tygodniowy",
+        "en": "Weekly"
+      },
+      "validity": {
+        "pl": "do 23:59 siódmego dnia",
+        "en": "until 23:59 on the seventh day"
+      },
+      "scope": {
+        "pl": "Strefy I i II",
+        "en": "Zones I and II"
+      },
+      "priceNormal": 50,
+      "priceReduced": 25,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, aplikacja, Karta Miejska JO",
+        "en": "ticket machine, sales point, app, JO city card"
+      },
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-active-on-purchase-timed",
+        "city-card-tap-timed"
+      ],
+      "notes": {
+        "pl": "Bilet mobilny i elektroniczny (na Karcie Miejskiej): 47,00 zł normalny, 23,50 zł ulgowy.",
+        "en": "Mobile and electronic ticket (on the city card): PLN 47,00 full, PLN 23,50 reduced."
+      }
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "Grupowy (do 15 osób)",
+        "en": "Group (up to 15 people)"
+      },
+      "validity": {
+        "pl": "dzień skasowania",
+        "en": "day of validation"
+      },
+      "scope": {
+        "pl": "Strefa I",
+        "en": "Zone I"
+      },
+      "priceNormal": 52,
+      "priceReduced": 52,
+      "whereToBuy": {
+        "pl": "automat biletowy, punkt sprzedaży, aplikacja, Karta Miejska JO",
+        "en": "ticket machine, sales point, app, JO city card"
+      },
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-active-on-purchase-timed",
+        "city-card-tap-timed"
+      ],
+      "notes": {
+        "pl": "Bilet mobilny i elektroniczny (na Karcie Miejskiej): 50,00 zł normalny, 50,00 zł ulgowy.",
+        "en": "Mobile and electronic ticket (on the city card): PLN 50,00 full, PLN 50,00 reduced."
+      }
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "15 dni – Na wszystkie linie tramwajowe (strefa I)",
+        "en": "15-day – All tram lines (zone I)"
+      },
+      "validity": {
+        "pl": "15 dni",
+        "en": "15 days"
+      },
+      "scope": {
+        "pl": "Strefa I",
+        "en": "Zone I"
+      },
+      "priceNormal": 52,
+      "priceReduced": 26,
+      "whereToBuy": {
+        "pl": "aplikacja, portal jo-torun.pl, Karta Miejska JO",
+        "en": "app, jo-torun.pl portal, JO city card"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny – Na wszystkie linie tramwajowe (strefa I)",
+        "en": "Monthly – All tram lines (zone I)"
+      },
+      "validity": {
+        "pl": "30 dni lub miesiąc kalendarzowy",
+        "en": "30 days or a calendar month"
+      },
+      "scope": {
+        "pl": "Strefa I",
+        "en": "Zone I"
+      },
+      "priceNormal": 87,
+      "priceReduced": 43.5,
+      "whereToBuy": {
+        "pl": "aplikacja, portal jo-torun.pl, Karta Miejska JO",
+        "en": "app, jo-torun.pl portal, JO city card"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Trzymiesięczny – Na wszystkie linie tramwajowe (strefa I)",
+        "en": "Quarterly – All tram lines (zone I)"
+      },
+      "validity": {
+        "pl": "3 miesiące (91 dni)",
+        "en": "3 months (91 days)"
+      },
+      "scope": {
+        "pl": "Strefa I",
+        "en": "Zone I"
+      },
+      "priceNormal": 218,
+      "priceReduced": 109,
+      "whereToBuy": {
+        "pl": "aplikacja, portal jo-torun.pl, Karta Miejska JO",
+        "en": "app, jo-torun.pl portal, JO city card"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny (uczniowie i studenci) – Na wszystkie linie tramwajowe (strefa I)",
+        "en": "Semester (pupils and students) – All tram lines (zone I)"
+      },
+      "validity": {
+        "pl": "semestr",
+        "en": "one semester"
+      },
+      "scope": {
+        "pl": "Strefa I",
+        "en": "Zone I"
+      },
+      "priceReduced": 174,
+      "whereToBuy": {
+        "pl": "aplikacja, portal jo-torun.pl, Karta Miejska JO",
+        "en": "app, jo-torun.pl portal, JO city card"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "15 dni – Na 1 linię autobusową (strefa I)",
+        "en": "15-day – 1 bus line (zone I)"
+      },
+      "validity": {
+        "pl": "15 dni",
+        "en": "15 days"
+      },
+      "scope": {
+        "pl": "Strefa I",
+        "en": "Zone I"
+      },
+      "priceNormal": 53,
+      "priceReduced": 26.5,
+      "whereToBuy": {
+        "pl": "aplikacja, portal jo-torun.pl, Karta Miejska JO",
+        "en": "app, jo-torun.pl portal, JO city card"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny – Na 1 linię autobusową (strefa I)",
+        "en": "Monthly – 1 bus line (zone I)"
+      },
+      "validity": {
+        "pl": "30 dni lub miesiąc kalendarzowy",
+        "en": "30 days or a calendar month"
+      },
+      "scope": {
+        "pl": "Strefa I",
+        "en": "Zone I"
+      },
+      "priceNormal": 88,
+      "priceReduced": 44,
+      "whereToBuy": {
+        "pl": "aplikacja, portal jo-torun.pl, Karta Miejska JO",
+        "en": "app, jo-torun.pl portal, JO city card"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Trzymiesięczny – Na 1 linię autobusową (strefa I)",
+        "en": "Quarterly – 1 bus line (zone I)"
+      },
+      "validity": {
+        "pl": "3 miesiące (91 dni)",
+        "en": "3 months (91 days)"
+      },
+      "scope": {
+        "pl": "Strefa I",
+        "en": "Zone I"
+      },
+      "priceNormal": 220,
+      "priceReduced": 110,
+      "whereToBuy": {
+        "pl": "aplikacja, portal jo-torun.pl, Karta Miejska JO",
+        "en": "app, jo-torun.pl portal, JO city card"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny (uczniowie i studenci) – Na 1 linię autobusową (strefa I)",
+        "en": "Semester (pupils and students) – 1 bus line (zone I)"
+      },
+      "validity": {
+        "pl": "semestr",
+        "en": "one semester"
+      },
+      "scope": {
+        "pl": "Strefa I",
+        "en": "Zone I"
+      },
+      "priceReduced": 176,
+      "whereToBuy": {
+        "pl": "aplikacja, portal jo-torun.pl, Karta Miejska JO",
+        "en": "app, jo-torun.pl portal, JO city card"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "15 dni – Na wszystkie linie dzienne i nocne (strefa I)",
+        "en": "15-day – All day and night lines (zone I)"
+      },
+      "validity": {
+        "pl": "15 dni",
+        "en": "15 days"
+      },
+      "scope": {
+        "pl": "Strefa I",
+        "en": "Zone I"
+      },
+      "priceNormal": 65,
+      "priceReduced": 32.5,
+      "whereToBuy": {
+        "pl": "aplikacja, portal jo-torun.pl, Karta Miejska JO",
+        "en": "app, jo-torun.pl portal, JO city card"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny – Na wszystkie linie dzienne i nocne (strefa I)",
+        "en": "Monthly – All day and night lines (zone I)"
+      },
+      "validity": {
+        "pl": "30 dni lub miesiąc kalendarzowy",
+        "en": "30 days or a calendar month"
+      },
+      "scope": {
+        "pl": "Strefa I",
+        "en": "Zone I"
+      },
+      "priceNormal": 108,
+      "priceReduced": 54,
+      "whereToBuy": {
+        "pl": "aplikacja, portal jo-torun.pl, Karta Miejska JO",
+        "en": "app, jo-torun.pl portal, JO city card"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Trzymiesięczny – Na wszystkie linie dzienne i nocne (strefa I)",
+        "en": "Quarterly – All day and night lines (zone I)"
+      },
+      "validity": {
+        "pl": "3 miesiące (91 dni)",
+        "en": "3 months (91 days)"
+      },
+      "scope": {
+        "pl": "Strefa I",
+        "en": "Zone I"
+      },
+      "priceNormal": 270,
+      "priceReduced": 135,
+      "whereToBuy": {
+        "pl": "aplikacja, portal jo-torun.pl, Karta Miejska JO",
+        "en": "app, jo-torun.pl portal, JO city card"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny (uczniowie i studenci) – Na wszystkie linie dzienne i nocne (strefa I)",
+        "en": "Semester (pupils and students) – All day and night lines (zone I)"
+      },
+      "validity": {
+        "pl": "semestr",
+        "en": "one semester"
+      },
+      "scope": {
+        "pl": "Strefa I",
+        "en": "Zone I"
+      },
+      "priceReduced": 216,
+      "whereToBuy": {
+        "pl": "aplikacja, portal jo-torun.pl, Karta Miejska JO",
+        "en": "app, jo-torun.pl portal, JO city card"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "15 dni – Na 1 linię autobusową (strefy I i II)",
+        "en": "15-day – 1 bus line (zones I and II)"
+      },
+      "validity": {
+        "pl": "15 dni",
+        "en": "15 days"
+      },
+      "scope": {
+        "pl": "Strefy I i II",
+        "en": "Zones I and II"
+      },
+      "priceNormal": 73,
+      "priceReduced": 36.5,
+      "whereToBuy": {
+        "pl": "aplikacja, portal jo-torun.pl, Karta Miejska JO",
+        "en": "app, jo-torun.pl portal, JO city card"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny – Na 1 linię autobusową (strefy I i II)",
+        "en": "Monthly – 1 bus line (zones I and II)"
+      },
+      "validity": {
+        "pl": "30 dni lub miesiąc kalendarzowy",
+        "en": "30 days or a calendar month"
+      },
+      "scope": {
+        "pl": "Strefy I i II",
+        "en": "Zones I and II"
+      },
+      "priceNormal": 121,
+      "priceReduced": 60.5,
+      "whereToBuy": {
+        "pl": "aplikacja, portal jo-torun.pl, Karta Miejska JO",
+        "en": "app, jo-torun.pl portal, JO city card"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Trzymiesięczny – Na 1 linię autobusową (strefy I i II)",
+        "en": "Quarterly – 1 bus line (zones I and II)"
+      },
+      "validity": {
+        "pl": "3 miesiące (91 dni)",
+        "en": "3 months (91 days)"
+      },
+      "scope": {
+        "pl": "Strefy I i II",
+        "en": "Zones I and II"
+      },
+      "priceNormal": 304,
+      "priceReduced": 152,
+      "whereToBuy": {
+        "pl": "aplikacja, portal jo-torun.pl, Karta Miejska JO",
+        "en": "app, jo-torun.pl portal, JO city card"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny (uczniowie i studenci) – Na 1 linię autobusową (strefy I i II)",
+        "en": "Semester (pupils and students) – 1 bus line (zones I and II)"
+      },
+      "validity": {
+        "pl": "semestr",
+        "en": "one semester"
+      },
+      "scope": {
+        "pl": "Strefy I i II",
+        "en": "Zones I and II"
+      },
+      "priceReduced": 242,
+      "whereToBuy": {
+        "pl": "aplikacja, portal jo-torun.pl, Karta Miejska JO",
+        "en": "app, jo-torun.pl portal, JO city card"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "other",
+      "name": {
+        "pl": "15 dni – Na wszystkie linie dzienne i nocne (strefy I i II)",
+        "en": "15-day – All day and night lines (zones I and II)"
+      },
+      "validity": {
+        "pl": "15 dni",
+        "en": "15 days"
+      },
+      "scope": {
+        "pl": "Strefy I i II",
+        "en": "Zones I and II"
+      },
+      "priceNormal": 95,
+      "priceReduced": 47.5,
+      "whereToBuy": {
+        "pl": "aplikacja, portal jo-torun.pl, Karta Miejska JO",
+        "en": "app, jo-torun.pl portal, JO city card"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny – Na wszystkie linie dzienne i nocne (strefy I i II)",
+        "en": "Monthly – All day and night lines (zones I and II)"
+      },
+      "validity": {
+        "pl": "30 dni lub miesiąc kalendarzowy",
+        "en": "30 days or a calendar month"
+      },
+      "scope": {
+        "pl": "Strefy I i II",
+        "en": "Zones I and II"
+      },
+      "priceNormal": 156,
+      "priceReduced": 78,
+      "whereToBuy": {
+        "pl": "aplikacja, portal jo-torun.pl, Karta Miejska JO",
+        "en": "app, jo-torun.pl portal, JO city card"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Trzymiesięczny – Na wszystkie linie dzienne i nocne (strefy I i II)",
+        "en": "Quarterly – All day and night lines (zones I and II)"
+      },
+      "validity": {
+        "pl": "3 miesiące (91 dni)",
+        "en": "3 months (91 days)"
+      },
+      "scope": {
+        "pl": "Strefy I i II",
+        "en": "Zones I and II"
+      },
+      "priceNormal": 392,
+      "priceReduced": 196,
+      "whereToBuy": {
+        "pl": "aplikacja, portal jo-torun.pl, Karta Miejska JO",
+        "en": "app, jo-torun.pl portal, JO city card"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Semestralny (uczniowie i studenci) – Na wszystkie linie dzienne i nocne (strefy I i II)",
+        "en": "Semester (pupils and students) – All day and night lines (zones I and II)"
+      },
+      "validity": {
+        "pl": "semestr",
+        "en": "one semester"
+      },
+      "scope": {
+        "pl": "Strefy I i II",
+        "en": "Zones I and II"
+      },
+      "priceReduced": 312,
+      "whereToBuy": {
+        "pl": "aplikacja, portal jo-torun.pl, Karta Miejska JO",
+        "en": "app, jo-torun.pl portal, JO city card"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Miesięczny na okaziciela – wszystkie linie dzienne i nocne (strefy I i II)",
+        "en": "Monthly bearer – all day and night lines (zones I and II)"
+      },
+      "validity": {
+        "pl": "30 dni lub miesiąc kalendarzowy",
+        "en": "30 days or a calendar month"
+      },
+      "scope": {
+        "pl": "Strefy I i II",
+        "en": "Zones I and II"
+      },
+      "priceNormal": 220,
+      "whereToBuy": {
+        "pl": "aplikacja, portal jo-torun.pl, Karta Miejska JO",
+        "en": "app, jo-torun.pl portal, JO city card"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    }
+  ],
+  "luggage": [
+    {
+      "type": "luggage",
+      "item": {
+        "pl": "Bagaż",
+        "en": "Luggage"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
+      }
+    },
+    {
+      "type": "bike",
+      "item": {
+        "pl": "Rower",
+        "en": "Bicycle"
+      },
+      "feeText": {
+        "pl": "dwukrotność ceny biletu normalnego",
+        "en": "twice the price of a full-fare ticket"
+      }
+    },
+    {
+      "type": "pet",
+      "item": {
+        "pl": "Zwierzęta",
+        "en": "Animals"
+      },
+      "feeText": {
+        "pl": "cena biletu normalnego; małe zwierzę trzymane na rękach bezpłatnie",
+        "en": "full-fare ticket price; a small animal held in your arms is free"
+      }
+    }
+  ],
+  "rulesNote": {
+    "pl": "Bagaż przewozi się bezpłatnie, z wyjątkiem roweru i większych zwierząt. Zasady przewozu osób i bagażu określa regulamin przewozu.",
+    "en": "Luggage travels free, except bicycles and larger animals. The conditions of carriage set out the rules for people and luggage."
+  },
+  "rulesUrl": "https://mzk-torun.pl/przepisy/regulamin-przewozu"
+}

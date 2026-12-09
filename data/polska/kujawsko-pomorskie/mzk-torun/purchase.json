@@ -1,0 +1,100 @@
+[
+  {
+    "type": "machine",
+    "subtitle": {
+      "pl": "biletomaty stacjonarne i mobilne (w pojazdach)",
+      "en": "stationary and on-board ticket machines"
+    },
+    "validation": [
+      "punch"
+    ],
+    "channels": [
+      "machine-print-unvalidated-ticket",
+      "machine-vehicle-print-unvalidated-ticket"
+    ]
+  },
+  {
+    "type": "office",
+    "subtitle": {
+      "pl": "Punkty Obsługi Klienta MZK i zewnętrzna sieć sprzedaży",
+      "en": "MZK customer service points and the external sales network"
+    },
+    "validation": [
+      "punch"
+    ],
+    "channels": [
+      "office",
+      "partner-shop"
+    ]
+  },
+  {
+    "type": "app",
+    "subtitle": {
+      "pl": "JO-TORUŃ (aplikacja i portal jo-torun.pl)",
+      "en": "JO-TORUŃ (app and jo-torun.pl portal)"
+    },
+    "validation": [
+      "none"
+    ],
+    "channels": [
+      "app-operator-active-on-purchase"
+    ],
+    "params": {
+      "access": "both",
+      "webShopUrl": "https://jo-torun.pl/"
+    },
+    "noValidationText": {
+      "pl": "Bilet w aplikacji kupujesz po wejściu do pojazdu i jest aktywny od razu.",
+      "en": "You buy the app ticket after boarding and it is active at once."
+    }
+  },
+  {
+    "type": "app",
+    "title": {
+      "pl": "Inne aplikacje",
+      "en": "Other apps"
+    },
+    "subtitle": {
+      "pl": "moBILET, SkyCash, zBiletem",
+      "en": "moBILET, SkyCash, zBiletem"
+    },
+    "validation": [
+      "none"
+    ],
+    "channels": [
+      "app-third-party-active-on-purchase"
+    ],
+    "noValidationText": {
+      "pl": "Bilet w telefonie kupujesz po wejściu do pojazdu, w ciągu 20–30 sekund.",
+      "en": "You buy the phone ticket after boarding, within 20–30 seconds."
+    }
+  },
+  {
+    "type": "metrokarta",
+    "title": {
+      "pl": "Toruńska Karta Miejska JO",
+      "en": "Toruń City Card JO"
+    },
+    "subtitle": {
+      "pl": "bilety elektroniczne i wirtualna portmonetka",
+      "en": "electronic tickets and a virtual wallet"
+    },
+    "validation": [
+      "tap"
+    ],
+    "channels": [
+      "city-card-office-or-machine"
+    ],
+    "params": {
+      "servicePoint": {
+        "pl": "Punktu Obsługi Klienta",
+        "en": "a Customer Service Point"
+      },
+      "infoUrl": "https://mzk-torun.pl/bilety/torunska-karta-miejska-jo",
+      "cityCard": {
+        "pl": "Toruńską Kartę Miejską JO",
+        "en": "a Toruń City Card JO"
+      }
+    }
+  }
+]

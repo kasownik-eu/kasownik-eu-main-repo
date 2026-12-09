@@ -1,0 +1,593 @@
+{
+  "verifiedAt": "2026-12-09",
+  "facts": [
+    {
+      "file": "tickets",
+      "path": "tickets[0].priceNormal",
+      "value": 3,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "15 minut | 3,00 zł | 1,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].priceReduced",
+      "value": 1.5,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "15 minut | 3,00 zł | 1,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].priceNormal",
+      "value": 4,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "30 minut | 4,00 zł | 2,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].priceReduced",
+      "value": 2,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "30 minut | 4,00 zł | 2,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].priceNormal",
+      "value": 6,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "60 minut | 6,00 zł | 3,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].priceReduced",
+      "value": 3,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "60 minut | 6,00 zł | 3,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].priceNormal",
+      "value": 7,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "120 minut | 7,00 zł | 3,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].priceReduced",
+      "value": 3.5,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "120 minut | 7,00 zł | 3,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].priceNormal",
+      "value": 6,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "15 minut | 6,00 zł | 3,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].priceReduced",
+      "value": 3,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "15 minut | 6,00 zł | 3,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].priceNormal",
+      "value": 8,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "30 minut | 8,00 zł | 4,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].priceReduced",
+      "value": 4,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "30 minut | 8,00 zł | 4,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[6].priceNormal",
+      "value": 12,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "60 minut | 12,00 zł | 6,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[6].priceReduced",
+      "value": 6,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "60 minut | 12,00 zł | 6,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[7].priceNormal",
+      "value": 27,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "15 minut | 27,00 zł | 13,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[7].priceReduced",
+      "value": 13.5,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "15 minut | 27,00 zł | 13,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].priceNormal",
+      "value": 36,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "30 minut | 36,00 zł | 18,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].priceReduced",
+      "value": 18,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "30 minut | 36,00 zł | 18,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[9].priceNormal",
+      "value": 54,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "60 minut | 54,00 zł | 27,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[9].priceReduced",
+      "value": 27,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "60 minut | 54,00 zł | 27,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[10].priceNormal",
+      "value": 54,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "15 minut | 54,00 zł | 27,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[10].priceReduced",
+      "value": 27,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "15 minut | 54,00 zł | 27,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[11].priceNormal",
+      "value": 72,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "30 minut | 72,00 zł | 36,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[11].priceReduced",
+      "value": 36,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "30 minut | 72,00 zł | 36,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[12].priceNormal",
+      "value": 108,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "60 minut | 108,00 zł | 54,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[12].priceReduced",
+      "value": 54,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "60 minut | 108,00 zł | 54,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[13].priceNormal",
+      "value": 15,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "24 godziny (bilet dobowy) | 15,00 zł | 7,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[13].priceReduced",
+      "value": 7.5,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "24 godziny (bilet dobowy) | 15,00 zł | 7,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[14].priceNormal",
+      "value": 46,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "120 godzin (bilet 5-dobowy) | 46,00 zł | 23,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[14].priceReduced",
+      "value": 23,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "120 godzin (bilet 5-dobowy) | 46,00 zł | 23,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[15].priceNormal",
+      "value": 75,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "240 godzin (bilet 10-dobowy) | 75,00 zł | 37,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[15].priceReduced",
+      "value": 37.5,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "240 godzin (bilet 10-dobowy) | 75,00 zł | 37,50 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[16].priceNormal",
+      "value": 21,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "Cena: 21,00 zł."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[17].priceNormal",
+      "value": 26,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "dla grup do 15 osób + 1 opiekun: 26,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[18].priceNormal",
+      "value": 37,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "dla grup do 25 osób + 2 opiekunów: 37,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[19].priceNormal",
+      "value": 5,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "normalny: 5,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[19].priceReduced",
+      "value": 3.7,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "ulgowy: 3,70 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[20].priceNormal",
+      "value": 80,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-okresowe",
+      "quote": "imienny na jedną linię zwykłą dzienną | 80,00 zł | 40,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[20].priceReduced",
+      "value": 40,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-okresowe",
+      "quote": "imienny na jedną linię zwykłą dzienną | 80,00 zł | 40,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[21].priceNormal",
+      "value": 100,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-okresowe",
+      "quote": "imienny sieciowy na linie zwykłe dzienne i nocne z wyjątkiem linii turystycznych | 100,00 zł | 50,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[21].priceReduced",
+      "value": 50,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-okresowe",
+      "quote": "imienny sieciowy na linie zwykłe dzienne i nocne z wyjątkiem linii turystycznych | 100,00 zł | 50,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[22].priceNormal",
+      "value": 90,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-okresowe",
+      "quote": "imienny na jedną linię pospieszną | 90,00 zł | 45,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[22].priceReduced",
+      "value": 45,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-okresowe",
+      "quote": "imienny na jedną linię pospieszną | 90,00 zł | 45,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[23].priceNormal",
+      "value": 140,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-okresowe",
+      "quote": "imienny sieciowy na wszystkie linie z wyjątkiem linii turystycznych | 140,00 zł | 70,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[23].priceReduced",
+      "value": 70,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-okresowe",
+      "quote": "imienny sieciowy na wszystkie linie z wyjątkiem linii turystycznych | 140,00 zł | 70,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[24].priceNormal",
+      "value": 150,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-okresowe",
+      "quote": "sieciowy na okaziciela na wszystkie linie z wyjątkiem linii turystycznych | 150,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[25].priceNormal",
+      "value": 220,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-okresowe",
+      "quote": "imienny na jedną linię zwykłą dzienną | 220,00 zł | 110,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[25].priceReduced",
+      "value": 110,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-okresowe",
+      "quote": "imienny na jedną linię zwykłą dzienną | 220,00 zł | 110,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[26].priceNormal",
+      "value": 278,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-okresowe",
+      "quote": "imienny sieciowy na linie zwykłe dzienne i nocne z wyjątkiem linii turystycznych | 278,00 zł | 139,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[26].priceReduced",
+      "value": 139,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-okresowe",
+      "quote": "imienny sieciowy na linie zwykłe dzienne i nocne z wyjątkiem linii turystycznych | 278,00 zł | 139,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[27].priceNormal",
+      "value": 248,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-okresowe",
+      "quote": "imienny na jedną linię pospieszną | 248,00 zł | 124,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[27].priceReduced",
+      "value": 124,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-okresowe",
+      "quote": "imienny na jedną linię pospieszną | 248,00 zł | 124,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[28].priceNormal",
+      "value": 400,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-okresowe",
+      "quote": "imienny sieciowy na wszystkie linie z wyjątkiem linii turystycznych | 400,00 zł | 200,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[28].priceReduced",
+      "value": 200,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-okresowe",
+      "quote": "imienny sieciowy na wszystkie linie z wyjątkiem linii turystycznych | 400,00 zł | 200,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[29].priceNormal",
+      "value": 60,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-okresowe",
+      "quote": "6-miesięczny: 60,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[30].priceNormal",
+      "value": 105,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-okresowe",
+      "quote": "12-miesięczny: 105,00 zł"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[31].priceNormal",
+      "value": 65,
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-okresowe",
+      "quote": "Cena: 65,00 zł."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[0]",
+      "value": "paper-unvalidated",
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/sprzedaz-biletow/biletomaty-stacjonarne",
+      "quote": "Bilety jednorazowe zakupione w biletomatach stacjonarnych należy skasować po wejściu do pojazdu."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[1]",
+      "value": "app-activate-in-vehicle",
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "W celu aktywacji po wejściu do pojazdu komunikacji miejskiej należy otworzyć zakupiony wcześniej bilet i w wyznaczonym miejscu wpisać ręcznie numer taborowy lub zeskanować kod QR widniejący na nalepach znajdujących się w pojeździe."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[2]",
+      "value": "vehicle-validated",
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/sprzedaz-biletow/biletomaty-w-pojazdach",
+      "quote": "Bilety sprzedawane w biletomatach w pojazdach są biletami skasowanymi."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].pairs[3]",
+      "value": "city-card-start-stop",
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/sprzedaz-biletow/kasowniki",
+      "quote": "System kasowania e-biletu przy użyciu elektronicznej portmonetki funkcjonuje na zasadzie opłat typu wejście – wyjście."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[13].pairs[0]",
+      "value": "paper-unvalidated-timed",
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "w biletomatach stacjonarnych – bilety jednorazowe czasowe, bilety dobowe i wielodobowe, bilet rodzinny weekendowy-wielodniowy, bilety grupowe,"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[13].pairs[1]",
+      "value": "vehicle-validated-timed",
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "w biletomatach mobilnych – bilety jednorazowe czasowe, bilety dobowe, bilet 5-dobowy, bilet rodzinny weekendowy-wielodniowy, bilety grupowe,"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[20].pairs[0]",
+      "value": "paper-period-named",
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-okresowe",
+      "quote": "Bilety okresowe papierowe można zakupić wyłącznie w kasach biletowych ZDiTM."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[20].pairs[1]",
+      "value": "app-period",
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-okresowe",
+      "quote": "Bilety okresowe elektroniczne (wszystkie oprócz biletów z ulgą rodzinną i biletów na okaziciela) można zakupić przy użyciu telefonu komórkowego w aplikacjach Mobilna Karta Miejska, moBiLET, SkyCash, zbiletem i Jakdojade."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[20].pairs[2]",
+      "value": "city-card-period",
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-okresowe",
+      "quote": "E-bilety okresowe (SKA/SKR) można zakupić w kasach biletowych ZDiTM, biletomatach stacjonarnych oraz poprzez stronę internetową SKA."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[24].pairs[0]",
+      "value": "paper-period-bearer",
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-okresowe",
+      "quote": "Występują dwa rodzaje biletów okresowych: imienne i na okaziciela."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].type",
+      "value": "machine",
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/sprzedaz-biletow/biletomaty-stacjonarne",
+      "quote": "Biletomaty stacjonarne umożliwiają korzystanie z następujących funkcji:"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].channels[0]",
+      "value": "machine-print-unvalidated-ticket",
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/sprzedaz-biletow/biletomaty-stacjonarne",
+      "quote": "Bilety jednorazowe zakupione w biletomatach stacjonarnych należy skasować po wejściu do pojazdu."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[0].channels[1]",
+      "value": "machine-vehicle-print-validated-ticket",
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/sprzedaz-biletow/biletomaty-w-pojazdach",
+      "quote": "Bilety sprzedawane w biletomatach w pojazdach są biletami skasowanymi."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].type",
+      "value": "app",
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/mobilna-karta-miejska",
+      "quote": "Mobilna Karta Miejska Szczecin to aplikacja"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].channels[0]",
+      "value": "app-operator-activate-in-vehicle",
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/mobilna-karta-miejska",
+      "quote": "Aby aktywować bilet należy wybrać „Moje bilety”."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[1].params.access",
+      "value": "app",
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/mobilna-karta-miejska",
+      "quote": "Aplikacja dostępna jest dla systemów operacyjnych Android i iOS."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].type",
+      "value": "app",
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "bilety elektroniczne (Mobilna Karta Miejska, moBiLET, SkyCash, zbiletem, Jakdojade)"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[2].channels[0]",
+      "value": "app-third-party-activate-in-vehicle",
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "Pasażerowie mogą zakupić bilety wcześniej, w domu, na przystanku, itp. – na zapas."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].type",
+      "value": "metrokarta",
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/szczecinska-karta-aglomeracyjna/jak-uzyskac-karte-ska",
+      "quote": "Udaj się do Punktu Obsługi Klientów lub Biura Obsługi Klientów"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].channels[0]",
+      "value": "city-card-office-or-machine",
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/szczecinska-karta-aglomeracyjna/gdzie-doladowac-karte-ska",
+      "quote": "w kasach biletowych ZDiTM, w biletomatach stacjonarnych, poprzez dedykowaną stronę internetową."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].params.servicePoint.pl",
+      "value": "Punktu Obsługi Klientów",
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/szczecinska-karta-aglomeracyjna/jak-uzyskac-karte-ska",
+      "quote": "Udaj się do Punktu Obsługi Klientów lub Biura Obsługi Klientów"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].params.infoUrl",
+      "value": "https://www.zditm.szczecin.pl/pl/pasazer/szczecinska-karta-aglomeracyjna/jak-uzyskac-karte-ska",
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/szczecinska-karta-aglomeracyjna/jak-uzyskac-karte-ska",
+      "quote": "Procedura uzyskania karty imiennej"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].params.cityCard.pl",
+      "value": "Szczecińską Kartę Aglomeracyjną (SKA)",
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/szczecinska-karta-aglomeracyjna/jak-uzyskac-karte-ska",
+      "quote": "Wypełnij i złóż wniosek o wydanie SKA"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].type",
+      "value": "office",
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "we wszystkich kasach biletowych ZDiTM"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].channels[0]",
+      "value": "office",
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "we wszystkich kasach biletowych ZDiTM"
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[4].channels[1]",
+      "value": "partner-shop",
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
+      "quote": "w innych punktach prywatnych"
+    },
+    {
+      "file": "operator",
+      "path": "servicePoint.pl",
+      "value": "ul. Klonowica 5, pon.–pt. 7:30–15:15",
+      "url": "https://www.zditm.szczecin.pl/pl/pasazer/sprzedaz-biletow/kasy-biletowe",
+      "quote": "siedziba ZDiTM – ul. Klonowica 5, tel. 914800460"
+    }
+  ]
+}
