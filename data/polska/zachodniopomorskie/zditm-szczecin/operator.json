@@ -13,7 +13,8 @@
     "alt": {
       "pl": "Logo ZDiTM Szczecin",
       "en": "ZDiTM Szczecin logo"
-    }
+    },
+    "background": "light"
   },
   "description": {
     "pl": "Zarząd Dróg i Transportu Miejskiego w Szczecinie organizuje komunikację tramwajową i autobusową w Szczecinie oraz na liniach do Polic i sąsiednich gmin. Ustala rozkłady jazdy i prowadzi sprzedaż biletów.",
