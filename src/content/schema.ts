@@ -62,7 +62,16 @@ export const operatorFile = z.strictObject({
   sampleData: z.boolean().optional(),
   label: optionalText,
   // `background` is set by `npm run prebuild` (copyImages) from the logo's contrast with white
-  logo: image.extend({ background: z.enum(logoBackgrounds).optional() }).nullish(),
+  // Named logo.<ext>: the host's server-side statistics count an operator's logo requests by that name
+  // (mydevil-deployment/analytics/classify.js); another name would silently drop the operator from them
+  logo: image
+    .extend({
+      file: z
+        .string()
+        .regex(/^logo\.[a-z0-9]+$/i, 'The logo file must be named logo.<ext> (e.g. logo.svg)'),
+      background: z.enum(logoBackgrounds).optional(),
+    })
+    .nullish(),
   description: optionalText,
   // Text of the page's <meta name="description"> / og:description. Optional: without it the page uses a standard
   // sentence built from the name and cities (messages `Metadata.operatorDescription*`)

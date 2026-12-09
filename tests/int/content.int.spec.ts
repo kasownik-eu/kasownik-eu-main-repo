@@ -16,11 +16,30 @@ import {
   localize,
 } from '@/content'
 import { jsonSchemas } from '@/content/jsonSchemas'
+import { operatorFile } from '@/content/schema'
 import { ContentError, loadCatalog } from '@/content/load'
 
 const FIXTURE = path.resolve('tests/fixtures/content')
 const city = (slug: string) => ({ country: 'polska', voivodeship: 'slaskie', city: slug })
 const cityEn = (slug: string) => ({ country: 'poland', voivodeship: 'silesia', city: slug })
+
+describe('the logo file name', () => {
+  // the real operators are the valid shape; only the logo changes
+  const withLogo = async (file: string) => {
+    const real = JSON.parse(
+      await readFile(path.join(FIXTURE, 'polska/slaskie/testowy/operator.json'), 'utf8'),
+    )
+    return operatorFile.safeParse({ ...real, logo: { file } })
+  }
+
+  it("must be logo.<ext>, because the host's statistics count logo requests by that name", async () => {
+    expect((await withLogo('logo.svg')).success).toBe(true)
+    expect((await withLogo('logo.png')).success).toBe(true)
+    const bad = await withLogo('mpk-logo.png')
+    expect(bad.success).toBe(false)
+    expect(JSON.stringify(bad.error?.issues)).toContain('logo.<ext>')
+  })
+})
 
 describe('the real data folder', () => {
   it('is valid', () => {
@@ -44,7 +63,11 @@ describe('content views', () => {
 
   it('resolves an operator for one locale', () => {
     const operator = getOperator('testowy', 'en')!
-    expect(operator.logo).toEqual({ url: '/media/testowy/map.svg', alt: null, background: 'light' })
+    expect(operator.logo).toEqual({
+      url: '/media/testowy/logo.svg',
+      alt: null,
+      background: 'light',
+    })
     expect(operator.zones).toEqual({
       enabled: true,
       items: [{ name: 'Zone A' }, { name: 'Zone B' }],
@@ -157,7 +180,7 @@ describe('content validation', () => {
     await write('tickets.json', {
       tickets: [{ category: 'lifetime', name: { pl: 'X' }, colour: 'red' }],
     })
-    await unlink(path.join(operatorDir(), 'images', 'map.svg'))
+    await unlink(path.join(operatorDir(), 'images', 'logo.svg'))
     await writeFile(path.join(operatorDir(), 'ticket.json'), '{}')
 
     const found = problems()
@@ -165,7 +188,7 @@ describe('content validation', () => {
       expect.arrayContaining([
         expect.stringMatching(/testowy\/tickets\.json at tickets\.0\.category:/),
         expect.stringMatching(/testowy\/tickets\.json at tickets\.0: Unrecognized key: "colour"/),
-        expect.stringMatching(/testowy\/images\/map\.svg: image is missing/),
+        expect.stringMatching(/testowy\/images\/logo\.svg: image is missing/),
         expect.stringMatching(/testowy\/ticket\.json: unknown file/),
       ]),
     )
