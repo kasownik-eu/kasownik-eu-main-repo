@@ -34,10 +34,16 @@ export type PowerUpKind = 'validator' | 'ticket'
 export type PowerUp = Coin & { kind: PowerUpKind }
 export type Signal = Coin & { kind: 'green' | 'red' }
 
+// Things the player should hear. The core only reports them; `events` is drained by whoever plays sound
+// (`red`, `top` and `crash` are the causes of a lost life, `over` follows when it was the last one)
+export type GameEvent =
+  'life' | 'coin' | 'validator' | 'ticket' | 'green' | 'red' | 'top' | 'crash' | 'over'
+
 // Everything is in world coordinates: x across, y downward along the route. The screen shows the slice
 // [scrollY, scrollY + height]; the camera creeps down, so everything on screen drifts up.
 export type GameState = {
   phase: Phase
+  events: GameEvent[]
   // Why the last life was lost
   reason: 'front' | 'obstacle' | 'signal' | null
   width: number
@@ -78,6 +84,7 @@ export const createState = (width: number, height: number, rng: Rng): GameState 
   const track = stub(width, height, 0, 500)
   return {
     phase: 'idle',
+    events: [],
     reason: null,
     width,
     height,
@@ -124,7 +131,10 @@ export const carPieces = (state: GameState, mode: GameMode) => {
 }
 
 const locomotiveLength = (mode: GameMode) =>
-  mode.locomotive.reduce((sum, section) => sum + section.width + mode.tuning.carGap, -mode.tuning.carGap)
+  mode.locomotive.reduce(
+    (sum, section) => sum + section.width + mode.tuning.carGap,
+    -mode.tuning.carGap,
+  )
 
 export const trainLength = (state: GameState, mode: GameMode) =>
   locomotiveLength(mode) + state.wagons * (mode.tuning.carGap + mode.wagon.width)
@@ -134,7 +144,12 @@ export const trainLength = (state: GameState, mode: GameMode) =>
 export const respawn = (state: GameState, mode: GameMode) => {
   if (state.phase !== 'dead') return
   const { tuning } = mode
-  const track = stub(state.width, state.height, state.scrollY, Math.max(500, trainLength(state, mode) + 50))
+  const track = stub(
+    state.width,
+    state.height,
+    state.scrollY,
+    Math.max(500, trainLength(state, mode) + 50),
+  )
   state.track = track
   state.headD = trackLength(track)
   state.safeD = state.headD
@@ -148,13 +163,16 @@ export const respawn = (state: GameState, mode: GameMode) => {
   for (const [key, o] of state.obstacles) {
     const alone: Obstacles = new Map([[key, o]])
     const near = touches(alone, nose, CLEARING * tuning.tile, tuning.tile, () => true)
-    const onTrack = isDeadly(o.kind) && track.pts.some((p) => touches(alone, p, tuning.hitRadius, tuning.tile, isDeadly))
-    if (near || onTrack)
-      state.obstacles.delete(key)
+    const onTrack =
+      isDeadly(o.kind) &&
+      track.pts.some((p) => touches(alone, p, tuning.hitRadius, tuning.tile, isDeadly))
+    if (near || onTrack) state.obstacles.delete(key)
   }
   state.powerUps = state.powerUps.filter((c) => c.y > state.scrollY + state.height * START)
   state.signals = state.signals.filter(
-    (s) => s.y > state.scrollY + state.height * START && Math.hypot(s.x - nose.x, s.y - nose.y) > CLEARING * tuning.tile,
+    (s) =>
+      s.y > state.scrollY + state.height * START &&
+      Math.hypot(s.x - nose.x, s.y - nose.y) > CLEARING * tuning.tile,
   )
 }
 
@@ -167,6 +185,8 @@ const die = (state: GameState, reason: NonNullable<GameState['reason']>) => {
   state.lives--
   state.phase = state.lives > 0 ? 'dead' : 'over'
   state.reason = reason
+  state.events.push(reason === 'signal' ? 'red' : reason === 'obstacle' ? 'crash' : 'top')
+  if (state.phase === 'over') state.events.push('over')
   state.slowFor = 0
   state.starFor = 0
   state.fastFor = 0
@@ -216,7 +236,8 @@ export const pointerUp = (state: GameState) => {
   else {
     const end = trackEnd(state.track)
     const direction = { x: stroke.last.x - end.x, y: stroke.last.y - end.y }
-    if (Math.hypot(direction.x, direction.y) >= SPACING) connect(state.track, stroke.last, direction, state.rng)
+    if (Math.hypot(direction.x, direction.y) >= SPACING)
+      connect(state.track, stroke.last, direction, state.rng)
   }
 }
 
@@ -238,7 +259,8 @@ export const step = (state: GameState, dt: number, mode: GameMode) => {
   state.starFor = Math.max(0, state.starFor - dt)
   state.fastFor = Math.max(0, state.fastFor - dt)
   const reach = tuning.coinRadius + tuning.pickupSlack
-  const near = (items: Coin[], p: Point) => items.some((i) => Math.hypot(i.x - p.x, i.y - p.y) < 2 * reach)
+  const near = (items: Coin[], p: Point) =>
+    items.some((i) => Math.hypot(i.x - p.x, i.y - p.y) < 2 * reach)
 
   state.scrollY += scroll * dt
   // A finger held still keeps drawing: the board moves under it
@@ -247,8 +269,16 @@ export const step = (state: GameState, dt: number, mode: GameMode) => {
   // Obstacles are laid further ahead than coins, so a coin always knows what is around it
   while (state.nextObstacleY < state.scrollY + state.height + 3 * tuning.tile) {
     const row = Math.ceil(state.nextObstacleY / tuning.tile)
-    const below = spawnFeature(state.obstacles, row, state.width, tuning, state.rng, state.track.pts)
-    state.nextObstacleY = below * tuning.tile + obstacleSpacing(state.scrollY, tuning) * (0.7 + 0.6 * state.rng())
+    const below = spawnFeature(
+      state.obstacles,
+      row,
+      state.width,
+      tuning,
+      state.rng,
+      state.track.pts,
+    )
+    state.nextObstacleY =
+      below * tuning.tile + obstacleSpacing(state.scrollY, tuning) * (0.7 + 0.6 * state.rng())
   }
 
   // Coins come in from below, spaced by scroll distance, so they stay fair as the game speeds up
@@ -269,7 +299,9 @@ export const step = (state: GameState, dt: number, mode: GameMode) => {
     const kind: PowerUpKind = state.rng() < 0.5 ? 'validator' : 'ticket'
     for (let attempt = 0; attempt < 10; attempt++) {
       const spot = { x: m + state.rng() * (state.width - 2 * m), y: state.nextPowerUpY }
-      const taken = state.coins.some((c) => Math.hypot(c.x - spot.x, c.y - spot.y) < reach) || near(state.signals, spot)
+      const taken =
+        state.coins.some((c) => Math.hypot(c.x - spot.x, c.y - spot.y) < reach) ||
+        near(state.signals, spot)
       if (blocked(state, spot, tuning) || taken) continue
       state.powerUps.push({ ...spot, kind })
       break
@@ -284,7 +316,13 @@ export const step = (state: GameState, dt: number, mode: GameMode) => {
     for (let attempt = 0; attempt < 10; attempt++) {
       const spot = { x: m + state.rng() * (state.width - 2 * m), y: state.nextSignalY }
       const onTrack = state.track.pts.some((p) => Math.hypot(p.x - spot.x, p.y - spot.y) < reach)
-      if (onTrack || blocked(state, spot, tuning) || near(state.coins, spot) || near(state.powerUps, spot)) continue
+      if (
+        onTrack ||
+        blocked(state, spot, tuning) ||
+        near(state.coins, spot) ||
+        near(state.powerUps, spot)
+      )
+        continue
       state.signals.push({ ...spot, kind })
       break
     }
@@ -294,7 +332,10 @@ export const step = (state: GameState, dt: number, mode: GameMode) => {
   const end = trackLength(state.track)
   const built = structures(state.track, state.obstacles, tuning)
   const slowed = isSlowed(built, state.headD, trainLength(state, mode))
-  const target = Math.min(end, state.headD + trainSpeed(state.score, end - state.headD, slowed, tuning) * ease * dt)
+  const target = Math.min(
+    end,
+    state.headD + trainSpeed(state.score, end - state.headD, slowed, tuning) * ease * dt,
+  )
 
   // Drive there in sub-steps. Only the locomotive picks coins up: its nose or its middle
   let crashed = false
@@ -303,19 +344,24 @@ export const step = (state: GameState, dt: number, mode: GameMode) => {
     state.headD = Math.min(target, state.headD + SWEEP)
     const nose = pointAt(state.track, state.headD)
     const middle = pointAt(state.track, state.headD - locomotiveLength(mode) / 2)
-    const picked = (item: Coin) => [nose, middle].some((p) => Math.hypot(p.x - item.x, p.y - item.y) < reach)
+    const picked = (item: Coin) =>
+      [nose, middle].some((p) => Math.hypot(p.x - item.x, p.y - item.y) < reach)
     // A second one of a kind starts its time over
     state.powerUps = state.powerUps.filter((item) => {
       if (!picked(item)) return true
       if (item.kind === 'validator') state.slowFor = tuning.powerUpDuration
       else state.starFor = tuning.powerUpDuration
+      state.events.push(item.kind)
       return false
     })
     // Only the nose runs into a semaphore. A ticket knocks a red one down
     state.signals = state.signals.filter((s) => {
       if (Math.hypot(nose.x - s.x, nose.y - s.y) >= tuning.signalReach) return true
       if (s.kind === 'red') stopped ||= state.starFor <= 0
-      else state.fastFor = tuning.powerUpDuration
+      else {
+        state.fastFor = tuning.powerUpDuration
+        state.events.push('green')
+      }
       return false
     })
     const rest: Coin[] = []
@@ -324,7 +370,11 @@ export const step = (state: GameState, dt: number, mode: GameMode) => {
       if (hit) {
         state.score++
         state.wagons++
-        if (state.score % LIFE_EVERY === 0) state.lives++
+        state.events.push('coin')
+        if (state.score % LIFE_EVERY === 0) {
+          state.lives++
+          state.events.push('life')
+        }
       } else rest.push(coin)
     }
     state.coins = rest

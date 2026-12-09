@@ -32,7 +32,11 @@ export const touches = (
   match: (kind: ObstacleKind) => boolean,
 ) => {
   for (let row = Math.floor((p.y - radius) / tile); row <= Math.floor((p.y + radius) / tile); row++)
-    for (let col = Math.floor((p.x - radius) / tile); col <= Math.floor((p.x + radius) / tile); col++) {
+    for (
+      let col = Math.floor((p.x - radius) / tile);
+      col <= Math.floor((p.x + radius) / tile);
+      col++
+    ) {
       const found = obstacles.get(key(col, row))
       if (!found || !match(found.kind)) continue
       // A tree is round, everything else fills its tile
@@ -48,9 +52,17 @@ export const touches = (
 // Removes every deadly tile the circle reaches into
 export const smash = (obstacles: Obstacles, p: Point, radius: number, tile: number) => {
   for (let row = Math.floor((p.y - radius) / tile); row <= Math.floor((p.y + radius) / tile); row++)
-    for (let col = Math.floor((p.x - radius) / tile); col <= Math.floor((p.x + radius) / tile); col++) {
+    for (
+      let col = Math.floor((p.x - radius) / tile);
+      col <= Math.floor((p.x + radius) / tile);
+      col++
+    ) {
       const found = obstacles.get(key(col, row))
-      if (found && isDeadly(found.kind) && touches(new Map([[key(col, row), found]]), p, radius, tile, isDeadly))
+      if (
+        found &&
+        isDeadly(found.kind) &&
+        touches(new Map([[key(col, row), found]]), p, radius, tile, isDeadly)
+      )
         obstacles.delete(key(col, row))
     }
 }
@@ -86,7 +98,8 @@ const shape = (kind: ObstacleKind, columns: number, rng: Rng): Cell[] => {
       const previous = row
       if (rng() < 0.25) row = 1 - row
       // A step covers both rows, so the banks stay stepped, never broken
-      for (let r = Math.min(row, previous); r < Math.max(row, previous) + thickness; r++) cells.push([col, r])
+      for (let r = Math.min(row, previous); r < Math.max(row, previous) + thickness; r++)
+        cells.push([col, r])
     }
     return cells
   }

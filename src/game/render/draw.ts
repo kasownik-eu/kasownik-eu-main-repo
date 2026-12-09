@@ -1,5 +1,11 @@
 import type { GameMode } from '../core/mode'
-import { isDeadly, isWater, type Obstacle, type ObstacleKind, type Obstacles } from '../core/obstacles'
+import {
+  isDeadly,
+  isWater,
+  type Obstacle,
+  type ObstacleKind,
+  type Obstacles,
+} from '../core/obstacles'
 import { carPieces, trainLength, type GameState } from '../core/state'
 import { structures, type Structure } from '../core/structures'
 import { indexAt, pointAt, type TrackPoint } from '../core/track'
@@ -30,7 +36,13 @@ const trace = (ctx: CanvasRenderingContext2D, pts: TrackPoint[], lo: number, hi:
   }
 }
 
-const rails = (ctx: CanvasRenderingContext2D, pts: TrackPoint[], mode: GameMode, lo: number, hi: number) => {
+const rails = (
+  ctx: CanvasRenderingContext2D,
+  pts: TrackPoint[],
+  mode: GameMode,
+  lo: number,
+  hi: number,
+) => {
   // A wide dark line with a lighter one on top leaves a double line: the two rails
   ctx.strokeStyle = mode.track.rail
   ctx.lineWidth = 9
@@ -87,7 +99,12 @@ const tunnel = (ctx: CanvasRenderingContext2D, pts: TrackPoint[], mode: GameMode
 
 // Outline of all the water or all the mountain tiles: neighbours merge into one shape, whose corners are rounded both
 // ways, outwards and into the steps. Beyond the sides of the board counts as more of the same, so nothing is rounded there
-const CORNERS = [[-1, -1], [1, -1], [1, 1], [-1, 1]]
+const CORNERS = [
+  [-1, -1],
+  [1, -1],
+  [1, 1],
+  [-1, 1],
+]
 const ground = (
   ctx: CanvasRenderingContext2D,
   state: GameState,
@@ -106,7 +123,9 @@ const ground = (
   for (const { col, row } of tiles) {
     const x = col * T
     const y = row * T
-    const [tl, tr, br, bl] = CORNERS.map(([dx, dy]) => (filled(col + dx, row) || filled(col, row + dy) ? 0 : R))
+    const [tl, tr, br, bl] = CORNERS.map(([dx, dy]) =>
+      filled(col + dx, row) || filled(col, row + dy) ? 0 : R,
+    )
     // A hair larger than the tile, so no seam shows between neighbours
     ctx.roundRect(x, y, T + 0.5, T + 0.5, [tl, tr, br, bl])
     for (const [dx, dy] of CORNERS) {
@@ -132,16 +151,42 @@ const shape = (ctx: CanvasRenderingContext2D, colour: string, draw: () => void) 
 }
 
 // A sharp summit with a lit and a shaded face under a snow cap
-const summit = (ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, mode: GameMode) => {
+const summit = (
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  mode: GameMode,
+) => {
   const face = (colour: string, points: [number, number][]) =>
     shape(ctx, colour, () => {
       // Given as fractions of the width from the middle and of the height from the foot
       for (const [px, py] of points) ctx.lineTo(x + px * w, y - py * h)
     })
-  face(mode.track.slope, [[0, 1], [-0.5, 0], [0.07, 0]])
-  face(mode.track.slopeShade, [[0, 1], [0.07, 0], [0.5, 0]])
-  face(mode.track.snow, [[0, 1], [-0.18, 0.64], [-0.07, 0.7], [0, 0.58], [0.04, 0.68]])
-  face(mode.track.snowShade, [[0, 1], [0.04, 0.68], [0.1, 0.62], [0.18, 0.64]])
+  face(mode.track.slope, [
+    [0, 1],
+    [-0.5, 0],
+    [0.07, 0],
+  ])
+  face(mode.track.slopeShade, [
+    [0, 1],
+    [0.07, 0],
+    [0.5, 0],
+  ])
+  face(mode.track.snow, [
+    [0, 1],
+    [-0.18, 0.64],
+    [-0.07, 0.7],
+    [0, 0.58],
+    [0.04, 0.68],
+  ])
+  face(mode.track.snowShade, [
+    [0, 1],
+    [0.04, 0.68],
+    [0.1, 0.62],
+    [0.18, 0.64],
+  ])
 }
 
 // The relief is a repeating pattern fixed to the board: staggered rows of summits, drawn from the far one to the near
@@ -153,12 +198,18 @@ const noise = (a: number, b: number) => {
   return n - Math.floor(n)
 }
 
-const relief = (ctx: CanvasRenderingContext2D, state: GameState, mountains: Obstacle[], mode: GameMode) => {
+const relief = (
+  ctx: CanvasRenderingContext2D,
+  state: GameState,
+  mountains: Obstacle[],
+  mode: GameMode,
+) => {
   const T = mode.tuning.tile
   // The board's sides count as mountain
   const on = (x: number, y: number) =>
-    state.obstacles.get(`${Math.floor(Math.max(0, Math.min(state.width - 1, x)) / T)},${Math.floor(y / T)}`)?.kind ===
-    'mountain'
+    state.obstacles.get(
+      `${Math.floor(Math.max(0, Math.min(state.width - 1, x)) / T)},${Math.floor(y / T)}`,
+    )?.kind === 'mountain'
   const rows = mountains.map((o) => o.row)
   const bottom = (Math.max(...rows) + 1) * T
   for (let j = Math.floor((Math.min(...rows) * T) / RIDGE.row); j * RIDGE.row < bottom; j++)
@@ -176,7 +227,14 @@ const relief = (ctx: CanvasRenderingContext2D, state: GameState, mountains: Obst
 
 // A mountain never changes while it scrolls by, and is hundreds of shapes: each one is painted once and kept as an
 // image. Mountains never share or touch rows, so a run of rows with mountain tiles is one of them
-type Painted = { canvas: HTMLCanvasElement; x: number; y: number; width: number; dpr: number; tiles: Set<Obstacle> }
+type Painted = {
+  canvas: HTMLCanvasElement
+  x: number
+  y: number
+  width: number
+  dpr: number
+  tiles: Set<Obstacle>
+}
 // Per board (a new game has a new one), keyed by the bottom row, which stays as upper rows are forgotten
 const painted = new WeakMap<Obstacles, Map<number, Painted>>()
 // How far summits stick out of their tiles, above and to the sides
@@ -199,10 +257,18 @@ const paint = (state: GameState, tiles: Obstacle[], mode: GameMode, dpr: number)
   return { canvas, x, y, width: state.width, dpr, tiles: new Set(tiles) }
 }
 
-const mountains = (ctx: CanvasRenderingContext2D, state: GameState, mode: GameMode, lo: number, hi: number) => {
+const mountains = (
+  ctx: CanvasRenderingContext2D,
+  state: GameState,
+  mode: GameMode,
+  lo: number,
+  hi: number,
+) => {
   const T = mode.tuning.tile
   const dpr = ctx.getTransform().a
-  const all = [...state.obstacles.values()].filter((o) => o.kind === 'mountain').sort((a, b) => a.row - b.row)
+  const all = [...state.obstacles.values()]
+    .filter((o) => o.kind === 'mountain')
+    .sort((a, b) => a.row - b.row)
   const groups: Obstacle[][] = []
   for (const o of all) {
     const group = groups[groups.length - 1]
@@ -257,14 +323,25 @@ const waveStrip = (width: number, colour: string, dpr: number) => {
   // One crest per wavelength, with flat water between two
   for (let x = 0; x < width + 2 * WAVE.length; x += WAVE.length) {
     ctx.moveTo(x, STRIP / 2)
-    ctx.quadraticCurveTo(x + WAVE.length / 4, STRIP / 2 - WAVE.height * 2, x + WAVE.length / 2, STRIP / 2)
+    ctx.quadraticCurveTo(
+      x + WAVE.length / 4,
+      STRIP / 2 - WAVE.height * 2,
+      x + WAVE.length / 2,
+      STRIP / 2,
+    )
   }
   ctx.stroke()
   strip = { key, canvas }
   return canvas
 }
 
-const waves = (ctx: CanvasRenderingContext2D, state: GameState, water: Obstacle[], mode: GameMode, time: number) => {
+const waves = (
+  ctx: CanvasRenderingContext2D,
+  state: GameState,
+  water: Obstacle[],
+  mode: GameMode,
+  time: number,
+) => {
   if (!water.length) return
   const T = mode.tuning.tile
   const dpr = ctx.getTransform().a
@@ -299,7 +376,14 @@ const drawCar = (ctx: CanvasRenderingContext2D, sprite: Sprite, state: GameState
 
 // A soft ring behind each power-up, breathing so that it stands out from the coins
 const HALO = { validator: '#8cc7ea', ticket: '#ff8fb8' }
-const powerUps = (ctx: CanvasRenderingContext2D, state: GameState, sprites: Sprites, time: number, lo: number, hi: number) => {
+const powerUps = (
+  ctx: CanvasRenderingContext2D,
+  state: GameState,
+  sprites: Sprites,
+  time: number,
+  lo: number,
+  hi: number,
+) => {
   for (const p of state.powerUps) {
     if (p.y < lo || p.y > hi) continue
     const sprite = sprites[p.kind]
@@ -319,7 +403,10 @@ const aura = (ctx: CanvasRenderingContext2D, state: GameState, mode: GameMode, t
   if (time && state.starFor < 2 && Math.floor(state.starFor * 4) % 2 === 0) return
   const pts = slice(state, state.headD - trainLength(state, mode), state.headD)
   ctx.strokeStyle = `hsl(${(45 + time * 120) % 360} 95% 58%)`
-  for (const [alpha, width] of [[0.35, 30], [0.8, 20]]) {
+  for (const [alpha, width] of [
+    [0.35, 30],
+    [0.8, 20],
+  ]) {
     ctx.globalAlpha = alpha
     ctx.lineWidth = width
     trace(ctx, pts, -Infinity, Infinity)
@@ -397,26 +484,47 @@ export const drawGame = (
     for (const o of visible) {
       if (!isDeadly(o.kind)) continue
       const sprite = o.kind === 'tree' ? sprites.tree : sprites.building
-      ctx.drawImage(sprite.canvas, o.col * sprite.width, o.row * sprite.height, sprite.width, sprite.height)
+      ctx.drawImage(
+        sprite.canvas,
+        o.col * sprite.width,
+        o.row * sprite.height,
+        sprite.width,
+        sprite.height,
+      )
     }
 
-  if (sprites) for (const c of state.coins) {
-    if (c.y < lo || c.y > hi) continue
-    ctx.drawImage(sprites.coin.canvas, c.x - sprites.coin.width / 2, c.y - sprites.coin.height / 2, sprites.coin.width, sprites.coin.height)
-  }
+  if (sprites)
+    for (const c of state.coins) {
+      if (c.y < lo || c.y > hi) continue
+      ctx.drawImage(
+        sprites.coin.canvas,
+        c.x - sprites.coin.width / 2,
+        c.y - sprites.coin.height / 2,
+        sprites.coin.width,
+        sprites.coin.height,
+      )
+    }
 
   // No halo: only what is good for the player glows
   if (sprites)
     for (const s of state.signals) {
       if (s.y < lo || s.y > hi) continue
       const sprite = s.kind === 'red' ? sprites.redSignal : sprites.greenSignal
-      ctx.drawImage(sprite.canvas, s.x - sprite.width / 2, s.y - sprite.height / 2, sprite.width, sprite.height)
+      ctx.drawImage(
+        sprite.canvas,
+        s.x - sprite.width / 2,
+        s.y - sprite.height / 2,
+        sprite.width,
+        sprite.height,
+      )
     }
   if (sprites) powerUps(ctx, state, sprites, time, lo, hi)
   aura(ctx, state, mode, time)
 
   // Rear pieces first, so the nose is on top where the train overlaps itself
-  const pieces = carPieces(state, mode).map((piece, i) => ({ ...piece, i })).reverse()
+  const pieces = carPieces(state, mode)
+    .map((piece, i) => ({ ...piece, i }))
+    .reverse()
   const onTop = (d: number) => track.crossings.some((c) => Math.abs(d - c.upperD) < R)
   const sprite = (i: number) => sprites!.locomotive[i] ?? sprites!.wagon
   if (sprites) for (const p of pieces) if (!onTop(p.d)) drawCar(ctx, sprite(p.i), state, p.d)

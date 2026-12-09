@@ -70,12 +70,12 @@ Web Audio, no library. Sounds are picked by the owner and attached one by one; e
 
 | # | Event | Kind | File | Status |
 |---|-------|------|------|--------|
-| 1 | Plus one life (heart, every 100 coins) | one-shot | | [ ] |
+| 1 | Plus one life (heart, every 100 coins) | one-shot | `1+life.ogg` | [x] wired |
 | 2 | Coin collected | one-shot (short, played often: avoid fatigue, maybe vary pitch) | | [ ] |
-| 3 | Kasownik collected | loop until the power-up ends | | [ ] |
+| 3 | Kasownik collected | one-shot (no loop: requirement changed) | `kasownik.ogg` | [x] wired |
 | 4 | Ticket collected and working (immortality) | loop until the power-up ends | | [ ] |
 | 5 | Green semaphore collected | one-shot | | [ ] |
-| 6 | Red semaphore collected | one-shot | | [ ] |
+| 6 | Red semaphore collected (the one that kills; a red one knocked down by a ticket is silent) | one-shot | `red_semaphore.ogg` | [x] wired |
 | 7 | Tram touches the top bar | one-shot | | [ ] |
 | 8 | Tram hits a tree or building | one-shot | | [ ] |
 | 9 | Building a bridge (optional) | one-shot or short loop while on the bridge | | [ ] |
@@ -93,7 +93,7 @@ Requirements:
 - [x] A mute button (in the game header next to restart and close, `src/game/audio/mute.ts`), choice saved in `localStorage`, default on
 - [x] Mute button label and aria text in `messages/{pl,en}.json`
 - [ ] The `AudioContext` is created or resumed on the first user gesture (the Play button), browsers block it before
-- [ ] Audio code lives in `src/game/` behind a tiny interface (`play(event)`, `startLoop`, `stopLoop`, `setMuted`) so the pure core only emits events and stays testable
+- [x] Audio code in `src/game/audio/sounds.ts` (`play`, `setMuted`, `unlock`); the pure core only pushes `GameEvent`s to `state.events`, the canvas drains them each frame. Event without a file is silent; loops (`startLoop`, `stopLoop`) come with the ticket sound, if it still loops
 - [ ] Sounds are loaded only with the game chunk, not on other pages
 - [ ] Pause on tab switch also pauses the loops
 - [ ] Respect `prefers-reduced-motion`? (not required for sound, decide)

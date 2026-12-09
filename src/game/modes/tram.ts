@@ -10,7 +10,8 @@ const section = (body: string) =>
 const box = '<rect x="0" y="1" width="30" height="12" rx="3" fill="#ffdf6b"/>'
 const roof = '<rect x="5" y="4" width="20" height="6" rx="1.5" fill="#2b3a55"/>'
 
-const head = section(`<path d="M3 1h19a8 6 0 0 1 8 6 8 6 0 0 1-8 6H3a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3z" fill="#ffdf6b"/>
+const head =
+  section(`<path d="M3 1h19a8 6 0 0 1 8 6 8 6 0 0 1-8 6H3a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3z" fill="#ffdf6b"/>
 <rect x="5" y="4" width="15" height="6" rx="1.5" fill="#2b3a55"/><path d="M23 3.5a5 4 0 0 1 0 7z" fill="#fff"/>`)
 const middle = section(`${box}${roof}
 <path d="M11 3.5v7M19 3.5v7M11 7h8" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>`)
@@ -30,7 +31,8 @@ const powerUp = (body: string) => ({
 })
 
 // A yellow kasownik as found on a tram pole: display, green light, and a ticket going into the slot
-const validator = powerUp(`<rect x="7" y="2" width="22" height="32" rx="5" fill="#ffdf6b" stroke="#2b3a55" stroke-width="2"/>
+const validator =
+  powerUp(`<rect x="7" y="2" width="22" height="32" rx="5" fill="#ffdf6b" stroke="#2b3a55" stroke-width="2"/>
 <rect x="11" y="6" width="14" height="8" rx="1.5" fill="#2b3a55"/><path d="M13.500 10h6" stroke="#8cc7ea" stroke-width="1.8" stroke-linecap="round"/>
 <circle cx="22" cy="10" r="1.6" fill="#5fd068"/>
 <rect x="14" y="17" width="8" height="10" fill="#fff" stroke="#2b3a55" stroke-width="1.2"/>

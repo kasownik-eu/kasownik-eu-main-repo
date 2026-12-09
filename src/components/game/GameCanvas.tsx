@@ -15,6 +15,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import { loadMuted, saveMuted } from '@/game/audio/mute'
+import { createAudio, type Audio } from '@/game/audio/sounds'
 import { recordScore, type Result } from '@/game/core/highScore'
 import type { GameMode } from '@/game/core/mode'
 import { mulberry32 } from '@/game/core/rng'
@@ -71,10 +72,10 @@ export default function GameCanvas({
   const paused = useRef(false)
   // No server render (GameLoader), so the saved choice can be read right away
   const [muted, setMuted] = useState(loadMuted)
-  const mutedRef = useRef(muted)
+  const audio = useRef<Audio | null>(null)
   const toggleMuted = () => {
     const next = !muted
-    mutedRef.current = next
+    audio.current?.setMuted(next)
     setMuted(next)
     saveMuted(next)
   }
@@ -115,6 +116,8 @@ export default function GameCanvas({
     let game: GameState | null = null
     let hearts = 0
 
+    // Created after the Play press, which already was a gesture; the first stroke unlocks it if the browser insists
+    audio.current = createAudio(loadMuted())
     const sideways = window.matchMedia(SIDEWAYS)
     if (stateRef.current?.phase === 'running') {
       pointerUp(stateRef.current)
@@ -153,6 +156,11 @@ export default function GameCanvas({
           step(s, FIXED_STEP, mode)
           accumulator -= FIXED_STEP
         }
+      }
+      // Also while paused or waiting: a late event must not be heard in the next round
+      if (s.events.length) {
+        for (const event of s.events) audio.current?.play(event)
+        s.events.length = 0
       }
       if (game !== s) {
         game = s
@@ -220,6 +228,8 @@ export default function GameCanvas({
 
     return () => {
       cancelAnimationFrame(raf)
+      audio.current?.close()
+      audio.current = null
       observer.disconnect()
       document.removeEventListener('visibilitychange', onVisibility)
       window.removeEventListener('blur', pause)
@@ -234,6 +244,7 @@ export default function GameCanvas({
   }
   const onDown = (event: React.PointerEvent<HTMLDivElement>) => {
     if (!stateRef.current) return
+    audio.current?.unlock()
     touch.current = event.pointerType === 'touch'
     held.current = false
     setWaiting(false)
