@@ -48,6 +48,7 @@ export type GameEvent =
   | 'over'
   | 'bridge'
   | 'tunnel'
+  | 'smash'
 
 // Everything is in world coordinates: x across, y downward along the route. The screen shows the slice
 // [scrollY, scrollY + height]; the camera creeps down, so everything on screen drifts up.
@@ -400,7 +401,8 @@ export const step = (state: GameState, dt: number, mode: GameMode) => {
     }
     state.coins = rest
     // With a ticket the tram knocks trees and buildings down: none is left under it when the time runs out
-    if (state.starFor > 0) smash(state.obstacles, nose, tuning.hitRadius, tuning.tile)
+    if (state.starFor > 0 && smash(state.obstacles, nose, tuning.hitRadius, tuning.tile))
+      state.events.push('smash')
     crashed = touches(state.obstacles, nose, tuning.hitRadius, tuning.tile, isDeadly)
   } while (!crashed && !stopped && state.headD < target)
   const nose = pointAt(state.track, state.headD)

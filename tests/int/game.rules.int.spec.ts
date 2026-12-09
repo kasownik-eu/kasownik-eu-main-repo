@@ -656,4 +656,16 @@ describe('sound events', () => {
     for (let i = 0; i < 40; i++) step(state, dt, mode)
     expect(state.events.filter((e) => e === 'bridge')).toHaveLength(1)
   })
+
+  it('reports a smashed obstacle on a ticket, and no death', () => {
+    const state = running()
+    const T = mode.tuning.tile
+    state.track = createTrack({ x: 5.5 * T, y: -500 }, { x: 5.5 * T, y: 4.5 * T })
+    state.headD = trackLength(state.track)
+    state.starFor = 10
+    addObstacle(state.obstacles, 5, 4, 'tree')
+    step(state, 0, mode)
+    expect(state.events).toContain('smash')
+    expect(state.phase).toBe('running')
+  })
 })

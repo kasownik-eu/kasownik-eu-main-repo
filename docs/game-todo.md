@@ -80,6 +80,7 @@ Web Audio, no library. Sounds are picked by the owner and attached one by one; e
 | 8 | Tram hits a tree or building | one-shot (death cause, game over follows; a life lost only plays this) | `obstacle_dead.wav` (placeholder) | [x] wired |
 | 9 | Building a bridge (optional) | one-shot when it is built (the track is laid over water, a mountain or itself), not when the nose enters | `bridge.wav` (placeholder) | [x] wired |
 | 10 | Building a tunnel (optional) | one-shot when it is built (the track is laid over water, a mountain or itself), not when the nose enters | `tunnel.wav` (placeholder) | [x] wired |
+| 12 | Tram smashes a tree or building on a ticket | one-shot | `obstacle_ticket_mode.wav` (placeholder) | [x] wired |
 | 11 | Game over (last life lost) | one-shot, after the cause sound | `game_over.wav` (placeholder) | [x] wired |
 
 Decisions:

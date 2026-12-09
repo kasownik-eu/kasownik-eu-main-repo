@@ -13,6 +13,7 @@ const FILES: Record<GameEvent, string> = {
   over: 'game_over.wav',
   bridge: 'bridge.wav',
   tunnel: 'tunnel.wav',
+  smash: 'obstacle_ticket_mode.wav',
 }
 const DIR = '/game/audio/'
 
