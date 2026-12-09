@@ -13,7 +13,8 @@
     "alt": {
       "pl": "Logo ZTM Warszawa (Warszawski Transport Publiczny)",
       "en": "ZTM Warszawa (Warsaw Public Transport) logo"
-    }
+    },
+    "background": "dark"
   },
   "description": {
     "pl": "Zarząd Transportu Miejskiego w Warszawie organizuje komunikację miejską w Warszawie i na liniach do sąsiednich gmin: metro, tramwaje, autobusy i pociągi SKM. Ustala rozkłady jazdy i taryfę oraz prowadzi sprzedaż biletów.",
