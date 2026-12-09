@@ -60,7 +60,7 @@ export const cityPage = (locale: Locale) => ({
             locale,
             url,
             name: tMeta('cityTitle', { city: city.name }),
-            verifiedAt: operator.verifiedAt,
+            verifiedAt: city.verifiedAt, // as article:modified_time and the sitemap: the latest of its operators
             about: { type: 'City', name: city.name },
             sources: operator.sources?.items?.map((item) => item.url),
             // The same trail as the visible breadcrumbs (the country step links to the same list)

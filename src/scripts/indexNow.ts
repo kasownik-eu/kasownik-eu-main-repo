@@ -1,13 +1,11 @@
 import 'dotenv/config'
-import { readFileSync } from 'node:fs'
-import path from 'node:path'
-
 import { INDEXNOW_KEY, INDEXNOW_KEY_FILE, SITE_NOINDEX, SITE_URL } from '@/config/site'
 import { buildIndexNowRequests, INDEXNOW_ENDPOINT, sitemapUrls } from '@/seo/indexNow'
 
 // Run AFTER the host has pulled the new files (the service fetches the key file and the pages right away), never
 // from the build:  SITE_URL=https://kasownik.eu INDEXNOW_KEY=<key> npm run indexnow [-- --dry-run]
-// URLs come from out/sitemap.xml: every page of the site is submitted.
+// Needs no build: it reads the LIVE sitemap and refuses to run unless the live key file holds the key, so "files are
+// live" is enforced here, not left to a checklist. Every page of the sitemap is submitted.
 const dryRun = process.argv.includes('--dry-run')
 
 if (SITE_NOINDEX) {
@@ -19,7 +17,23 @@ if (!INDEXNOW_KEY) {
   process.exit(1)
 }
 
-const urls = sitemapUrls(readFileSync(path.resolve('out', 'sitemap.xml'), 'utf8'))
+const live = async (file: string) => {
+  const response = await fetch(`${SITE_URL}/${file}`)
+  if (!response.ok) throw new Error(`${SITE_URL}/${file} answers ${response.status}`)
+  return response.text()
+}
+
+const keyOnHost = (await live(INDEXNOW_KEY_FILE).catch((error: Error) => error.message)).trim()
+if (keyOnHost !== INDEXNOW_KEY) {
+  const message = `The live ${INDEXNOW_KEY_FILE} does not hold the key (${keyOnHost.slice(0, 60)}): the new deploy is not live yet, or INDEXNOW_KEY differs from the one it was built with.`
+  if (!dryRun) {
+    console.error(message)
+    process.exit(1)
+  }
+  console.warn(`Warning: ${message}`)
+}
+
+const urls = sitemapUrls(await live('sitemap.xml'))
 const requests = buildIndexNowRequests({
   siteUrl: SITE_URL,
   key: INDEXNOW_KEY,
@@ -27,7 +41,7 @@ const requests = buildIndexNowRequests({
   urls,
 })
 console.log(
-  `${urls.length} URLs from out/sitemap.xml, ${requests.length} request(s) to ${INDEXNOW_ENDPOINT}`,
+  `${urls.length} URLs from the live sitemap, ${requests.length} request(s) to ${INDEXNOW_ENDPOINT}`,
 )
 
 if (dryRun) {

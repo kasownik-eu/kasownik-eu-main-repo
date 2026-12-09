@@ -25,8 +25,9 @@ twins, `llms.txt`) is described in `CLAUDE.md`. This list is what **a person has
    - Generate a key (8-128 chars of `a-z A-Z 0-9 -`), e.g. `openssl rand -hex 16`.
    - Set it as variable `INDEXNOW_KEY` in the GitHub environment `main`. The build then writes `/<key>.txt`.
    - **[prod repo/host]** After the host has really pulled a new deploy, run
-     `SITE_URL=https://kasownik.eu INDEXNOW_KEY=<key> npm run indexnow` (`-- --dry-run` first). Do **not** run it
-     from the build: at that moment the files are not live yet.
+     `SITE_URL=https://kasownik.eu INDEXNOW_KEY=<key> npm run indexnow` (`-- --dry-run` first). It needs no local
+     build: it reads the live sitemap and stops unless the live `/indexnow-key.txt` holds the key, so it cannot run
+     too early. Do **not** run it from the build.
 
 ## 3. Host / production repo [prod repo/host]
 
@@ -37,7 +38,8 @@ twins, `llms.txt`) is described in `CLAUDE.md`. This list is what **a person has
   The nginx fix in the `Dockerfile` does not apply on shared hosting. On Apache add to `.htaccess`:
   `AddType text/markdown .md` and `AddDefaultCharset UTF-8`.
 - Enable gzip/brotli and long cache for `/_next/static/*` in the hosting panel if it offers it (Core Web Vitals).
-- The `develop` environment sets `SITE_NOINDEX=1` (noindex + empty sitemap) by default. Production must NOT have this
+- The `develop` environment sets `SITE_NOINDEX=1` (noindex, empty sitemap, robots.txt disallows the `.md` twins and
+  `llms*.txt` that cannot carry a tag) by default. Production must NOT have this
   variable. After the first production deploy, check `view-source:https://kasownik.eu/pl/` has no `noindex`.
 - Do not add the develop host to Search Console.
 
