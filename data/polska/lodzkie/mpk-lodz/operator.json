@@ -8,6 +8,14 @@
     "pl": "Przewoźnik miejski · Łódź",
     "en": "City carrier · Łódź"
   },
+  "logo": {
+    "file": "logo.png",
+    "alt": {
+      "pl": "Logo MPK Łódź",
+      "en": "MPK Łódź logo"
+    },
+    "background": "light"
+  },
   "description": {
     "pl": "MPK-Łódź to miejski przewoźnik, który obsługuje tramwaje i autobusy lokalnego transportu zbiorowego w Łodzi, także na liniach podmiejskich do gmin, z którymi Łódź ma porozumienia. Sprzedaje bilety w automatach, punktach sprzedaży i aplikacji MigAppka oraz prowadzi system kart MIGAWKA. Trasy i rozkłady ustala Zarząd Dróg i Transportu, a ceny biletów Rada Miejska w Łodzi.",
     "en": "MPK-Łódź is the city carrier that runs the trams and buses of local public transport in Łódź, including suburban lines to municipalities that have agreements with the city. It sells tickets at machines, sales points and in the MigAppka app, and runs the MIGAWKA card system. Routes and timetables are set by the Roads and Transport Authority (ZDiT), and fares by the Łódź City Council."
