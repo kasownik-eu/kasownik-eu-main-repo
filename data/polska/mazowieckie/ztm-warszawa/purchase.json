@@ -1,0 +1,86 @@
+[
+  {
+    "type": "machine",
+    "subtitle": {
+      "pl": "biletomaty stacjonarne przy przystankach i stacjach oraz biletomaty w pojazdach",
+      "en": "stationary ticket machines at stops and stations and machines on board"
+    },
+    "validation": [
+      "punch"
+    ],
+    "channels": [
+      "machine-print-unvalidated-ticket",
+      "machine-vehicle-print-validated-ticket"
+    ]
+  },
+  {
+    "type": "app",
+    "subtitle": {
+      "pl": "mobiWAWA",
+      "en": "mobiWAWA"
+    },
+    "channels": [
+      "app-operator-scan-qr",
+      "app-operator-period"
+    ],
+    "params": {
+      "access": "app"
+    }
+  },
+  {
+    "type": "metrokarta",
+    "title": {
+      "pl": "Warszawska Karta Miejska (WKM)",
+      "en": "Warszawska Karta Miejska (WKM)"
+    },
+    "subtitle": {
+      "pl": "karta z biletem długookresowym",
+      "en": "card with a long-term ticket"
+    },
+    "validation": [
+      "tap"
+    ],
+    "channels": [
+      "city-card-office-or-machine"
+    ],
+    "params": {
+      "servicePoint": {
+        "pl": "Punktu Obsługi Pasażera",
+        "en": "a Passenger Service Point"
+      },
+      "infoUrl": "https://www.wtp.waw.pl/warszawska-karta-miejska/",
+      "cityCard": {
+        "pl": "Warszawską Kartę Miejską",
+        "en": "a Warszawska Karta Miejska (WKM)"
+      }
+    }
+  },
+  {
+    "type": "office",
+    "subtitle": {
+      "pl": "Punkty Obsługi Pasażerów ZTM, kioski i inne punkty sprzedaży",
+      "en": "ZTM Passenger Service Points, kiosks and other points of sale"
+    },
+    "channels": [
+      "office",
+      "partner-shop"
+    ]
+  },
+  {
+    "type": "app",
+    "title": {
+      "pl": "Inne aplikacje",
+      "en": "Other apps"
+    },
+    "subtitle": {
+      "pl": "aplikacje zewnętrzne, m.in. moBiLET, SkyCash, jakdojade, zBiletem",
+      "en": "third-party apps, e.g. moBiLET, SkyCash, jakdojade, zBiletem"
+    },
+    "validation": [
+      "qr"
+    ],
+    "channels": [
+      "app-third-party-scan-qr"
+    ]
+  }
+]

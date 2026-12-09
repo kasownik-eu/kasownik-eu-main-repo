@@ -1,0 +1,986 @@
+{
+  "tickets": [
+    {
+      "category": "single",
+      "name": {
+        "pl": "20-minutowy",
+        "en": "20-minute"
+      },
+      "validity": {
+        "pl": "20 minut",
+        "en": "20 minutes"
+      },
+      "scope": {
+        "pl": "Strefy 1+2",
+        "en": "Zones 1+2"
+      },
+      "priceNormal": 3.4,
+      "priceReduced": 1.7,
+      "whereToBuy": {
+        "pl": "biletomat, Punkt Obsługi Pasażerów, punkt sprzedaży, aplikacja mobiWAWA i inne aplikacje",
+        "en": "ticket machine, Passenger Service Point, point of sale, mobiWAWA and other apps"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "app-scan-qr",
+        "vehicle-validated"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Jednorazowy 75-minutowy",
+        "en": "Single 75-minute"
+      },
+      "validity": {
+        "pl": "75 minut",
+        "en": "75 minutes"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "priceNormal": 4.4,
+      "priceReduced": 2.2,
+      "whereToBuy": {
+        "pl": "biletomat, Punkt Obsługi Pasażerów, punkt sprzedaży, aplikacja mobiWAWA i inne aplikacje",
+        "en": "ticket machine, Passenger Service Point, point of sale, mobiWAWA and other apps"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "app-scan-qr",
+        "vehicle-validated"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Jednorazowy 90-minutowy",
+        "en": "Single 90-minute"
+      },
+      "validity": {
+        "pl": "90 minut",
+        "en": "90 minutes"
+      },
+      "scope": {
+        "pl": "Strefy 1+2",
+        "en": "Zones 1+2"
+      },
+      "priceNormal": 7,
+      "priceReduced": 3.5,
+      "whereToBuy": {
+        "pl": "biletomat, Punkt Obsługi Pasażerów, punkt sprzedaży, aplikacja mobiWAWA i inne aplikacje",
+        "en": "ticket machine, Passenger Service Point, point of sale, mobiWAWA and other apps"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "app-scan-qr",
+        "vehicle-validated"
+      ]
+    },
+    {
+      "category": "single",
+      "name": {
+        "pl": "Grupowy 75-minutowy (do 10 osób)",
+        "en": "Group 75-minute (up to 10 people)"
+      },
+      "validity": {
+        "pl": "75 minut",
+        "en": "75 minutes"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "priceReduced": 22,
+      "whereToBuy": {
+        "pl": "biletomat, Punkt Obsługi Pasażerów, punkt sprzedaży, aplikacja mobiWAWA i inne aplikacje",
+        "en": "ticket machine, Passenger Service Point, point of sale, mobiWAWA and other apps"
+      },
+      "pairs": [
+        "paper-unvalidated",
+        "app-scan-qr",
+        "vehicle-validated"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "Dobowy (24h) (strefa 1)",
+        "en": "24-hour (zone 1)"
+      },
+      "validity": {
+        "pl": "24 godziny",
+        "en": "24 hours"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "priceNormal": 15,
+      "priceReduced": 7.5,
+      "whereToBuy": {
+        "pl": "biletomat, Punkt Obsługi Pasażerów, punkt sprzedaży, aplikacja mobiWAWA i inne aplikacje",
+        "en": "ticket machine, Passenger Service Point, point of sale, mobiWAWA and other apps"
+      },
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-scan-qr-timed",
+        "vehicle-validated-timed"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "Dobowy (24h) (strefy 1+2)",
+        "en": "24-hour (zones 1+2)"
+      },
+      "validity": {
+        "pl": "24 godziny",
+        "en": "24 hours"
+      },
+      "scope": {
+        "pl": "Strefy 1+2",
+        "en": "Zones 1+2"
+      },
+      "priceNormal": 26,
+      "priceReduced": 13,
+      "whereToBuy": {
+        "pl": "biletomat, Punkt Obsługi Pasażerów, punkt sprzedaży, aplikacja mobiWAWA i inne aplikacje",
+        "en": "ticket machine, Passenger Service Point, point of sale, mobiWAWA and other apps"
+      },
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-scan-qr-timed",
+        "vehicle-validated-timed"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "3-dniowy (72h) (strefa 1)",
+        "en": "3-day (72h) (zone 1)"
+      },
+      "validity": {
+        "pl": "72 godziny",
+        "en": "72 hours"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "priceNormal": 36,
+      "priceReduced": 18,
+      "whereToBuy": {
+        "pl": "biletomat, Punkt Obsługi Pasażerów, punkt sprzedaży, aplikacja mobiWAWA i inne aplikacje",
+        "en": "ticket machine, Passenger Service Point, point of sale, mobiWAWA and other apps"
+      },
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-scan-qr-timed",
+        "vehicle-validated-timed"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "3-dniowy (72h) (strefy 1+2)",
+        "en": "3-day (72h) (zones 1+2)"
+      },
+      "validity": {
+        "pl": "72 godziny",
+        "en": "72 hours"
+      },
+      "scope": {
+        "pl": "Strefy 1+2",
+        "en": "Zones 1+2"
+      },
+      "priceNormal": 57,
+      "priceReduced": 28.5,
+      "whereToBuy": {
+        "pl": "biletomat, Punkt Obsługi Pasażerów, punkt sprzedaży, aplikacja mobiWAWA i inne aplikacje",
+        "en": "ticket machine, Passenger Service Point, point of sale, mobiWAWA and other apps"
+      },
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-scan-qr-timed",
+        "vehicle-validated-timed"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "Weekendowy",
+        "en": "Weekend"
+      },
+      "validity": {
+        "pl": "od piątku 19:00 do poniedziałku 8:00",
+        "en": "Friday 19:00 to Monday 8:00"
+      },
+      "scope": {
+        "pl": "Strefy 1+2",
+        "en": "Zones 1+2"
+      },
+      "priceNormal": 24,
+      "priceReduced": 12,
+      "whereToBuy": {
+        "pl": "biletomat, Punkt Obsługi Pasażerów, punkt sprzedaży, aplikacja mobiWAWA i inne aplikacje",
+        "en": "ticket machine, Passenger Service Point, point of sale, mobiWAWA and other apps"
+      },
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-scan-qr-timed",
+        "vehicle-validated-timed"
+      ]
+    },
+    {
+      "category": "short",
+      "name": {
+        "pl": "Weekendowy grupowy (do 5 osób)",
+        "en": "Weekend group (up to 5 people)"
+      },
+      "validity": {
+        "pl": "od piątku 19:00 do poniedziałku 8:00",
+        "en": "Friday 19:00 to Monday 8:00"
+      },
+      "scope": {
+        "pl": "Strefy 1+2",
+        "en": "Zones 1+2"
+      },
+      "priceNormal": 40,
+      "whereToBuy": {
+        "pl": "biletomat, Punkt Obsługi Pasażerów, punkt sprzedaży, aplikacja mobiWAWA i inne aplikacje",
+        "en": "ticket machine, Passenger Service Point, point of sale, mobiWAWA and other apps"
+      },
+      "pairs": [
+        "paper-unvalidated-timed",
+        "app-scan-qr-timed",
+        "vehicle-validated-timed"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Imienny 30-dniowy (strefa 1)",
+        "en": "Named 30-day (zone 1)"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "priceNormal": 110,
+      "priceReduced": 55,
+      "whereToBuy": {
+        "pl": "biletomat, Punkt Obsługi Pasażerów, aplikacja mobiWAWA",
+        "en": "ticket machine, Passenger Service Point, mobiWAWA app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Imienny 30-dniowy (strefa 2)",
+        "en": "Named 30-day (zone 2)"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefa 2",
+        "en": "Zone 2"
+      },
+      "priceNormal": 112,
+      "priceReduced": 56,
+      "whereToBuy": {
+        "pl": "biletomat, Punkt Obsługi Pasażerów, aplikacja mobiWAWA",
+        "en": "ticket machine, Passenger Service Point, mobiWAWA app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Imienny 30-dniowy (strefy 1+2)",
+        "en": "Named 30-day (zones 1+2)"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefy 1+2",
+        "en": "Zones 1+2"
+      },
+      "priceNormal": 180,
+      "priceReduced": 90,
+      "whereToBuy": {
+        "pl": "biletomat, Punkt Obsługi Pasażerów, aplikacja mobiWAWA",
+        "en": "ticket machine, Passenger Service Point, mobiWAWA app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Warszawiaka 30-dniowy",
+        "en": "Warszawiak 30-day"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefy 1+2",
+        "en": "Zones 1+2"
+      },
+      "priceNormal": 98,
+      "priceReduced": 49,
+      "whereToBuy": {
+        "pl": "biletomat, Punkt Obsługi Pasażerów, aplikacja mobiWAWA",
+        "en": "ticket machine, Passenger Service Point, mobiWAWA app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Bilet Młodego Warszawiaka 30-dniowy",
+        "en": "Young Warszawiak 30-day"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefy 1+2",
+        "en": "Zones 1+2"
+      },
+      "priceReduced": 49,
+      "whereToBuy": {
+        "pl": "biletomat, Punkt Obsługi Pasażerów, aplikacja mobiWAWA",
+        "en": "ticket machine, Passenger Service Point, mobiWAWA app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Na okaziciela 30-dniowy",
+        "en": "Bearer 30-day"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefy 1+2",
+        "en": "Zones 1+2"
+      },
+      "priceNormal": 230,
+      "priceReduced": 115,
+      "whereToBuy": {
+        "pl": "biletomat, Punkt Obsługi Pasażerów",
+        "en": "ticket machine, Passenger Service Point"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Imienny 90-dniowy (strefa 1)",
+        "en": "Named 90-day (zone 1)"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "priceNormal": 280,
+      "priceReduced": 140,
+      "whereToBuy": {
+        "pl": "biletomat, Punkt Obsługi Pasażerów, aplikacja mobiWAWA",
+        "en": "ticket machine, Passenger Service Point, mobiWAWA app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Imienny 90-dniowy (strefa 2)",
+        "en": "Named 90-day (zone 2)"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefa 2",
+        "en": "Zone 2"
+      },
+      "priceNormal": 282,
+      "priceReduced": 141,
+      "whereToBuy": {
+        "pl": "biletomat, Punkt Obsługi Pasażerów, aplikacja mobiWAWA",
+        "en": "ticket machine, Passenger Service Point, mobiWAWA app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Imienny 90-dniowy (strefy 1+2)",
+        "en": "Named 90-day (zones 1+2)"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefy 1+2",
+        "en": "Zones 1+2"
+      },
+      "priceNormal": 460,
+      "priceReduced": 230,
+      "whereToBuy": {
+        "pl": "biletomat, Punkt Obsługi Pasażerów, aplikacja mobiWAWA",
+        "en": "ticket machine, Passenger Service Point, mobiWAWA app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Warszawiaka 90-dniowy",
+        "en": "Warszawiak 90-day"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefy 1+2",
+        "en": "Zones 1+2"
+      },
+      "priceNormal": 250,
+      "priceReduced": 125,
+      "whereToBuy": {
+        "pl": "biletomat, Punkt Obsługi Pasażerów, aplikacja mobiWAWA",
+        "en": "ticket machine, Passenger Service Point, mobiWAWA app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Bilet Młodego Warszawiaka 90-dniowy",
+        "en": "Young Warszawiak 90-day"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefy 1+2",
+        "en": "Zones 1+2"
+      },
+      "priceReduced": 125,
+      "whereToBuy": {
+        "pl": "biletomat, Punkt Obsługi Pasażerów, aplikacja mobiWAWA",
+        "en": "ticket machine, Passenger Service Point, mobiWAWA app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Na okaziciela 90-dniowy",
+        "en": "Bearer 90-day"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefy 1+2",
+        "en": "Zones 1+2"
+      },
+      "priceNormal": 600,
+      "priceReduced": 300,
+      "whereToBuy": {
+        "pl": "biletomat, Punkt Obsługi Pasażerów",
+        "en": "ticket machine, Passenger Service Point"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Warszawa+ imienny 30-dniowy, I próg (strefa 2)",
+        "en": "Warszawa+ named 30-day, threshold I (zone 2)"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefa 2",
+        "en": "Zone 2"
+      },
+      "priceNormal": 98,
+      "priceReduced": 49,
+      "whereToBuy": {
+        "pl": "biletomat, Punkt Obsługi Pasażerów, aplikacja mobiWAWA",
+        "en": "ticket machine, Passenger Service Point, mobiWAWA app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Oferta Warszawa+ dla pasażerów rozliczających się z podatków w gminie, która podpisała porozumienie z ZTM.",
+        "en": "Warszawa+ offer for passengers who pay taxes in a municipality that has signed an agreement with ZTM."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Warszawa+ imienny 30-dniowy, I próg (strefy 1+2)",
+        "en": "Warszawa+ named 30-day, threshold I (zones 1+2)"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefy 1+2",
+        "en": "Zones 1+2"
+      },
+      "priceNormal": 166,
+      "priceReduced": 83,
+      "whereToBuy": {
+        "pl": "biletomat, Punkt Obsługi Pasażerów, aplikacja mobiWAWA",
+        "en": "ticket machine, Passenger Service Point, mobiWAWA app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Oferta Warszawa+ dla pasażerów rozliczających się z podatków w gminie, która podpisała porozumienie z ZTM.",
+        "en": "Warszawa+ offer for passengers who pay taxes in a municipality that has signed an agreement with ZTM."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Warszawa+ imienny 30-dniowy, II próg (strefa 2)",
+        "en": "Warszawa+ named 30-day, threshold II (zone 2)"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefa 2",
+        "en": "Zone 2"
+      },
+      "priceNormal": 82,
+      "priceReduced": 41,
+      "whereToBuy": {
+        "pl": "biletomat, Punkt Obsługi Pasażerów, aplikacja mobiWAWA",
+        "en": "ticket machine, Passenger Service Point, mobiWAWA app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Oferta Warszawa+ dla pasażerów rozliczających się z podatków w gminie, która podpisała porozumienie z ZTM.",
+        "en": "Warszawa+ offer for passengers who pay taxes in a municipality that has signed an agreement with ZTM."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Warszawa+ imienny 30-dniowy, II próg (strefy 1+2)",
+        "en": "Warszawa+ named 30-day, threshold II (zones 1+2)"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefy 1+2",
+        "en": "Zones 1+2"
+      },
+      "priceNormal": 150,
+      "priceReduced": 75,
+      "whereToBuy": {
+        "pl": "biletomat, Punkt Obsługi Pasażerów, aplikacja mobiWAWA",
+        "en": "ticket machine, Passenger Service Point, mobiWAWA app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Oferta Warszawa+ dla pasażerów rozliczających się z podatków w gminie, która podpisała porozumienie z ZTM.",
+        "en": "Warszawa+ offer for passengers who pay taxes in a municipality that has signed an agreement with ZTM."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Warszawa+ imienny 30-dniowy, III próg (strefa 2)",
+        "en": "Warszawa+ named 30-day, threshold III (zone 2)"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefa 2",
+        "en": "Zone 2"
+      },
+      "priceNormal": 72,
+      "priceReduced": 36,
+      "whereToBuy": {
+        "pl": "biletomat, Punkt Obsługi Pasażerów, aplikacja mobiWAWA",
+        "en": "ticket machine, Passenger Service Point, mobiWAWA app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Oferta Warszawa+ dla pasażerów rozliczających się z podatków w gminie, która podpisała porozumienie z ZTM.",
+        "en": "Warszawa+ offer for passengers who pay taxes in a municipality that has signed an agreement with ZTM."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Warszawa+ imienny 30-dniowy, III próg (strefy 1+2)",
+        "en": "Warszawa+ named 30-day, threshold III (zones 1+2)"
+      },
+      "validity": {
+        "pl": "30 dni",
+        "en": "30 days"
+      },
+      "scope": {
+        "pl": "Strefy 1+2",
+        "en": "Zones 1+2"
+      },
+      "priceNormal": 120,
+      "priceReduced": 60,
+      "whereToBuy": {
+        "pl": "biletomat, Punkt Obsługi Pasażerów, aplikacja mobiWAWA",
+        "en": "ticket machine, Passenger Service Point, mobiWAWA app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Oferta Warszawa+ dla pasażerów rozliczających się z podatków w gminie, która podpisała porozumienie z ZTM.",
+        "en": "Warszawa+ offer for passengers who pay taxes in a municipality that has signed an agreement with ZTM."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Warszawa+ imienny 90-dniowy, I próg (strefa 2)",
+        "en": "Warszawa+ named 90-day, threshold I (zone 2)"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefa 2",
+        "en": "Zone 2"
+      },
+      "priceNormal": 250,
+      "priceReduced": 125,
+      "whereToBuy": {
+        "pl": "biletomat, Punkt Obsługi Pasażerów, aplikacja mobiWAWA",
+        "en": "ticket machine, Passenger Service Point, mobiWAWA app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Oferta Warszawa+ dla pasażerów rozliczających się z podatków w gminie, która podpisała porozumienie z ZTM.",
+        "en": "Warszawa+ offer for passengers who pay taxes in a municipality that has signed an agreement with ZTM."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Warszawa+ imienny 90-dniowy, I próg (strefy 1+2)",
+        "en": "Warszawa+ named 90-day, threshold I (zones 1+2)"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefy 1+2",
+        "en": "Zones 1+2"
+      },
+      "priceNormal": 406,
+      "priceReduced": 203,
+      "whereToBuy": {
+        "pl": "biletomat, Punkt Obsługi Pasażerów, aplikacja mobiWAWA",
+        "en": "ticket machine, Passenger Service Point, mobiWAWA app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Oferta Warszawa+ dla pasażerów rozliczających się z podatków w gminie, która podpisała porozumienie z ZTM.",
+        "en": "Warszawa+ offer for passengers who pay taxes in a municipality that has signed an agreement with ZTM."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Warszawa+ imienny 90-dniowy, II próg (strefa 2)",
+        "en": "Warszawa+ named 90-day, threshold II (zone 2)"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefa 2",
+        "en": "Zone 2"
+      },
+      "priceNormal": 237,
+      "priceReduced": 118.5,
+      "whereToBuy": {
+        "pl": "biletomat, Punkt Obsługi Pasażerów, aplikacja mobiWAWA",
+        "en": "ticket machine, Passenger Service Point, mobiWAWA app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Oferta Warszawa+ dla pasażerów rozliczających się z podatków w gminie, która podpisała porozumienie z ZTM.",
+        "en": "Warszawa+ offer for passengers who pay taxes in a municipality that has signed an agreement with ZTM."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Warszawa+ imienny 90-dniowy, II próg (strefy 1+2)",
+        "en": "Warszawa+ named 90-day, threshold II (zones 1+2)"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefy 1+2",
+        "en": "Zones 1+2"
+      },
+      "priceNormal": 390,
+      "priceReduced": 195,
+      "whereToBuy": {
+        "pl": "biletomat, Punkt Obsługi Pasażerów, aplikacja mobiWAWA",
+        "en": "ticket machine, Passenger Service Point, mobiWAWA app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Oferta Warszawa+ dla pasażerów rozliczających się z podatków w gminie, która podpisała porozumienie z ZTM.",
+        "en": "Warszawa+ offer for passengers who pay taxes in a municipality that has signed an agreement with ZTM."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Warszawa+ imienny 90-dniowy, III próg (strefa 2)",
+        "en": "Warszawa+ named 90-day, threshold III (zone 2)"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefa 2",
+        "en": "Zone 2"
+      },
+      "priceNormal": 212,
+      "priceReduced": 106,
+      "whereToBuy": {
+        "pl": "biletomat, Punkt Obsługi Pasażerów, aplikacja mobiWAWA",
+        "en": "ticket machine, Passenger Service Point, mobiWAWA app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Oferta Warszawa+ dla pasażerów rozliczających się z podatków w gminie, która podpisała porozumienie z ZTM.",
+        "en": "Warszawa+ offer for passengers who pay taxes in a municipality that has signed an agreement with ZTM."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Warszawa+ imienny 90-dniowy, III próg (strefy 1+2)",
+        "en": "Warszawa+ named 90-day, threshold III (zones 1+2)"
+      },
+      "validity": {
+        "pl": "90 dni",
+        "en": "90 days"
+      },
+      "scope": {
+        "pl": "Strefy 1+2",
+        "en": "Zones 1+2"
+      },
+      "priceNormal": 330,
+      "priceReduced": 165,
+      "whereToBuy": {
+        "pl": "biletomat, Punkt Obsługi Pasażerów, aplikacja mobiWAWA",
+        "en": "ticket machine, Passenger Service Point, mobiWAWA app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Oferta Warszawa+ dla pasażerów rozliczających się z podatków w gminie, która podpisała porozumienie z ZTM.",
+        "en": "Warszawa+ offer for passengers who pay taxes in a municipality that has signed an agreement with ZTM."
+      }
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Roczny bilet dla dziecka z rodziny z trójką dzieci",
+        "en": "Annual ticket for a child from a family with three children"
+      },
+      "validity": {
+        "pl": "365 dni",
+        "en": "365 days"
+      },
+      "scope": {
+        "pl": "Strefy 1+2",
+        "en": "Zones 1+2"
+      },
+      "priceReduced": 99,
+      "whereToBuy": {
+        "pl": "Punkt Obsługi Pasażerów, e-POP",
+        "en": "Passenger Service Point, e-POP"
+      },
+      "pairs": [
+        "city-card-period"
+      ]
+    },
+    {
+      "category": "long",
+      "name": {
+        "pl": "Roczny bilet seniora (65+)",
+        "en": "Annual senior ticket (65+)"
+      },
+      "validity": {
+        "pl": "365 dni",
+        "en": "365 days"
+      },
+      "scope": {
+        "pl": "Strefy 1+2",
+        "en": "Zones 1+2"
+      },
+      "priceReduced": 50,
+      "whereToBuy": {
+        "pl": "biletomat, Punkt Obsługi Pasażerów, aplikacja mobiWAWA",
+        "en": "ticket machine, Passenger Service Point, mobiWAWA app"
+      },
+      "pairs": [
+        "city-card-period",
+        "app-period"
+      ],
+      "notes": {
+        "pl": "Bilet imienny dla osób, które ukończyły 65 lat, ważny z dokumentem tożsamości.",
+        "en": "Named ticket for people aged 65+, valid with an identity document."
+      }
+    }
+  ],
+  "luggage": [
+    {
+      "type": "luggage",
+      "item": {
+        "pl": "Bagaż",
+        "en": "Luggage"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
+      }
+    },
+    {
+      "type": "pet",
+      "item": {
+        "pl": "Zwierzę",
+        "en": "Pet"
+      },
+      "feeText": {
+        "pl": "bezpłatnie",
+        "en": "free"
+      }
+    }
+  ],
+  "rulesNote": {
+    "pl": "Przewóz bagażu i zwierząt jest bezpłatny. Bilet skasuj od razu po wejściu do pojazdu, w metrze w bramce wejściowej na peron.",
+    "en": "Carrying luggage and animals is free. Validate your ticket right after boarding; in the metro, at the platform entry gate."
+  },
+  "rulesUrl": "https://www.wtp.waw.pl/przepisy-i-regulaminy/"
+}

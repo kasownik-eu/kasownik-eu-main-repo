@@ -1,0 +1,28 @@
+{
+  "enabled": true,
+  "items": [
+    {
+      "name": {
+        "pl": "Strefa 1",
+        "en": "Zone 1"
+      },
+      "covers": {
+        "pl": "Obszar m.st. Warszawy",
+        "en": "The area of Warsaw"
+      }
+    },
+    {
+      "name": {
+        "pl": "Strefa 2",
+        "en": "Zone 2"
+      },
+      "covers": {
+        "pl": "Gminy ościenne obsługiwane przez ZTM, za przystankami granicznymi",
+        "en": "Surrounding municipalities served by ZTM, beyond the border stops"
+      }
+    }
+  ],
+  "diagram": {
+    "type": "rings"
+  }
+}
