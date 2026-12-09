@@ -221,7 +221,11 @@ export default function GameCanvas({
     raf = requestAnimationFrame(frame)
 
     // Switching tabs must not cost the run
-    const pause = () => (paused.current = true)
+    // The frame loop does not run in a hidden tab, so the loop sound is stopped here; it starts again with the frame
+    const pause = () => {
+      paused.current = true
+      audio.current?.loop('ticket', false)
+    }
     const resume = () => {
       paused.current = document.hidden
       last = performance.now()

@@ -61,7 +61,7 @@ All numbers are in `tuning` in `src/game/modes/tram.ts`.
 - [x] Animated waves on water (still with reduced motion)
 - [x] 2.5D mountains (snowy ridge); rounded edges of water and mountains
 - [ ] Particles
-- [ ] Sound: see "Sound" below
+- [X] Sound: see "Sound" below
 - [x] Keep the page out of a sitemap, if one is added
 
 ## Sound
@@ -93,11 +93,10 @@ Requirements:
 
 - [x] A mute button (in the game header next to restart and close, `src/game/audio/mute.ts`), choice saved in `localStorage`, default on
 - [x] Mute button label and aria text in `messages/{pl,en}.json`
-- [ ] The `AudioContext` is created or resumed on the first user gesture (the Play button), browsers block it before
+- [x] The `AudioContext` is created or resumed on the first user gesture (the Play button), browsers block it before
 - [x] Audio code in `src/game/audio/sounds.ts` (`play`, `setMuted`, `unlock`); the pure core only pushes `GameEvent`s to `state.events`, the canvas drains them each frame. Event without a file is silent; loops (`startLoop`, `stopLoop`) come with the ticket sound, if it still loops
-- [ ] Sounds are loaded only with the game chunk, not on other pages
-- [ ] Pause on tab switch also pauses the loops
-- [ ] Respect `prefers-reduced-motion`? (not required for sound, decide)
+- [x] Sounds are loaded only with the game chunk, not on other pages
+- [x] Pause on tab switch also pauses the loops
 
 ## Tooling
 
