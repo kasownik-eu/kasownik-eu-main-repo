@@ -53,8 +53,8 @@ const head = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 24" width=
 <path d="M5 2.600h30" stroke="#fff" stroke-opacity=".8" stroke-width="1.100" stroke-linecap="round"/>
 </svg>`
 
-export const pendolinoMode: GameMode = {
-  id: 'pendolino',
+export const trainMode: GameMode = {
+  id: 'train',
   locomotive: [
     { svg: head, width: HW, height: H },
     ...[pantograph, plain].map((svg) => ({ svg, width: W, height: H })),

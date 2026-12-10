@@ -431,7 +431,7 @@
           "front": "The front of the tram touched the top edge."
         }
       },
-      "pendolino": {
+      "train": {
         "name": "Train",
         "hint": "Draw a track ahead of the train and collect coins",
         "canvasLabel": "Game area: draw a track for the train",

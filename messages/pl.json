@@ -431,7 +431,7 @@
           "front": "Przód tramwaju dotknął górnej krawędzi."
         }
       },
-      "pendolino": {
+      "train": {
         "name": "Pociąg",
         "hint": "Narysuj tor przed pociągiem i zbieraj monety",
         "canvasLabel": "Pole gry: narysuj tor dla pociągu",

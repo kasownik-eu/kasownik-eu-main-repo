@@ -79,7 +79,7 @@ export type Tuning = {
 }
 
 // Also the key of the mode's texts (`Game.vehicles.<id>` in messages/*.json) and of its saved best score
-export type ModeId = 'tram' | 'pendolino' | 'metro'
+export type ModeId = 'tram' | 'train' | 'metro'
 
 export type GameMode = {
   id: ModeId
