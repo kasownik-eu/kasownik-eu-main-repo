@@ -394,7 +394,7 @@ export default function GameCanvas({
             </DialogDescription>
           </DialogHeader>
           <Button size="lg" onClick={nextLife}>
-            {t('tryAgain')}
+            {t('keepPlaying')}
           </Button>
         </DialogContent>
       </Dialog>

@@ -11,9 +11,9 @@ const inkedPixels = (page: Page) =>
     return count
   })
 
-for (const [locale, url, restart, play, tryAgain, playAgain] of [
-  ['pl', '/pl/gra/', 'Od nowa', 'Graj', 'Spróbuj ponownie', 'Zagraj jeszcze raz'],
-  ['en', '/en/game/', 'Restart', 'Play', 'Try again', 'Play again'],
+for (const [locale, url, restart, play, keepPlaying, playAgain] of [
+  ['pl', '/pl/gra/', 'Od nowa', 'Graj', 'Graj dalej', 'Zagraj jeszcze raz'],
+  ['en', '/en/game/', 'Restart', 'Play', 'Keep playing', 'Play again'],
 ] as const) {
   test(`${locale}: a stroke starts the run; ignoring the game costs all lives`, async ({
     page,
@@ -41,7 +41,7 @@ for (const [locale, url, restart, play, tryAgain, playAgain] of [
       await expect(canvas).toHaveAttribute('data-lives', String(left), { timeout: 30_000 })
       if (!left) break
       await expect(canvas).toHaveAttribute('data-state', 'dead')
-      const again = page.getByRole('button', { name: tryAgain })
+      const again = page.getByRole('button', { name: keepPlaying })
       await again.click()
       await expect(again).toBeHidden()
       await expect(canvas).toHaveAttribute('data-state', 'idle')

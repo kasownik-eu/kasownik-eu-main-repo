@@ -407,7 +407,7 @@
     "lives": "{lives, plural, one {# life} other {# lives}}",
     "lifeLost": "You lost a life",
     "lifeLostBody": "{reason} {lives, plural, one {# life} other {# lives}} left.",
-    "tryAgain": "Try again",
+    "keepPlaying": "Keep playing",
     "nextLife": "Next ♥ in {coins, plural, one {# coin} other {# coins}}",
     "best": "Your best: {score}",
     "newRecord": "New record: {score}!",
