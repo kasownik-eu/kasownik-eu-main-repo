@@ -78,8 +78,11 @@ export type Tuning = {
   fastFactor: number
 }
 
+// Also the key of the mode's texts (`Game.vehicles.<id>` in messages/*.json) and of its saved best score
+export type ModeId = 'tram' | 'pendolino' | 'metro'
+
 export type GameMode = {
-  id: string
+  id: ModeId
   // Articulated sections, front to back: each turns on its own, so the vehicle bends with the track
   locomotive: SpriteDef[]
   wagon: SpriteDef

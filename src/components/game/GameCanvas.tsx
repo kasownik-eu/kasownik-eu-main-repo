@@ -32,7 +32,7 @@ import {
   type Phase,
 } from '@/game/core/state'
 import { pointAt } from '@/game/core/track'
-import { tramMode } from '@/game/modes/tram'
+import { DEFAULT_MODE } from '@/game/modes'
 import { drawGame } from '@/game/render/draw'
 import { rasterizeMode, type Sprites } from '@/game/render/sprites'
 
@@ -62,7 +62,7 @@ const START_HUD: Hud = { phase: 'idle', score: 0, lives: LIVES, reason: null, sl
 // `stateRef` is owned by the caller, so that a run survives closing the game
 export default function GameCanvas({
   stateRef,
-  mode = tramMode,
+  mode = DEFAULT_MODE,
 }: {
   stateRef: RefObject<GameState | null>
   mode?: GameMode
@@ -92,6 +92,8 @@ export default function GameCanvas({
   const cursor = useRef({ x: 0, y: 0 })
   const [pop, setPop] = useState<{ key: number; x: number; y: number } | null>(null)
   const [hud, setHud] = useState<Hud>(START_HUD)
+
+  const reason = (why: GameState['reason']) => t(`vehicles.${mode.id}.reason.${why ?? 'front'}`)
 
   const restart = useCallback(() => {
     const canvas = canvasRef.current
@@ -334,7 +336,7 @@ export default function GameCanvas({
           <canvas
             ref={canvasRef}
             role="img"
-            aria-label={t('canvasLabel')}
+            aria-label={t(`vehicles.${mode.id}.canvasLabel`)}
             data-state={hud.phase}
             data-score={hud.score}
             data-lives={hud.lives}
@@ -374,7 +376,7 @@ export default function GameCanvas({
           )}
           {(hud.phase === 'idle' || waiting) && (
             <p className="pointer-events-none absolute inset-0 grid place-items-center p-6 text-center text-lg font-medium text-muted-foreground">
-              {t(waiting ? 'resume' : 'hint')}
+              {waiting ? t('resume') : t(`vehicles.${mode.id}.hint`)}
             </p>
           )}
         </div>
@@ -388,7 +390,7 @@ export default function GameCanvas({
           <DialogHeader>
             <DialogTitle>{t('lifeLost')}</DialogTitle>
             <DialogDescription>
-              {t('lifeLostBody', { reason: hud.reason ?? 'front', lives: hud.lives })}
+              {t('lifeLostBody', { reason: reason(hud.reason), lives: hud.lives })}
             </DialogDescription>
           </DialogHeader>
           <Button size="lg" onClick={nextLife}>
@@ -401,7 +403,7 @@ export default function GameCanvas({
           <DialogHeader>
             <DialogTitle>{t('gameOver')}</DialogTitle>
             <DialogDescription>
-              {t('gameOverBody', { score: hud.score, reason: hud.reason ?? 'front' })}
+              {t('gameOverBody', { score: hud.score, reason: reason(hud.reason) })}
             </DialogDescription>
             {result && (
               <p className="font-medium">
