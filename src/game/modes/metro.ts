@@ -22,11 +22,17 @@ const stripe = `<path d="M0 1.500h24" stroke="${RED}" stroke-width="1"/><path d=
 const plain = section(
   `<rect x="0" y="0.500" width="24" height="10" rx="2" fill="${SILVER}" stroke="${EDGE}" stroke-width=".8"/>${units}${stripe}`,
 )
-// The cab: a blunt, slightly rounded nose in red, with the roundel on the roof
-const head =
-  section(`<path d="M2 .5h14c5 0 8 1.500 8 5s-3 5-8 5H2a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2z" fill="${SILVER}" stroke="${EDGE}" stroke-width=".8"/>
+// The cab: a blunt, slightly rounded nose in red, with the roundel on the roof. The nose is 2.5D: a shaded side face
+// under the top face, a sloped glossy windscreen and a highlight
+const NOSE = 'M2 .5h14c5 0 8 1.500 8 5s-3 5-8 5H2a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2z'
+const head = section(`<defs>
+<linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#55657b"/><stop offset=".55" stop-color="#232a35"/><stop offset="1" stop-color="#12161d"/></linearGradient>
+</defs>
+<g transform="translate(0 .5)"><path d="${NOSE}" fill="#9099a8"/></g>
+<path d="${NOSE}" transform="scale(1 .96)" fill="${SILVER}" stroke="${EDGE}" stroke-width=".8"/>
 <path d="M17 1.200c4 .5 6.200 2 6.200 4.300s-2.200 3.800-6.200 4.300z" fill="${RED}"/>
-<path d="M18.500 3.400a4 4 0 0 1 0 4.200" fill="none" stroke="#2b2f36" stroke-width="1.600" stroke-linecap="round"/>
+<path d="M17.300 2.600c2.900.4 4.500 1.500 4.700 2.900-.2 1.400-1.800 2.500-4.700 2.900z" fill="url(#g)"/>
+<path d="M18.500 3.600c1.300.2 2.300.7 2.800 1.400" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".8" stroke-linecap="round"/>
 <circle cx="9.500" cy="5.500" r="3.200" fill="none" stroke="${RED}" stroke-width="1.300"/><rect x="5.800" y="4.900" width="7.400" height="1.300" fill="${BLUE}"/>
 <path d="M0 1.500h4M0 9.500h4" stroke="${RED}" stroke-width="1"/>`)
 // The middle of the train: a second ribbed roof, same as the rest
