@@ -63,7 +63,7 @@
           "properties": {
             "file": {
               "type": "string",
-              "pattern": "^[\\w.-]+$"
+              "pattern": "^logo\\.[a-z0-9]+$"
             },
             "alt": {
               "anyOf": [

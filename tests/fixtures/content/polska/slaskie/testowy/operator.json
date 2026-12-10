@@ -3,7 +3,7 @@
   "displayName": { "pl": "Testowy" },
   "shortName": "TP",
   "websiteUrl": "https://www.example.com/",
-  "logo": { "file": "map.svg" },
+  "logo": { "file": "logo.svg" },
   "transportModes": ["tram", "bus", "metro"],
   "related": [{ "operator": "inny", "relation": "sharedArea", "ticketValidity": "partial" }],
   "sources": { "items": [{ "label": { "pl": "Strona", "en": "Website" }, "url": "https://example.com" }] },
