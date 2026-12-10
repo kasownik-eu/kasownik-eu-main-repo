@@ -396,18 +396,18 @@
   },
   "Game": {
     "title": "Draw a track",
-    "intro": "Draw with your finger or mouse. The tram follows the track down the board, and the board scrolls faster and faster.",
-    "hint": "Draw a track ahead of the tram and collect coins",
-    "canvasLabel": "Game area: draw a track for the tram",
+    "intro": "Draw with your finger or mouse. The train follows the track down the board, and the board scrolls faster and faster. Pick a vehicle below.",
+    "hint": "Draw a track ahead of the train and collect coins",
+    "canvasLabel": "Game area: draw a track for the train",
     "restart": "Restart",
     "score": "Coins: {score}",
     "gameOver": "Game over",
-    "gameOverBody": "Coins collected: {score}. {reason, select, signal {The tram ran a red signal.} obstacle {The tram hit an obstacle.} other {The front of the tram touched the top edge.}}",
+    "gameOverBody": "Coins collected: {score}. {reason}",
     "playAgain": "Play again",
     "lives": "{lives, plural, one {# life} other {# lives}}",
     "lifeLost": "You lost a life",
-    "lifeLostBody": "{reason, select, signal {The tram ran a red signal.} obstacle {The tram hit an obstacle.} other {The front of the tram touched the top edge.}} {lives, plural, one {# life} other {# lives}} left.",
-    "tryAgain": "Try again",
+    "lifeLostBody": "{reason} {lives, plural, one {# life} other {# lives}} left.",
+    "keepPlaying": "Keep playing",
     "nextLife": "Next ♥ in {coins, plural, one {# coin} other {# coins}}",
     "best": "Your best: {score}",
     "newRecord": "New record: {score}!",
@@ -418,6 +418,39 @@
     "soundOff": "Sound is off, turn it on",
     "close": "Close the game",
     "resume": "Touch or click to continue",
-    "rotate": "Turn your phone upright"
+    "rotate": "Turn your phone upright",
+    "vehicleLabel": "Vehicle",
+    "vehicles": {
+      "tram": {
+        "name": "Tram",
+        "hint": "Draw a track ahead of the tram and collect coins",
+        "canvasLabel": "Game area: draw a track for the tram",
+        "reason": {
+          "signal": "The tram ran a red signal.",
+          "obstacle": "The tram hit an obstacle.",
+          "front": "The front of the tram touched the top edge."
+        }
+      },
+      "train": {
+        "name": "Train",
+        "hint": "Draw a track ahead of the train and collect coins",
+        "canvasLabel": "Game area: draw a track for the train",
+        "reason": {
+          "signal": "The train ran a red signal.",
+          "obstacle": "The train hit an obstacle.",
+          "front": "The front of the train touched the top edge."
+        }
+      },
+      "metro": {
+        "name": "Metro",
+        "hint": "Draw a track ahead of the metro train and collect coins",
+        "canvasLabel": "Game area: draw a track for the metro train",
+        "reason": {
+          "signal": "The metro train ran a red signal.",
+          "obstacle": "The metro train hit an obstacle.",
+          "front": "The front of the metro train touched the top edge."
+        }
+      }
+    }
   }
 }

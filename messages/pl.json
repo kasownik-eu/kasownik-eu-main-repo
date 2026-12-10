@@ -396,18 +396,18 @@
   },
   "Game": {
     "title": "Narysuj tor",
-    "intro": "Rysuj palcem lub myszką. Tramwaj jedzie po torze w dół planszy, a plansza przesuwa się coraz szybciej.",
-    "hint": "Narysuj tor przed tramwajem i zbieraj monety",
-    "canvasLabel": "Pole gry: narysuj tor dla tramwaju",
+    "intro": "Rysuj palcem lub myszką. Pociąg jedzie po torze w dół planszy, a plansza przesuwa się coraz szybciej. Wybierz pojazd poniżej.",
+    "hint": "Narysuj tor przed pociągiem i zbieraj monety",
+    "canvasLabel": "Pole gry: narysuj tor dla pociągu",
     "restart": "Od nowa",
     "score": "Monety: {score}",
     "gameOver": "Koniec gry",
-    "gameOverBody": "Zebrane monety: {score}. {reason, select, signal {Tramwaj minął czerwony sygnał.} obstacle {Tramwaj uderzył w przeszkodę.} other {Przód tramwaju dotknął górnej krawędzi.}}",
+    "gameOverBody": "Zebrane monety: {score}. {reason}",
     "playAgain": "Zagraj jeszcze raz",
     "lives": "{lives, plural, one {# życie} few {# życia} many {# żyć} other {# życia}}",
     "lifeLost": "Tracisz życie",
-    "lifeLostBody": "{reason, select, signal {Tramwaj minął czerwony sygnał.} obstacle {Tramwaj uderzył w przeszkodę.} other {Przód tramwaju dotknął górnej krawędzi.}} Pozostałe życia: {lives}.",
-    "tryAgain": "Spróbuj ponownie",
+    "lifeLostBody": "{reason} Pozostałe życia: {lives}.",
+    "keepPlaying": "Graj dalej",
     "nextLife": "Następne ♥ za {coins, plural, one {# monetę} few {# monety} many {# monet} other {# monety}}",
     "best": "Twój rekord: {score}",
     "newRecord": "Nowy rekord: {score}!",
@@ -418,6 +418,39 @@
     "soundOff": "Dźwięk wyłączony, włącz",
     "close": "Zamknij grę",
     "resume": "Dotknij lub kliknij, aby grać dalej",
-    "rotate": "Obróć telefon pionowo"
+    "rotate": "Obróć telefon pionowo",
+    "vehicleLabel": "Pojazd",
+    "vehicles": {
+      "tram": {
+        "name": "Tramwaj",
+        "hint": "Narysuj tor przed tramwajem i zbieraj monety",
+        "canvasLabel": "Pole gry: narysuj tor dla tramwaju",
+        "reason": {
+          "signal": "Tramwaj minął czerwony sygnał.",
+          "obstacle": "Tramwaj uderzył w przeszkodę.",
+          "front": "Przód tramwaju dotknął górnej krawędzi."
+        }
+      },
+      "train": {
+        "name": "Pociąg",
+        "hint": "Narysuj tor przed pociągiem i zbieraj monety",
+        "canvasLabel": "Pole gry: narysuj tor dla pociągu",
+        "reason": {
+          "signal": "Pociąg minął czerwony sygnał.",
+          "obstacle": "Pociąg uderzył w przeszkodę.",
+          "front": "Przód pociągu dotknął górnej krawędzi."
+        }
+      },
+      "metro": {
+        "name": "Metro",
+        "hint": "Narysuj tor przed metrem i zbieraj monety",
+        "canvasLabel": "Pole gry: narysuj tor dla metra",
+        "reason": {
+          "signal": "Metro minęło czerwony sygnał.",
+          "obstacle": "Metro uderzyło w przeszkodę.",
+          "front": "Przód metra dotknął górnej krawędzi."
+        }
+      }
+    }
   }
 }

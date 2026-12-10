@@ -1,5 +1,6 @@
 import type { GameMode } from '../core/mode'
-import { COIN, coinSvg, ticketBody } from '../../lib/pickupSvgs'
+import { COIN, coinSvg } from '../../lib/pickupSvgs'
+import { baseTuning, building, signal, ticket, tree, validator } from './shared'
 
 // Seen from above, facing +x. Short sections so that the tram bends with the track
 const W = 30
@@ -11,66 +12,33 @@ const section = (body: string) =>
 const box = '<rect x="0" y="1" width="30" height="12" rx="3" fill="#ffdf6b"/>'
 const roof = '<rect x="5" y="4" width="20" height="6" rx="1.5" fill="#2b3a55"/>'
 
-const head =
-  section(`<path d="M3 1h19a8 6 0 0 1 8 6 8 6 0 0 1-8 6H3a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3z" fill="#ffdf6b"/>
-<rect x="5" y="4" width="15" height="6" rx="1.5" fill="#2b3a55"/><path d="M23 3.5a5 4 0 0 1 0 7z" fill="#fff"/>`)
-const middle = section(`${box}${roof}
-<path d="M11 3.5v7M19 3.5v7M11 7h8" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>`)
+// The cab of a low-floor city tram, in 2.5D (a shaded side face under the top face).
+// From above its front tapers to a blunt point with rounded shoulders. Back to front: the roof with the
+// pantograph, the destination display at the top of the windscreen, the big raked windscreen following the taper,
+// a pale band under it with a lamp at each shoulder; a mirror sticks out on each side. Drawn at twice the size (viewBox)
+const FRONT =
+  'M6 2H40C48.500 2 53.800 4.800 56.700 9.600Q59 14 56.700 18.400C53.800 23.200 48.500 26 40 26H6A4 4 0 0 1 2 22V6A4 4 0 0 1 6 2z'
+const head = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 28" width="${W}" height="${H}"><defs>
+<linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#6a80a6"/><stop offset=".5" stop-color="#2b3a55"/><stop offset="1" stop-color="#18213a"/></linearGradient>
+</defs>
+<path d="${FRONT}" transform="translate(0 1.400)" fill="#d9a92e"/>
+<path d="${FRONT}" transform="translate(0 -.3) scale(1 .97)" fill="#ffdf6b"/>
+<rect x="8" y="8" width="26" height="12" rx="3" fill="#2b3a55"/>
+<path d="M14 6.500v15M26 6.500v15M14 14h12" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round"/>
+<path d="M41.500 1.900h3l.6-1.600h-4.200zM41.500 25.700h3l.6 1.700h-4.200z" fill="#2b3a55"/>
+<path d="M41.600 4.400H45C49.400 4.400 52.300 6.300 54.300 9.800Q55.900 14 54.300 18.200C52.300 21.700 49.400 23.600 45 23.600H41.600Q40.600 14 41.600 4.400z" fill="url(#g)"/>
+<rect x="41.800" y="8.500" width="1.800" height="11" rx=".5" fill="#11161f"/><path d="M42.700 10v8" stroke="#ffb31a" stroke-width=".8" stroke-dasharray="1.200 .6"/>
+<path d="M45.500 6.400c2.300 0 4 .8 5.200 2.400" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1" stroke-linecap="round"/>
+<path d="M55.300 10.200Q56.900 14 55.300 17.800" fill="none" stroke="#f6ecd2" stroke-width="1.500" stroke-linecap="round"/>
+<ellipse cx="54.300" cy="7.600" rx="1" ry="1.300" fill="#fff" stroke="#c99a1f" stroke-width=".5" transform="rotate(-35 54.300 7.600)"/>
+<ellipse cx="54.300" cy="20.400" rx="1" ry="1.300" fill="#fff" stroke="#c99a1f" stroke-width=".5" transform="rotate(35 54.300 20.400)"/>
+<path d="M7 3.300h30" stroke="#fff" stroke-opacity=".7" stroke-width="1.100" stroke-linecap="round"/>
+</svg>`
 const plain = section(`${box}${roof}`)
-
-const POWER = 36
-const powerUp = (body: string) => ({
-  svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${POWER} ${POWER}" width="${POWER}" height="${POWER}">${body}</svg>`,
-  width: POWER,
-  height: POWER,
-})
-
-// A yellow kasownik as found on a tram pole: display, green light, and a ticket going into the slot
-const validator =
-  powerUp(`<rect x="7" y="2" width="22" height="32" rx="5" fill="#ffdf6b" stroke="#2b3a55" stroke-width="2"/>
-<rect x="11" y="6" width="14" height="8" rx="1.5" fill="#2b3a55"/><path d="M13.500 10h6" stroke="#8cc7ea" stroke-width="1.8" stroke-linecap="round"/>
-<circle cx="22" cy="10" r="1.6" fill="#5fd068"/>
-<rect x="14" y="17" width="8" height="10" fill="#fff" stroke="#2b3a55" stroke-width="1.2"/>
-<path d="M16 20h4M16 23h4" stroke="#76839a" stroke-width="1.2"/>
-<rect x="10" y="26" width="16" height="4" rx="2" fill="#2b3a55"/>`)
-// A paper ticket with notched ends, a coloured band and a star
-const ticket = powerUp(ticketBody)
-
-// A railway semaphore: a mast with a dark head and two lamps one above the other, green on top
-const signal = (green: boolean) => {
-  const lamp = (cy: number, lit: boolean, on: string, off: string) =>
-    (lit ? `<circle cx="18" cy="${cy}" r="7" fill="${on}" opacity=".35"/>` : '') +
-    `<circle cx="18" cy="${cy}" r="4.5" fill="${lit ? on : off}"/>` +
-    `<path d="M12.500 ${cy - 2}a6 6 0 0 1 11 0" fill="none" stroke="#000" stroke-width="1.5"/>`
-  return powerUp(`<ellipse cx="20" cy="34" rx="9" ry="2" fill="#000" opacity=".18"/>
-<path d="M16.500 25h3v9h-3z" fill="#76839a"/><path d="M13 33h10v2H13z" fill="#2b3a55"/>
-<rect x="10" y="1" width="16" height="26" rx="8" fill="#1f2a3d" stroke="#fff" stroke-width="1"/>
-${lamp(8.5, green, '#2fe05a', '#24452f')}${lamp(19.5, !green, '#ff3b30', '#4d2528')}`)
-}
-
-const TILE = 40
-const tile = (body: string) => ({
-  svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${TILE} ${TILE}" width="${TILE}" height="${TILE}">${body}</svg>`,
-  width: TILE,
-  height: TILE,
-})
-
-// Obstacles in 2.5D: seen from the front and a little from above, each standing on a shadow inside its own tile
-const tree = tile(`<ellipse cx="23" cy="35" rx="14" ry="4.5" fill="#000" opacity=".18"/>
-<path d="M17 25h6l1 11q-4 2-8 0z" fill="#7a5233"/><path d="M20 25h3l1 11q-2 1-4 1z" fill="#5c3c24"/>
-<circle cx="20" cy="18" r="15" fill="#3f6b2e"/><circle cx="18" cy="15" r="12" fill="#5a8c40"/>
-<circle cx="15" cy="11" r="7" fill="#76a957"/><circle cx="13" cy="9" r="3" fill="#9cc97c"/>`)
-// A gabled house: front wall, side wall in shade, one slope of the roof
-const building = tile(`<path d="M5 37h24l10-8v4l-8 7H7z" fill="#000" opacity=".18"/>
-<path d="M28 20l9-8v18l-9 8z" fill="#b99f7c"/><path d="M3 20L15.500 7 28 20v18H3z" fill="#eedcb8"/>
-<path d="M15.500 7l9-5.500L38 12.500 28 21z" fill="#c0563f"/>
-<path d="M2 21L15.500 7 29 21" fill="none" stroke="#8f3b29" stroke-width="3" stroke-linejoin="round"/>
-<rect x="12" y="28" width="7" height="10" fill="#7a5233"/>
-<path d="M6 23h5v5H6zM20 23h5v5h-5z" fill="#5b7fa6"/><path d="M31 20l3-2.500v6l-3 2.500z" fill="#46627f"/>`)
 
 export const tramMode: GameMode = {
   id: 'tram',
-  locomotive: [head, middle, plain].map((svg) => ({ svg, width: W, height: H })),
+  locomotive: [head, plain, plain].map((svg) => ({ svg, width: W, height: H })),
   wagon: { svg: plain, width: W, height: H },
   coin: { svg: coinSvg, width: COIN, height: COIN },
   validator,
@@ -96,34 +64,5 @@ export const tramMode: GameMode = {
     snow: '#ffffff',
     snowShade: '#dde3ea',
   },
-  tuning: {
-    scrollBase: 177,
-    scrollMax: 324,
-    scrollFullAt: 150,
-    trainRatio: 3,
-    followDelay: 0.15,
-    trainMax: 1100,
-    respawnRamp: 3,
-    slowRatio: 1.6,
-    slowRatioMax: 3,
-    coinRadius: 14,
-    pickupSlack: 22,
-    coinSpacing: 170,
-    coinMargin: 40,
-    carGap: 3,
-    crossingRadius: 34,
-    tile: TILE,
-    obstacleSpacing: 260,
-    obstacleSpacingMin: 60,
-    obstacleRamp: 6000,
-    hitRadius: 7,
-    powerUpSpacing: 4500,
-    powerUpDuration: 10,
-    slowFactor: 0.55,
-    slowRecovery: 2,
-    signalSpacing: 1800,
-    redShare: 0.5,
-    signalReach: 16,
-    fastFactor: 1.45,
-  },
+  tuning: baseTuning,
 }
