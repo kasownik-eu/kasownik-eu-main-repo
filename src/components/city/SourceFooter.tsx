@@ -18,7 +18,7 @@ export async function SourceFooter({ sources, verifiedAt, reportUrl = REPORT_URL
   const items = sources?.items ?? []
 
   return (
-    <SiteFooter actionLabel={t('reportError')} actionHref={reportUrl}>
+    <SiteFooter actionLabel={t('reportError')} actionHref={reportUrl} markdown>
       {items.length > 0 && (
         <p>
           {t('sources')}:{' '}

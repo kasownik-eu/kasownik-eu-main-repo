@@ -462,6 +462,10 @@ export const llmsTxt = (input: {
     '# Kasownik.eu',
     `> ${MESSAGES.en.Llm.siteSummary}\n> ${MESSAGES.pl.Llm.siteSummary}`,
     `${MESSAGES.en.Llm.disclaimer}\n\n${MESSAGES.pl.Llm.disclaimer}`,
+    // how to read the site as an agent: plain paragraphs, the llms.txt format allows no heading before the link sections
+    ...(['en', 'pl'] as const).map(
+      (locale) => `**${MESSAGES[locale].Llm.agentsHeading}**\n\n${MESSAGES[locale].Llm.agents}`,
+    ),
   ]
   for (const locale of locales) {
     const m = MESSAGES[locale]

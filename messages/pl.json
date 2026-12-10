@@ -331,6 +331,8 @@
   },
   "SiteFooter": {
     "clicksLeft": "Kliknij jeszcze {count} {count, plural, one {raz} few {razy} many {razy} other {razy}}",
+    "forAi": "Dla AI:",
+    "markdownVersion": "ta strona w Markdown",
     "privacyPolicy": "Polityka prywatności",
     "reportError": "Zgłoś błąd"
   },
@@ -342,6 +344,8 @@
     "depotTitle": "Skoro i tak stoimy w zajezdni…"
   },
   "Llm": {
+    "agentsHeading": "Dla agentów AI",
+    "agents": "- Każda strona miasta i przewoźnika ma wersję Markdown: adres strony plus `index.html.md` (adres strony zawsze kończy się ukośnikiem).\n- Zapytanie z nagłówkiem `Accept: text/markdown` pod sam adres strony zwraca ten Markdown (HTTP 200, bez przekierowania). Każda strona HTML wysyła też nagłówek `Link` (`rel=\"alternate\"`) wskazujący jej wersję Markdown.\n- Wszyscy przewoźnicy danego języka w jednym pliku: `/pl/llms-full.txt` (angielski: `/en/llms-full.txt`).\n- Adresy: `/<język>/<kraj>/<województwo>/<miasto>/` dla miasta i `/<język>/<kraj>/operator/<przewoźnik>/` dla przewoźnika. Kraj i województwo są tłumaczone na każdy język, a nazwy miast i przewoźników w adresie są takie same we wszystkich językach.",
     "siteSummary": "Kasownik.eu to poradnik biletowy komunikacji miejskiej w Polsce: ile kosztują bilety, gdzie je kupić, jak skasować bilet i które strefy obejmuje. Dane są zbierane z oficjalnych stron przewoźników, przy każdym przewoźniku podajemy źródła i datę sprawdzenia.",
     "disclaimer": "Treści przygotowuje AI na podstawie oficjalnych stron przewoźników, sprawdza je człowiek. Ceny i zasady mogą się zmienić: przed zakupem potwierdź je u przewoźnika (źródła i data sprawdzenia są przy każdym przewoźniku).",
     "sampleWarning": "UWAGA: to przykładowe dane. Nazwy, ceny i zasady są zmyślone i nie opisują prawdziwego przewoźnika.",
