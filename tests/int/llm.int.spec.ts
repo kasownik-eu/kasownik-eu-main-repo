@@ -7,7 +7,7 @@ import {
   getOperatorParams,
   type OperatorView,
 } from '@/content'
-import { cityMarkdown, operatorMarkdown, type Context, type Linker } from '@/llm/markdown'
+import { cityMarkdown, llmsTxt, operatorMarkdown, type Context, type Linker } from '@/llm/markdown'
 
 const links: Linker = {
   city: ({ params }) => ({
@@ -91,5 +91,29 @@ describe('Markdown twins of the pages', () => {
         places: zones.items.map((_, zone) => ({ name: `Place ${zone}`, zone })),
       }),
     ).toContain(`**${names[0]}**: Place 0`)
+  })
+})
+
+describe('llms.txt', () => {
+  it('tells agents how to read the site, before the link sections', () => {
+    const page = { html: 'https://x/', md: 'https://x/index.html.md' }
+    const both = { pl: [], en: [] }
+    const text = llmsTxt({
+      home: { pl: page, en: page },
+      lists: { pl: { cities: page, operators: page }, en: { cities: page, operators: page } },
+      full: { pl: 'https://x/pl/llms-full.txt', en: 'https://x/en/llms-full.txt' },
+      sitemap: 'https://x/sitemap.xml',
+      cities: both,
+      operators: both,
+    })
+    for (const needle of [
+      'For AI agents',
+      'Dla agentów AI',
+      'Accept: text/markdown',
+      'index.html.md',
+    ]) {
+      expect(text).toContain(needle)
+    }
+    expect(text.indexOf('For AI agents')).toBeLessThan(text.indexOf('\n## '))
   })
 })

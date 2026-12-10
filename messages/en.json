@@ -331,6 +331,8 @@
   },
   "SiteFooter": {
     "clicksLeft": "Press {count} more {count, plural, one {time} other {times}}",
+    "forAi": "For AI:",
+    "markdownVersion": "this page as Markdown",
     "privacyPolicy": "Privacy policy (in Polish)",
     "reportError": "Report an error"
   },
@@ -342,6 +344,8 @@
     "depotTitle": "Since we're stuck in the depot anyway…"
   },
   "Llm": {
+    "agentsHeading": "For AI agents",
+    "agents": "- Every city and operator page has a Markdown twin: the page URL plus `index.html.md` (the page URL always ends with a slash).\n- A request with `Accept: text/markdown` to the page URL itself returns that Markdown (HTTP 200, no redirect). Every HTML page also sends a `Link` header (`rel=\"alternate\"`) pointing at its twin.\n- All operators of a language in one file: `/en/llms-full.txt` (Polish: `/pl/llms-full.txt`).\n- URLs: `/<lang>/<country>/<voivodeship>/<city>/` for a city and `/<lang>/<country>/operator/<operator>/` for an operator. Country and voivodeship are translated per language, city and operator slugs are identical in every language.",
     "siteSummary": "Kasownik.eu is a public transport ticket guide for Poland: how much tickets cost, where to buy them, how to validate a ticket and which zones it covers. Data is collected from the operators' official websites; each operator lists its sources and the date they were checked.",
     "disclaimer": "Content is drafted by AI from the operators' official websites and checked by a person. Prices and rules change: confirm them with the operator before you buy (sources and the verification date are listed for each operator).",
     "sampleWarning": "WARNING: this is sample data. Names, prices and rules are made up and do not describe a real operator.",
