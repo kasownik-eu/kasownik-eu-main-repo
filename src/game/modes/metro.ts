@@ -2,46 +2,61 @@ import type { GameMode } from '../core/mode'
 import { COIN, coinSvg } from '../../lib/pickupSvgs'
 import { baseTuning, building, signal, ticket, tree, validator } from './shared'
 
-// A London Underground tube train from above, facing +x: silver roof with ribbed air-conditioning units, red front
-// with a white lamp and the roundel on the cab roof. Short, stubby cars, so it bends sharply, like a tram
-const W = 24
+// A London Underground tube train from above, facing +x, in 2.5D like the obstacles: a light grey roof, round in
+// section (darker towards the edges), the red door pairs showing at both of its edges, and below it the side wall,
+// white with red doors and a blue band at the bottom. The cab ends in a flat red face with a dark windscreen, the
+// door window in the middle and a lamp at each corner. Short cars, so it bends sharply, like a tram. Drawn at twice
+// the size (viewBox) for easier numbers
+const W = 26
 const H = 11
 
 const section = (body: string) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${body}</svg>`
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W * 2} ${H * 2}" width="${W}" height="${H}"><defs>
+<linearGradient id="r" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c3c9d1"/><stop offset=".25" stop-color="#eceff2"/><stop offset=".6" stop-color="#e3e7eb"/><stop offset="1" stop-color="#b9c0c9"/></linearGradient>
+</defs>${body}</svg>`
 
-const SILVER = '#d5dae1'
-const EDGE = '#8f98a6'
 const RED = '#dc241f'
 const BLUE = '#0019a8'
+const WALL = '#f5f6f8'
 
-// A car roof: two ribbed units and a red and blue door stripe along the side
-const units = `<rect x="3" y="3" width="7" height="5" rx="1" fill="#b4bcc8"/><rect x="14" y="3" width="7" height="5" rx="1" fill="#b4bcc8"/>
-<path d="M5 3.500v4M7 3.500v4M16 3.500v4M18 3.500v4" stroke="#8f98a6" stroke-width=".7"/>`
-const stripe = `<path d="M0 1.500h24" stroke="${RED}" stroke-width="1"/><path d="M0 9.500h24" stroke="${RED}" stroke-width="1"/>`
-const plain = section(
-  `<rect x="0" y="0.500" width="24" height="10" rx="2" fill="${SILVER}" stroke="${EDGE}" stroke-width=".8"/>${units}${stripe}`,
-)
-// The cab: a blunt, slightly rounded nose in red, with the roundel on the roof. The nose is 2.5D: a shaded side face
-// under the top face, a sloped glossy windscreen and a highlight
-const NOSE = 'M2 .5h14c5 0 8 1.500 8 5s-3 5-8 5H2a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2z'
-const head = section(`<defs>
-<linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#55657b"/><stop offset=".55" stop-color="#232a35"/><stop offset="1" stop-color="#12161d"/></linearGradient>
-</defs>
-<g transform="translate(0 .5)"><path d="${NOSE}" fill="#9099a8"/></g>
-<path d="${NOSE}" transform="scale(1 .96)" fill="${SILVER}" stroke="${EDGE}" stroke-width=".8"/>
-<path d="M17 1.200c4 .5 6.200 2 6.200 4.300s-2.200 3.800-6.200 4.300z" fill="${RED}"/>
-<path d="M17.300 2.600c2.900.4 4.500 1.500 4.700 2.900-.2 1.400-1.800 2.500-4.700 2.900z" fill="url(#g)"/>
-<path d="M18.500 3.600c1.300.2 2.300.7 2.800 1.400" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".8" stroke-linecap="round"/>
-<circle cx="9.500" cy="5.500" r="3.200" fill="none" stroke="${RED}" stroke-width="1.300"/><rect x="5.800" y="4.900" width="7.400" height="1.300" fill="${BLUE}"/>
-<path d="M0 1.500h4M0 9.500h4" stroke="${RED}" stroke-width="1"/>`)
-// The middle of the train: a second ribbed roof, same as the rest
-const middle = plain
+// Door pairs, as x ranges along the car
+const DOORS = [
+  [7, 15],
+  [33, 41],
+]
+// The side wall seen below the roof: white, red doors, blue band
+const wall = (length: number) =>
+  `<rect x="0" y="4" width="${length}" height="18" rx="2.500" fill="${WALL}"/>
+<rect x="0" y="19.600" width="${length}" height="2.400" fill="${BLUE}"/>
+${DOORS.map(([a, b]) => `<rect x="${a}" y="15.500" width="${b - a}" height="4.100" fill="${RED}"/><path d="M${(a + b) / 2} 15.500v4.100" stroke="#8e1512" stroke-width=".6"/>`).join('')}`
+// The roof, round in section, with the tops of the red doors at both edges
+const roof = (length: number) =>
+  `<rect x="0" y=".5" width="${length}" height="16" rx="2.500" fill="url(#r)" stroke="#9aa2ad" stroke-width=".8"/>
+${DOORS.map(([a, b]) => `<rect x="${a}" y="1" width="${b - a}" height="1.800" fill="${RED}"/><rect x="${a}" y="14.200" width="${b - a}" height="1.800" fill="${RED}"/>`).join('')}`
+// Ends of a car: the dark gangway
+const ends = (length: number) =>
+  `<rect x="0" y="1.500" width="1.400" height="19" fill="#4b525c"/><rect x="${length - 1.4}" y="1.500" width="1.400" height="19" fill="#4b525c"/>`
+// Small vents along the middle of the roof
+const vents =
+  '<rect x="20" y="6.700" width="4" height="3" rx=".6" fill="#aab2bc"/><rect x="28" y="6.700" width="4" height="3" rx=".6" fill="#aab2bc"/>'
+
+const car = section(`${wall(52)}${roof(52)}${vents}${ends(52)}`)
+
+// The cab: the roof stops short of the front, the red end wraps over it, then the flat red face with its windows
+const head = section(`${wall(52)}
+<rect x="42" y="4" width="10" height="18" fill="${RED}"/><rect x="42" y="19.600" width="10" height="2.400" fill="#1d2a6b"/>
+${roof(45)}${vents}
+<rect x="1" y="1.500" width="1.400" height="19" fill="#4b525c"/>
+<path d="M40.500 .5h7v16h-7z" fill="${RED}"/><path d="M41.500 1.600h5" stroke="#fff" stroke-opacity=".35" stroke-width=".8" stroke-linecap="round"/>
+<path d="M47.500 .5h2.800a1.700 1.700 0 0 1 1.700 1.700v17.600a1.700 1.700 0 0 1-1.700 1.700h-2.800z" fill="#b81c18"/>
+<rect x="48.300" y="2.400" width="2.600" height="5.600" rx=".8" fill="#141b24"/><rect x="48.300" y="9.300" width="2.600" height="3.400" rx=".6" fill="#141b24"/><rect x="48.300" y="14" width="2.600" height="5.600" rx=".8" fill="#141b24"/>
+<path d="M48.800 3.200v3.500M48.800 14.800v3.500" stroke="#fff" stroke-opacity=".4" stroke-width=".6" stroke-linecap="round"/>
+<circle cx="51" cy="1.700" r=".9" fill="#fff"/><circle cx="51" cy="20.300" r=".9" fill="#fff"/>`)
 
 export const metroMode: GameMode = {
   id: 'metro',
-  locomotive: [head, middle].map((svg) => ({ svg, width: W, height: H })),
-  wagon: { svg: plain, width: W, height: H },
+  locomotive: [head, car].map((svg) => ({ svg, width: W, height: H })),
+  wagon: { svg: car, width: W, height: H },
   coin: { svg: coinSvg, width: COIN, height: COIN },
   validator,
   ticket,
