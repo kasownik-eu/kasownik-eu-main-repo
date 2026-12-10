@@ -432,23 +432,23 @@
         }
       },
       "pendolino": {
-        "name": "Pendolino",
-        "hint": "Draw a track ahead of the Pendolino and collect coins",
-        "canvasLabel": "Game area: draw a track for the Pendolino",
+        "name": "Train",
+        "hint": "Draw a track ahead of the train and collect coins",
+        "canvasLabel": "Game area: draw a track for the train",
         "reason": {
-          "signal": "The Pendolino ran a red signal.",
-          "obstacle": "The Pendolino hit an obstacle.",
-          "front": "The front of the Pendolino touched the top edge."
+          "signal": "The train ran a red signal.",
+          "obstacle": "The train hit an obstacle.",
+          "front": "The front of the train touched the top edge."
         }
       },
       "metro": {
-        "name": "Underground",
-        "hint": "Draw a track ahead of the Underground train and collect coins",
-        "canvasLabel": "Game area: draw a track for the Underground train",
+        "name": "Metro",
+        "hint": "Draw a track ahead of the metro train and collect coins",
+        "canvasLabel": "Game area: draw a track for the metro train",
         "reason": {
-          "signal": "The Underground train ran a red signal.",
-          "obstacle": "The Underground train hit an obstacle.",
-          "front": "The front of the Underground train touched the top edge."
+          "signal": "The metro train ran a red signal.",
+          "obstacle": "The metro train hit an obstacle.",
+          "front": "The front of the metro train touched the top edge."
         }
       }
     }

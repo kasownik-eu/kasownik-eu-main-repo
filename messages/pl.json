@@ -432,13 +432,13 @@
         }
       },
       "pendolino": {
-        "name": "Pendolino",
-        "hint": "Narysuj tor przed Pendolino i zbieraj monety",
-        "canvasLabel": "Pole gry: narysuj tor dla Pendolino",
+        "name": "Pociąg",
+        "hint": "Narysuj tor przed pociągiem i zbieraj monety",
+        "canvasLabel": "Pole gry: narysuj tor dla pociągu",
         "reason": {
-          "signal": "Pendolino minęło czerwony sygnał.",
-          "obstacle": "Pendolino uderzyło w przeszkodę.",
-          "front": "Przód Pendolino dotknął górnej krawędzi."
+          "signal": "Pociąg minął czerwony sygnał.",
+          "obstacle": "Pociąg uderzył w przeszkodę.",
+          "front": "Przód pociągu dotknął górnej krawędzi."
         }
       },
       "metro": {
