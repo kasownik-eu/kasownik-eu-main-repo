@@ -25,28 +25,32 @@ const plain = section(roofPlain)
 const pantograph = section(`${roofPlain}
 <path d="M13 3.500l6 2.500-6 2.500M19 6h6" fill="none" stroke="#8b929c" stroke-width="1.200" stroke-linejoin="round"/>`)
 
-// The power car is longer than the others: the cab sits on a raised hump, with a small windscreen in front of it,
-// and the long, sloping nose ends in a blunt, rounded, light-blue tip with a lamp on each side
-const HW = 44
+// The power car, longer than the others. Seen from above the Pendolino's front is not a point but a broad,
+// rounded spoon: the body keeps almost its full width, then closes in a wide U. On it, back to front: a big dark
+// cab dome, a windscreen in a silver frame, and the light-blue nose with a dark-blue lip and a lamp at each outer
+// corner; the blue side stripes sweep down into the nose. Drawn at twice the size (viewBox) for easier numbers
+const HW = 42
 const NOSE =
-  'M2.500 .500H20C30 .500 37.500 2.600 41.600 4.200c1.900.8 1.900 2.800 0 3.600C37.500 9.400 30 11.500 20 11.500H2.500A2.500 2.500 0 0 1 0 9V3A2.500 2.500 0 0 1 2.500.500z'
-const head = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${HW} ${H}" width="${HW}" height="${H}"><defs>
-<linearGradient id="n" x1="0" x2="1"><stop offset="0" stop-color="#f2f4f7"/><stop offset=".5" stop-color="#e6ebf1"/><stop offset=".72" stop-color="#bfe0f6"/><stop offset="1" stop-color="#5fb4ee"/></linearGradient>
-<linearGradient id="s" x1="0" x2="1"><stop offset="0" stop-color="#8d9db0"/><stop offset=".6" stop-color="#4f78b8"/><stop offset="1" stop-color="#1f5fbf"/></linearGradient>
-<radialGradient id="c" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7a8696"/><stop offset=".6" stop-color="#38414d"/><stop offset="1" stop-color="#232a33"/></radialGradient>
-<linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#5a7392"/><stop offset=".5" stop-color="#18222f"/><stop offset="1" stop-color="#0c131d"/></linearGradient>
+  'M5 1H50C68 1 79.500 2.800 82 7.500Q83.600 12 82 16.500C79.500 21.200 68 23 50 23H5A4 4 0 0 1 1 19V5A4 4 0 0 1 5 1z'
+const head = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 24" width="${HW}" height="${H}"><defs>
+<linearGradient id="n" x1="0" x2="1"><stop offset="0" stop-color="#f2f4f7"/><stop offset=".55" stop-color="#e4e9ef"/><stop offset=".78" stop-color="#a9d7f5"/><stop offset="1" stop-color="#5db2ec"/></linearGradient>
+<linearGradient id="s" x1="0" x2="1"><stop offset="0" stop-color="#8d9db0"/><stop offset=".6" stop-color="#2d5aa8"/><stop offset="1" stop-color="#173f8f"/></linearGradient>
+<radialGradient id="c" cx=".4" cy=".3" r=".75"><stop offset="0" stop-color="#6f7b8b"/><stop offset=".55" stop-color="#3a434f"/><stop offset="1" stop-color="#252c35"/></radialGradient>
+<linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#6a84a3"/><stop offset=".5" stop-color="#1b2633"/><stop offset="1" stop-color="#0e151f"/></linearGradient>
 </defs>
-<g transform="translate(0 .5)"><path d="${NOSE}" fill="url(#s)"/></g>
-<path d="${NOSE}" transform="translate(0 -.2) scale(1 .94)" fill="url(#n)" stroke="${EDGE}" stroke-width=".7"/>
-<path d="M2 2.200h18C28 2.200 35 3.300 40.500 4.900M2 9.600h18C28 9.600 35 8.500 40.500 6.900" fill="none" stroke="${BLUE}" stroke-width="1.300" stroke-linecap="round"/>
-<path d="M20.500 3.300c2.500-.3 4.500.5 4.900 2.500-.4 2-2.400 2.800-4.900 2.500l-.5-.2v-4.600z" fill="#000" opacity=".2" transform="translate(.4 .5)"/>
-<path d="M16.500 3C19 2.700 23.500 2.900 25 4.300c.5.5.5 2.500 0 3-1.500 1.400-6 1.600-8.500 1.300-1-.1-1-5.500 0-5.600z" fill="url(#c)"/>
-<path d="M25.600 3.900c2.400.2 4.600.8 6 1.600.3.200.3.500 0 .7-1.400.8-3.600 1.400-6 1.600-.4-1.300-.4-2.600 0-3.900z" fill="url(#g)"/>
-<path d="M26.500 4.700c1.500.1 2.800.4 3.800.8" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".7" stroke-linecap="round"/>
-<path d="M17.500 3.800c2-.3 4-.2 5.500.3" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".7" stroke-linecap="round"/>
-<path d="M3 1.600h13" stroke="#fff" stroke-opacity=".8" stroke-width=".8" stroke-linecap="round"/>
-<ellipse cx="38.300" cy="3.900" rx="1.700" ry=".7" transform="rotate(14 38.300 3.900)" fill="#fff" stroke="#3f8fd6" stroke-width=".4"/>
-<ellipse cx="38.300" cy="8.100" rx="1.700" ry=".7" transform="rotate(-14 38.300 8.100)" fill="#fff" stroke="#3f8fd6" stroke-width=".4"/>
+<path d="${NOSE}" transform="translate(0 1)" fill="url(#s)"/>
+<path d="${NOSE}" transform="translate(0 -.3) scale(1 .96)" fill="url(#n)" stroke="${EDGE}" stroke-width="1.200"/>
+<path d="M4 3.600H42C55 3.600 66 4.600 75 7.600M4 20.400H42C55 20.400 66 19.400 75 16.400" fill="none" stroke="${BLUE}" stroke-width="2.400" stroke-linecap="round"/>
+<path d="M18 4.500h12M34 4.500h6" stroke="#cfd6df" stroke-width="1"/>
+<ellipse cx="55" cy="12.800" rx="10" ry="7.200" fill="#000" opacity=".2"/>
+<path d="M45 6.500C50 4.600 59 4.600 63.500 6.800Q65.800 12 63.500 17.200C59 19.400 50 19.400 45 17.500Q43.400 12 45 6.500z" fill="url(#c)"/>
+<path d="M47.500 7.300C51 6.300 56.500 6.200 60 7.200" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.100" stroke-linecap="round"/>
+<path d="M63.800 7.200C67 7.600 70 8.600 71.600 9.800Q72.600 12 71.600 14.200C70 15.400 67 16.400 63.800 16.800Q65.500 12 63.800 7.200z" fill="url(#g)" stroke="#d8dee6" stroke-width=".9"/>
+<path d="M66 8.700c1.600.3 3 .8 4.200 1.500" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".9" stroke-linecap="round"/>
+<path d="M81.600 8.500Q82.800 12 81.600 15.500" fill="none" stroke="#1d4fa8" stroke-width="1.300" stroke-linecap="round"/>
+<ellipse cx="78.600" cy="5.400" rx="2.400" ry="1.100" transform="rotate(22 78.600 5.400)" fill="#fff" stroke="#2f7fd0" stroke-width=".6"/>
+<ellipse cx="78.600" cy="18.600" rx="2.400" ry="1.100" transform="rotate(-22 78.600 18.600)" fill="#fff" stroke="#2f7fd0" stroke-width=".6"/>
+<path d="M5 2.600h30" stroke="#fff" stroke-opacity=".8" stroke-width="1.100" stroke-linecap="round"/>
 </svg>`
 
 export const pendolinoMode: GameMode = {
