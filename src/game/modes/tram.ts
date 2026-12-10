@@ -12,7 +12,7 @@ const section = (body: string) =>
 const box = '<rect x="0" y="1" width="30" height="12" rx="3" fill="#ffdf6b"/>'
 const roof = '<rect x="5" y="4" width="20" height="6" rx="1.5" fill="#2b3a55"/>'
 
-// The cab, after a low-floor city tram of the Citadis 100 kind, in 2.5D (a shaded side face under the top face).
+// The cab of a low-floor city tram, in 2.5D (a shaded side face under the top face).
 // From above its front tapers to a blunt point with rounded shoulders. Back to front: the roof with the
 // pantograph, the destination display at the top of the windscreen, the big raked windscreen following the taper,
 // a pale band under it with a lamp at each shoulder; a mirror sticks out on each side. Drawn at twice the size (viewBox)

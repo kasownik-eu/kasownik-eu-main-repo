@@ -2,7 +2,7 @@ import type { GameMode } from '../core/mode'
 import { COIN, coinSvg } from '../../lib/pickupSvgs'
 import { baseTuning, building, signal, ticket, tree, validator } from './shared'
 
-// A Polish express train (the ED250 Pendolino) seen from above, facing +x: silver-white roof, a blue stripe along both
+// An express train seen from above, facing +x: silver-white roof, a blue stripe along both
 // sides and a rounded, light-blue nose under a dark wrap-around windscreen. Long sections, so it bends less than a
 // tram does and the player has to draw wider curves. The nose is 2.5D: a shaded side face under the top face, a
 // sloped glossy windscreen and a highlight; the cars stay flat
@@ -25,7 +25,7 @@ const plain = section(roofPlain)
 const pantograph = section(`${roofPlain}
 <path d="M13 3.500l6 2.500-6 2.500M19 6h6" fill="none" stroke="#8b929c" stroke-width="1.200" stroke-linejoin="round"/>`)
 
-// The power car, longer than the others. Seen from above the Pendolino's front is not a point but a broad,
+// The power car, longer than the others. Seen from above its front is not a point but a broad,
 // rounded spoon: the body keeps almost its full width, then closes in a wide U. On it, back to front: a big dark
 // cab dome, a windscreen in a silver frame, and the light-blue nose with a dark-blue lip and a lamp at each outer
 // corner; the blue side stripes sweep down into the nose. Drawn at twice the size (viewBox) for easier numbers

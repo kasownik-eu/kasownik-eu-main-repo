@@ -2,7 +2,7 @@ import type { GameMode } from '../core/mode'
 import { COIN, coinSvg } from '../../lib/pickupSvgs'
 import { baseTuning, building, signal, ticket, tree, validator } from './shared'
 
-// A London Underground tube train from above, facing +x, in 2.5D like the obstacles: a light grey roof, round in
+// A metro train from above, facing +x, in 2.5D like the obstacles: a light grey roof, round in
 // section (darker towards the edges), the red door pairs showing at both of its edges, and below it the side wall,
 // white with red doors and a blue band at the bottom. The cab ends in a flat red face with a dark windscreen, the
 // door window in the middle and a lamp at each corner. Short cars, so it bends sharply, like a tram. Drawn at twice
@@ -81,7 +81,7 @@ export const metroMode: GameMode = {
     snow: '#ffffff',
     snowShade: '#dde3ea',
   },
-  // A tube: nimble, a little slower overall, the cars tight behind each other
+  // A metro: nimble, a little slower overall, the cars tight behind each other
   tuning: {
     ...baseTuning,
     scrollBase: 160,
