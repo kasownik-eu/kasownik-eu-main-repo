@@ -4,6 +4,12 @@ Changes of Kasownik.eu, newest first. A GitHub workflow adds the entries of ever
 its commit messages (see "Commit messages" in [README.md](README.md)). Do not add entries by hand. Entries up to
 2026-12-10 were reconstructed from the git history.
 
+## 2026-12-11
+
+### Other changes
+
+- **feat**: add commit message rules and changelog
+
 ## 2026-12-10
 
 ### Other changes
