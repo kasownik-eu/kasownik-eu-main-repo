@@ -26,6 +26,93 @@ a second because only new or changed images are drawn. Then open `/pl/miasta/`.
 
 Before a PR (the same as CI): `npm run validate:data && npm run lint && npm run test:int && npm run build && npm run check:og && npm run check:llm`.
 
+## Commit messages
+
+```
+<type>(<country>/<operator-slug>): <description>    operator data
+<type>: <description>                               the system itself
+```
+
+| Type              | Use for                      | Scope    | Description                                      |
+|-------------------|------------------------------|----------|--------------------------------------------------|
+| `new-operator`    | a new operator               | required | names the country, voivodeship and served cities |
+| `fix-operator`    | a change of an operator      | required | what was changed, added or deleted               |
+| `delete-operator` | removal of an operator       | required | why it was removed                               |
+| `feat`            | a new feature of the system  | none     | what is new                                      |
+| `fix`             | a fix of the system          | none     | what was fixed                                   |
+| `skip`            | a system change left out of the changelog | none | what was done                       |
+
+```
+new-operator(polska/mzk-opole): Polska, Opolskie, Opole, Dąbrowa and Komprachcice
+fix-operator(polska/ztm-gzm): updated single ticket prices
+delete-operator(polska/pkm-jaworzno): operator merged into ZTM GZM
+feat: add a dark theme
+fix: search ignores Polish letters
+skip: fix a typo in the README
+```
+
+The scope is the country folder and the operator folder (`data/polska/slaskie/ztm-gzm` → `polska/ztm-gzm`).
+
+### What is checked
+
+A `commit-msg` hook (`.githooks/`, switched on by `npm install`) checks each message against the files in the commit,
+and CI checks every commit of a pull request again.
+
+- An operator commit changes files of exactly one operator, the one in its scope. One operator per commit.
+- The type matches the change: `new-operator` adds its `operator.json`, `delete-operator` removes it, `fix-operator`
+  changes an operator that exists before and after.
+- An operator commit changes nothing outside `data/`. Shared data (`data/dictionary/`, `country.json`,
+  `voivodeship.json`) may come with it.
+- `feat`, `fix` and `skip` change no operator folder.
+- The description of `new-operator` contains the country, the voivodeship and at least one city from its `cities.json`
+  (Polish or English name or slug, case and Polish letters ignored). Of the other descriptions only the presence is
+  checked (at least two words for operator types).
+- Merge commits are not checked.
+
+To fix a rejected pull request, reword the commits (`git rebase -i origin/develop`) and force-push.
+
+## Changelog and merging
+
+`CHANGELOG.md` is written by `.github/workflows/changelog.yml`; do not add entries by hand (they are overwritten).
+There is one section per day (the date of the pull request's newest commit), with only the subsections that have entries:
+
+```markdown
+## YYYY-MM-DD
+
+### Added operators
+
+- **{country}/{operator-slug}**: {Operator short name} ({Country}, {Voivodeship}): {City1}, {City2}, {City3} and X more
+
+### Modified existing operators
+
+- **{country}/{operator-slug}**: {changes description}
+
+### Deleted operators
+
+- **{country}/{operator-slug}**: {removal reason}
+
+### Other changes
+
+- **{type}**: {commit description}
+```
+
+An added operator's line is built from its data files; the other lines are the commit descriptions. `Other changes`
+(`feat`, `fix`) are sorted by type. `skip` commits are not listed.
+
+1. **Pull request to `develop`:** the workflow checks the commits, then commits `Update CHANGELOG.md` with the pull
+   request's entries to its branch. Run `git pull` before you push again.
+2. **Squash merge into `develop`:** the entries are a file change, so it survives the squash. The pull request may hold
+   several commits (one per operator); each has its own line in the changelog. Keep GitHub's default squash message, so
+   the commit messages also stay in the commit body.
+   The title of the squash commit is the pull request title, which is not checked.
+3. **Other open pull requests** now conflict on `CHANGELOG.md`; the workflow merges `develop` into them and adds their
+   entries again. A conflict in any other file is left for you.
+4. **`develop` → `main` with a merge commit:** nothing to do, `CHANGELOG.md` comes along. Merging `main` back into
+   `develop` is not checked.
+
+Pushes made by the workflow do not start other workflows. If `PR checks` becomes a required check, add a fine-grained
+token with `contents: write` as the repository secret `CHANGELOG_TOKEN`.
+
 ## Content
 
 ```
