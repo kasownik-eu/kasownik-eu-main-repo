@@ -1,5 +1,11 @@
 # Claude Code
 
+## Commit messages and changelog
+Every commit: `<type>(<country>/<operator-slug>): <description>` for `new-operator` (description names country, voivodeship and cities), `fix-operator` (what changed), `delete-operator` (why); `<type>: <description>` without scope for `feat` / `fix` (the system, not data) and `skip` (a system change that stays out of the changelog). Example: `fix-operator(polska/ztm-gzm): updated single ticket prices`. No other types (no `chore`, `docs`, `refactor`: use `feat`, `fix` or `skip`).
+- One operator per commit, and an operator commit touches only that operator's folder plus shared data (`data/dictionary/`, `country.json`, `voivodeship.json`). `feat` / `fix` / `skip` touch no operator folder. Split mixed work into several commits.
+- Rules in `.githooks/rules.mjs` (tests: `tests/int/commitRules.int.spec.ts`), enforced by the `commit-msg` hook and by CI on every commit of a PR to `develop`. Never bypass with `--no-verify`.
+- Never edit `CHANGELOG.md` by hand: `.github/workflows/changelog.yml` commits each PR's entries to its branch, under `## YYYY-MM-DD` with `Added operators` / `Modified existing operators` / `Deleted operators` / `Other changes` (format in README; code `.githooks/changelog.mjs`) (so `git pull` before pushing again). Merge flow and details: README, "Changelog and merging".
+
 ## Content (no database)
 The site is a static export (`output: 'export'`, HTML in `out/`) built from JSON files in `data/` — there is no CMS, server or database.
 - Layout: `data/<country>/<voivodeship>/<operator>/` with `operator.json`, `cities.json`, `purchase.json`, `tickets.json`, `zones.json` and `images/`; `country.json` / `voivodeship.json` sit in their folders. Folder names are URL slugs.

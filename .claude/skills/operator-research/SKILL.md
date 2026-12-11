@@ -217,3 +217,5 @@ Known gaps (see README "Purchase dictionary: known gaps"): do NOT report these a
 - Source pages per list (`tariffSources`, `luggageSources`, `purchaseSources`, `zoneSources`), with XPath, and pages
   rejected by `check-source` with the reason.
 - Open questions or doubts (e.g. conflicting sources) and a reminder to review `git diff data/`.
+- A suggested commit message (rules in README, "Commit messages"; one commit per operator):
+  `new-operator(<country>/<slug>): <Country>, <Voivodeship>, <cities>` or `fix-operator(<country>/<slug>): <what changed>`.

@@ -1,0 +1,82 @@
+name: Changelog
+
+# Pull requests to develop: checks every commit message, then commits the pull request's CHANGELOG.md entries to its
+# branch, so it reaches develop inside the squash commit (and main with the next merge commit).
+# After a merge into develop: refreshes the other open pull requests, which now conflict on CHANGELOG.md.
+#
+# Pushes made with the default token do not start workflows. If `PR checks` becomes a required check, save a
+# fine-grained token (contents: write) as the secret CHANGELOG_TOKEN.
+
+on:
+  pull_request:
+    branches: [develop]
+  push:
+    branches: [develop]
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  commits:
+    name: Commit messages
+    # main → develop (merge back) carries commits that were checked or merged before
+    if: github.event_name == 'pull_request' && github.head_ref != 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - run: node .githooks/check.mjs --range "origin/$BASE..HEAD"
+        env:
+          BASE: ${{ github.base_ref }}
+
+  update:
+    name: Update CHANGELOG.md
+    needs: commits
+    # A fork's branch cannot be pushed to
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    concurrency:
+      group: changelog-${{ github.event.pull_request.number }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.CHANGELOG_TOKEN || github.token }}
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          cp -r .githooks "$RUNNER_TEMP/tools"
+          cp .github/scripts/update-changelog.sh "$RUNNER_TEMP/"
+          TOOLS="$RUNNER_TEMP/tools" bash "$RUNNER_TEMP/update-changelog.sh" "$PR" "$BRANCH"
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          BRANCH: ${{ github.head_ref }}
+
+  refresh:
+    name: Refresh open pull requests
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: changelog-refresh
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.CHANGELOG_TOKEN || github.token }}
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          cp -r .githooks "$RUNNER_TEMP/tools"
+          cp .github/scripts/update-changelog.sh "$RUNNER_TEMP/"
+          gh pr list --base develop --state open --limit 100 --json number,headRefName,isCrossRepository \
+            --jq '.[] | select((.isCrossRepository | not) and .headRefName != "main") | "\(.number) \(.headRefName)"' > "$RUNNER_TEMP/prs"
+          failed=0
+          while read -r pr branch; do
+            TOOLS="$RUNNER_TEMP/tools" bash "$RUNNER_TEMP/update-changelog.sh" "$pr" "$branch" < /dev/null || failed=1
+          done < "$RUNNER_TEMP/prs"
+          exit $failed
+        env:
+          GH_TOKEN: ${{ github.token }}
