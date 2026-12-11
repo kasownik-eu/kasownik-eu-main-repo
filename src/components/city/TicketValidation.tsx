@@ -11,7 +11,7 @@ import {
   TicketIcon,
   BusIcon,
 } from 'lucide-react'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 
 import { AspectRatio } from '@/components/ui/aspect-ratio'
 import { Button } from '@/components/ui/button'
@@ -66,8 +66,30 @@ const icons: Record<TicketMediaType, LucideIcon> = {
 export function TicketValidation({ ticketName, options, labels, summary, children }: Props) {
   const [selected, setSelected] = useState(options[0].type)
   const [open, setOpen] = useState(false)
+  const [popupOpen, setPopupOpen] = useState(false)
   const current = options.find((option) => option.type === selected) ?? options[0]
   const Icon = icons[current.type]
+
+  // The popup has its own history entry, so the browser's Back closes it instead of leaving the page
+  useEffect(() => {
+    if (!popupOpen) return
+    const close = () => setPopupOpen(false)
+    window.addEventListener('popstate', close)
+    return () => window.removeEventListener('popstate', close)
+  }, [popupOpen])
+
+  const onPopupOpenChange = (next: boolean) => {
+    setPopupOpen(next)
+    if (next) {
+      // Already on such an entry after Forward or a reload: a second one would need two Backs
+      if (window.history.state?.ticketSteps) return
+      // Keep the router's own state in the entry: without it Next reloads the page on popstate
+      window.history.pushState({ ...window.history.state, ticketSteps: true }, '')
+    } else if (window.history.state?.ticketSteps) {
+      // Closed from inside the page: drop the entry, or the next Back would seem to do nothing
+      window.history.back()
+    }
+  }
 
   return (
     <section
@@ -116,7 +138,7 @@ export function TicketValidation({ ticketName, options, labels, summary, childre
       </div>
 
       {current.steps.length > 0 && (
-        <Dialog>
+        <Dialog open={popupOpen} onOpenChange={onPopupOpenChange}>
           {/* From md up the steps open in a popup next to the ticket's prices; on phones they unfold in the card */}
           <DialogTrigger
             render={

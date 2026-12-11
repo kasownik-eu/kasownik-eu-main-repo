@@ -40,4 +40,31 @@ test.describe('Frontend', () => {
     await expect(page).toHaveURL(/\/en\/poland\/silesia\/katowice\/$/)
     await expect(page.locator('h1').first()).toContainText('Zarząd Transportu Metropolitalnego')
   })
+
+  test('Back closes the ticket steps popup instead of leaving the page', async ({ page }) => {
+    const city = /\/pl\/polska\/slaskie\/katowice\/$/
+    await page.goto('http://localhost:3000/pl/miasta/')
+    await page.goto('http://localhost:3000/pl/polska/slaskie/katowice/')
+    const trigger = page.getByRole('button', { name: 'Pokaż krok po kroku' }).first()
+    const dialog = page.getByRole('dialog')
+    // Lost on a full reload
+    await page.evaluate(() => Object.assign(window, { notReloaded: true }))
+
+    await trigger.click()
+    await expect(dialog).toBeVisible()
+    await page.goBack()
+    await expect(dialog).toBeHidden()
+    await expect(page).toHaveURL(city)
+
+    await page.goForward()
+    await expect(page).toHaveURL(city)
+
+    // Closing from inside the popup leaves no extra history entry behind, also after Forward
+    await trigger.click()
+    await dialog.getByRole('button', { name: 'Zamknij' }).click()
+    await expect(dialog).toBeHidden()
+    expect(await page.evaluate(() => 'notReloaded' in window)).toBe(true)
+    await page.goBack()
+    await expect(page).toHaveURL(/\/pl\/miasta\/$/)
+  })
 })
