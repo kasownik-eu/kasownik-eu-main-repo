@@ -1,13 +1,23 @@
+import { ArrowRightIcon } from 'lucide-react'
+import Link from 'next/link'
 import React from 'react'
 
 import { LineMark } from '@/components/site/decor'
 import { cn } from '@/lib/utils'
+
+// In a city with several operators: whose section it is, and the same section of the others on their pages. A reader who
+// scrolled here no longer sees the header that says so
+export type SectionOwner = {
+  name: string
+  others: { label: string; href: string }[]
+}
 
 type Props = {
   // The section's anchor (#id)
   id: string
   title: string
   lead?: string
+  owner?: SectionOwner
   children: React.ReactNode
 }
 
@@ -16,7 +26,7 @@ type Props = {
 export const anchorTarget = 'scroll-mt-16 outline-none focus-visible:shadow-none'
 
 // Module shell: h2 + lead, labelled for assistive tech
-export function Section({ id, title, lead, children }: Props) {
+export function Section({ id, title, lead, owner, children }: Props) {
   const headingId = `${id}-title`
 
   return (
@@ -31,9 +41,26 @@ export function Section({ id, title, lead, children }: Props) {
         className="flex items-center gap-3 text-2xl font-semibold tracking-tight sm:text-3xl"
       >
         <LineMark />
-        <span>{title}</span>
+        <span>
+          {title}
+          {owner && <span className="block text-lg font-bold sm:text-xl">{owner.name}</span>}
+        </span>
       </h2>
       {lead && <p className="mt-2 text-lg text-muted-foreground">{lead}</p>}
+      {owner && owner.others.length > 0 && (
+        <p className="mt-1 flex flex-wrap gap-x-6">
+          {owner.others.map(({ label, href }) => (
+            <Link
+              key={href}
+              href={href}
+              className="inline-flex min-h-11 items-center gap-1.5 font-semibold underline underline-offset-4"
+            >
+              {label}
+              <ArrowRightIcon aria-hidden="true" className="size-4 shrink-0" />
+            </Link>
+          ))}
+        </p>
+      )}
       <div className="mt-6">{children}</div>
     </section>
   )

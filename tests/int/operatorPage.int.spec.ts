@@ -222,7 +222,7 @@ describe('the jump navigation', () => {
     expect(isShown('zones', { operator: unknown })).toBe(false) // one sentence is not a stop
     expect(isShown('help', { operator: unknown })).toBe(false)
     expect(isShown('related', { operator })).toBe(false)
-    expect(isShown('related', { operator, sameCity: [operator] })).toBe(true)
+    expect(isShown('related', { operator, related: [operator] })).toBe(true)
   })
 
   it('may only list sections its template has', () => {

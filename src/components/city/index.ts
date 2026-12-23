@@ -1,5 +1,6 @@
 export { CityBreadcrumbs } from './CityBreadcrumbs'
 export { OperatorHeader } from './OperatorHeader'
+export { CityOperatorsHeader, OPERATORS_ID } from './CityOperatorsHeader'
 export { PurchaseMethods } from './PurchaseMethods'
 export { TicketTabs } from './TicketTabs'
 export { ZoneInfo } from './ZoneInfo'

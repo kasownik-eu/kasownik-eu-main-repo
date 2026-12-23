@@ -6,10 +6,13 @@ import type {
   OperatorSummary,
   OperatorView,
   PurchaseFlowView,
+  RelatedView,
   TicketView,
   ZonesView,
 } from '@/content'
 import type { Locale } from '@/i18n/routing'
+import { relatedInCity, ticketExchange } from '@/components/city/cityOperators'
+import { quickTickets } from '@/components/city/ticketGroups'
 
 // Plain-text (Markdown) twins of the city and operator pages, for language models and other agents. Pure functions
 // from the content views to strings: no file access, no React, no next-intl. Every fixed string is in
@@ -299,14 +302,14 @@ const zonesSection = (zones: ZonesView | null, level: number, m: Messages) => {
   )
 }
 
-const relatedSection = (operator: OperatorView, level: number, m: Messages, ctx: Context) => {
-  if (!operator.related.length) return null
+const relatedSection = (related: RelatedView[], level: number, m: Messages, ctx: Context) => {
+  if (!related.length) return null
   const r = m.RelatedOperators
   return section(
     level,
     r.title,
     bullets(
-      operator.related.map((row) =>
+      related.map((row) =>
         [
           `${link(row.operator.displayName, ctx.links.operator(row.operator).md)} (${r.relation[row.relation]})`,
           `${m.Llm.relatedValidity}: ${r.validity[row.ticketValidity]}`,
@@ -334,7 +337,13 @@ const sourcesSection = (operator: OperatorView, level: number, m: Messages) => {
 }
 
 // Everything an operator page says, as the sections below `level - 1`: a city page nests it under its own heading
-export const operatorSections = (operator: OperatorView, level: number, ctx: Context): string[] => {
+export const operatorSections = (
+  operator: OperatorView,
+  level: number,
+  ctx: Context,
+  // On a city page only the ones that concern the city
+  related: RelatedView[] = operator.related,
+): string[] => {
   const m = MESSAGES[ctx.locale]
   const { locale } = ctx
   const cities = operator.cities.map((city) => link(city.name, ctx.links.city(city).md))
@@ -344,7 +353,7 @@ export const operatorSections = (operator: OperatorView, level: number, ctx: Con
     purchaseSection(operator, level, m),
     ticketsSection(operator, level, m, locale),
     zonesSection(operator.zones, level, m),
-    relatedSection(operator, level, m, ctx),
+    relatedSection(related, level, m, ctx),
     sourcesSection(operator, level, m),
   ].filter((part): part is string => Boolean(part))
 }
@@ -395,7 +404,78 @@ export const operatorMarkdown = (
     .concat('\n')
 }
 
-// The Markdown twin of a city page: the main operator's content, the other operators as links
+// What the header of a city page with several operators says about them together: are the tickets shared, whose lines
+// they are. Like there, nothing is claimed that the data does not state
+const cityOperators = (city: CityView, operators: OperatorView[], m: Messages, ctx: Context) => {
+  const t = m.CityOperators
+  const modeName = (mode: string) => m.TransportModes[mode as keyof Messages['TransportModes']]
+  const exchange = ticketExchange(operators)
+  const shared = operators.length > 1
+  return section(
+    2,
+    m.Llm.operatorsInCity,
+    shared && `${exchange.separate ? t.separate : t.ownTickets} ${t.checkVehicle}`,
+    shared &&
+      bullets([
+        ...exchange.known.map(({ from, to, validity, note }) =>
+          [fmt(t[validity], { from: from.displayName, to: to.displayName }), note && cell(note)]
+            .filter(Boolean)
+            .join(' '),
+        ),
+        ...(exchange.unknown ? [t.unknown] : []),
+      ]),
+    bullets(
+      operators.map((operator) => {
+        const lines = city.lines[operator.slug]
+        const about = [
+          operator.transportModes.length > 0 &&
+            `${m.OperatorHeader.factNetworkModes}: ${operator.transportModes.map(modeName).join(', ')}`,
+          lines && `${t.linesHere}: ${lines.join(', ')}`,
+        ].filter(Boolean)
+        // With several operators and none marked as primary, the order says nothing about them
+        const main = !shared || city.primary === operator.slug
+        return [
+          link(operator.displayName, ctx.links.operator(operator).md),
+          main && ` (${m.Llm.primaryOperator})`,
+          shared && about.length > 0 && `. ${about.join('. ')}`,
+        ]
+          .filter(Boolean)
+          .join('')
+      }),
+    ),
+  )
+}
+
+// The other operators of a city: the same short answers as in the header, the rest is on their own pages
+const quickSection = (operator: OperatorView, m: Messages, ctx: Context) => {
+  const { tickets, note } = quickTickets(operator.tickets)
+  return section(
+    2,
+    operator.displayName,
+    operator.name !== operator.displayName && operator.name,
+    tickets.length > 0 && `${m.Llm.quickPrices}:`,
+    tickets.length > 0 &&
+      bullets(
+        tickets.map((ticket) =>
+          [
+            `${cell(ticket.name)}: ${price(ticket.priceNormal, operator.currency, ctx.locale, m)}`,
+            cell(ticket.scope),
+            !note && cell(ticket.notes),
+          ]
+            .filter(Boolean)
+            .join('. '),
+        ),
+      ),
+    note,
+    facts(operator, m, ctx.locale),
+    link(
+      fmt(m.Llm.fullContent, { operator: operator.displayName }),
+      ctx.links.operator(operator).md,
+    ),
+  )
+}
+
+// The Markdown twin of a city page: all its operators side by side, then the first one's whole content
 export const cityMarkdown = (
   city: CityView,
   operators: OperatorView[],
@@ -414,34 +494,15 @@ export const cityMarkdown = (
     bullets(
       [city.region && `${m.Llm.region}: ${city.region}`, verified].filter(Boolean) as string[],
     ),
-    section(
-      2,
-      m.Llm.operatorsInCity,
-      bullets(
-        operators.map(
-          (operator, index) =>
-            `${link(operator.displayName, ctx.links.operator(operator).md)}${index === 0 ? ` (${m.Llm.primaryOperator})` : ''}`,
-        ),
-      ),
-    ),
+    cityOperators(city, operators, m, ctx),
+    ...others.map((operator) => quickSection(operator, m, ctx)),
     section(
       2,
       fmt(m.Llm.operatorContent, { operator: main.displayName }),
       main.description,
       facts(main, m, ctx.locale),
-      ...operatorSections(main, 3, ctx),
+      ...operatorSections(main, 3, ctx, relatedInCity(main.related, city)),
     ),
-    others.length > 0 &&
-      section(
-        2,
-        m.Llm.otherOperators,
-        bullets(
-          others.map(
-            (operator) =>
-              `${link(operator.displayName, ctx.links.operator(operator).md)}${operator.description ? `: ${cell(operator.description)}` : ''}`,
-          ),
-        ),
-      ),
     `---\n\n${m.Llm.disclaimer}`,
   ]
     .filter(Boolean)

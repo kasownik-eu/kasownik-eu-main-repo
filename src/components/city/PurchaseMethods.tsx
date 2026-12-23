@@ -23,12 +23,13 @@ import { cn } from '@/lib/utils'
 import type { purchaseMethodTypes } from '@/content/enums'
 import type { OperatorView, PurchaseMethodView } from '@/content'
 
-import { anchorTarget, Section } from './Section'
+import { anchorTarget, Section, type SectionOwner } from './Section'
 import { hasContact } from './sections'
 
 type Props = {
   methods: PurchaseMethodView[]
   operator: OperatorView
+  owner?: SectionOwner
 }
 
 type Steps = PurchaseMethodView['flows'][number]['steps']
@@ -138,12 +139,12 @@ const chip = 'h-auto rounded-md px-2.5 text-[0.8125rem] font-semibold'
 
 // Each method expands in place (independent rows, first open); instructions sit right under it. The whole row is the
 // button. Closed instructions stay in the HTML (`hiddenUntilFound`), so search engines and Ctrl+F reach them
-export async function PurchaseMethods({ methods, operator }: Props) {
+export async function PurchaseMethods({ methods, operator, owner }: Props) {
   const t = await getTranslations('PurchaseMethods')
   const contactName = operator.shortName || operator.name
 
   return (
-    <Section id="purchase" title={t('title')} lead={t('lead')}>
+    <Section id="purchase" title={t('title')} lead={t('lead')} owner={owner}>
       {!methods.length ? (
         <p className="text-muted-foreground">{t('empty')}</p>
       ) : (

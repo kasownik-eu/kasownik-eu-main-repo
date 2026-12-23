@@ -10,11 +10,14 @@ export const hasContact = (operator: OperatorView) =>
 
 type PageParts = {
   operator: OperatorView
-  // Operators listed as "in this city" (city pages)
-  sameCity?: readonly unknown[]
+  // On a city page only those that concern the city (relatedInCity)
+  related?: readonly unknown[]
 }
 
-export const isShown = (id: SectionId, { operator, sameCity = [] }: PageParts): boolean => {
+export const isShown = (
+  id: SectionId,
+  { operator, related = operator.related }: PageParts,
+): boolean => {
   switch (id) {
     case 'purchase':
     case 'tickets':
@@ -26,6 +29,6 @@ export const isShown = (id: SectionId, { operator, sameCity = [] }: PageParts): 
     case 'cities':
       return operator.cities.length > 0
     case 'related':
-      return operator.related.length + sameCity.length > 0
+      return related.length > 0
   }
 }

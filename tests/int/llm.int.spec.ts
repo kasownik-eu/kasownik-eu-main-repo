@@ -7,6 +7,7 @@ import {
   getOperatorParams,
   type OperatorView,
 } from '@/content'
+import { quickTickets } from '@/components/city/ticketGroups'
 import { cityMarkdown, llmsTxt, operatorMarkdown, type Context, type Linker } from '@/llm/markdown'
 
 const links: Linker = {
@@ -50,11 +51,36 @@ describe('Markdown twins of the pages', () => {
         const list = city.operators.map((slug) => getOperator(slug, locale)!)
         const md = cityMarkdown(city, list, ctx(locale))
         expect(md.startsWith(`# ${city.name}`)).toBe(true)
-        expect(md).toContain(`(${locale === 'pl' ? 'Główny przewoźnik' : 'Main operator'})`)
-        expect(md).toContain(list[0].displayName)
+        // With several operators, only the one the data marks as primary is called the main one
+        expect(md.includes(`(${locale === 'pl' ? 'Główny przewoźnik' : 'Main operator'})`)).toBe(
+          list.length === 1 || city.primary !== null,
+        )
+        expect(md).not.toMatch(/undefined|\[object|NaN|\{\w+\}/)
+        for (const operator of list) {
+          expect(md).toContain(operator.displayName)
+          const [first] = quickTickets(operator.tickets).tickets
+          expect(md).toContain(first.name)
+        }
       }
     })
   }
+
+  it('says whose tickets are valid where, and which lines are whose, in a city of two operators', () => {
+    const twin = (voivodeship: string, slug: string) => {
+      const city = getCity({ country: 'polska', voivodeship, city: slug }, 'pl')!
+      const list = city.operators.map((operator) => getOperator(operator, 'pl')!)
+      return cityMarkdown(city, list, ctx('pl'))
+    }
+    const katowice = twin('slaskie', 'katowice')
+    expect(katowice).toContain('bilet jednego jest nieważny u drugiego')
+    expect(katowice).toContain('Linie w tym mieście: A, E, J')
+    // Nothing in the data says it for the Tri-City, so the twin does not either
+    const sopot = twin('pomorskie', 'sopot')
+    expect(sopot).not.toContain('nieważny')
+    expect(sopot).toContain('Nie mamy jeszcze informacji')
+    // GZM meets PKM Jaworzno in Katowice, not in Gliwice
+    expect(twin('slaskie', 'gliwice')).not.toContain('PKM Jaworzno')
+  })
 
   it('says that sample data is made up', () => {
     const operator: OperatorView = { ...operators('en')[0], sampleData: true }

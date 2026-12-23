@@ -3,8 +3,9 @@ import path from 'node:path'
 
 import { JSDOM } from 'jsdom'
 
-import { getOperator, getOperatorParams, type TicketView } from '@/content'
-import { operatorHref } from '@/i18n/hrefs'
+import { quickTickets } from '@/components/city/ticketGroups'
+import { getCity, getCityParams, getOperator, getOperatorParams, type TicketView } from '@/content'
+import { cityHref, operatorHref } from '@/i18n/hrefs'
 import { routing } from '@/i18n/routing'
 import en from '@/../messages/en.json'
 import pl from '@/../messages/pl.json'
@@ -67,6 +68,58 @@ export const priceListProblems = (out: string): string[] => {
         else left.splice(at, 1)
       }
       for (const row of left) problems.push(`${url}: in the price list but not in the data: ${row}`)
+    }
+  return problems
+}
+
+// The page of a city several operators run in: every operator has its column in the header, with its own first prices,
+// and the lines the data gives it; a city of one operator has no such header
+export const sharedCityProblems = (out: string): string[] => {
+  const problems: string[] = []
+  for (const locale of routing.locales)
+    for (const params of getCityParams(locale)) {
+      const city = getCity(params, locale)!
+      const url = pageUrl(cityHref(params), locale)
+      const html = readFileSync(path.join(out, new URL(url).pathname, 'index.html'), 'utf8')
+      const shared = city.operators.length > 1
+      if (html.includes(' id="operators"') !== shared)
+        problems.push(`${url}: ${city.operators.length} operators, but the shared header says else`)
+      if (!shared) continue
+
+      const { document } = new JSDOM(html.replace(/<script[\s\S]*?<\/script>/g, '')).window
+      const chooser = [...document.querySelectorAll('#operators > ul > li')]
+      for (const [index, slug] of city.operators.entries()) {
+        const operator = getOperator(slug, locale)!
+        const money = new Intl.NumberFormat(locale, {
+          style: 'currency',
+          currency: operator.currency,
+        })
+        const column = document.getElementById(`operator-${slug}`)
+        const rows = [...(column?.querySelectorAll('li') ?? [])].map((li) => clean(li.textContent))
+        const row = chooser[index]
+        if (clean(column?.querySelector('h2')?.textContent) !== clean(operator.displayName))
+          problems.push(`${url}: no column of ${slug}`)
+        if (row?.querySelector('a')?.getAttribute('href') !== `#operator-${slug}`)
+          problems.push(`${url}: the chooser has no ${slug} at place ${index + 1}`)
+        for (const { name, priceNormal } of quickTickets(operator.tickets).tickets)
+          if (
+            !rows.some(
+              (text) =>
+                text.startsWith(clean(name)) && text.includes(clean(money.format(priceNormal!))),
+            )
+          )
+            problems.push(`${url}: the column of ${slug} lacks "${name}" with its price`)
+        const lines = city.lines[slug]
+        const listed = [...(row?.querySelectorAll('[data-slot=badge]') ?? [])].map((badge) =>
+          clean(badge.textContent),
+        )
+        if (
+          lines &&
+          listed.join() !== lines.join() &&
+          !clean(column?.textContent).includes(lines.join(', '))
+        )
+          problems.push(`${url}: the lines of ${slug} are not ${lines.join(', ')}`)
+      }
     }
   return problems
 }

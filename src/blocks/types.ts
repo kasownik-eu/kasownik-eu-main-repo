@@ -14,8 +14,8 @@ type PageContexts = {
     city: CityView
     // The city's primary operator
     operator: OperatorView
-    // The city's other operators
-    sameCity: OperatorSummary[]
+    // The city's other operators: they share its header, their full content is on their own pages
+    sameCity: OperatorView[]
   }
   operator: { page: 'operator'; locale: Locale; operator: OperatorView }
   cities: { page: 'cities'; locale: Locale; cities: CityRef[] }

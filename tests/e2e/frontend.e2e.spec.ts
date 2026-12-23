@@ -32,7 +32,7 @@ test.describe('Frontend', () => {
   test('the list page search also filters the list', async ({ page }) => {
     await page.goto('http://localhost:3000/pl/przewoznicy/')
     await page.getByRole('combobox', { name: 'Wpisz miasto lub przewoźnika' }).fill('jaworzn')
-    await expect(page.getByText('Znaleziono: 1 przewoźnik')).toBeVisible()
+    await expect(page.getByText('Znaleziono: 2 przewoźników')).toBeVisible()
     await expect(page.getByRole('heading', { level: 2, name: /Jaworznie/ })).toBeVisible()
   })
 
@@ -44,6 +44,34 @@ test.describe('Frontend', () => {
     await page.locator('nav a[lang=en]').click()
     await expect(page).toHaveURL(/\/en\/poland\/silesia\/katowice\/$/)
     await expect(page.locator('h1').first()).toHaveText('Katowice')
+  })
+
+  test('a city of two operators asks whose vehicle it is before any price', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    for (const [path, first, second] of [
+      ['pl/polska/slaskie/katowice', 'ZTM GZM', 'PKM Jaworzno'],
+      ['pl/polska/slaskie/jaworzno', 'PKM Jaworzno', 'ZTM GZM'],
+    ]) {
+      await page.goto(`http://localhost:3000/${path}/`)
+      const header = page.locator('#operators')
+      await expect(header).toContainText('bilet jednego jest nieważny u drugiego')
+      const choices = header.getByRole('list', { name: /Przewoźnicy w tym mieście/ })
+      await expect(choices.getByRole('listitem')).toHaveCount(2)
+      await expect(choices.getByRole('listitem').nth(0)).toContainText(first)
+      await expect(choices.getByRole('listitem').nth(1)).toContainText(second)
+      await expect(choices.getByRole('listitem').nth(1)).toBeInViewport({ ratio: 1 })
+      await expect(header.getByText(/\d,\d\d\szł/).first()).toBeInViewport({ ratio: 1 })
+    }
+
+    // The second operator's answers are one tap away, its whole price list two
+    await page.goto('http://localhost:3000/pl/polska/slaskie/katowice/')
+    await page.locator('#operators a[href="#operator-pkm-jaworzno"]').click()
+    const column = page.getByRole('region', { name: 'PKM Jaworzno' })
+    await expect(column).toBeFocused()
+    await expect(column.getByText('4,00 zł')).toBeInViewport()
+    await column.getByRole('link', { name: /Wszystkie bilety i ceny/ }).click()
+    await expect(page).toHaveURL(/\/pl\/polska\/operator\/pkm-jaworzno\/#tickets$/)
+    await expect(page.locator('#tickets')).toBeInViewport()
   })
 
   test('Back closes the ticket steps popup instead of leaving the page', async ({ page }) => {

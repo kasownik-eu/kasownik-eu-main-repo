@@ -22,41 +22,11 @@ type Props = {
 // Who it is in one line, then the answers (QuickAnswer); the facts and the company itself come last
 export async function OperatorHeader({ operator, city }: Props) {
   const t = await getTranslations('OperatorHeader')
-  const tCommon = await getTranslations('Common')
-  const format = await getFormatter()
   const { logo, name, displayName } = operator
   // The name people use; the legal name stays under it
   const names = [...new Set(city ? [displayName, name] : [name])].filter(
     (value) => city || value !== displayName,
   )
-  // `enabled: false` is a fact (one fare area); no zone data at all only means we have not described the zones
-  const zones =
-    operator.zoneCount ??
-    (operator.zones?.enabled
-      ? operator.zones.items.length
-      : t(operator.zones ? 'zonesSingle' : 'zonesUnknown'))
-
-  const links = [
-    { href: operator.websiteUrl, label: t('officialWebsite') },
-    { href: operator.timetableUrl, label: t('timetables') },
-  ].filter((link) => link.href)
-
-  const facts: { label: string; value: React.ReactNode; wide?: boolean }[] = [
-    {
-      label: t('factModes'),
-      value: operator.transportModes?.length ? (
-        <ModeBadges modes={operator.transportModes} />
-      ) : null,
-      wide: true,
-    },
-    { label: t('factZones'), value: zones },
-    {
-      label: t('factVerified'),
-      value: operator.verifiedAt
-        ? format.dateTime(new Date(operator.verifiedAt), { dateStyle: 'medium' })
-        : null,
-    },
-  ]
 
   return (
     <Card className="gap-0 py-0">
@@ -87,48 +57,107 @@ export async function OperatorHeader({ operator, city }: Props) {
 
       <QuickAnswer operator={operator} />
 
-      <dl
-        aria-label={t('facts')}
-        className="grid grid-cols-2 gap-px border-t-2 bg-border lg:grid-cols-3"
-      >
-        {facts.map((fact) => (
-          <div
-            key={fact.label}
-            className={cn('bg-card px-4 py-3 sm:px-6 sm:py-4', fact.wide && 'max-lg:col-span-2')}
-          >
-            <dt className="text-[0.8125rem] font-medium text-muted-foreground">{fact.label}</dt>
-            <dd className="mt-1 font-semibold">{fact.value ?? t('unknown')}</dd>
-          </div>
-        ))}
-      </dl>
+      <OperatorFacts operator={operator} />
 
-      {(operator.description || links.length > 0) && (
+      {(operator.description || operator.websiteUrl || operator.timetableUrl) && (
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t-2 p-4 sm:px-6 sm:py-5">
           {operator.description && (
             <p className="max-w-[68ch] flex-[1_1_24rem] text-muted-foreground">
               {operator.description}
             </p>
           )}
-          {links.length > 0 && (
-            <div className="flex flex-wrap gap-3 max-sm:w-full">
-              {links.map((link) => (
-                <Button
-                  key={link.label}
-                  variant="outline"
-                  size="lg"
-                  className="max-sm:flex-1 max-sm:gap-1.5 max-sm:px-2 max-sm:text-sm"
-                  nativeButton={false}
-                  render={<a href={link.href!} target="_blank" rel="noopener noreferrer" />}
-                >
-                  {link.label}
-                  <ExternalLinkIcon data-icon="inline-end" aria-hidden="true" />
-                  <span className="sr-only"> {tCommon('opensInNewTab')}</span>
-                </Button>
-              ))}
-            </div>
-          )}
+          <OperatorLinks operator={operator} />
         </div>
       )}
     </Card>
+  )
+}
+
+type FactsProps = {
+  operator: OperatorView
+  // Inside a column of the city header (CityOperatorsHeader): no cells of its own, and the modes are named as
+  // those of the whole network (a tram of the operator does not mean a tram in this city).
+  // `lines`: what the header has no room for there
+  column?: { lines: { label: string; value: string } | null }
+}
+
+export async function OperatorFacts({ operator, column }: FactsProps) {
+  const t = await getTranslations('OperatorHeader')
+  const format = await getFormatter()
+  // `enabled: false` is a fact (one fare area); no zone data at all only means we have not described the zones
+  const zones =
+    operator.zoneCount ??
+    (operator.zones?.enabled
+      ? operator.zones.items.length
+      : t(operator.zones ? 'zonesSingle' : 'zonesUnknown'))
+
+  const modes = {
+    label: t(column ? 'factNetworkModes' : 'factModes'),
+    value: operator.transportModes?.length ? <ModeBadges modes={operator.transportModes} /> : null,
+    wide: true,
+  }
+  const lines = column?.lines ? { ...column.lines, wide: true } : null
+  const facts: { label: string; value: React.ReactNode; wide?: boolean }[] = [
+    ...(lines ? [lines] : []),
+    modes,
+    { label: t('factZones'), value: zones },
+    {
+      label: t('factVerified'),
+      value: operator.verifiedAt
+        ? format.dateTime(new Date(operator.verifiedAt), { dateStyle: 'medium' })
+        : null,
+    },
+  ]
+
+  return (
+    <dl
+      aria-label={t('facts')}
+      className={cn(
+        'grid grid-cols-2',
+        column ? 'gap-x-6 gap-y-3' : 'gap-px border-t-2 bg-border lg:grid-cols-3',
+      )}
+    >
+      {facts.map((fact) => (
+        <div
+          key={fact.label}
+          className={cn(
+            !column && 'bg-card px-4 py-3 sm:px-6 sm:py-4',
+            fact.wide && (column ? 'col-span-2' : 'max-lg:col-span-2'),
+          )}
+        >
+          <dt className="text-[0.8125rem] font-medium text-muted-foreground">{fact.label}</dt>
+          <dd className="mt-1 font-semibold">{fact.value ?? t('unknown')}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+export async function OperatorLinks({ operator }: { operator: OperatorView }) {
+  const t = await getTranslations('OperatorHeader')
+  const tCommon = await getTranslations('Common')
+  const links = [
+    { href: operator.websiteUrl, label: t('officialWebsite') },
+    { href: operator.timetableUrl, label: t('timetables') },
+  ].filter((link) => link.href)
+
+  if (!links.length) return null
+  return (
+    <div className="flex flex-wrap gap-3 max-sm:w-full">
+      {links.map((link) => (
+        <Button
+          key={link.label}
+          variant="outline"
+          size="lg"
+          className="max-sm:flex-1 max-sm:gap-1.5 max-sm:px-2 max-sm:text-sm"
+          nativeButton={false}
+          render={<a href={link.href!} target="_blank" rel="noopener noreferrer" />}
+        >
+          {link.label}
+          <ExternalLinkIcon data-icon="inline-end" aria-hidden="true" />
+          <span className="sr-only"> {tCommon('opensInNewTab')}</span>
+        </Button>
+      ))}
+    </div>
   )
 }

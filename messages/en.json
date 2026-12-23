@@ -84,11 +84,24 @@
     "timetables": "Timetables",
     "facts": "Key facts",
     "factModes": "Transport modes",
+    "factNetworkModes": "Transport in the whole network",
     "factZones": "Fare zones",
     "factVerified": "Verified",
     "unknown": "—",
     "zonesUnknown": "not described yet",
     "zonesSingle": "one, the price does not depend on the zone"
+  },
+  "CityOperators": {
+    "chooser": "Operators in this city. Choose whose vehicle you are taking",
+    "separate": "Each operator here has its own tickets: one operator's ticket is not valid with another.",
+    "ownTickets": "Each operator here has its own price list.",
+    "checkVehicle": "Check whose vehicle it is before you buy.",
+    "unknown": "We do not know yet whether one operator's ticket is valid with the other. Confirm it with the operator.",
+    "valid": "{from} ticket on {to} vehicles: valid.",
+    "partial": "{from} ticket on {to} vehicles: partly valid.",
+    "invalid": "{from} ticket on {to} vehicles: not valid.",
+    "lines": "Lines:",
+    "linesHere": "Lines in this city"
   },
   "QuickAnswer": {
     "tickets": "Single tickets",
@@ -109,7 +122,8 @@
       "zones": "Zones",
       "cities": "Cities",
       "related": "Other operators"
-    }
+    },
+    "operators": "Operators"
   },
   "PurchaseMethods": {
     "stepsHeading": "Step by step",
@@ -247,8 +261,7 @@
       "neighbourCity": "Neighbouring city",
       "sharedArea": "Shared area",
       "regional": "Regional operator",
-      "private": "Private operator",
-      "sameCity": "In this city"
+      "private": "Private operator"
     },
     "validity": {
       "valid": "Your ticket is valid",
@@ -409,7 +422,6 @@
     "operator": "Operator",
     "operatorsInCity": "Operators in this city",
     "primaryOperator": "Main operator",
-    "otherOperators": "Other operators in the city",
     "operatorContent": "Fares, how to buy and zones: {operator}",
     "unknownPrice": "not stated",
     "purchaseValidation": "Validation",
@@ -428,7 +440,9 @@
     "noZones": "No zone description for this operator yet.",
     "singleFare": "One fare area: the price does not depend on the zone.",
     "relatedValidity": "Your ticket",
-    "rules": "Regulations"
+    "rules": "Regulations",
+    "quickPrices": "Single tickets (normal price)",
+    "fullContent": "Full price list, buying and zones: {operator}"
   },
   "Game": {
     "title": "Draw a track",

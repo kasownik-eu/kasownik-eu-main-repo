@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils'
 
 import { JumpLink } from './JumpLink'
 import { ModeBadges } from './ModeBadges'
-import { anchorTarget, Section } from './Section'
+import { anchorTarget, Section, type SectionOwner } from './Section'
 import {
   groupTickets,
   stubId,
@@ -32,6 +32,7 @@ type Props = {
   rulesNote?: string | null
   rulesUrl?: string | null
   currency: string
+  owner?: SectionOwner
 }
 
 // Fixed tab order: single, short, long, luggage, other (a tab with nothing to list is hidden)
@@ -56,6 +57,7 @@ export async function TicketTabs({
   rulesNote,
   rulesUrl,
   currency,
+  owner,
 }: Props) {
   const t = await getTranslations('TicketTabs')
   const tCommon = await getTranslations('Common')
@@ -404,7 +406,7 @@ export async function TicketTabs({
   )
 
   return (
-    <Section id="tickets" title={t('title')} lead={t('lead')}>
+    <Section id="tickets" title={t('title')} lead={t('lead')} owner={owner}>
       {tabs.length === 0 ? (
         <p className="text-muted-foreground">{t('empty')}</p>
       ) : (

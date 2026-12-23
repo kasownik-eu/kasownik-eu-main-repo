@@ -84,11 +84,24 @@
     "timetables": "Rozkłady jazdy",
     "facts": "Najważniejsze informacje",
     "factModes": "Środki transportu",
+    "factNetworkModes": "Środki transportu w całej sieci",
     "factZones": "Strefy taryfowe",
     "factVerified": "Zweryfikowano",
     "unknown": "—",
     "zonesUnknown": "brak opisu",
     "zonesSingle": "jedna, cena nie zależy od strefy"
+  },
+  "CityOperators": {
+    "chooser": "Przewoźnicy w tym mieście. Wybierz, czyim pojazdem jedziesz",
+    "separate": "Każdy przewoźnik ma tu osobne bilety: bilet jednego jest nieważny u drugiego.",
+    "ownTickets": "Każdy przewoźnik ma tu własny cennik.",
+    "checkVehicle": "Zanim kupisz, sprawdź, czyj pojazd jedzie.",
+    "unknown": "Nie mamy jeszcze informacji, czy bilet jednego jest ważny u drugiego. Potwierdź to u przewoźnika.",
+    "valid": "Bilet {from} w pojazdach {to}: ważny.",
+    "partial": "Bilet {from} w pojazdach {to}: ważny częściowo.",
+    "invalid": "Bilet {from} w pojazdach {to}: nieważny.",
+    "lines": "Linie:",
+    "linesHere": "Linie w tym mieście"
   },
   "QuickAnswer": {
     "tickets": "Bilety jednorazowe",
@@ -109,7 +122,8 @@
       "zones": "Strefy",
       "cities": "Miasta",
       "related": "Inni przewoźnicy"
-    }
+    },
+    "operators": "Przewoźnicy"
   },
   "PurchaseMethods": {
     "stepsHeading": "Krok po kroku",
@@ -247,8 +261,7 @@
       "neighbourCity": "Sąsiednie miasto",
       "sharedArea": "Wspólny obszar",
       "regional": "Przewoźnik regionalny",
-      "private": "Przewoźnik prywatny",
-      "sameCity": "W tym mieście"
+      "private": "Przewoźnik prywatny"
     },
     "validity": {
       "valid": "Twój bilet jest ważny",
@@ -409,7 +422,6 @@
     "operator": "Przewoźnik",
     "operatorsInCity": "Przewoźnicy w tym mieście",
     "primaryOperator": "Główny przewoźnik",
-    "otherOperators": "Pozostali przewoźnicy w mieście",
     "operatorContent": "Cennik, kupowanie i strefy: {operator}",
     "unknownPrice": "brak danych",
     "purchaseValidation": "Kasowanie",
@@ -428,7 +440,9 @@
     "noZones": "Brak opisu stref dla tego przewoźnika.",
     "singleFare": "Jedna strefa taryfowa: cena nie zależy od strefy.",
     "relatedValidity": "Twój bilet",
-    "rules": "Regulamin"
+    "rules": "Regulamin",
+    "quickPrices": "Bilety jednorazowe (cena normalna)",
+    "fullContent": "Pełny cennik, kupowanie i strefy: {operator}"
   },
   "Game": {
     "title": "Narysuj tor",

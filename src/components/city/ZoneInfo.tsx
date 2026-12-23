@@ -13,23 +13,24 @@ import {
 } from '@/components/ui/table'
 import type { ZonesView } from '@/content'
 
-import { Section } from './Section'
+import { Section, type SectionOwner } from './Section'
 import { ZoneDiagram } from './ZoneDiagram'
 
 type Props = {
   zones: ZonesView | null
+  owner?: SectionOwner
 }
 
 // Skipped for single-fare cities (`enabled: false`). Without any zone data a placeholder says so.
 // The schematic first (rings share the row with the table, bands and chips are wide), then the zones as a table
-export async function ZoneInfo({ zones }: Props) {
+export async function ZoneInfo({ zones, owner }: Props) {
   if (zones && !zones.enabled) return null
 
   const t = await getTranslations('ZoneInfo')
 
   if (!zones) {
     return (
-      <Section id="zones" title={t('title')}>
+      <Section id="zones" title={t('title')} owner={owner}>
         <Alert role="note" className="px-4 py-3">
           <MapIcon aria-hidden="true" />
           <AlertTitle>{t('none')}</AlertTitle>
@@ -42,7 +43,7 @@ export async function ZoneInfo({ zones }: Props) {
   const beside = zones.diagram.type === 'rings'
 
   return (
-    <Section id="zones" title={t('title')} lead={t('lead')}>
+    <Section id="zones" title={t('title')} lead={t('lead')} owner={owner}>
       <div className={beside ? 'grid gap-6 md:grid-cols-[1.3fr_1fr]' : 'grid gap-6'}>
         <ZoneDiagram zones={zones} />
 
