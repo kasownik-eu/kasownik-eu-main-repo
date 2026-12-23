@@ -111,6 +111,9 @@ export const operatorFile = z.strictObject({
               city: citySlug,
               ticketValidity: z.enum(ticketValidities),
               note: optionalText,
+              // Lines in this city whose vehicles take a ticket of either operator along the whole route, whoever runs
+              // them. They are nobody's own: the page shows them apart. The entry of the other operator lists the same
+              jointLines: z.array(z.string().min(1)).min(1).optional(),
             }),
           )
           .min(1)

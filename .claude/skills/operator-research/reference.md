@@ -77,6 +77,9 @@ Lowercase, digits and hyphens (no Polish letters): `<shortName or short name>-<m
   letters first, then numbers; one `evidence.json` fact per line (`file: "cities"`, path `cities[i].lines[k]`, quote: a
   stop or route that names the line). An incomplete list would call the operator's own bus somebody else's: then omit it
   and say so in the report.
+- Lines that take a ticket of **either** operator along the whole route (jointly organised ones) go in `jointLines` of that
+  city in `related[].cities[]` (operator.json) of **both** operators, one fact per line (path
+  `related[i].cities[j].jointLines[k]`); they stay in `lines` too, the page takes them out.
 
 ## Source pages
 
