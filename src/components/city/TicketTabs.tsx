@@ -1,4 +1,5 @@
-import { ClockIcon, InfoIcon, MapPinIcon } from 'lucide-react'
+import { ArrowDownIcon, ClockIcon, InfoIcon, MapPinIcon } from 'lucide-react'
+import Link from 'next/link'
 import { getFormatter, getTranslations } from 'next-intl/server'
 import React from 'react'
 
@@ -11,7 +12,7 @@ import type { LuggageView, TicketMediaView, TicketView } from '@/content'
 import { cn } from '@/lib/utils'
 
 import { ModeBadges } from './ModeBadges'
-import { Section } from './Section'
+import { anchorTarget, Section } from './Section'
 import { groupTickets, type TicketGroup, type TicketRow, type TicketSection } from './ticketGroups'
 import { TicketValidation, type ValidationOption } from './TicketValidation'
 
@@ -27,6 +28,9 @@ type Props = {
 
 // Fixed tab order: single, short, long, luggage, other (a tab with nothing to list is hidden)
 const tabOrder = ['single', 'short', 'long', 'luggage', 'other'] as const
+
+// Below lg the instruction comes after the prices: a card with more tickets than this links down to it from its top
+const longCard = 6
 
 const fieldLabel = 'text-[0.8125rem] text-muted-foreground'
 const ticketCard = 'gap-0 overflow-visible py-0 text-base shadow-[3px_3px_0_0_var(--foreground)]'
@@ -328,17 +332,30 @@ export async function TicketTabs({
   }
 
   // A card is a strip of tickets with one stub: the prices, and next to them (below on phones) how to validate them all
-  const ticketPanel = (rows: TicketView[]) => (
+  const ticketPanel = (rows: TicketView[], id: string) => (
     <div className="grid gap-6">
       {groupTickets(rows).map((group, index) => {
         const options = optionsOf(group.tickets[0])
         const count = group.tickets.length
+        const stubId = `validate-${id}-${index + 1}`
         return (
           <Card
             key={index}
             className={cn(ticketCard, options.length > 0 && 'lg:grid lg:grid-cols-[1fr_22rem]')}
           >
-            <div className="flex min-w-0 flex-col">
+            {/* Clips the grey headings to the card's round corners */}
+            <div className="flex min-w-0 flex-col overflow-hidden rounded-t-xl lg:rounded-tr-none lg:rounded-bl-xl">
+              {options.length > 0 && count > longCard && (
+                // next/link and not <a>: see SectionNav
+                <Link
+                  href={`#${stubId}`}
+                  prefetch={false}
+                  className="flex min-h-11 items-center gap-1.5 border-b-2 bg-highlight px-4 font-semibold underline underline-offset-4 focus-visible:-outline-offset-3 focus-visible:shadow-none sm:px-5 lg:hidden"
+                >
+                  {t('validation.popupTitle')}
+                  <ArrowDownIcon aria-hidden="true" className="size-4" />
+                </Link>
+              )}
               <div
                 aria-hidden="true"
                 className={cn(rowGrid, 'hidden border-b-2 py-2 md:grid', fieldLabel)}
@@ -351,7 +368,14 @@ export async function TicketTabs({
               {groupFacts(group)}
             </div>
             {options.length > 0 && (
-              <div className="relative rounded-b-xl border-t-2 border-dashed bg-highlight lg:rounded-l-none lg:rounded-r-xl lg:border-t-0 lg:border-l-2">
+              <div
+                id={stubId}
+                tabIndex={-1}
+                className={cn(
+                  'relative rounded-b-xl border-t-2 border-dashed bg-highlight lg:rounded-l-none lg:rounded-r-xl lg:border-t-0 lg:border-l-2',
+                  anchorTarget,
+                )}
+              >
                 <StubNotches />
                 <TicketValidation
                   title={count > 1 ? t('validation.groupTitle', { count }) : group.tickets[0].name}
@@ -427,7 +451,10 @@ export async function TicketTabs({
               <p className="mb-4 text-muted-foreground">{t(`intro.${id}`)}</p>
               {id === 'luggage'
                 ? luggagePanel
-                : ticketPanel(tickets.filter((ticket) => ticket.category === id))}
+                : ticketPanel(
+                    tickets.filter((ticket) => ticket.category === id),
+                    id,
+                  )}
             </TabsContent>
           ))}
         </Tabs>

@@ -68,7 +68,7 @@ Both page kinds share `src/components/city/`; a change there shows on all of the
 - The price list (`TicketTabs`, grouping in `ticketGroups.ts`, pure) puts tickets validated the same way in one card with one instruction. What all of them share (scope, modes, where to buy, a note) is said once, the rest stays on the row. `tests/int/operatorPage.int.spec.ts` proves on every real operator that nothing gets lost.
 - A ticket's `notes` are visible to readers. A price the data lacks is left out, never drawn as a dash; with no price at all the row says so.
 - No `zones.json` means "not described yet", never "no zones" (that is `enabled: false`).
-- Closed tabs and instructions stay in the HTML (`keepMounted`, `hiddenUntilFound`) for search engines and Ctrl+F.
+- Closed tabs and purchase instructions stay in the HTML (`keepMounted`, `hiddenUntilFound`) for search engines and Ctrl+F. The steps of a ticket's form ("how to validate") do not: they are rendered when opened, and the twins list them.
 - The order purchase, tickets, zones is fixed: dictionary texts say "the ticket list below".
 
 ## UI rules

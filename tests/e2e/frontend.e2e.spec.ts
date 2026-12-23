@@ -103,6 +103,37 @@ test.describe('Frontend', () => {
     expect(await page.evaluate(() => 'notReloaded' in window)).toBe(true)
   })
 
+  test('on a phone a long price list links to its instruction, whose steps unfold in the card', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('http://localhost:3000/pl/polska/operator/zditm-lublin/')
+    await page.getByRole('tab', { name: 'Długookresowe' }).click()
+    const panel = page.getByRole('tabpanel', { name: 'Długookresowe' })
+
+    await panel.getByRole('link', { name: 'Jak skasować bilet' }).first().click()
+    const instruction = panel.getByRole('region', { name: /^Jak skasować bilet/ }).first()
+    await expect(instruction).toBeInViewport()
+    const [card, app] = await instruction
+      .getByRole('button', { name: /^(Karta Lubika|Aplikacja)$/ })
+      .all()
+    await expect(card).toHaveAttribute('aria-pressed', 'true')
+
+    const steps = instruction.getByRole('listitem')
+    const show = instruction.getByRole('button', { name: 'Pokaż krok po kroku' })
+    await show.click()
+    await expect(steps.first()).toBeVisible()
+    const cardSteps = await steps.allTextContents()
+
+    // Another form has its own steps, closed until asked for
+    await app.click()
+    await expect(steps).toHaveCount(0)
+    await show.click()
+    await expect(steps.first()).toBeVisible()
+    expect(await steps.allTextContents()).not.toEqual(cardSteps)
+    await expect(page.getByRole('dialog')).toBeHidden()
+  })
+
   test('the price list shows notes and does not merge ways to pay', async ({ page }) => {
     await page.goto('http://localhost:3000/pl/polska/operator/ztm-gzm/')
     await expect(
