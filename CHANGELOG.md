@@ -26,6 +26,10 @@ its commit messages (see "Commit messages" in [README.md](README.md)). Do not ad
 - **polska/ztm-gzm**: sources for how long paper tickets are valid and that changes are allowed
 - **polska/pkm-jaworzno**: source for the route between Jaworzno and Katowice through Sosnowiec and Mysłowice
 - **polska/mpk-wroclaw**: source for tickets on board not being sold for cash
+- **polska/zkm-gdynia**: lines 171 and N1 marked as shared with ZTM Gdańsk: a ticket of either is valid
+- **polska/ztm-gdansk**: lines 171 and N1 marked as shared with ZKM Gdynia: a ticket of either is valid
+- **polska/ztm-gdansk**: removed the advice to pay by card on lines 171 and N1, which no source states
+- **polska/zkm-gdynia**: removed the advice to pay by card on lines 171 and N1, which no source states
 
 ### Other changes
 
@@ -36,12 +40,18 @@ its commit messages (see "Commit messages" in [README.md](README.md)). Do not ad
 - **feat**: a city with several operators shows whose vehicle it is and each operator's prices side by side
 - **feat**: operators that share a city can share some tickets there, with a rule per city
 - **feat**: city and operator pages say how to pay inside the vehicle, what pensioners pay and with which document, whose line it is and which company to ring; larger text in the header, nothing cut off at 200% text size
+- **feat**: an operator's page says in which of its cities another operator runs too, and whether its ticket is valid there
+- **feat**: the page of a city with several operators has the prices, instructions and zones of each, with a switch between them
+- **feat**: city pages tell a main operator from equal ones: other lines are an exception above the prices, or whose ticket the trip needs
 - **fix**: separate ways to buy a ticket are no longer one numbered list
 - **fix**: operators whose zones are not described yet no longer say "no zones"
 - **fix**: long price lists on phones link down to how to validate the ticket
 - **fix**: notes, places of sale and prices in the price list are where the reader looks for them
 - **fix**: a link into a closed ticket tab moves the keyboard focus there
 - **fix**: prices, zone tables and instructions are readable on a phone with text enlarged to 200%
+- **fix**: no empty black cell in an operator's facts on phones, and no sideways scrolling with very large text
+- **fix**: changing the language keeps the section and the operator being read, and a mangled link no longer breaks a city page
+- **fix**: an operator's page no longer counts lines run together (N1) among the other operator's own
 
 ## 2026-12-11
 
