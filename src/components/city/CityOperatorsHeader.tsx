@@ -52,7 +52,7 @@ const layouts: Record<number, { grid: string; cells: string; heads: string; empt
 export async function CityOperatorsHeader({ city, operators, pageOf }: Props) {
   const t = await getTranslations('CityOperators')
   const tHeader = await getTranslations('OperatorHeader')
-  const exchange = ticketExchange(operators)
+  const exchange = ticketExchange(operators, city)
   const layout = layouts[operators.length] ?? { grid: '', cells: '', heads: '', empty: 'hidden' }
   const linesOf = (operator: OperatorView) => city.lines[operator.slug] ?? []
   const cell = 'flex flex-col bg-card px-4 sm:px-6'
@@ -74,17 +74,25 @@ export async function CityOperatorsHeader({ city, operators, pageOf }: Props) {
         <div className="mt-1.5 grid max-w-[68ch] grid-cols-[auto_minmax(0,1fr)] gap-x-2 gap-y-1 sm:text-lg">
           <TriangleAlertIcon aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
           <div className="grid gap-1 leading-snug">
-            <p>
-              <strong>{t(exchange.separate ? 'separate' : 'ownTickets')}</strong>{' '}
-              {t('checkVehicle')}
-            </p>
-            {!exchange.separate &&
-              exchange.known.map(({ from, to, validity, note }) => (
-                <p key={`${from.slug} ${to.slug}`} className="text-sm sm:text-base">
-                  {t(validity, { from: from.displayName, to: to.displayName })} {note}
+            {exchange.mutual ? (
+              <p>
+                <strong>{t(`mutual.${exchange.mutual.validity}`)}</strong> {exchange.mutual.note}
+              </p>
+            ) : (
+              <>
+                <p>
+                  <strong>{t(exchange.separate ? 'separate' : 'ownTickets')}</strong>{' '}
+                  {t('checkVehicle')}
                 </p>
-              ))}
-            {exchange.unknown && <p className="text-sm sm:text-base">{t('unknown')}</p>}
+                {!exchange.separate &&
+                  exchange.known.map(({ from, to, validity, note }) => (
+                    <p key={`${from.slug} ${to.slug}`} className="text-sm sm:text-base">
+                      {t(validity, { from: from.displayName, to: to.displayName })} {note}
+                    </p>
+                  ))}
+                {exchange.unknown && <p className="text-sm sm:text-base">{t('unknown')}</p>}
+              </>
+            )}
           </div>
         </div>
       </div>

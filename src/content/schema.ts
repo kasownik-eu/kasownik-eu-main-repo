@@ -99,6 +99,17 @@ export const operatorFile = z.strictObject({
         ticketValidity: z.enum(ticketValidities),
         note: optionalText,
         coverage: optionalText,
+        // Cities both serve where another rule applies: on the page of such a city it replaces the validity and the note
+        cities: z
+          .array(
+            z.strictObject({
+              city: citySlug,
+              ticketValidity: z.enum(ticketValidities),
+              note: optionalText,
+            }),
+          )
+          .min(1)
+          .nullish(),
       }),
     )
     .nullish(),

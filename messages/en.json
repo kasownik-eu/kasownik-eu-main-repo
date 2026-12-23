@@ -101,7 +101,11 @@
     "partial": "{from} ticket on {to} vehicles: partly valid.",
     "invalid": "{from} ticket on {to} vehicles: not valid.",
     "lines": "Lines:",
-    "linesHere": "Lines in this city"
+    "linesHere": "Lines in this city",
+    "mutual": {
+      "valid": "Tickets of both operators are valid with each other.",
+      "partial": "The two operators share some of their tickets."
+    }
   },
   "QuickAnswer": {
     "tickets": "Single tickets",

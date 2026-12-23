@@ -101,7 +101,11 @@
     "partial": "Bilet {from} w pojazdach {to}: ważny częściowo.",
     "invalid": "Bilet {from} w pojazdach {to}: nieważny.",
     "lines": "Linie:",
-    "linesHere": "Linie w tym mieście"
+    "linesHere": "Linie w tym mieście",
+    "mutual": {
+      "valid": "Bilety obu przewoźników są wzajemnie ważne.",
+      "partial": "Bilety obu przewoźników są częściowo wspólne."
+    }
   },
   "QuickAnswer": {
     "tickets": "Bilety jednorazowe",

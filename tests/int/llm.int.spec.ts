@@ -66,18 +66,26 @@ describe('Markdown twins of the pages', () => {
   }
 
   it('says whose tickets are valid where, and which lines are whose, in a city of two operators', () => {
-    const twin = (voivodeship: string, slug: string) => {
+    const twin = (
+      voivodeship: string,
+      slug: string,
+      edit = (operator: OperatorView): OperatorView => operator,
+    ) => {
       const city = getCity({ country: 'polska', voivodeship, city: slug }, 'pl')!
-      const list = city.operators.map((operator) => getOperator(operator, 'pl')!)
+      const list = city.operators.map((operator) => edit(getOperator(operator, 'pl')!))
       return cityMarkdown(city, list, ctx('pl'))
     }
     const katowice = twin('slaskie', 'katowice')
     expect(katowice).toContain('bilet jednego jest nieważny u drugiego')
     expect(katowice).toContain('Linie w tym mieście: A, E, J')
-    // Nothing in the data says it for the Tri-City, so the twin does not either
-    const sopot = twin('pomorskie', 'sopot')
-    expect(sopot).not.toContain('nieważny')
-    expect(sopot).toContain('Nie mamy jeszcze informacji')
+    expect(twin('slaskie', 'jaworzno')).toContain('Linie w tym mieście: 220')
+    // Each city of the Tri-City has its own rule
+    expect(twin('pomorskie', 'sopot')).toContain('W granicach Sopotu')
+    expect(twin('pomorskie', 'gdansk')).toContain('Na całej trasie linii 171 i N1')
+    // Without an entry in the data nothing is claimed
+    const unknown = twin('pomorskie', 'sopot', (operator) => ({ ...operator, related: [] }))
+    expect(unknown).toContain('Nie mamy jeszcze informacji')
+    expect(unknown).not.toContain('nieważny')
     // GZM meets PKM Jaworzno in Katowice, not in Gliwice
     expect(twin('slaskie', 'gliwice')).not.toContain('PKM Jaworzno')
   })

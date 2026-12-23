@@ -50,7 +50,7 @@ test.describe('Frontend', () => {
     await page.setViewportSize({ width: 390, height: 844 })
     for (const [path, first, second] of [
       ['pl/polska/slaskie/katowice', 'ZTM GZM', 'PKM Jaworzno'],
-      ['pl/polska/slaskie/jaworzno', 'PKM Jaworzno', 'ZTM GZM'],
+      ['pl/polska/slaskie/jaworzno', 'PKM Jaworzno', /ZTM GZM.*220/],
     ]) {
       await page.goto(`http://localhost:3000/${path}/`)
       const header = page.locator('#operators')

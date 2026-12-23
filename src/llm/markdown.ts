@@ -409,13 +409,17 @@ export const operatorMarkdown = (
 const cityOperators = (city: CityView, operators: OperatorView[], m: Messages, ctx: Context) => {
   const t = m.CityOperators
   const modeName = (mode: string) => m.TransportModes[mode as keyof Messages['TransportModes']]
-  const exchange = ticketExchange(operators)
+  const exchange = ticketExchange(operators, city)
   const shared = operators.length > 1
   return section(
     2,
     m.Llm.operatorsInCity,
-    shared && `${exchange.separate ? t.separate : t.ownTickets} ${t.checkVehicle}`,
     shared &&
+      (exchange.mutual
+        ? [t.mutual[exchange.mutual.validity], exchange.mutual.note].filter(Boolean).join(' ')
+        : `${exchange.separate ? t.separate : t.ownTickets} ${t.checkVehicle}`),
+    shared &&
+      !exchange.mutual &&
       bullets([
         ...exchange.known.map(({ from, to, validity, note }) =>
           [fmt(t[validity], { from: from.displayName, to: to.displayName }), note && cell(note)]

@@ -411,6 +411,13 @@ export const loadCatalog = (root = contentDir(), templatesRoot = templatesDir())
           `${rel(path.join(operator.dir, OPERATOR_FILES.info))}: an operator cannot be related to itself`,
         )
       }
+      const partner = catalog.operators.get(related.operator)
+      for (const { city } of (partner && related.cities) ?? []) {
+        if (![operator, partner!].every(({ cities }) => cities.some(({ slug }) => slug === city)))
+          problems.push(
+            `${rel(path.join(operator.dir, OPERATOR_FILES.info))}: the ticket rule for "${city}" needs a city that both "${operator.slug}" and "${related.operator}" serve`,
+          )
+      }
     }
 
     for (const [page, name] of Object.entries(operator.info.templates ?? {})) {
