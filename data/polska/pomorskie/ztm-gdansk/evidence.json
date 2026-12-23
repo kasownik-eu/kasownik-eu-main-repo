@@ -586,15 +586,15 @@
       "file": "operator",
       "path": "related[0].ticketValidity",
       "value": "partial",
-      "url": "https://ztm.gda.pl/bilety/zasady-obowiazywania-biletow-w-przejazdach-miedzygminnych,a,3150",
-      "quote": "na całej długości linii 171 i N1 obowiązują bilety emitowane zarówno przez ZTM w Gdańsku jak i ZKM w Gdyni"
+      "url": "https://zkmgdynia.pl/taryfa/przepisy-taryfowe/",
+      "quote": "W strefie taryfowej Sopotu można realizować przejazdy na podstawie biletów ZKM w Gdyni albo ZTM w Gdańsku: 1-przejazdowych, 75-minutowych i 24-godzinnych oraz ważnych wyłącznie w strefie taryfowej Sopotu: miesięcznych i semestralnych."
     },
     {
       "file": "operator",
       "path": "related[0].cities[0].ticketValidity",
       "value": "partial",
-      "url": "https://ztm.gda.pl/bilety/taryfa-obowiazujaca-w-sopocie,a,3023",
-      "quote": "w granicach Sopotu wzajemnie honorowane są przez ZKM w Gdyni i ZTM w Gdańsku następujące rodzaje biletów: - jednorazowe: jednoprzejazdowe 75-minutowe 24-godzinne - okresowe ważne w granicach gminy Sopot W pojazdach ZKM w Gdyni nie są natomiast honorowane bilety sieciowe ZTM w Gdańsku."
+      "url": "https://ztm.gda.pl/bilety/zasady-obowiazywania-biletow-w-przejazdach-miedzygminnych,a,3150",
+      "quote": "na całej długości linii 171 i N1 obowiązują bilety emitowane zarówno przez ZTM w Gdańsku jak i ZKM w Gdyni"
     },
     {
       "file": "operator",

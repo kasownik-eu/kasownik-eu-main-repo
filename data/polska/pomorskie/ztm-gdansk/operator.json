@@ -48,27 +48,27 @@
       "relation": "sharedArea",
       "ticketValidity": "partial",
       "note": {
-        "pl": "Na całej trasie linii 171 i N1 ważne są bilety obu przewoźników, a w granicach Sopotu także ich bilety 1-przejazdowe, 75-minutowe i 24-godzinne. Gdzie indziej kup bilet tego, czyj pojazd jedzie.",
-        "en": "Tickets of both operators are valid along the whole of lines 171 and N1, and within Sopot so are their single-ride, 75-minute and 24-hour tickets. Elsewhere buy the ticket of the operator whose vehicle it is."
+        "pl": "W granicach Sopotu u obu ważne są bilety 1-przejazdowe, 75-minutowe, 24-godzinne i okresowe na Sopot, a na liniach 171 i N1 bilety obu na całej trasie. Poza tym kup bilet tego, czyj pojazd jedzie.",
+        "en": "Within Sopot both accept single-ride, 75-minute, 24-hour and Sopot period tickets, and lines 171 and N1 accept tickets of both along the whole route. Otherwise buy the ticket of the operator whose vehicle it is."
       },
       "coverage": {
         "pl": "Gdańsk, Sopot, Żukowo"
       },
       "cities": [
         {
-          "city": "sopot",
-          "ticketValidity": "partial",
-          "note": {
-            "pl": "W granicach Sopotu u obu ważne są bilety 1-przejazdowe, 75-minutowe, 24-godzinne i okresowe na Sopot. Wyjątek: biletu sieciowego ZTM Gdańsk nie uznaje ZKM Gdynia.",
-            "en": "Within Sopot, single-ride, 75-minute, 24-hour and Sopot period tickets are valid with both. Exception: ZKM Gdynia does not accept the ZTM Gdańsk network ticket."
-          }
-        },
-        {
           "city": "gdansk",
           "ticketValidity": "partial",
           "note": {
-            "pl": "Na całej trasie linii 171 i N1 ważne są bilety obu przewoźników. Na innych liniach kup bilet tego, czyj pojazd jedzie.",
-            "en": "Tickets of both operators are valid along the whole of lines 171 and N1. On other lines buy the ticket of the operator whose vehicle it is."
+            "pl": "Na liniach 171 i N1 ważne są bilety obu przewoźników, na całej trasie. Na innych liniach kup bilet tego, czyj pojazd jedzie.",
+            "en": "Tickets of both operators are valid on lines 171 and N1, along the whole route. On other lines buy the ticket of the operator whose vehicle it is."
+          }
+        },
+        {
+          "city": "zukowo",
+          "ticketValidity": "partial",
+          "note": {
+            "pl": "Na linii 171 ważne są bilety obu przewoźników, na całej trasie. Na innych liniach kup bilet tego, czyj pojazd jedzie.",
+            "en": "Tickets of both operators are valid on line 171, along the whole route. On other lines buy the ticket of the operator whose vehicle it is."
           }
         }
       ]
@@ -157,6 +157,9 @@
     },
     {
       "url": "https://ztm.gda.pl/bilety/zasady-obowiazywania-biletow-w-przejazdach-miedzygminnych,a,3150"
+    },
+    {
+      "url": "https://zkmgdynia.pl/taryfa/przepisy-taryfowe/"
     }
   ],
   "luggageSources": [
