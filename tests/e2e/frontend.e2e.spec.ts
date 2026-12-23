@@ -161,6 +161,22 @@ test.describe('Frontend', () => {
     await context.close()
   })
 
+  test('another language keeps the operator of a shared city, and a mangled link does not break the page', async ({
+    page,
+  }) => {
+    await openSharedCity(page, '/pl/polska/slaskie/katowice/#tickets-pkm-jaworzno')
+    await page.locator('nav a[lang=en]').click()
+    await expect(page).toHaveURL(/\/en\/poland\/silesia\/katowice\/#tickets-pkm-jaworzno$/)
+    await expect(
+      page.getByRole('region', { name: 'Tickets and prices PKM Jaworzno' }),
+    ).toBeInViewport()
+
+    // Another page first: a changed #anchor alone does not load the page again
+    await page.goto('http://localhost:3000/pl/')
+    await openSharedCity(page, '/pl/polska/slaskie/katowice/#100%')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Katowice')
+  })
+
   test('the browser’s search on the page finds the operator that is not shown', async ({
     page,
   }) => {

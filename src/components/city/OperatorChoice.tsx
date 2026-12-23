@@ -33,7 +33,8 @@ export const operatorOf = (element: Element | null | undefined) =>
   element?.closest<HTMLElement>('[data-operator]')?.dataset.operator
 
 const hashTarget = () => {
-  const id = decodeURIComponent(window.location.hash.slice(1))
+  // Not decoded: every anchor is a plain slug, and a mangled link ("#100%") must not throw
+  const id = window.location.hash.slice(1)
   return id ? document.getElementById(id) : null
 }
 
