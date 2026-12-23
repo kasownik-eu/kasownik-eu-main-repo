@@ -829,7 +829,28 @@
     },
     {
       "file": "tickets",
+      "path": "tickets[0].notes.pl",
+      "value": "Czas liczy się od skasowania, możesz się przesiadać. Kup przed wejściem: w pojeździe kartą kupisz tylko bilet elektroniczny, jest tańszy.",
+      "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
+      "quote": "ważny przez 20 minut od momentu skasowania (z możliwością przesiadek)"
+    },
+    {
+      "file": "tickets",
       "path": "tickets[1].notes.pl",
+      "value": "Czas liczy się od skasowania, możesz się przesiadać. Kup przed wejściem: w pojeździe kartą kupisz tylko bilet elektroniczny, jest tańszy.",
+      "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
+      "quote": "Sprzedaż biletów jednorazowych/krótkookresowych elektronicznych odbywa się w wybranych kasownikach (z wyjątkiem biletu „Grupowego”) lub przy wykorzystaniu aplikacji mobilnych"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].notes.pl",
+      "value": "Czas liczy się od skasowania, możesz się przesiadać. Kup przed wejściem: w pojeździe kartą kupisz tylko bilet elektroniczny, jest tańszy.",
+      "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
+      "quote": "ważny przez 40 minut od momentu skasowania (z możliwością przesiadek)"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].notes.pl",
       "value": "Czas liczy się od skasowania, możesz się przesiadać. Kup przed wejściem: w pojeździe kartą kupisz tylko bilet elektroniczny, jest tańszy.",
       "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
       "quote": "Sprzedaż biletów jednorazowych/krótkookresowych elektronicznych odbywa się w wybranych kasownikach (z wyjątkiem biletu „Grupowego”) lub przy wykorzystaniu aplikacji mobilnych"
@@ -839,7 +860,7 @@
       "path": "tickets[2].notes.pl",
       "value": "Czas liczy się od skasowania, możesz się przesiadać. Kup przed wejściem: w pojeździe kartą kupisz tylko bilet elektroniczny, jest tańszy.",
       "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
-      "quote": "Sprzedaż biletów jednorazowych/krótkookresowych elektronicznych odbywa się w wybranych kasownikach (z wyjątkiem biletu „Grupowego”) lub przy wykorzystaniu aplikacji mobilnych"
+      "quote": "ważny przez 120 minut od momentu skasowania (z możliwością przesiadek)"
     }
   ]
 }
