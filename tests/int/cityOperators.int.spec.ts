@@ -252,6 +252,18 @@ describe('an operator’s own page', () => {
     ])
   })
 
+  it('does not leave a joint line among "all" the lines of the other one', () => {
+    const rule = {
+      ...row(b, 'partial'),
+      cities: [
+        { city: 'sopot', ticketValidity: 'partial' as const, note: null, jointLines: ['N1'] },
+      ],
+    }
+    expect(summary(sharedAreas(page([rule], { sopot: shared({ a: ['117', 'N1'] }) })))).toEqual([
+      ['B', 'partial', [['sopot', { except: ['117', 'N1'] }]], ['N1']],
+    ])
+  })
+
   it('says nothing without a shared city, and "not checked" without an entry', () => {
     expect(sharedAreas(page([row(b, 'invalid')], {}))).toEqual([])
     expect(summary(sharedAreas(page([], { katowice: shared() })))).toEqual([

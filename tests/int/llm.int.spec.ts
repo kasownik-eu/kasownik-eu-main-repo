@@ -84,7 +84,7 @@ describe('Markdown twins of the pages', () => {
     expect(sopot).toContain('Do Gdańska lub Gdyni: bilet tego, czyja jest linia')
     expect(sopot).toContain('Linie w tym mieście: 117, 122, 143')
     // Shared with the other operator: nobody's own
-    expect(sopot).toContain('N1: wspólne: bilet dowolnego z nich.')
+    expect(sopot).toContain('N1: bilet dowolnego z nich.')
     expect(sopot).toContain('Linie w tym mieście: pozostałe miejskie')
     expect(twin('pomorskie', 'zukowo')).toContain('Na linii 171: bilet dowolnego z nich')
     expect(twin('pomorskie', 'gdansk')).toContain('Na liniach 171 i N1: bilet dowolnego z nich')

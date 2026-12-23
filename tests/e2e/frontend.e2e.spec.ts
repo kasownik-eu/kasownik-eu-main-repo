@@ -133,7 +133,10 @@ test.describe('Frontend', () => {
     await expect(page.getByRole('region', { name: 'Bilety i cennik ZTM Gdańsk' })).toBeVisible()
     await expect(page.getByRole('region', { name: 'Bilety i cennik ZKM Gdynia' })).toBeHidden()
 
+    // The router writes the URL after the switch: Back before that would leave the page
+    await expect(page).toHaveURL(/#operator-ztm-gdansk$/)
     await page.goBack()
+    await expect(page).toHaveURL(/\/sopot\/$/)
     await expect(page.locator('main [aria-current="true"]')).toHaveCount(0)
 
     // Whoever scrolls on without choosing sees in the bar whose prices they have come to

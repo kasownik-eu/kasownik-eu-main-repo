@@ -151,10 +151,10 @@ export const sharedAreas = (
         lines:
           lines === 'others'
             ? {
+                // With the joint ones: they are not the other one's either
                 except: operators
                   .filter((slug) => slug !== other.slug)
-                  .flatMap((slug) => shared.lines[slug])
-                  .filter((line) => !joint.includes(line)),
+                  .flatMap((slug) => shared.lines[slug]),
               }
             : lines,
       })

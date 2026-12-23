@@ -515,7 +515,7 @@ const cityOperators = (city: CityView, operators: OperatorView[], m: Messages, c
           .join('')
       }),
     ),
-    joint.length > 0 && `${joint.join(', ')}: ${t.joint}.`,
+    joint.length > 0 && `${fmt(t.inCity.joint, { lines: joint.join(', ') })}.`,
   )
 }
 
