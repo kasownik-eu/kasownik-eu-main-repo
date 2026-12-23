@@ -569,8 +569,8 @@
         "en": "24 hours"
       },
       "scope": {
-        "pl": "Cała sieć oraz pociągi KŚ i POLREGIO na obszarze GZM",
-        "en": "Whole network and KŚ and POLREGIO trains in the GZM area"
+        "pl": "Cała sieć oraz pociągi KŚ, KMŁ i POLREGIO na obszarze GZM",
+        "en": "Whole network and KŚ, KMŁ and POLREGIO trains in the GZM area"
       },
       "transportModes": [
         "bus",
@@ -600,8 +600,8 @@
         "en": "30 days"
       },
       "scope": {
-        "pl": "Jedno wybrane miasto (gmina), także pociągi KŚ i POLREGIO w tym mieście",
-        "en": "One chosen city (municipality), also KŚ and POLREGIO trains in it"
+        "pl": "Jedno wybrane miasto (gmina), także pociągi KŚ, KMŁ i POLREGIO w tym mieście",
+        "en": "One chosen city (municipality), also KŚ, KMŁ and POLREGIO trains in it"
       },
       "transportModes": [
         "bus",
@@ -663,8 +663,8 @@
         "en": "30 days"
       },
       "scope": {
-        "pl": "Dwa wybrane, sąsiadujące miasta (gminy), także pociągi KŚ i POLREGIO między nimi",
-        "en": "Two chosen neighbouring cities (municipalities), also KŚ and POLREGIO trains between them"
+        "pl": "Dwa wybrane, sąsiadujące miasta (gminy), także pociągi KŚ, KMŁ i POLREGIO między nimi",
+        "en": "Two chosen neighbouring cities (municipalities), also KŚ, KMŁ and POLREGIO trains between them"
       },
       "transportModes": [
         "bus",
@@ -726,8 +726,8 @@
         "en": "30 days"
       },
       "scope": {
-        "pl": "Cała sieć oraz pociągi KŚ i POLREGIO w 3–6 sąsiadujących miastach GZM",
-        "en": "Whole network and KŚ and POLREGIO trains in 3–6 neighbouring GZM cities"
+        "pl": "Cała sieć oraz pociągi KŚ, KMŁ i POLREGIO w 3–6 sąsiadujących miastach GZM",
+        "en": "Whole network and KŚ, KMŁ and POLREGIO trains in 3–6 neighbouring GZM cities"
       },
       "transportModes": [
         "bus",
@@ -789,8 +789,8 @@
         "en": "30 days"
       },
       "scope": {
-        "pl": "Cała sieć oraz pociągi KŚ i POLREGIO na obszarze GZM",
-        "en": "Whole network and KŚ and POLREGIO trains in the GZM area"
+        "pl": "Cała sieć oraz pociągi KŚ, KMŁ i POLREGIO na obszarze GZM",
+        "en": "Whole network and KŚ, KMŁ and POLREGIO trains in the GZM area"
       },
       "transportModes": [
         "bus",
