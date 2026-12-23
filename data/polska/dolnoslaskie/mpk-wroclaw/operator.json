@@ -32,8 +32,12 @@
   ],
   "currency": "PLN",
   "paymentInfo": {
-    "pl": "gotówka lub karta płatnicza w automatach na przystankach, karta płatnicza lub URBANCARD EP w kasownikach w pojazdach, BLIK, Google Pay i Apple Pay w aplikacji URBANCARD",
-    "en": "cash or payment card at machines at stops, payment card or URBANCARD EP at the validators on board, BLIK, Google Pay and Apple Pay in the URBANCARD app"
+    "pl": "gotówka lub karta płatnicza w automatach na przystankach; w aplikacji URBANCARD BLIK, Google Pay i Apple Pay",
+    "en": "cash or payment card at ticket machines at stops; BLIK, Google Pay and Apple Pay in the URBANCARD app"
+  },
+  "paymentOnBoard": {
+    "pl": "tylko bez gotówki: karta płatnicza lub URBANCARD EP w kasowniku, wybierz bilet na ekranie. Biletu kupionego w ten sposób już nie kasujesz.",
+    "en": "no cash: a payment card or URBANCARD EP at the validator, choose the ticket on its screen. A ticket bought this way needs no validating."
   },
   "hotline": "+48 71 308 50 30",
   "servicePoint": {
@@ -56,6 +60,13 @@
           "en": "Tickets, prices and types (URBANCARD)"
         },
         "url": "https://www.urbancard.pl/bilety-ceny-i-ich-rodzaje"
+      },
+      {
+        "label": {
+          "pl": "Uprawnienia do ulg",
+          "en": "Who travels reduced or free"
+        },
+        "url": "https://www.wroclaw.pl/komunikacja/uprawnienia-do-ulg"
       },
       {
         "label": {
@@ -143,6 +154,9 @@
     },
     {
       "url": "https://www.wroclaw.pl/komunikacja/mpk-wroclaw-ceny-biletow"
+    },
+    {
+      "url": "https://www.wroclaw.pl/komunikacja/uprawnienia-do-ulg"
     }
   ],
   "luggageSources": [

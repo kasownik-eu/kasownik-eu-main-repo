@@ -84,17 +84,65 @@
     "timetables": "Rozkłady jazdy",
     "facts": "Najważniejsze informacje",
     "factModes": "Środki transportu",
-    "factZones": "Liczba stref",
-    "zonesUnknown": "Brak stref",
-    "factPayment": "Płatność",
+    "factNetworkModes": "Środki transportu w całej sieci",
+    "factZones": "Strefy taryfowe",
     "factVerified": "Zweryfikowano",
-    "unknown": "—"
+    "unknown": "—",
+    "zonesUnknown": "brak opisu",
+    "zonesSingle": "jedna, cena nie zależy od strefy",
+    "factHotline": "Infolinia {operator}"
+  },
+  "CityOperators": {
+    "chooser": "Czyja to linia? Wybierz przewoźnika:",
+    "separate": "Każdy przewoźnik ma tu osobne bilety: bilet jednego jest nieważny u drugiego.",
+    "ownTickets": "Każdy przewoźnik ma tu własny cennik.",
+    "checkVehicle": "Zanim kupisz, sprawdź, czyj pojazd jedzie.",
+    "unknown": "Nie mamy jeszcze informacji, czy bilet jednego jest ważny u drugiego. Potwierdź to u przewoźnika.",
+    "valid": "Bilet {from} w pojazdach {to}: ważny.",
+    "partial": "Bilet {from} w pojazdach {to}: ważny częściowo.",
+    "invalid": "Bilet {from} w pojazdach {to}: nieważny.",
+    "lines": "Linie:",
+    "linesHere": "Linie w tym mieście",
+    "mutual": {
+      "valid": "Bilety obu przewoźników są wzajemnie ważne.",
+      "partial": "Bilet jednego przewoźnika nie wszędzie jest ważny u drugiego."
+    },
+    "otherLines": "pozostałe miejskie"
+  },
+  "QuickAnswer": {
+    "tickets": "Bilety jednorazowe",
+    "price": "cena normalna",
+    "allTickets": "Wszystkie bilety i ceny ({count})",
+    "payment": "Płatność",
+    "howToBuy": "Jak kupić krok po kroku",
+    "validation": "Jak skasować",
+    "depends": "zależy od biletu, instrukcja jest przy cenach",
+    "howToValidate": "Kasowanie krok po kroku",
+    "onBoard": "W pojeździe:",
+    "beforeBoarding": "Zanim wsiądziesz:",
+    "boughtOnBoard": {
+      "validated": "jest już skasowany",
+      "check": "sprawdź, czy jest na nim data i godzina skasowania. Jeśli nie, zapytaj kierowcę."
+    }
+  },
+  "SectionNav": {
+    "label": "Na tej stronie",
+    "sections": {
+      "purchase": "Jak kupić",
+      "help": "Kontakt",
+      "tickets": "Ceny",
+      "zones": "Strefy",
+      "cities": "Miasta",
+      "related": "Inni przewoźnicy"
+    },
+    "operators": "Przewoźnicy"
   },
   "PurchaseMethods": {
     "stepsHeading": "Krok po kroku",
+    "variants": "{count, plural, few {# sposoby do wyboru, każdy działa osobno} other {# sposobów do wyboru, każdy działa osobno}}",
     "photosHeading": "Tak to wygląda",
     "title": "Jak kupić bilet i rozpocząć przejazd",
-    "lead": "Wybierz sposób zakupu i naciśnij „Pokaż instrukcję”. Instrukcja otworzy się pod nim.",
+    "lead": "Wybierz sposób zakupu, a pod nim otworzy się instrukcja.",
     "empty": "Brak informacji o sposobach zakupu.",
     "show": "Pokaż instrukcję",
     "hide": "Ukryj instrukcję",
@@ -108,6 +156,11 @@
       "sms": "Zakup przez SMS",
       "other": "Inny sposób"
     },
+    "app": {
+      "operator": "Aplikacja przewoźnika",
+      "thirdParty": "Inne aplikacje"
+    },
+    "onBoard": "w pojeździe",
     "validationKind": {
       "punch": "kasuj w kasowniku",
       "qr": "zeskanuj kod QR w pojeździe",
@@ -128,7 +181,7 @@
   },
   "TicketTabs": {
     "title": "Bilety i cennik",
-    "lead": "Wybierz bilet. Pod każdym zobaczysz, jak go skasować. Ceny dotyczą jednej osoby.",
+    "lead": "Wybierz rodzaj biletu i sprawdź cenę. Przy biletach jest instrukcja, jak je skasować.",
     "tabsLabel": "Rodzaje biletów",
     "tabs": {
       "single": "Jednorazowe",
@@ -158,6 +211,7 @@
     },
     "free": "bezpłatnie",
     "whereToBuy": "Gdzie kupić: {where}",
+    "whereToBuyMostly": "Gdzie kupić (jeśli przy bilecie nie ma inaczej)",
     "validation": {
       "heading": "Jak skasować? Masz bilet:",
       "group": "Rodzaj biletu",
@@ -165,7 +219,9 @@
       "hideSteps": "Ukryj kroki",
       "have": "Masz bilet:",
       "popupTitle": "Jak skasować bilet",
-      "close": "Zamknij"
+      "close": "Zamknij",
+      "groupTitle": "Te same zasady dla {count} biletów",
+      "appliesTo": "Dotyczy tych biletów:"
     },
     "media": {
       "paper": "Papierowy",
@@ -175,12 +231,18 @@
       "vehicle": "Kupiony w pojeździe"
     },
     "empty": "Brak biletów w tej kategorii.",
-    "rules": "Ulgi i zasady",
-    "rulesLink": "Regulamin"
+    "rules": "Zasady przewoźnika",
+    "rulesLink": "Regulamin",
+    "reducedHint": "Cena ulgowa jest tylko dla osób, które mają prawo do ulgi.",
+    "reducedCheck": "Sprawdź, czy je masz: <link>przepisy przewoźnika</link>.",
+    "noteFor": "Dotyczy {count} biletów poniżej:",
+    "priceInNote": "cena w opisie",
+    "priceUnknown": "brak danych o cenie",
+    "reducedList": "Sprawdź, czy je masz: <link>kto jeździ taniej lub za darmo</link>."
   },
   "ZoneInfo": {
     "title": "Strefy",
-    "lead": "Cena biletu zależy od stref, przez które jedziesz.",
+    "lead": "Strefy pokazują, gdzie obowiązuje bilet. Przy każdym bilecie sprawdź, na jakim obszarze jest ważny.",
     "noteTitle": "Ważne",
     "zone": "Strefa",
     "covers": "Obejmuje",
@@ -188,8 +250,8 @@
     "diagramCaption": "Schemat poglądowy, nie w skali.",
     "hub": "Centrum",
     "outsideRoutes": "Poza trasami",
-    "none": "Brak stref",
-    "noneText": "Dla tego przewoźnika nie mamy jeszcze opisu stref."
+    "none": "Nie mamy jeszcze opisu stref",
+    "noneText": "Sprawdź na oficjalnej stronie przewoźnika, czy cena biletu zależy od strefy."
   },
   "SourceFooter": {
     "sources": "Źródła",
@@ -212,8 +274,7 @@
       "neighbourCity": "Sąsiednie miasto",
       "sharedArea": "Wspólny obszar",
       "regional": "Przewoźnik regionalny",
-      "private": "Przewoźnik prywatny",
-      "sameCity": "W tym mieście"
+      "private": "Przewoźnik prywatny"
     },
     "validity": {
       "valid": "Twój bilet jest ważny",
@@ -300,9 +361,9 @@
         "validity1": "20 min",
         "ticket2": "Bilet 24-godzinny",
         "validity2": "24 godz.",
-        "validity": "Ważność",
         "normal": "Normalny",
-        "reduced": "Ulgowy"
+        "reduced": "Ulgowy",
+        "ticket": "Bilet"
       },
       "zones": {
         "label": "Podgląd: schemat trzech stref, Strefa 1, Strefa 2 i Strefa 3, z krótkim opisem każdej",
@@ -374,10 +435,10 @@
     "operator": "Przewoźnik",
     "operatorsInCity": "Przewoźnicy w tym mieście",
     "primaryOperator": "Główny przewoźnik",
-    "otherOperators": "Pozostali przewoźnicy w mieście",
     "operatorContent": "Cennik, kupowanie i strefy: {operator}",
     "unknownPrice": "brak danych",
     "purchaseValidation": "Kasowanie",
+    "purchaseVariants": "To osobne sposoby. Wybierz jeden:",
     "stepBuy": "zakup",
     "stepValidate": "kasowanie",
     "noValidation": "Ten bilet nie wymaga kasowania.",
@@ -392,7 +453,12 @@
     "noZones": "Brak opisu stref dla tego przewoźnika.",
     "singleFare": "Jedna strefa taryfowa: cena nie zależy od strefy.",
     "relatedValidity": "Twój bilet",
-    "rules": "Regulamin"
+    "rules": "Regulamin",
+    "quickPrices": "Bilety jednorazowe (cena normalna)",
+    "fullContent": "Pełny cennik, kupowanie i strefy: {operator}",
+    "paymentOnBoard": "Płatność w pojeździe",
+    "paymentBefore": "Płatność przed wejściem do pojazdu",
+    "concessions": "Kto jeździ taniej lub za darmo (pełna lista przewoźnika)"
   },
   "Game": {
     "title": "Narysuj tor",
@@ -452,5 +518,11 @@
         }
       }
     }
+  },
+  "Seniors": {
+    "title": "Emeryci i seniorzy",
+    "free": "<b>{who}: bezpłatnie.</b> Weź {document}.",
+    "reduced": "<b>{who}: bilet ulgowy.</b> Weź {document}.",
+    "reducedHalf": "<b>{who}: bilet ulgowy za pół ceny.</b> Weź {document}."
   }
 }

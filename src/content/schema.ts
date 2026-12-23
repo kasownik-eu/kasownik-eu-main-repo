@@ -1,6 +1,7 @@
 import { z } from 'zod'
 
 import {
+  concessionFares,
   channelKinds,
   dictionaryParams,
   accessKinds,
@@ -87,6 +88,10 @@ export const operatorFile = z.strictObject({
   zoneCount: z.number().int().nonnegative().nullish(),
   currency: z.string().nullish(),
   paymentInfo: optionalText,
+  // What works once the doors are closed (the reader's label is "On board"): the devices, the driver, and what is not
+  // accepted there. With it `paymentInfo` lists only the ways to pay before boarding: a traveller who reads "cash" and
+  // boards a vehicle that takes none rides without a ticket
+  paymentOnBoard: optionalText,
   hotline: z.string().nullish(),
   servicePoint: optionalText,
   verifiedAt: z.iso.date().nullish(),
@@ -99,6 +104,17 @@ export const operatorFile = z.strictObject({
         ticketValidity: z.enum(ticketValidities),
         note: optionalText,
         coverage: optionalText,
+        // Cities both serve where another rule applies: on the page of such a city it replaces the validity and the note
+        cities: z
+          .array(
+            z.strictObject({
+              city: citySlug,
+              ticketValidity: z.enum(ticketValidities),
+              note: optionalText,
+            }),
+          )
+          .min(1)
+          .nullish(),
       }),
     )
     .nullish(),
@@ -122,8 +138,8 @@ export const operatorFile = z.strictObject({
   blocks: z.array(operatorBlockSchema).nullish(),
 })
 
-// The cities this operator serves. A city may be listed by several operators; `primary` picks whose content
-// fills the city page (default: the first operator by name)
+// The cities this operator serves. A city may be listed by several operators; `primary` picks whose full content
+// fills the city page (default: the first operator by name). All of them share its header
 export const citiesFile = z.array(
   z.strictObject({
     // The URL segment /<country>/<voivodeship>/<slug>; a namesake in the same voivodeship gets `_2`, `_3`…
@@ -132,6 +148,9 @@ export const citiesFile = z.array(
     // Defaults to the operator's voivodeship (folder); set it for carriers crossing voivodeship borders
     voivodeship: slug.optional(),
     primary: z.boolean().optional(),
+    // Only for a city shared with another operator: every line this operator runs there, as written on the vehicle. It
+    // tells a traveller whose vehicle has come, so it is the complete list from the operator's page or nothing
+    lines: z.array(z.string().trim().min(1).max(8)).min(1).optional(),
   }),
 )
 
@@ -188,7 +207,8 @@ export const evidenceFile = z.strictObject({
   facts: z.array(
     z.strictObject({
       file: z.enum(evidenceFiles),
-      // Where the value sits in that file, e.g. `tickets[3].priceNormal`, `luggage[0].fee`, `purchase[1].type`
+      // Where the value sits in that file, e.g. `tickets[3].priceNormal`, `luggage[0].fee`, `purchase[1].type`,
+      // `cities[2].lines[0]`
       path: z.string().min(1),
       value: z.union([z.string(), z.number(), z.boolean()]),
       url: z.url(),
@@ -254,6 +274,25 @@ export const ticketsFile = z.strictObject({
         whereToBuy: optionalText,
       }),
     )
+    .nullish(),
+  // Who rides cheaper. A reduced price alone says "for those entitled" and leaves the reader guessing
+  concessions: z
+    .strictObject({
+      // The operator's own list of who may travel free or reduced, and with which document
+      url: z.url(),
+      // Older people: one row per rule, as the operator words it (an age, or a pension plus a card)
+      seniors: z
+        .array(
+          z.strictObject({
+            who: localizedText,
+            fare: z.enum(concessionFares),
+            // What to carry, in the accusative after "take"
+            document: localizedText,
+          }),
+        )
+        .min(1)
+        .max(4),
+    })
     .nullish(),
   rulesNote: optionalText,
   rulesUrl: url,

@@ -91,6 +91,15 @@
     "primary": true
   },
   {
+    "slug": "jaworzno",
+    "name": {
+      "pl": "Jaworzno"
+    },
+    "lines": [
+      "220"
+    ]
+  },
+  {
     "slug": "knurow",
     "name": {
       "pl": "Knurów"

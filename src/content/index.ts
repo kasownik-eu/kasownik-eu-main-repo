@@ -9,6 +9,7 @@ import {
 } from '@/search/config'
 
 import {
+  type ChannelKind,
   defaultLocale,
   type locales,
   type LogoBackground,
@@ -87,14 +88,35 @@ export type OperatorSummary = {
   cities: CityRef[]
 }
 
-export type PurchaseMethodView = Omit<Localized<PurchaseFile[number]>, 'photos' | 'steps'> & {
-  // Own steps or the dictionary channels' steps (these may carry `links`)
-  steps?: ChannelStep[] | null
+// One complete way through buying a ticket and starting the ride
+export type PurchaseFlowView = {
+  // Titles of the dictionary channels it describes (several when their steps are the same); empty for the method's own
+  // steps
+  titles: string[]
+  steps: ChannelStep[]
+}
+export type PurchaseMethodView = Omit<
+  Localized<PurchaseFile[number]>,
+  'photos' | 'steps' | 'channels' | 'params'
+> & {
+  // One flow per dictionary channel. They are alternatives (a machine at the stop OR on board, one tap OR Start/Stop):
+  // never join them into one numbered list, or a rider would follow two ways to pay one after the other
+  flows: PurchaseFlowView[]
+  // Whose app it is, set only when the operator has both kinds, so two "Mobile app" methods can be told apart
+  app: 'operator' | 'thirdParty' | null
+  // Every flow happens inside the vehicle (validator, machine on board, driver). With only some of them on board the
+  // method says nothing: next to "validate in the validator" it would send the buyer of an already validated ticket there
+  onBoard: boolean
   photos: { image: MediaView; caption: string; alt: string | null }[]
 }
+const onBoardKind = (key: string) =>
+  key === 'vehicle-validated' ? 'validated' : key === 'vehicle-check-validation' ? 'check' : null
+
 // How a ride is started with a ticket on one form of it, from the dictionary pair the ticket names
 export type TicketValidationView = {
   type: TicketMediaType
+  // Only for a ticket bought in the vehicle: is it validated at purchase, or must the passenger check that
+  onBoard: 'validated' | 'check' | null
   action: string
   when: string | null
   steps: string[]
@@ -109,6 +131,7 @@ export type TicketMediaView = Omit<
   photo: { image: MediaView; caption: string; alt: string | null } | null
 }
 export type LuggageView = Localized<NonNullable<TicketsFile['luggage']>[number]>
+export type ConcessionsView = Localized<NonNullable<TicketsFile['concessions']>>
 export type ZonesView = Localized<ZonesFile>
 export type ZonesEnabledView = Extract<ZonesView, { enabled: true }>
 export type RelatedView = Omit<
@@ -130,6 +153,7 @@ export type OperatorView = OperatorSummary & {
   zoneCount: number | null
   currency: string
   paymentInfo: string | null
+  paymentOnBoard: string | null
   hotline: string | null
   servicePoint: string | null
   verifiedAt: string | null
@@ -138,6 +162,7 @@ export type OperatorView = OperatorSummary & {
   // How a ride is started with each form of ticket
   ticketMedia: TicketMediaView[]
   luggage: LuggageView[]
+  concessions: ConcessionsView | null
   rulesNote: string | null
   rulesUrl: string | null
   zones: ZonesView | null
@@ -152,6 +177,10 @@ export type OperatorView = OperatorSummary & {
 export type CityView = CityRef & {
   // Primary operator first
   operators: string[]
+  // The operator marked `primary`, null when none is: then none may be called the main one
+  primary: string | null
+  // Operator slug -> all its lines in this city (cities.json `lines`), for the operators that give them
+  lines: Record<string, string[]>
   // The latest `verifiedAt` of its operators (the date the data was last checked against the official pages)
   verifiedAt: string | null
 }
@@ -223,10 +252,69 @@ const summary = (operator: RawOperator, locale: Locale): OperatorSummary => {
   }
 }
 
+const ON_BOARD = new Set<ChannelKind>(['contactless', 'driver', 'machine-vehicle'])
+
+// Channels with word-for-word the same steps (the operator's office and a partner's shop) are one flow with both titles,
+// not two ways to choose from
+const mergeSameFlows = (flows: PurchaseFlowView[]): PurchaseFlowView[] => {
+  const bySteps = new Map<string, PurchaseFlowView>()
+  for (const { titles, steps } of flows) {
+    const key = JSON.stringify(steps)
+    const same = bySteps.get(key)
+    bySteps.set(key, { titles: [...(same?.titles ?? []), ...titles], steps })
+  }
+  return [...bySteps.values()]
+}
+
+const purchaseMethods = (operator: RawOperator, locale: Locale): PurchaseMethodView[] => {
+  const { dictionary } = getCatalog()
+  const byKey = new Map(dictionary.channels.map((entry) => [entry.key, entry]))
+  const channelsOf = (method: PurchaseFile[number]) =>
+    (method.channels ?? []).flatMap((key) => byKey.get(key) ?? [])
+  const appOf = (method: PurchaseFile[number]) => {
+    if (method.type !== 'app') return null
+    const kinds = new Set(channelsOf(method).map((entry) => entry.channel))
+    if (kinds.size !== 1) return null
+    return kinds.has('app-operator')
+      ? 'operator'
+      : kinds.has('app-third-party')
+        ? 'thirdParty'
+        : null
+  }
+  const apps = new Set(operator.purchase.map(appOf))
+  const bothApps = apps.has('operator') && apps.has('thirdParty')
+
+  return operator.purchase.map((method) => {
+    const { photos, steps, channels: _keys, params, ...rest } = method
+    const channels = channelsOf(method)
+    return {
+      ...localize(rest, locale),
+      flows: channels.length
+        ? mergeSameFlows(
+            channels.map((channel) => ({
+              titles: [channel.title[locale]],
+              steps: resolveChannel(channel, params, dictionary.glossary, locale),
+            })),
+          )
+        : steps?.length
+          ? [{ titles: [], steps: localize(steps, locale) }]
+          : [],
+      app: bothApps ? appOf(method) : null,
+      onBoard: channels.length
+        ? channels.every((channel) => ON_BOARD.has(channel.channel))
+        : method.type === 'driver',
+      photos: (photos ?? []).map((photo) => ({
+        image: media(operator, photo.image, locale)!,
+        caption: pickLocale(photo.caption, locale),
+        alt: text(photo.alt, locale),
+      })),
+    }
+  })
+}
+
 const view = (operator: RawOperator, locale: Locale): OperatorView => {
   const { info, tickets, zones } = operator
   const { operators, dictionary } = getCatalog()
-  const channels = new Map(dictionary.channels.map((entry) => [entry.key, entry]))
   const pairs = new Map(dictionary.pairs.map((entry) => [entry.key, entry]))
 
   return {
@@ -240,34 +328,19 @@ const view = (operator: RawOperator, locale: Locale): OperatorView => {
     zoneCount: info.zoneCount ?? null,
     currency: info.currency || 'PLN',
     paymentInfo: text(info.paymentInfo, locale),
+    paymentOnBoard: text(info.paymentOnBoard, locale),
     hotline: info.hotline ?? null,
     servicePoint: text(info.servicePoint, locale),
     verifiedAt: info.verifiedAt ?? null,
-    purchaseMethods: operator.purchase.map(({ photos, ...method }) => ({
-      ...localize(method, locale),
-      // Dictionary channels give the steps; a method with its own `steps` keeps them
-      ...(method.channels?.length
-        ? {
-            steps: method.channels.flatMap((key) => {
-              const channel = channels.get(key)
-              return channel
-                ? resolveChannel(channel, method.params, dictionary.glossary, locale)
-                : []
-            }),
-          }
-        : {}),
-      photos: (photos ?? []).map((photo) => ({
-        image: media(operator, photo.image, locale)!,
-        caption: pickLocale(photo.caption, locale),
-        alt: text(photo.alt, locale),
-      })),
-    })),
+    purchaseMethods: purchaseMethods(operator, locale),
     tickets: (tickets?.tickets ?? []).map((ticket) => ({
       ...localize(ticket, locale),
       validation: (ticket.pairs ?? []).flatMap((key) => {
         const pair = pairs.get(key)
         const resolved = pair && resolvePair(pair, pairs, locale)
-        return pair && resolved ? [{ type: pair.medium, ...resolved }] : []
+        return pair && resolved
+          ? [{ type: pair.medium, onBoard: onBoardKind(pair.basedOn ?? pair.key), ...resolved }]
+          : []
       }),
     })),
     ticketMedia: (tickets?.media ?? []).map(({ photo, ...item }) => ({
@@ -281,6 +354,7 @@ const view = (operator: RawOperator, locale: Locale): OperatorView => {
         : null,
     })),
     luggage: localize(tickets?.luggage ?? [], locale),
+    concessions: tickets?.concessions ? localize(tickets.concessions, locale) : null,
     rulesNote: text(tickets?.rulesNote, locale),
     rulesUrl: tickets?.rulesUrl ?? null,
     zones: zones ? localize(zones, locale) : null,
@@ -340,6 +414,8 @@ export const getCity = (params: CityParams, locale: Locale): CityView | null => 
   return {
     ...cityRef(city, locale),
     operators: city.operators,
+    primary: city.primary,
+    lines: city.lines,
     verifiedAt: dates.length ? dates.reduce((a, b) => (a > b ? a : b)) : null,
   }
 }

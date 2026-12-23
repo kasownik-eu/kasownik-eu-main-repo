@@ -427,6 +427,20 @@
       "value": 122,
       "url": "https://pop.mzkopole.pl/gdzie-kupisz-bilet/cennik-biletow/",
       "quote": "Bilet wakacyjny szkolny imienny pozamiejski uprawnia jedną, wskazaną z imienia i nazwiska osobę – ucznia szkoły podstawowej lub ponadpodstawowej nie dłużej niż do ukończenia 24 lat, do dowolnej liczby przejazdów środkami miejskiego transportu zbiorowego w okresie od 1 lipca do 31 sierpnia danego roku na wszystkich liniach dziennych. | | 122,00"
+    },
+    {
+      "file": "operator",
+      "path": "paymentOnBoard.pl",
+      "value": "biletomat w środkowej części każdego autobusu, tylko karta płatnicza i tylko bilet jednorazowy. Kupiony bilet od razu skasuj.",
+      "url": "https://pop.mzkopole.pl/gdzie-kupisz-bilet/",
+      "quote": "W każdym autobusie (w centralnej części) znajduje się biletomat mobilny"
+    },
+    {
+      "file": "operator",
+      "path": "paymentInfo.pl",
+      "value": "gotówka, karta płatnicza i BLIK w biletomatach na przystankach i w kasach MZK; szybki przelew i BLIK w e-sklepie Opolki; aplikacje",
+      "url": "https://pop.mzkopole.pl/gdzie-kupisz-bilet/",
+      "quote": "Biletomaty stacjonarne obsługują płatność: kartami płatniczymi; Blikiem; gotówką."
     }
   ]
 }

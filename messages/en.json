@@ -84,17 +84,65 @@
     "timetables": "Timetables",
     "facts": "Key facts",
     "factModes": "Transport modes",
-    "zonesUnknown": "No zones",
-    "factZones": "Number of zones",
-    "factPayment": "Payment",
+    "factNetworkModes": "Transport in the whole network",
+    "factZones": "Fare zones",
     "factVerified": "Verified",
-    "unknown": "—"
+    "unknown": "—",
+    "zonesUnknown": "not described yet",
+    "zonesSingle": "one, the price does not depend on the zone",
+    "factHotline": "{operator} helpline"
+  },
+  "CityOperators": {
+    "chooser": "Whose line is it? Choose the operator:",
+    "separate": "Each operator here has its own tickets: one operator's ticket is not valid with another.",
+    "ownTickets": "Each operator here has its own price list.",
+    "checkVehicle": "Check whose vehicle it is before you buy.",
+    "unknown": "We do not know yet whether one operator's ticket is valid with the other. Confirm it with the operator.",
+    "valid": "{from} ticket on {to} vehicles: valid.",
+    "partial": "{from} ticket on {to} vehicles: partly valid.",
+    "invalid": "{from} ticket on {to} vehicles: not valid.",
+    "lines": "Lines:",
+    "linesHere": "Lines in this city",
+    "mutual": {
+      "valid": "Tickets of both operators are valid with each other.",
+      "partial": "A ticket of one operator is not valid everywhere with the other."
+    },
+    "otherLines": "all other city lines"
+  },
+  "QuickAnswer": {
+    "tickets": "Single tickets",
+    "price": "standard price",
+    "allTickets": "All tickets and prices ({count})",
+    "payment": "Payment",
+    "howToBuy": "How to buy, step by step",
+    "validation": "How to validate",
+    "depends": "depends on the ticket, see the instructions next to the prices",
+    "howToValidate": "Validating, step by step",
+    "onBoard": "On board:",
+    "beforeBoarding": "Before boarding:",
+    "boughtOnBoard": {
+      "validated": "it is already validated",
+      "check": "check that it shows the date and time of validation. If not, ask the driver."
+    }
+  },
+  "SectionNav": {
+    "label": "On this page",
+    "sections": {
+      "purchase": "How to buy",
+      "help": "Contact",
+      "tickets": "Prices",
+      "zones": "Zones",
+      "cities": "Cities",
+      "related": "Other operators"
+    },
+    "operators": "Operators"
   },
   "PurchaseMethods": {
     "stepsHeading": "Step by step",
+    "variants": "{count, plural, other {# ways to choose from, each works on its own}}",
     "photosHeading": "What it looks like",
     "title": "How to buy a ticket and start your ride",
-    "lead": "Choose a way to buy and press “Show instructions”. The instructions open right below it.",
+    "lead": "Choose a way to buy and its instructions open right below.",
     "empty": "No information about ways to buy tickets.",
     "show": "Show instructions",
     "hide": "Hide instructions",
@@ -108,6 +156,11 @@
       "sms": "Buy by SMS",
       "other": "Other way"
     },
+    "app": {
+      "operator": "The operator's app",
+      "thirdParty": "Other apps"
+    },
+    "onBoard": "on board",
     "validationKind": {
       "punch": "validate in the validator",
       "qr": "scan the QR code on board",
@@ -127,8 +180,8 @@
     "photoAlt": "Validation photo {index} of {count}"
   },
   "TicketTabs": {
-    "title": "Tickets and fares",
-    "lead": "Choose a ticket. Under each one you will see how to validate it. Prices are per person.",
+    "title": "Tickets and prices",
+    "lead": "Choose the type of ticket and check the price. The tickets come with instructions on how to validate them.",
     "tabsLabel": "Ticket types",
     "tabs": {
       "single": "Single",
@@ -158,6 +211,7 @@
     },
     "free": "free",
     "whereToBuy": "Where to buy: {where}",
+    "whereToBuyMostly": "Where to buy (unless the ticket says otherwise)",
     "validation": {
       "heading": "How to validate? Your ticket is:",
       "group": "Ticket form",
@@ -165,7 +219,9 @@
       "hideSteps": "Hide steps",
       "have": "You have:",
       "popupTitle": "How to validate the ticket",
-      "close": "Close"
+      "close": "Close",
+      "groupTitle": "The same steps for {count} tickets",
+      "appliesTo": "Applies to these tickets:"
     },
     "media": {
       "paper": "Paper",
@@ -175,12 +231,18 @@
       "vehicle": "Bought on board"
     },
     "empty": "No tickets in this category.",
-    "rules": "Discounts and rules",
-    "rulesLink": "Regulations"
+    "rules": "Operator’s rules",
+    "rulesLink": "Regulations",
+    "reducedHint": "The reduced price is only for people entitled to a discount.",
+    "reducedCheck": "Check whether you are: <link>operator’s rules</link>.",
+    "noteFor": "Applies to the {count} tickets below:",
+    "priceInNote": "price in the note",
+    "priceUnknown": "price not known",
+    "reducedList": "Check whether you do: <link>who travels free or reduced</link>."
   },
   "ZoneInfo": {
     "title": "Zones",
-    "lead": "The ticket price depends on the zones you travel through.",
+    "lead": "Zones show where a ticket is valid. Check the area given next to each ticket.",
     "noteTitle": "Good to know",
     "zone": "Zone",
     "covers": "Covers",
@@ -188,8 +250,8 @@
     "diagramCaption": "Schematic, not to scale.",
     "hub": "Centre",
     "outsideRoutes": "Outside the routes",
-    "none": "No zones",
-    "noneText": "We have no zone description for this operator yet."
+    "none": "We have no zone description yet",
+    "noneText": "Check on the operator’s official website whether the ticket price depends on the zone."
   },
   "SourceFooter": {
     "sources": "Sources",
@@ -212,8 +274,7 @@
       "neighbourCity": "Neighbouring city",
       "sharedArea": "Shared area",
       "regional": "Regional operator",
-      "private": "Private operator",
-      "sameCity": "In this city"
+      "private": "Private operator"
     },
     "validity": {
       "valid": "Your ticket is valid",
@@ -300,9 +361,9 @@
         "validity1": "20 min",
         "ticket2": "24-hour ticket",
         "validity2": "24 h",
-        "validity": "Validity",
         "normal": "Standard",
-        "reduced": "Reduced"
+        "reduced": "Reduced",
+        "ticket": "Ticket"
       },
       "zones": {
         "label": "Preview: a diagram of three zones, Zone 1, Zone 2 and Zone 3, each with a short description",
@@ -374,10 +435,10 @@
     "operator": "Operator",
     "operatorsInCity": "Operators in this city",
     "primaryOperator": "Main operator",
-    "otherOperators": "Other operators in the city",
     "operatorContent": "Fares, how to buy and zones: {operator}",
-    "unknownPrice": "n/a",
+    "unknownPrice": "not stated",
     "purchaseValidation": "Validation",
+    "purchaseVariants": "These are separate ways. Choose one:",
     "stepBuy": "buy",
     "stepValidate": "validate",
     "noValidation": "This ticket does not need validating.",
@@ -392,7 +453,12 @@
     "noZones": "No zone description for this operator yet.",
     "singleFare": "One fare area: the price does not depend on the zone.",
     "relatedValidity": "Your ticket",
-    "rules": "Regulations"
+    "rules": "Regulations",
+    "quickPrices": "Single tickets (normal price)",
+    "fullContent": "Full price list, buying and zones: {operator}",
+    "paymentOnBoard": "Payment on board",
+    "paymentBefore": "Payment before boarding",
+    "concessions": "Who travels reduced or free (the operator’s full list)"
   },
   "Game": {
     "title": "Draw a track",
@@ -452,5 +518,11 @@
         }
       }
     }
+  },
+  "Seniors": {
+    "title": "Pensioners and seniors",
+    "free": "<b>{who}: free.</b> Take {document}.",
+    "reduced": "<b>{who}: reduced ticket.</b> Take {document}.",
+    "reducedHalf": "<b>{who}: reduced ticket at half price.</b> Take {document}."
   }
 }

@@ -4,6 +4,45 @@ Changes of Kasownik.eu, newest first. A GitHub workflow adds the entries of ever
 its commit messages (see "Commit messages" in [README.md](README.md)). Do not add entries by hand. Entries up to
 2026-12-10 were reconstructed from the git history.
 
+## 2026-12-23
+
+### Modified existing operators
+
+- **polska/ztm-warszawa**: paper tickets are validated at the platform gate in the metro
+- **polska/ztm-gzm**: added Jaworzno, marked tickets as not valid on PKM Jaworzno buses, added KMŁ trains to the period tickets
+- **polska/pkm-jaworzno**: added its lines in Jaworzno, Katowice, Mysłowice and Sosnowiec, marked tickets as not valid on Transport GZM
+- **polska/ztm-gzm**: added line 220, the only one it runs in Jaworzno
+- **polska/ztm-gdansk**: added which tickets are valid with ZKM Gdynia in Sopot and on lines 171 and N1
+- **polska/zkm-gdynia**: added which tickets are valid with ZTM Gdańsk in Sopot and on lines 171 and N1
+- **polska/ztm-gdansk**: the note on tickets shared with ZKM Gdynia says what to buy outside Sopot, added the rule for Żukowo
+- **polska/zkm-gdynia**: added its lines in Gdańsk and Żukowo, the note on tickets shared with ZTM Gdańsk says what to buy outside Sopot
+- **polska/ztm-gzm**: drivers sell no tickets and vehicles take no cash, rules for pensioners, how paper tickets count time
+- **polska/pkm-jaworzno**: paying on board, rules for pensioners, which cities make two or three areas (Katowice - Jaworzno is three)
+- **polska/ztm-gdansk**: paying on board, rules for pensioners, lines in Sopot and Żukowo, shorter ticket rules shared with ZKM Gdynia
+- **polska/zkm-gdynia**: tickets from the driver are two joined reduced ones and both need validating without a discount, paying on board, rules for pensioners
+- **polska/mpk-wroclaw**: free rides from the age of 65, rules for pensioners, paying on board without cash
+- **polska/mpk-krakow**: rules for pensioners, paying on board as the sign on the door says
+- **polska/mzk-opole**: ticket machines on buses take only cards and sell only single tickets
+- **polska/ztm-gzm**: sources for how long paper tickets are valid and that changes are allowed
+- **polska/pkm-jaworzno**: source for the route between Jaworzno and Katowice through Sosnowiec and Mysłowice
+- **polska/mpk-wroclaw**: source for tickets on board not being sold for cash
+
+### Other changes
+
+- **feat**: price list with ticket notes in place of one card per ticket
+- **feat**: jump navigation on operator and city pages
+- **feat**: prices, payment and how to validate on the first screen of an operator
+- **feat**: cities.json can list the lines an operator runs in a city shared with another one
+- **feat**: a city with several operators shows whose vehicle it is and each operator's prices side by side
+- **feat**: operators that share a city can share some tickets there, with a rule per city
+- **feat**: city and operator pages say how to pay inside the vehicle, what pensioners pay and with which document, whose line it is and which company to ring; larger text in the header, nothing cut off at 200% text size
+- **fix**: separate ways to buy a ticket are no longer one numbered list
+- **fix**: operators whose zones are not described yet no longer say "no zones"
+- **fix**: long price lists on phones link down to how to validate the ticket
+- **fix**: notes, places of sale and prices in the price list are where the reader looks for them
+- **fix**: a link into a closed ticket tab moves the keyboard focus there
+- **fix**: prices, zone tables and instructions are readable on a phone with text enlarged to 200%
+
 ## 2026-12-11
 
 ### Other changes

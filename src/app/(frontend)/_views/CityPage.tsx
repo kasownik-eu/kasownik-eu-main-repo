@@ -24,7 +24,7 @@ const cityTitle = (
     ? t('cityTitleInRegion', { city: city.name, region: city.region })
     : t('cityTitle', { city: city.name })
 
-// The city is an entry point: the primary operator's content and template fill it, other operators show as related
+// The city is an entry point: all its operators share the header, the primary one's content and template fill the rest
 export const cityPage = (locale: Locale) => ({
   generateStaticParams: () => getCityParams(locale),
 
@@ -72,7 +72,10 @@ export const cityPage = (locale: Locale) => ({
             name: cityTitle(tMeta, city, locale),
             verifiedAt: city.verifiedAt, // as article:modified_time and the sitemap: the latest of its operators
             about: { type: 'City', name: city.name },
-            sources: operator.sources?.items?.map((item) => item.url),
+            // The header quotes prices of every operator
+            sources: [operator, ...sameCity].flatMap(
+              ({ sources }) => sources?.items?.map((item) => item.url) ?? [],
+            ),
             // The same trail as the visible breadcrumbs (the country step links to the same list)
             breadcrumbs: [
               { name: t('cities'), url: pageUrl({ pathname: '/cities' }, locale) },

@@ -622,6 +622,84 @@
         }
       ]
     },
+    "concessions": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "seniors": {
+              "minItems": 1,
+              "maxItems": 4,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "who": {
+                    "type": "object",
+                    "properties": {
+                      "pl": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "en": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "pl"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "fare": {
+                    "type": "string",
+                    "enum": [
+                      "free",
+                      "reduced"
+                    ]
+                  },
+                  "document": {
+                    "type": "object",
+                    "properties": {
+                      "pl": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "en": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "pl"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "who",
+                  "fare",
+                  "document"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "url",
+            "seniors"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
     "rulesNote": {
       "anyOf": [
         {

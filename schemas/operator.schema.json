@@ -242,6 +242,30 @@
         }
       ]
     },
+    "paymentOnBoard": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "pl": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "pl"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
     "hotline": {
       "type": [
         "string",
@@ -354,6 +378,63 @@
                       "pl"
                     ],
                     "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "cities": {
+                "anyOf": [
+                  {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "city": {
+                          "type": "string",
+                          "pattern": "^([a-z0-9]+(?:-[a-z0-9]+)*)(?:_([2-9]|[1-9]\\d+))?$"
+                        },
+                        "ticketValidity": {
+                          "type": "string",
+                          "enum": [
+                            "valid",
+                            "partial",
+                            "invalid"
+                          ]
+                        },
+                        "note": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "pl": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "en": {
+                                  "type": "string",
+                                  "minLength": 1
+                                }
+                              },
+                              "required": [
+                                "pl"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "city",
+                        "ticketValidity"
+                      ],
+                      "additionalProperties": false
+                    }
                   },
                   {
                     "type": "null"

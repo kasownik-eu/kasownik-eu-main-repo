@@ -4,7 +4,33 @@
     "name": {
       "pl": "Jaworzno"
     },
-    "primary": true
+    "primary": true,
+    "lines": [
+      "A",
+      "E",
+      "J",
+      "N1",
+      "S",
+      "303",
+      "304",
+      "305",
+      "307",
+      "311",
+      "312",
+      "314",
+      "319",
+      "322",
+      "326",
+      "328",
+      "344",
+      "350",
+      "367",
+      "369",
+      "370",
+      "372",
+      "373",
+      "374"
+    ]
   },
   {
     "slug": "chrzanow",
@@ -17,18 +43,35 @@
     "slug": "katowice",
     "name": {
       "pl": "Katowice"
-    }
+    },
+    "lines": [
+      "A",
+      "E",
+      "J"
+    ]
   },
   {
     "slug": "myslowice",
     "name": {
       "pl": "Mysłowice"
-    }
+    },
+    "lines": [
+      "E",
+      "J",
+      "350"
+    ]
   },
   {
     "slug": "sosnowiec",
     "name": {
       "pl": "Sosnowiec"
-    }
+    },
+    "lines": [
+      "A",
+      "E",
+      "J",
+      "S",
+      "350"
+    ]
   }
 ]

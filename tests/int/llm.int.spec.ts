@@ -7,6 +7,7 @@ import {
   getOperatorParams,
   type OperatorView,
 } from '@/content'
+import { quickTickets } from '@/components/city/ticketGroups'
 import { cityMarkdown, llmsTxt, operatorMarkdown, type Context, type Linker } from '@/llm/markdown'
 
 const links: Linker = {
@@ -50,11 +51,67 @@ describe('Markdown twins of the pages', () => {
         const list = city.operators.map((slug) => getOperator(slug, locale)!)
         const md = cityMarkdown(city, list, ctx(locale))
         expect(md.startsWith(`# ${city.name}`)).toBe(true)
-        expect(md).toContain(`(${locale === 'pl' ? 'Główny przewoźnik' : 'Main operator'})`)
-        expect(md).toContain(list[0].displayName)
+        // With several operators, only the one the data marks as primary is called the main one
+        expect(md.includes(`(${locale === 'pl' ? 'Główny przewoźnik' : 'Main operator'})`)).toBe(
+          list.length === 1 || city.primary !== null,
+        )
+        expect(md).not.toMatch(/undefined|\[object|NaN|\{\w+\}/)
+        for (const operator of list) {
+          expect(md).toContain(operator.displayName)
+          const [first] = quickTickets(operator.tickets).tickets
+          expect(md).toContain(first.name)
+        }
       }
     })
   }
+
+  it('says whose tickets are valid where, and which lines are whose, in a city of two operators', () => {
+    const twin = (
+      voivodeship: string,
+      slug: string,
+      edit = (operator: OperatorView): OperatorView => operator,
+    ) => {
+      const city = getCity({ country: 'polska', voivodeship, city: slug }, 'pl')!
+      const list = city.operators.map((operator) => edit(getOperator(operator, 'pl')!))
+      return cityMarkdown(city, list, ctx('pl'))
+    }
+    const katowice = twin('slaskie', 'katowice')
+    expect(katowice).toContain('bilet jednego jest nieważny u drugiego')
+    expect(katowice).toContain('Linie w tym mieście: A, E, J')
+    expect(twin('slaskie', 'jaworzno')).toContain('Linie w tym mieście: 220')
+    // Each city of the Tri-City has its own rule
+    const sopot = twin('pomorskie', 'sopot')
+    expect(sopot).toContain('Do Gdańska lub Gdyni: bilet tego, czyja jest linia')
+    expect(sopot).toContain('Linie w tym mieście: 117, 122, 143, N1')
+    expect(sopot).toContain('Linie w tym mieście: pozostałe miejskie')
+    expect(twin('pomorskie', 'zukowo')).toContain('Na linii 171: bilet dowolnego z nich')
+    expect(twin('pomorskie', 'gdansk')).toContain('Na liniach 171 i N1: bilet dowolnego z nich')
+    // Without an entry in the data nothing is claimed
+    const unknown = twin('pomorskie', 'sopot', (operator) => ({ ...operator, related: [] }))
+    expect(unknown).toContain('Nie mamy jeszcze informacji')
+    expect(unknown).not.toContain('nieważny')
+    // GZM meets PKM Jaworzno in Katowice, not in Gliwice
+    expect(twin('slaskie', 'gliwice')).not.toContain('PKM Jaworzno')
+  })
+
+  it('says how to pay on board, and what pensioners pay with which document, for every operator of a city', () => {
+    const city = getCity({ country: 'polska', voivodeship: 'slaskie', city: 'katowice' }, 'pl')!
+    const list = city.operators.map((operator) => getOperator(operator, 'pl')!)
+    const md = cityMarkdown(city, list, ctx('pl'))
+    for (const operator of list) {
+      expect(md).toContain(`Płatność w pojeździe: ${operator.paymentOnBoard}`)
+      for (const { who, document } of operator.concessions!.seniors) {
+        expect(md).toContain(`**${who}: `)
+        expect(md).toContain(`Weź ${document}.`)
+      }
+      expect(md).toContain(operator.concessions!.url)
+    }
+    // An operator without them claims nothing
+    const bare = list.map((operator) => ({ ...operator, paymentOnBoard: null, concessions: null }))
+    const without = cityMarkdown(city, bare, ctx('pl'))
+    expect(without).not.toContain('Płatność w pojeździe')
+    expect(without).not.toContain('Emeryci i seniorzy')
+  })
 
   it('says that sample data is made up', () => {
     const operator: OperatorView = { ...operators('en')[0], sampleData: true }

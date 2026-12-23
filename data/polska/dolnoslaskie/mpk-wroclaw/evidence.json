@@ -777,6 +777,34 @@
       "value": "kartę URBANCARD",
       "url": "https://www.wroclaw.pl/komunikacja/urbancard",
       "quote": "Od maja 2010 działa we Wrocławiu system dystrybucji biletów z elektroniczną Wrocławską Kartą Miejską URBANCARD."
+    },
+    {
+      "file": "operator",
+      "path": "paymentOnBoard.pl",
+      "value": "tylko bez gotówki: karta płatnicza lub URBANCARD EP w kasowniku, wybierz bilet na ekranie. Biletu kupionego w ten sposób już nie kasujesz.",
+      "url": "https://www.wroclaw.pl/komunikacja/mpk-wroclaw-ceny-biletow",
+      "quote": "Bilet w kasowniku w pojeździe można kupić za pomocą karty URBANCARD EP (na Elektronicznej Portmonetce) lub karty płatniczej z funkcją zbliżeniową."
+    },
+    {
+      "file": "operator",
+      "path": "paymentOnBoard.pl",
+      "value": "tylko bez gotówki: karta płatnicza lub URBANCARD EP w kasowniku, wybierz bilet na ekranie. Biletu kupionego w ten sposób już nie kasujesz.",
+      "url": "https://www.wroclaw.pl/komunikacja/mpk-wroclaw-ceny-biletow",
+      "quote": "Bilety, które zostaną zakupione w automatach w tramwajach lub w autobusie kodują się na karcie płatniczej i nie ma możliwości zapłacenia za nie gotówką."
+    },
+    {
+      "file": "tickets",
+      "path": "concessions.seniors[0].fare",
+      "value": "free",
+      "url": "https://www.wroclaw.pl/komunikacja/uprawnienia-do-ulg",
+      "quote": "Osoby, które ukończyły 65 lat (decyduje data urodzenia). | Dowód osobisty lub inny dokument ze zdjęciem potwierdzający wiek."
+    },
+    {
+      "file": "tickets",
+      "path": "concessions.seniors[1].fare",
+      "value": "reduced",
+      "url": "https://www.wroclaw.pl/komunikacja/uprawnienia-do-ulg",
+      "quote": "emeryci lub renciści poniżej ww. wieku korzystają z przejazdów ulgowych"
     }
   ]
 }

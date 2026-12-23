@@ -38,7 +38,7 @@ rules in `reference.md` say how to choose them.
 
 Texts in an operator's `blocks` (operator.json) have no evidence, so a rule change there is never reported. Discounts that
 depend on who travels (family cards, free rides on some days) also have no place in the data: a ticket only holds
-`priceNormal` / `priceReduced`.
+`priceNormal` / `priceReduced`. The exception is pensioners: `concessions.seniors` in tickets.json, with evidence.
 
 First case: `zdmikp-bydgoszcz`, the "Bydgoska Rodzina 3+" `notice` (free rides, 50% / 75% off monthly tickets), a temporary
 solution. Until this is solved, check it by hand against

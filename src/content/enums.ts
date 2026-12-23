@@ -10,6 +10,9 @@ export const logoBackgrounds = ['light', 'dark'] as const
 
 export const ticketCategories = ['single', 'short', 'long', 'other'] as const
 
+// What someone entitled to a concession pays (tickets.json `concessions`)
+export const concessionFares = ['free', 'reduced'] as const
+
 // What a luggage row is about (rules for carrying it); a closed list, so a row is always one of these kinds
 export const luggageTypes = ['luggage', 'bike', 'pet', 'stroller', 'other'] as const
 
@@ -71,7 +74,7 @@ export const validationKinds = ['punch', 'qr', 'tap', 'none'] as const
 export const stepKinds = ['buy', 'validate'] as const
 
 // The data files whose facts evidence.json can back with a quote from an official page
-export const evidenceFiles = ['operator', 'tickets', 'purchase', 'zones'] as const
+export const evidenceFiles = ['operator', 'cities', 'tickets', 'purchase', 'zones'] as const
 
 export const operatorRelations = ['neighbourCity', 'sharedArea', 'regional', 'private'] as const
 

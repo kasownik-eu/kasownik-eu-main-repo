@@ -2,6 +2,10 @@
   "description": "City page: the city's primary operator fills it, the city's other operators show as related",
   "top": [{ "type": "breadcrumbs" }],
   "main": [
+    {
+      "type": "sectionNav",
+      "sections": ["purchase", "help", "tickets", "zones", "related"]
+    },
     { "type": "sampleNotice" },
     { "type": "operatorHeader" },
     { "type": "operatorBlocks" },

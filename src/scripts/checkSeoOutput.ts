@@ -11,11 +11,17 @@ import {
 } from '@/config/site'
 import { routing } from '@/i18n/routing'
 
+import { priceListProblems, sharedCityProblems } from './checkPriceLists'
+
 // After `next build`, every page must be correct for search engines (see "SEO" in CLAUDE.md):
 //  - an indexable page of a language has one <h1>, a canonical URL equal to its own, hreflang for each of its languages
 //    plus x-default (a one-language page has only its own), and JSON-LD that parses (city and operator pages: WebPage +
 //    BreadcrumbList, home: WebSite + Organization);
+//  - links to a place on the same page (the jump navigation of city and operator pages) lead to an element that exists,
+//    and so do links to a place on another page (the other operators of a city);
 //  - with SITE_NOINDEX every page is noindex; without it only the hidden pages (the game) are;
+//  - the price list of an operator page holds exactly the tickets of the data, and a city several operators run in
+//    shows each of them with its first prices and its lines (checkPriceLists.ts);
 //  - the ownership tags and the IndexNow key file exist when their variables are set.
 // Exit code 1 lists what is wrong.
 
@@ -53,6 +59,17 @@ for (const file of pages(out)) {
 
   const h1 = (html.match(/<h1[\s>]/g) ?? []).length
   if (h1 !== 1) fail(`${url}: ${h1} <h1> elements, expected exactly 1`)
+
+  const body = html.replace(/<script[\s\S]*?<\/script>/g, '')
+  for (const id of new Set([...body.matchAll(/\shref="#([^"]+)"/g)].map((m) => m[1])))
+    if (!body.includes(` id="${id}"`))
+      fail(`${url}: a link points to #${id}, which is not on the page`)
+  for (const [, page, id] of body.matchAll(/\shref="(\/[^"#]*)#([^"]+)"/g)) {
+    const target = path.join(out, page, 'index.html')
+    if (!existsSync(target)) fail(`${url}: a link points to ${page}, which is not a page`)
+    else if (!readFileSync(target, 'utf8').includes(` id="${id}"`))
+      fail(`${url}: a link points to ${page}#${id}, which is not on that page`)
+  }
 
   const links = [...html.matchAll(/<link\b[^>]*>/g)].map((m) => m[0])
   const canonical = links.find((l) => attr(l, 'rel') === 'canonical')
@@ -113,6 +130,8 @@ if (INDEXNOW_KEY) {
     fail(`${INDEXNOW_KEY_FILE} is missing or holds another key`)
 } else if (existsSync(path.join(out, INDEXNOW_KEY_FILE)))
   fail(`${INDEXNOW_KEY_FILE} exists without INDEXNOW_KEY`)
+
+for (const problem of [...priceListProblems(out), ...sharedCityProblems(out)]) fail(problem)
 
 if (checked === 0 && !SITE_NOINDEX)
   fail('no indexable page found in out/ (run `npm run build` first)')

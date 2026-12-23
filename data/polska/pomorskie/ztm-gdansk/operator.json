@@ -33,8 +33,12 @@
   ],
   "currency": "PLN",
   "paymentInfo": {
-    "pl": "gotówka, karta płatnicza, Karta FALA, aplikacja",
-    "en": "cash, payment card, FALA Card, app"
+    "pl": "gotówka lub karta w automatach na przystankach, aplikacja System FALA",
+    "en": "cash or card at ticket machines at stops, the System FALA app"
+  },
+  "paymentOnBoard": {
+    "pl": "karta płatnicza lub Karta FALA w żółto-czarnych urządzeniach, najczęściej przy drzwiach. Gotówki nie przyjmują.",
+    "en": "a payment card or FALA Card at the yellow and black devices, mostly by the doors. They take no cash."
   },
   "hotline": "+48 58 520 57 75",
   "servicePoint": {
@@ -42,6 +46,46 @@
     "en": "4 Kilińskiego St (Galeria Metropolia), Mon–Fri 6:30–20:30"
   },
   "verifiedAt": "2026-12-07",
+  "related": [
+    {
+      "operator": "zkm-gdynia",
+      "relation": "sharedArea",
+      "ticketValidity": "partial",
+      "note": {
+        "pl": "W granicach Sopotu u obu ważne są bilety 1-przejazdowe, 75-minutowe, 24-godzinne i okresowe na Sopot, a na liniach 171 i N1 bilety obu na całej trasie. Poza tym kup bilet tego, czyj pojazd jedzie.",
+        "en": "Within Sopot both accept single-ride, 75-minute, 24-hour and Sopot period tickets, and lines 171 and N1 accept tickets of both along the whole route. Otherwise buy the ticket of the operator whose vehicle it is."
+      },
+      "coverage": {
+        "pl": "Gdańsk, Sopot, Żukowo"
+      },
+      "cities": [
+        {
+          "city": "gdansk",
+          "ticketValidity": "partial",
+          "note": {
+            "pl": "Na liniach 171 i N1: bilet dowolnego z nich na całej trasie, w pojeździe płać kartą. Na innych liniach: bilet tego, czyja jest linia.",
+            "en": "On lines 171 and N1: a ticket of either along the whole route; on board pay by card. On other lines: a ticket of the operator whose line it is."
+          }
+        },
+        {
+          "city": "zukowo",
+          "ticketValidity": "partial",
+          "note": {
+            "pl": "Na linii 171: bilet dowolnego z nich na całej trasie, w pojeździe płać kartą. Na innych liniach: bilet tego, czyja jest linia.",
+            "en": "On line 171: a ticket of either along the whole route; on board pay by card. On other lines: a ticket of the operator whose line it is."
+          }
+        },
+        {
+          "city": "sopot",
+          "ticketValidity": "partial",
+          "note": {
+            "pl": "Tylko po Sopocie: bilet dowolnego z nich (okresowy: na Sopot). Do Gdańska lub Gdyni: bilet tego, czyja jest linia. W N1: bilet dowolnego.",
+            "en": "Within Sopot: a ticket of either (period ticket: for Sopot). To Gdansk or Gdynia: a ticket of the operator whose line it is. On N1: a ticket of either."
+          }
+        }
+      ]
+    }
+  ],
   "sources": {
     "items": [
       {
@@ -102,6 +146,13 @@
       },
       {
         "label": {
+          "pl": "Uprawnienia do ulg",
+          "en": "Who travels reduced or free"
+        },
+        "url": "https://ztm.gda.pl/bilety/ulgi-w-oplatach,a,3022"
+      },
+      {
+        "label": {
           "pl": "Kontakt",
           "en": "Contact"
         },
@@ -119,6 +170,27 @@
     },
     {
       "url": "https://ztm.gda.pl/ztm/jak-podrozowac-po-gdansku-informacje-dla-turystow,a,11704"
+    },
+    {
+      "url": "https://ztm.gda.pl/bilety/taryfa-obowiazujaca-w-sopocie,a,3023"
+    },
+    {
+      "url": "https://ztm.gda.pl/bilety/zasady-obowiazywania-biletow-w-przejazdach-miedzygminnych,a,3150"
+    },
+    {
+      "url": "https://zkmgdynia.pl/taryfa/przepisy-taryfowe/"
+    },
+    {
+      "url": "https://ztm.gda.pl/bilety/ulgi-w-oplatach,a,3022"
+    },
+    {
+      "url": "https://ztm.gda.pl/bilety/przejazdy-bezplatne,a,9003"
+    },
+    {
+      "url": "https://ztm.gda.pl/bilety/przejazdy-ulgowe,a,9002"
+    },
+    {
+      "url": "https://ztm.gda.pl/bilety/strefy,a,3037"
     }
   ],
   "luggageSources": [

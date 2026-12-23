@@ -269,10 +269,24 @@
     },
     {
       "file": "purchase",
-      "path": "purchase[3].channels[0]",
-      "value": "driver-cash-unvalidated-ticket",
+      "path": "purchase[3].steps[1].text.pl",
+      "value": "Zapłać gotówką. Przygotuj odliczoną kwotę, bo bez możliwości wydania reszty kierowca może nie sprzedać biletu.",
       "url": "https://zkmgdynia.pl/bilety-dostepne-w-pojazdach-bilety-telefoniczne/",
-      "quote": "Bilety wymagają skasowania w kasowniku."
+      "quote": "Kierowca może nie sprzedać biletu (karnetu), jeżeli nie będzie miał możliwości wydania reszty."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].steps[2].text.pl",
+      "value": "Dostaniesz dwa złączone bilety ulgowe. Razem kosztują tyle, co jeden normalny.",
+      "url": "https://zkmgdynia.pl/bilety-dostepne-w-pojazdach-bilety-telefoniczne/",
+      "quote": "Bilety sprzedawane przez kierowców to tzw. karnety, czyli dwa połączone ze sobą bilety ulgowe."
+    },
+    {
+      "file": "purchase",
+      "path": "purchase[3].steps[3].text.pl",
+      "value": "Nie masz prawa do ulgi? Skasuj w kasowniku oba bilety. Masz prawo do ulgi? Skasuj jeden.",
+      "url": "https://zkmgdynia.pl/bilety-dostepne-w-pojazdach-bilety-telefoniczne/",
+      "quote": "Bilety wymagają skasowania w kasowniku. Jeżeli pasażer nie ma prawa do przejazdu ulgowego, musi skasować dwa odcinki karnetu (dwa bilety ulgowe)."
     },
     {
       "file": "purchase",
@@ -413,20 +427,6 @@
       "value": "Ponowne przyłożenie tej samej karty do czytnika kończy ważność kupionego biletu.",
       "url": "https://zkmgdynia.pl/bilety-dostepne-w-pojazdach-bilety-telefoniczne/",
       "quote": "Kolejne przyłożenie tej samej karty nie spowoduje zakupu następnego biletu, ale zakończenie ważności kupionego wcześniej biletu"
-    },
-    {
-      "file": "tickets",
-      "path": "tickets[1].notes.pl",
-      "value": "U kierowcy za gotówkę kupisz karnet: dwa połączone bilety ulgowe. Przy przejeździe bez ulgi skasuj oba odcinki.",
-      "url": "https://zkmgdynia.pl/bilety-dostepne-w-pojazdach-bilety-telefoniczne/",
-      "quote": "Bilety sprzedawane przez kierowców to tzw. karnety, czyli dwa połączone ze sobą bilety ulgowe."
-    },
-    {
-      "file": "tickets",
-      "path": "tickets[2].notes.pl",
-      "value": "U kierowcy za gotówkę kupisz karnet: dwa połączone bilety ulgowe. Przy przejeździe bez ulgi skasuj oba odcinki.",
-      "url": "https://zkmgdynia.pl/bilety-dostepne-w-pojazdach-bilety-telefoniczne/",
-      "quote": "Bilety sprzedawane przez kierowców to tzw. karnety, czyli dwa połączone ze sobą bilety ulgowe."
     },
     {
       "file": "tickets",
@@ -658,6 +658,132 @@
       "value": "Gmina Szemud",
       "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/",
       "quote": "gm. Szemud (linie 191 i 193): Bojano"
+    },
+    {
+      "file": "operator",
+      "path": "related[0].ticketValidity",
+      "value": "partial",
+      "url": "https://ztm.gda.pl/bilety/taryfa-obowiazujaca-w-sopocie,a,3023",
+      "quote": "w granicach Sopotu wzajemnie honorowane są przez ZKM w Gdyni i ZTM w Gdańsku następujące rodzaje biletów: - jednorazowe: jednoprzejazdowe 75-minutowe 24-godzinne - okresowe ważne w granicach gminy Sopot"
+    },
+    {
+      "file": "operator",
+      "path": "related[0].cities[0].ticketValidity",
+      "value": "partial",
+      "url": "https://ztm.gda.pl/bilety/zasady-obowiazywania-biletow-w-przejazdach-miedzygminnych,a,3150",
+      "quote": "na całej długości linii 171 i N1 obowiązują bilety emitowane zarówno przez ZTM w Gdańsku jak i ZKM w Gdyni"
+    },
+    {
+      "file": "operator",
+      "path": "related[0].cities[1].ticketValidity",
+      "value": "partial",
+      "url": "https://ztm.gda.pl/bilety/zasady-obowiazywania-biletow-w-przejazdach-miedzygminnych,a,3150",
+      "quote": "na całej długości linii 171 i N1 obowiązują bilety emitowane zarówno przez ZTM w Gdańsku jak i ZKM w Gdyni"
+    },
+    {
+      "file": "cities",
+      "path": "cities[1].lines[0]",
+      "value": "G",
+      "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/",
+      "quote": "Gdańsk (linie G i 31 oraz linie N1 i 171 współorganizowane z ZTM w Gdańsku)"
+    },
+    {
+      "file": "cities",
+      "path": "cities[1].lines[1]",
+      "value": "N1",
+      "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/",
+      "quote": "Gdańsk (linie G i 31 oraz linie N1 i 171 współorganizowane z ZTM w Gdańsku)"
+    },
+    {
+      "file": "cities",
+      "path": "cities[1].lines[2]",
+      "value": "31",
+      "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/",
+      "quote": "Gdańsk (linie G i 31 oraz linie N1 i 171 współorganizowane z ZTM w Gdańsku)"
+    },
+    {
+      "file": "cities",
+      "path": "cities[1].lines[3]",
+      "value": "171",
+      "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/",
+      "quote": "Gdańsk (linie G i 31 oraz linie N1 i 171 współorganizowane z ZTM w Gdańsku)"
+    },
+    {
+      "file": "cities",
+      "path": "cities[8].lines[0]",
+      "value": "Z",
+      "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/",
+      "quote": "gm. Żukowo (linie Z, 171, 191 i 193): Chwaszczyno, Małkowo, Miszewko, Miszewo, Tuchom, Żukowo"
+    },
+    {
+      "file": "cities",
+      "path": "cities[8].lines[1]",
+      "value": "171",
+      "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/",
+      "quote": "gm. Żukowo (linie Z, 171, 191 i 193): Chwaszczyno, Małkowo, Miszewko, Miszewo, Tuchom, Żukowo"
+    },
+    {
+      "file": "cities",
+      "path": "cities[8].lines[2]",
+      "value": "191",
+      "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/",
+      "quote": "gm. Żukowo (linie Z, 171, 191 i 193): Chwaszczyno, Małkowo, Miszewko, Miszewo, Tuchom, Żukowo"
+    },
+    {
+      "file": "cities",
+      "path": "cities[8].lines[3]",
+      "value": "193",
+      "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/",
+      "quote": "gm. Żukowo (linie Z, 171, 191 i 193): Chwaszczyno, Małkowo, Miszewko, Miszewo, Tuchom, Żukowo"
+    },
+    {
+      "file": "operator",
+      "path": "paymentOnBoard.pl",
+      "value": "karta płatnicza lub Karta FALA w czytnikach i falomatach. U kierowcy tylko gotówką (przygotuj odliczoną) i tylko bilet 75-minutowy lub 24-godzinny.",
+      "url": "https://zkmgdynia.pl/bilety-dostepne-w-pojazdach-bilety-telefoniczne/",
+      "quote": "Kierowcy w pojazdach sprzedają za gotówkę dwa rodzaje biletów czasowych ZKM w Gdyni:"
+    },
+    {
+      "file": "operator",
+      "path": "paymentOnBoard.pl",
+      "value": "karta płatnicza lub Karta FALA w czytnikach i falomatach. U kierowcy tylko gotówką (przygotuj odliczoną) i tylko bilet 75-minutowy lub 24-godzinny.",
+      "url": "https://zkmgdynia.pl/bilety-dostepne-w-pojazdach-bilety-telefoniczne/",
+      "quote": "Bezgotówkowo bilety w pojazdach można kupować za pomocą czytników i falomatów Systemu FALA."
+    },
+    {
+      "file": "operator",
+      "path": "related[0].cities[2].ticketValidity",
+      "value": "partial",
+      "url": "https://zkmgdynia.pl/taryfa/przepisy-taryfowe/",
+      "quote": "W strefie taryfowej Sopotu można realizować przejazdy na podstawie biletów ZKM w Gdyni albo ZTM w Gdańsku: 1-przejazdowych, 75-minutowych i 24-godzinnych oraz ważnych wyłącznie w strefie taryfowej Sopotu: miesięcznych i semestralnych."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].notes.pl",
+      "value": "U kierowcy (tylko gotówka) dostaniesz dwa złączone bilety ulgowe. Nie masz prawa do ulgi? Skasuj oba.",
+      "url": "https://zkmgdynia.pl/bilety-dostepne-w-pojazdach-bilety-telefoniczne/",
+      "quote": "Jeżeli pasażer nie ma prawa do przejazdu ulgowego, musi skasować dwa odcinki karnetu (dwa bilety ulgowe)."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].notes.pl",
+      "value": "U kierowcy (tylko gotówka) dostaniesz dwa złączone bilety ulgowe. Nie masz prawa do ulgi? Skasuj oba.",
+      "url": "https://zkmgdynia.pl/bilety-dostepne-w-pojazdach-bilety-telefoniczne/",
+      "quote": "Jeżeli pasażer nie ma prawa do przejazdu ulgowego, musi skasować dwa odcinki karnetu (dwa bilety ulgowe)."
+    },
+    {
+      "file": "tickets",
+      "path": "concessions.seniors[0].fare",
+      "value": "free",
+      "url": "https://zkmgdynia.pl/taryfa/uprawnienia-do-przejazdow-ulgowych-i-bezplatnych/",
+      "quote": "Osoby, które ukończyły 70 lat"
+    },
+    {
+      "file": "tickets",
+      "path": "concessions.seniors[1].fare",
+      "value": "reduced",
+      "url": "https://zkmgdynia.pl/taryfa/uprawnienia-do-przejazdow-ulgowych-i-bezplatnych/",
+      "quote": "Emeryci i renciści oraz wdowy/wdowcy po emerytach i rencistach"
     }
   ]
 }

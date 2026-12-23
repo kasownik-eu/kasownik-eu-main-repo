@@ -630,6 +630,27 @@
       "value": "Ważny też w pociągach Kolei Małopolskich, POLREGIO i Kolei Śląskich oraz w części komunikacji gminnych w swoich strefach.",
       "url": "https://mpk.krakow.pl/bilety-kmk",
       "quote": "pociągami POLREGIO (z wyłączeniem pociągów komercyjnych), pociągami Kolei Śląskich (z wyłączeniem pociągów komercyjnych),"
+    },
+    {
+      "file": "operator",
+      "path": "paymentOnBoard.pl",
+      "value": "automat biletowy: gotówka albo karta, zależnie od znaku na drzwiach pojazdu. Kupiony bilet od razu skasuj.",
+      "url": "https://mpk.krakow.pl/bilety-do-kasowania",
+      "quote": "w automatach biletowych umieszczonych w pojazdach, gotówką bądź kartą płatniczą, zgodnie z formą płatności oznaczoną na piktogramie na drzwiach wejściowych pojazdu."
+    },
+    {
+      "file": "tickets",
+      "path": "concessions.seniors[0].fare",
+      "value": "free",
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "Osoby, które ukończyły 70 lat życia | Dokument ze zdjęciem umożliwiający potwierdzenie wieku i tożsamości osoby uprawnionej"
+    },
+    {
+      "file": "tickets",
+      "path": "concessions.seniors[1].fare",
+      "value": "reduced",
+      "url": "https://mpk.krakow.pl/bilety-kmk",
+      "quote": "Emeryci do ukończenia 70 roku życia | Legitymacja potwierdzająca status emeryta lub prawomocna decyzja o przyznaniu świadczeń emerytalnych wraz z dokumentem umożliwiającym potwierdzenie tożsamości osoby uprawnionej."
     }
   ]
 }

@@ -70,7 +70,8 @@ listed in the report.
 Work **in this order**, because later steps depend on earlier ones (tickets need the zones and the purchase methods, ticket forms need the `validate` steps):
 
 1. **Operator info**: the `operator.json` header (`name`, `displayName`, `shortName`, `label`, `description`, `websiteUrl`,
-   `timetableUrl`, `transportModes`, `currency`, `hotline`, `servicePoint`, `paymentInfo`, `logo`; see reference.md).
+   `timetableUrl`, `transportModes`, `currency`, `hotline`, `servicePoint`, `paymentOnBoard`, `paymentInfo`,
+   `logo`; see reference.md).
    `pageDescription` (the page's meta/og description, 120–160 characters, written for search: see "Writing `pageDescription` for search" in reference.md) is the exception to this
    order: write it **after step 6**, when you know what the page contains (see reference.md).
    A phone number or address published on the operator's official contact page is trusted: it needs no evidence quote.
@@ -90,7 +91,8 @@ Work **in this order**, because later steps depend on earlier ones (tickets need
    `data/dictionary/channels.json`, picked with `useWhen` / `doNotUseWhen`) and the `params` the chosen keys need. The
    step texts come from the dictionary, never write your own `steps` for a way the dictionary covers. These decide
    what `whereToBuy` of a ticket may say.
-5. **Tickets list**: `tickets.json` (tickets, luggage, rules note), using the zones from step 3 for `scope` and the
+5. **Tickets list**: `tickets.json` (tickets, luggage, `concessions`: what pensioners pay and with which document, rules
+   note), using the zones from step 3 for `scope` and the
    methods from step 4 for `whereToBuy` (reference.md has the rules).
 6. **How each ticket is validated**: every ticket's `pairs` (keys from `data/dictionary/ticket-pairs.json`: ticket type
    x medium, one pair per medium the ticket comes in, most common first). The page shows them on every ticket card as

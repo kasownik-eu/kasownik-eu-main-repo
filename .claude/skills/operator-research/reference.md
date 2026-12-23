@@ -18,7 +18,8 @@ Texts marked `{pl, en}` are `{ "pl": "…", "en": "…" }`: Polish is required, 
 | `currency` | `PLN` for Polish operators. |
 | `hotline` | Customer information phone number as published on the operator's official contact page, e.g. `+48 52 582 27 44` or `19 115`; `null` if only an email exists. Trusted as published, no evidence quote needed (same for `servicePoint`). |
 | `servicePoint` | `{pl, en}`, the main customer service point: address and opening hours in one line, e.g. `ul. Toruńska 174, pon.–pt. 7:00–18:00` / `174 Toruńska St, Mon–Fri 7:00–18:00`. |
-| `paymentInfo` | `{pl, en}`, short list of accepted ways to pay, e.g. `gotówka, karta, BLIK, aplikacja` / `cash, card, BLIK, app`. |
+| `paymentOnBoard` | `{pl, en}`, how to pay **inside the vehicle**, one or two short sentences: devices and what they take, whether the driver sells tickets, for what (cash, card, exact amount) and which ones. Say "the driver does not sell tickets" or "no cash" only with a sentence of the operator that says so. No prices. Evidence: `paymentOnBoard.pl`. |
+| `paymentInfo` | `{pl, en}`, short list of accepted ways to pay. With `paymentOnBoard` it is shown as "before boarding", so leave out what works only on board: `gotówka lub karta w automatach na przystankach, aplikacja` / `cash or card at ticket machines at stops, the app`. |
 | `logo` | `{ "file": "logo.svg", "alt": { "pl": "Logo ZDMiKP", "en": "ZDMiKP logo" } }`; the file must exist in `images/`. |
 
 ### Writing `pageDescription` for search
@@ -71,6 +72,11 @@ Lowercase, digits and hyphens (no Polish letters): `<shortName or short name>-<m
 - `primary: true`: only where this operator is the city's main urban transport authority / carrier **and** no other
   operator listing that city (context `cities[].operators`) is already primary there. Otherwise omit it and mention the
   conflict in the report instead of changing another operator.
+- `lines`: only for a city another operator also lists (context `cities[].operators`), and only when the operator's page
+  gives every line it runs there (a stop list by city, a line list with routes). All of them, as written on the vehicle,
+  letters first, then numbers; one `evidence.json` fact per line (`file: "cities"`, path `cities[i].lines[k]`, quote: a
+  stop or route that names the line). An incomplete list would call the operator's own bus somebody else's: then omit it
+  and say so in the report.
 
 ## Source pages
 
@@ -135,7 +141,8 @@ work and add new ones.
   Every type listed here must be described in the file's `media` list, and a form never appears in both `pairs` and
   `media` of one ticket.
 - `notes` (`{pl,en}`, optional): the operator's own remark about this ticket that no step covers, e.g. an unused
-  package can be refunded within the deadline. Only what a source states (needs an evidence quote).
+  package can be refunded within the deadline. Only what a source states (needs an evidence quote). Readers see it in
+  the price list; tickets with the same remark get the same text word for word, so the page can print it once.
 - `media` (file level, one entry per form): the operator's **name** of a form (`name`, e.g. `Metrokarta`) and a `photo`.
   `action`, `when` and `steps` are written **only** for a form that tickets list in `media` because no pair fits:
   how a ride is started with a ticket of that form, from the operator's sentences.
@@ -155,6 +162,12 @@ work and add new ones.
   name (`Rower`), `note` limits in a few words, `fee` a number only when the page states a price (leave it out when
   carrying is free), `feeText` for a fee that is not a plain price (`bezpłatnie poza szczytem`), `conditions` the rules
   of exactly that type in at most 2 short sentences. A general rule ("not on seats") belongs only to the `luggage` row.
+- `concessions`: `url` = the operator's own page (or tariff) with the list of who travels reduced or free, not the conduct
+  rules; `seniors` (1-4) = the older traveller's rows only: `who` with the age or the pension (`Emeryci od 60 lat`),
+  `fare` `free | reduced`, `document` in the accusative after "Weź" / "Take" (`legitymację emeryta-rencisty`). Keep the
+  conditions apart exactly as the list does (old-age pensioners from 60 but disability pensioners at any age are two
+  different rows; a limit to residents of a town belongs in `who`). Evidence: `concessions.seniors[i].fare`, the quote
+  holding both the person and the document. No list found = no `concessions`.
 - `rulesNote` (max 2 sentences) and `rulesUrl` (the regulations page).
 - Omit empty fields instead of writing `null`, `""` or `"-"`.
 
@@ -210,7 +223,7 @@ for a way the dictionary has no key for, until the user has confirmed a new key;
 }
 ```
 
-- `verifiedAt` = `today` from the context. `file`: `operator`, `tickets`, `purchase` or `zones`. `url` + `xpath` exactly as
+- `verifiedAt` = `today` from the context. `file`: `operator`, `cities`, `tickets`, `purchase` or `zones`. `url` + `xpath` exactly as
   in one of the `*Sources` entries.
 - `path` addresses the value inside that file: `tickets[3].priceNormal`, `tickets[3].priceReduced`, `luggage[0].fee`,
   `media[0].action.pl`, `media[0].when.pl`, `media[0].steps[1].pl` (own entries only),

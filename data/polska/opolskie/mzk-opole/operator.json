@@ -31,8 +31,12 @@
   ],
   "currency": "PLN",
   "paymentInfo": {
-    "pl": "gotówka, karta płatnicza i BLIK w biletomatach stacjonarnych i kasach; karta płatnicza w biletomatach w autobusach; szybki przelew i BLIK w e-sklepie Opolki; płatność w aplikacjach",
-    "en": "cash, payment card and BLIK at stop machines and ticket offices; payment card at the machines on buses; fast transfer and BLIK in the Opolka web shop; in-app payment"
+    "pl": "gotówka, karta płatnicza i BLIK w biletomatach na przystankach i w kasach MZK; szybki przelew i BLIK w e-sklepie Opolki; aplikacje",
+    "en": "cash, payment card and BLIK at ticket machines at stops and at MZK ticket offices; online transfer and BLIK in the Opolka web shop; apps"
+  },
+  "paymentOnBoard": {
+    "pl": "biletomat w środkowej części każdego autobusu, tylko karta płatnicza i tylko bilet jednorazowy. Kupiony bilet od razu skasuj.",
+    "en": "a ticket machine in the middle of every bus, payment card only and single tickets only. Validate the ticket right after buying it."
   },
   "hotline": "+48 77 40 23 100",
   "servicePoint": {

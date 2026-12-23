@@ -34,8 +34,12 @@
   ],
   "currency": "PLN",
   "paymentInfo": {
-    "pl": "BLIK, przelew, karta płatnicza (także zbliżeniowo w pojeździe), środki na koncie Transport GZM, gotówka w automatach i punktach",
-    "en": "BLIK, bank transfer, payment card (also contactless on board), Transport GZM account balance, cash at machines and points of sale"
+    "pl": "papierowy bilet za gotówkę w automacie na przystanku lub w punkcie sprzedaży; w aplikacji BLIK, karta płatnicza, przelew lub środki na koncie Transport GZM",
+    "en": "a paper ticket for cash at a machine at the stop or a point of sale; in the app BLIK, payment card, bank transfer or Transport GZM account balance"
+  },
+  "paymentOnBoard": {
+    "pl": "tylko bez gotówki: karta płatnicza przy kasowniku (wybierz bilet na ekranie) albo aplikacja. Kierowca nie sprzedaje biletów.",
+    "en": "no cash: a payment card at the validator (choose the ticket on its screen) or the app. Drivers do not sell tickets."
   },
   "hotline": "800 16 30 30",
   "servicePoint": {
@@ -43,6 +47,20 @@
     "en": "Passenger Service Point, 21a Barbary St, Katowice (ZTM head office), Mon–Fri 7:00–15:00"
   },
   "verifiedAt": "2026-12-05",
+  "related": [
+    {
+      "operator": "pkm-jaworzno",
+      "relation": "sharedArea",
+      "ticketValidity": "invalid",
+      "note": {
+        "pl": "PKM Jaworzno uznaje własne bilety oraz wybrane bilety okresowe ZK „KM” Chrzanów na liniach A i 319 w gminie Chrzanów.",
+        "en": "PKM Jaworzno accepts its own tickets and selected period tickets of ZK \"KM\" Chrzanów on lines A and 319 within the Chrzanów municipality."
+      },
+      "coverage": {
+        "pl": "Jaworzno, Katowice, Mysłowice, Sosnowiec"
+      }
+    }
+  ],
   "sources": {
     "items": [
       {
@@ -51,13 +69,6 @@
           "en": "Official website"
         },
         "url": "https://transportgzm.pl/"
-      },
-      {
-        "label": {
-          "pl": "Taryfa przewozu",
-          "en": "Fare tariff"
-        },
-        "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm"
       },
       {
         "label": {
@@ -128,6 +139,13 @@
           "en": "Contact"
         },
         "url": "https://transportgzm.pl/kontakt"
+      },
+      {
+        "label": {
+          "pl": "Uprawnienia do ulg",
+          "en": "Who travels reduced or free"
+        },
+        "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm"
       }
     ],
     "aiAssisted": true
@@ -135,6 +153,15 @@
   "tariffSources": [
     {
       "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm"
+    },
+    {
+      "url": "https://www.pkm.jaworzno.pl/www/bilety/regulamin-przewozow/"
+    },
+    {
+      "url": "https://rj.transportgzm.pl/v2/przystanki/jaworzno/"
+    },
+    {
+      "url": "https://transportgzm.pl/aktualnosci/wieksza-elastycznosc-wyduzony-czas-waznosci-biletow-transport-gzm-z-nowa-oferta"
     }
   ],
   "luggageSources": [

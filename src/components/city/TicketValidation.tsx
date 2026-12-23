@@ -28,6 +28,8 @@ import type { TicketMediaType } from '@/content/enums'
 
 export type ValidationOption = {
   type: TicketMediaType
+  // Only for a ticket bought in the vehicle (dictionary pairs)
+  onBoard?: 'validated' | 'check' | null
   label: string
   action: string
   when: string | null
@@ -37,7 +39,9 @@ export type ValidationOption = {
 }
 
 type Props = {
-  ticketName: string
+  // The ticket these steps are for, or how many tickets share them (`ofGroup`)
+  title: string
+  ofGroup?: boolean
   options: ValidationOption[]
   labels: {
     heading: string
@@ -48,10 +52,8 @@ type Props = {
     have: string
     close: string
   }
-  // The ticket's validity, scope, prices and modes, rendered on the server for the side panel of the popup
+  // The tickets with their prices and where to buy them, rendered on the server for the side panel of the popup
   summary: React.ReactNode
-  // Rendered at the bottom of the panel (where to buy)
-  children?: React.ReactNode
 }
 
 const icons: Record<TicketMediaType, LucideIcon> = {
@@ -62,13 +64,85 @@ const icons: Record<TicketMediaType, LucideIcon> = {
   vehicle: BusIcon,
 }
 
-// "How to validate?" under a ticket: pick the form of the ticket you have, see the action, open the steps
-export function TicketValidation({ ticketName, options, labels, summary, children }: Props) {
+const pill =
+  'h-11 rounded-full border-2 border-foreground px-3.5 text-sm font-semibold max-w-full whitespace-normal'
+
+// "Your ticket is: paper / app / card". With one form there is nothing to choose, so it is a label and not a button
+function FormPicker({
+  options,
+  selected,
+  onSelect,
+  label,
+}: {
+  options: ValidationOption[]
+  selected: TicketMediaType
+  onSelect: (type: TicketMediaType) => void
+  label: string
+}) {
+  if (options.length === 1) {
+    const [{ type, label: name }] = options
+    const Icon = icons[type]
+    return (
+      <p className={`${pill} inline-flex w-fit items-center gap-1.5 bg-background`}>
+        <Icon aria-hidden="true" className="size-4 shrink-0" />
+        {name}
+      </p>
+    )
+  }
+
+  return (
+    <ToggleGroup
+      aria-label={label}
+      value={[selected]}
+      onValueChange={(value: string[]) => {
+        // A single-choice group: clicking the pressed option keeps it
+        if (value[0]) onSelect(value[0] as TicketMediaType)
+      }}
+      className="flex w-full flex-wrap"
+    >
+      {options.map((option) => {
+        const Icon = icons[option.type]
+        return (
+          <ToggleGroupItem
+            key={option.type}
+            value={option.type}
+            className={`${pill} bg-background hover:bg-highlight-hover aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:shadow-[2px_2px_0_0_var(--foreground)]`}
+          >
+            <Icon aria-hidden="true" />
+            {option.label}
+          </ToggleGroupItem>
+        )
+      })}
+    </ToggleGroup>
+  )
+}
+
+// What to do with that form of ticket, and when
+function FormAction({ option }: { option: ValidationOption }) {
+  const Icon = icons[option.type]
+  return (
+    <>
+      <span
+        aria-hidden="true"
+        className="grid size-11 shrink-0 place-items-center rounded-lg border-2 border-foreground bg-primary text-primary-foreground"
+      >
+        <Icon className="size-5" />
+      </span>
+      <div className="min-w-0 wrap-anywhere">
+        <p className="text-[1.0625rem] leading-snug font-bold">{option.action}</p>
+        {option.when && <p className="mt-0.5 text-sm text-muted-foreground">{option.when}</p>}
+      </div>
+    </>
+  )
+}
+
+// "How to validate?" next to the tickets it applies to: pick the form of the ticket you have, see the action, open the
+// steps. On a long price list it stays in view while the prices scroll (from lg)
+export function TicketValidation({ title, ofGroup = false, options, labels, summary }: Props) {
   const [selected, setSelected] = useState(options[0].type)
   const [open, setOpen] = useState(false)
   const [popupOpen, setPopupOpen] = useState(false)
   const current = options.find((option) => option.type === selected) ?? options[0]
-  const Icon = icons[current.type]
 
   // The popup has its own history entry, so the browser's Back closes it instead of leaving the page
   useEffect(() => {
@@ -93,48 +167,22 @@ export function TicketValidation({ ticketName, options, labels, summary, childre
 
   return (
     <section
-      aria-label={`${labels.heading} ${ticketName}`}
-      className="flex-1 border-t-2 bg-highlight px-5 pt-4 pb-5"
+      aria-label={`${labels.popupTitle}: ${title}`}
+      className="px-5 pt-5 pb-4 lg:sticky lg:top-16"
     >
       <p className="mb-2.5 text-[0.8125rem] font-bold tracking-wider uppercase">{labels.heading}</p>
-      {
-        <ToggleGroup
-          aria-label={labels.group}
-          value={[selected]}
-          onValueChange={(value: string[]) => {
-            // A single-choice group: clicking the pressed option keeps it
-            if (value[0]) setSelected(value[0] as TicketMediaType)
-            setOpen(false)
-          }}
-          className="flex w-full flex-wrap"
-        >
-          {options.map((option) => {
-            const OptionIcon = icons[option.type]
-            return (
-              <ToggleGroupItem
-                key={option.type}
-                value={option.type}
-                className="h-11 rounded-full border-2 border-foreground bg-background px-3.5 text-sm font-semibold hover:bg-highlight-hover aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:shadow-[2px_2px_0_0_var(--foreground)]"
-              >
-                <OptionIcon aria-hidden="true" />
-                {option.label}
-              </ToggleGroupItem>
-            )
-          })}
-        </ToggleGroup>
-      }
+      <FormPicker
+        options={options}
+        selected={selected}
+        onSelect={(type) => {
+          setSelected(type)
+          setOpen(false)
+        }}
+        label={labels.group}
+      />
 
       <div aria-live="polite" className="mt-3.5 flex items-start gap-3">
-        <span
-          aria-hidden="true"
-          className="grid size-11 shrink-0 place-items-center rounded-lg border-2 border-foreground bg-primary text-primary-foreground"
-        >
-          <Icon className="size-5" />
-        </span>
-        <div className="min-w-0">
-          <p className="text-[1.0625rem] leading-snug font-bold">{current.action}</p>
-          {current.when && <p className="mt-0.5 text-sm text-muted-foreground">{current.when}</p>}
-        </div>
+        <FormAction option={current} />
       </div>
 
       {current.steps.length > 0 && (
@@ -154,59 +202,28 @@ export function TicketValidation({ ticketName, options, labels, summary, childre
           <DialogContent
             closeLabel={labels.close}
             showCloseButton={false}
-            className="gap-0 overflow-hidden rounded-2xl border-2 border-foreground p-0 shadow-[8px_8px_0_0_var(--foreground)] ring-0 md:max-w-4xl md:flex-row"
+            className="gap-0 overflow-x-hidden rounded-2xl border-2 border-foreground p-0 shadow-[8px_8px_0_0_var(--foreground)] ring-0 md:max-w-4xl md:flex-row"
           >
             <div className="grid min-w-0 flex-[3_1_0] content-start gap-5 p-8">
               <div>
                 <p className="text-[0.8125rem] font-bold tracking-wider text-muted-foreground uppercase">
-                  {labels.popupTitle}
+                  {ofGroup ? title : labels.popupTitle}
                 </p>
                 <DialogTitle className="mt-0.5 text-3xl leading-tight font-extrabold">
-                  {ticketName}
+                  {ofGroup ? labels.popupTitle : title}
                 </DialogTitle>
               </div>
-              {
-                <div className="grid gap-2.5">
-                  <p className="text-[0.8125rem] font-bold tracking-wider uppercase">
-                    {labels.have}
-                  </p>
-                  <ToggleGroup
-                    aria-label={labels.group}
-                    value={[selected]}
-                    onValueChange={(value: string[]) => {
-                      if (value[0]) setSelected(value[0] as TicketMediaType)
-                    }}
-                    className="flex w-full flex-wrap"
-                  >
-                    {options.map((option) => {
-                      const OptionIcon = icons[option.type]
-                      return (
-                        <ToggleGroupItem
-                          key={option.type}
-                          value={option.type}
-                          className="h-11 rounded-full border-2 border-foreground bg-background px-3.5 text-sm font-semibold hover:bg-highlight-hover aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:shadow-[2px_2px_0_0_var(--foreground)]"
-                        >
-                          <OptionIcon aria-hidden="true" />
-                          {option.label}
-                        </ToggleGroupItem>
-                      )
-                    })}
-                  </ToggleGroup>
-                </div>
-              }
+              <div className="grid gap-2.5">
+                <p className="text-[0.8125rem] font-bold tracking-wider uppercase">{labels.have}</p>
+                <FormPicker
+                  options={options}
+                  selected={selected}
+                  onSelect={setSelected}
+                  label={labels.group}
+                />
+              </div>
               <div className="flex items-start gap-3">
-                <span
-                  aria-hidden="true"
-                  className="grid size-11 shrink-0 place-items-center rounded-lg border-2 border-foreground bg-primary text-primary-foreground"
-                >
-                  <Icon className="size-5" />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-[1.0625rem] leading-snug font-bold">{current.action}</p>
-                  {current.when && (
-                    <p className="mt-0.5 text-sm text-muted-foreground">{current.when}</p>
-                  )}
-                </div>
+                <FormAction option={current} />
               </div>
               <div className="flex flex-wrap items-start gap-6">
                 <ol className="grid min-w-[17.5rem] flex-[1_1_17.5rem] gap-3.5">
@@ -267,9 +284,6 @@ export function TicketValidation({ ticketName, options, labels, summary, childre
                 {labels.close}
               </DialogClose>
               {summary}
-              <div className="mt-auto [&_p]:mt-0 [&_p]:border-t-2 [&_p]:border-foreground [&_p]:font-medium">
-                {children}
-              </div>
             </aside>
           </DialogContent>
         </Dialog>
@@ -315,7 +329,6 @@ export function TicketValidation({ ticketName, options, labels, summary, childre
           </CollapsibleContent>
         </Collapsible>
       )}
-      {children}
     </section>
   )
 }

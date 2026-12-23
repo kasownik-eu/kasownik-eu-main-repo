@@ -50,7 +50,11 @@
         "vehicle-check-validation",
         "payment-card-select-single-tap",
         "app-active-on-purchase"
-      ]
+      ],
+      "notes": {
+        "pl": "Np. z Jaworzna do Sosnowca lub Mysłowic: te dwa miasta liczą się jak jedno.",
+        "en": "E.g. from Jaworzno to Sosnowiec or Mysłowice: those two count as one city."
+      }
     },
     {
       "category": "single",
@@ -76,7 +80,11 @@
         "vehicle-check-validation",
         "payment-card-select-single-tap",
         "app-active-on-purchase"
-      ]
+      ],
+      "notes": {
+        "pl": "Np. między Jaworznem a Katowicami: po drodze jest jeszcze Sosnowiec lub Mysłowice.",
+        "en": "E.g. between Jaworzno and Katowice: Sosnowiec or Mysłowice lies on the way."
+      }
     },
     {
       "category": "short",
@@ -311,6 +319,33 @@
       }
     }
   ],
+  "concessions": {
+    "url": "https://www.pkm.jaworzno.pl/www/bilety/uprawnienia-do-ulg-i-przejazdow-bezplatnych/",
+    "seniors": [
+      {
+        "who": {
+          "pl": "Od 70. urodzin",
+          "en": "From your 70th birthday"
+        },
+        "fare": "free",
+        "document": {
+          "pl": "dowód osobisty lub inny dokument ze zdjęciem",
+          "en": "your identity card or another photo ID"
+        }
+      },
+      {
+        "who": {
+          "pl": "Emeryci i renciści od 55 lat",
+          "en": "Old-age and disability pensioners aged 55 or over"
+        },
+        "fare": "reduced",
+        "document": {
+          "pl": "dowód osobisty i legitymację emeryta-rencisty (albo potwierdzenie wypłaty świadczenia z poprzedniego miesiąca)",
+          "en": "your identity card and pensioner’s card (or proof of last month’s pension payment)"
+        }
+      }
+    ]
+  },
   "rulesNote": {
     "pl": "Bilet w autobusie kup zaraz po wejściu. Opłata za przejazd obejmuje przewóz bagażu, wózka i zwierzęcia.",
     "en": "Buy a ticket on the bus right after boarding. The fare covers luggage, a pushchair and an animal."

@@ -510,14 +510,14 @@
       "path": "tickets[17].priceNormal",
       "value": 24,
       "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
-      "quote": "Metrobilet 24h | bilet imienny ważny przez 24 godziny na zasadach określonych w § 3 ust. 5 pkt 5 oraz § 3 ust. 6 pkt 6, na całej sieci w komunikacji miejskiej Transport GZM, na wszystkich liniach kolejowych obsługiwanych przez KŚ i POLREGIO na obszarze GZM, a także na odcinku linii kolejowej Tarnowskie Góry – Siewierz | 24 zł | 12 zł"
+      "quote": "Metrobilet 24h | bilet imienny ważny przez 24 godziny na zasadach określonych w § 3 ust. 5 pkt 5 oraz § 3 ust. 6 pkt 6, na całej sieci w komunikacji miejskiej Transport GZM, na wszystkich liniach kolejowych obsługiwanych przez KŚ, KMŁ i POLREGIO na obszarze GZM, a także na odcinku linii kolejowej Tarnowskie Góry – Siewierz | 24 zł | 12 zł"
     },
     {
       "file": "tickets",
       "path": "tickets[17].priceReduced",
       "value": 12,
       "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
-      "quote": "Metrobilet 24h | bilet imienny ważny przez 24 godziny na zasadach określonych w § 3 ust. 5 pkt 5 oraz § 3 ust. 6 pkt 6, na całej sieci w komunikacji miejskiej Transport GZM, na wszystkich liniach kolejowych obsługiwanych przez KŚ i POLREGIO na obszarze GZM, a także na odcinku linii kolejowej Tarnowskie Góry – Siewierz | 24 zł | 12 zł"
+      "quote": "Metrobilet 24h | bilet imienny ważny przez 24 godziny na zasadach określonych w § 3 ust. 5 pkt 5 oraz § 3 ust. 6 pkt 6, na całej sieci w komunikacji miejskiej Transport GZM, na wszystkich liniach kolejowych obsługiwanych przez KŚ, KMŁ i POLREGIO na obszarze GZM, a także na odcinku linii kolejowej Tarnowskie Góry – Siewierz | 24 zł | 12 zł"
     },
     {
       "file": "tickets",
@@ -531,14 +531,14 @@
       "path": "tickets[18].priceNormal",
       "value": 119,
       "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
-      "quote": "Metrobilet Miasto 30 | ważny przez 30 dni od daty wybranej podczas zakupu, na terenie jednego, wybranego miasta (gminy), w komunikacji miejskiej Transport GZM, a w przypadku miasta na obszarze GZM, w którym są zlokalizowane co najmniej dwie stacje/przystanki kolejowe, również w pociągach KŚ i POLREGIO | 119 zł | 59,50 zł"
+      "quote": "Metrobilet Miasto 30 | ważny przez 30 dni od daty wybranej podczas zakupu, na terenie jednego, wybranego miasta (gminy), w komunikacji miejskiej Transport GZM, a w przypadku miasta na obszarze GZM, w którym są zlokalizowane co najmniej dwie stacje/przystanki kolejowe, również w pociągach KŚ, KMŁ i POLREGIO | 119 zł | 59,50 zł"
     },
     {
       "file": "tickets",
       "path": "tickets[18].priceReduced",
       "value": 59.5,
       "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
-      "quote": "Metrobilet Miasto 30 | ważny przez 30 dni od daty wybranej podczas zakupu, na terenie jednego, wybranego miasta (gminy), w komunikacji miejskiej Transport GZM, a w przypadku miasta na obszarze GZM, w którym są zlokalizowane co najmniej dwie stacje/przystanki kolejowe, również w pociągach KŚ i POLREGIO | 119 zł | 59,50 zł"
+      "quote": "Metrobilet Miasto 30 | ważny przez 30 dni od daty wybranej podczas zakupu, na terenie jednego, wybranego miasta (gminy), w komunikacji miejskiej Transport GZM, a w przypadku miasta na obszarze GZM, w którym są zlokalizowane co najmniej dwie stacje/przystanki kolejowe, również w pociągach KŚ, KMŁ i POLREGIO | 119 zł | 59,50 zł"
     },
     {
       "file": "tickets",
@@ -580,14 +580,14 @@
       "path": "tickets[20].priceNormal",
       "value": 149,
       "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
-      "quote": "Metrobilet 2 Miasta 30 | ważny przez 30 dni od daty wybranej podczas zakupu, na terenie dwóch graniczących ze sobą miast (gmin), w komunikacji miejskiej Transport GZM, a w przypadku miast na obszarze GZM, na terenie których są zlokalizowane co najmniej dwie graniczące ze sobą stacje obsługiwane koleją, bilet obowiązuje również w pociągach KŚ i POLREGIO | 149 zł | 74,50 zł"
+      "quote": "Metrobilet 2 Miasta 30 | ważny przez 30 dni od daty wybranej podczas zakupu, na terenie dwóch graniczących ze sobą miast (gmin), w komunikacji miejskiej Transport GZM, a w przypadku miast na obszarze GZM, na terenie których są zlokalizowane co najmniej dwie graniczące ze sobą stacje obsługiwane koleją, bilet obowiązuje również w pociągach KŚ, KMŁ i POLREGIO | 149 zł | 74,50 zł"
     },
     {
       "file": "tickets",
       "path": "tickets[20].priceReduced",
       "value": 74.5,
       "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
-      "quote": "Metrobilet 2 Miasta 30 | ważny przez 30 dni od daty wybranej podczas zakupu, na terenie dwóch graniczących ze sobą miast (gmin), w komunikacji miejskiej Transport GZM, a w przypadku miast na obszarze GZM, na terenie których są zlokalizowane co najmniej dwie graniczące ze sobą stacje obsługiwane koleją, bilet obowiązuje również w pociągach KŚ i POLREGIO | 149 zł | 74,50 zł"
+      "quote": "Metrobilet 2 Miasta 30 | ważny przez 30 dni od daty wybranej podczas zakupu, na terenie dwóch graniczących ze sobą miast (gmin), w komunikacji miejskiej Transport GZM, a w przypadku miast na obszarze GZM, na terenie których są zlokalizowane co najmniej dwie graniczące ze sobą stacje obsługiwane koleją, bilet obowiązuje również w pociągach KŚ, KMŁ i POLREGIO | 149 zł | 74,50 zł"
     },
     {
       "file": "tickets",
@@ -608,14 +608,14 @@
       "path": "tickets[22].priceNormal",
       "value": 189,
       "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
-      "quote": "Metrobilet Obszarowy 30 | ważny przez 30 dni od daty wybranej podczas zakupu, na całej sieci w komunikacji miejskiej Transport GZM, a dodatkowo, w przypadku dokonania takiego wyboru przez pasażera, w pociągach KŚ i POLREGIO na obszarze od trzech do sześciu graniczących kolejno ze sobą miast należących do GZM, w których zlokalizowane są stacje obsługiwane koleją (w tym na odcinku linii kolejowej Tarnowskie Góry – Siewierz), z możliwością przejazdu bezpośredniego lub z przesiadką w relacjach kolejowych | 189 zł | 94,50 zł"
+      "quote": "Metrobilet Obszarowy 30 | ważny przez 30 dni od daty wybranej podczas zakupu, na całej sieci w komunikacji miejskiej Transport GZM, a dodatkowo, w przypadku dokonania takiego wyboru przez pasażera, w pociągach KŚ, KMŁ i POLREGIO na obszarze od trzech do sześciu graniczących kolejno ze sobą miast należących do GZM, w których zlokalizowane są stacje obsługiwane koleją (w tym na odcinku linii kolejowej Tarnowskie Góry – Siewierz), z możliwością przejazdu bezpośredniego lub z przesiadką w relacjach kolejowych | 189 zł | 94,50 zł"
     },
     {
       "file": "tickets",
       "path": "tickets[22].priceReduced",
       "value": 94.5,
       "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
-      "quote": "Metrobilet Obszarowy 30 | ważny przez 30 dni od daty wybranej podczas zakupu, na całej sieci w komunikacji miejskiej Transport GZM, a dodatkowo, w przypadku dokonania takiego wyboru przez pasażera, w pociągach KŚ i POLREGIO na obszarze od trzech do sześciu graniczących kolejno ze sobą miast należących do GZM, w których zlokalizowane są stacje obsługiwane koleją (w tym na odcinku linii kolejowej Tarnowskie Góry – Siewierz), z możliwością przejazdu bezpośredniego lub z przesiadką w relacjach kolejowych | 189 zł | 94,50 zł"
+      "quote": "Metrobilet Obszarowy 30 | ważny przez 30 dni od daty wybranej podczas zakupu, na całej sieci w komunikacji miejskiej Transport GZM, a dodatkowo, w przypadku dokonania takiego wyboru przez pasażera, w pociągach KŚ, KMŁ i POLREGIO na obszarze od trzech do sześciu graniczących kolejno ze sobą miast należących do GZM, w których zlokalizowane są stacje obsługiwane koleją (w tym na odcinku linii kolejowej Tarnowskie Góry – Siewierz), z możliwością przejazdu bezpośredniego lub z przesiadką w relacjach kolejowych | 189 zł | 94,50 zł"
     },
     {
       "file": "tickets",
@@ -636,14 +636,14 @@
       "path": "tickets[24].priceNormal",
       "value": 249,
       "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
-      "quote": "Metrobilet Sieć 30 | ważny przez 30 dni od daty wybranej podczas zakupu, na całej sieci w komunikacji miejskiej Transport GZM oraz na wszystkich liniach kolejowych obsługiwanych przez KŚ i POLREGIO na obszarze GZM, a także na odcinku linii kolejowej Tarnowskie Góry – Siewierz | 249 zł | 124,50 zł"
+      "quote": "Metrobilet Sieć 30 | ważny przez 30 dni od daty wybranej podczas zakupu, na całej sieci w komunikacji miejskiej Transport GZM oraz na wszystkich liniach kolejowych obsługiwanych przez KŚ, KMŁ i POLREGIO na obszarze GZM, a także na odcinku linii kolejowej Tarnowskie Góry – Siewierz | 249 zł | 124,50 zł"
     },
     {
       "file": "tickets",
       "path": "tickets[24].priceReduced",
       "value": 124.5,
       "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
-      "quote": "Metrobilet Sieć 30 | ważny przez 30 dni od daty wybranej podczas zakupu, na całej sieci w komunikacji miejskiej Transport GZM oraz na wszystkich liniach kolejowych obsługiwanych przez KŚ i POLREGIO na obszarze GZM, a także na odcinku linii kolejowej Tarnowskie Góry – Siewierz | 249 zł | 124,50 zł"
+      "quote": "Metrobilet Sieć 30 | ważny przez 30 dni od daty wybranej podczas zakupu, na całej sieci w komunikacji miejskiej Transport GZM oraz na wszystkich liniach kolejowych obsługiwanych przez KŚ, KMŁ i POLREGIO na obszarze GZM, a także na odcinku linii kolejowej Tarnowskie Góry – Siewierz | 249 zł | 124,50 zł"
     },
     {
       "file": "tickets",
@@ -770,6 +770,97 @@
       "value": "Punkt Obsługi Pasażera, ul. Barbary 21a, Katowice (siedziba ZTM), pon.–pt. 7:00–15:00",
       "url": "https://transportgzm.pl/pages/punkty-obsugi-pasazera",
       "quote": "1. Placówka na ul. Barbary 21a w Katowicach (siedziba ZTM), która obsługuje pasażerów: od poniedziałku do piątku w godz. 07:00-15:00,"
+    },
+    {
+      "file": "operator",
+      "path": "related[0].ticketValidity",
+      "value": "invalid",
+      "url": "https://www.pkm.jaworzno.pl/www/bilety/regulamin-przewozow/",
+      "quote": "bilety wyemitowane przez PKM Sp. z o.o. oraz bilety innych podmiotów na mocy odrębnych porozumień (aktualny wykaz dostępny jest na stronie www.pkm.jaworzno.pl)"
+    },
+    {
+      "file": "cities",
+      "path": "cities[13].lines[0]",
+      "value": "220",
+      "url": "https://rj.transportgzm.pl/v2/przystanki/jaworzno/",
+      "quote": "Lista przystanków: JAWORZNO Stanowisko | Linie Góra Piasku Stanowisko 1 Rozkład chronologiczny Przystanek na mapie | 220"
+    },
+    {
+      "file": "operator",
+      "path": "paymentOnBoard.pl",
+      "value": "tylko bez gotówki: karta płatnicza przy kasowniku (wybierz bilet na ekranie) albo aplikacja. Kierowca nie sprzedaje biletów.",
+      "url": "https://transportgzm.pl/aktualnosci/wieksza-elastycznosc-wyduzony-czas-waznosci-biletow-transport-gzm-z-nowa-oferta",
+      "quote": "od 1 stycznia osoby kierujące pojazdami nie będą prowadziły sprzedaży biletów"
+    },
+    {
+      "file": "operator",
+      "path": "paymentOnBoard.pl",
+      "value": "tylko bez gotówki: karta płatnicza przy kasowniku (wybierz bilet na ekranie) albo aplikacja. Kierowca nie sprzedaje biletów.",
+      "url": "https://transportgzm.pl/",
+      "quote": "System płatności kartą (zbliżeniowo) jest dostępny we wszystkich pojazdach w całej sieci Transport GZM (autobusach, tramwajach i trolejbusach)."
+    },
+    {
+      "file": "operator",
+      "path": "paymentInfo.pl",
+      "value": "papierowy bilet za gotówkę w automacie na przystanku lub w punkcie sprzedaży; w aplikacji BLIK, karta płatnicza, przelew lub środki na koncie Transport GZM",
+      "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
+      "quote": "jednorazowych/krótkookresowych, z wyjątkiem „Grupowego”, odbywa się w punktach sprzedaży, w POP oraz w automatach biletowych"
+    },
+    {
+      "file": "tickets",
+      "path": "concessions.seniors[0].fare",
+      "value": "free",
+      "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
+      "quote": "osoby, które ukończyły 70. rok życia | · dokument tożsamości zawierający datę urodzenia i zdjęcie"
+    },
+    {
+      "file": "tickets",
+      "path": "concessions.seniors[1].fare",
+      "value": "reduced",
+      "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
+      "quote": "emeryci, którzy ukończyli 60. rok życia | · ważna legitymacja emeryta-rencisty"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].notes.pl",
+      "value": "Czas liczy się od skasowania, możesz się przesiadać. Kup przed wejściem: w pojeździe kartą kupisz tylko bilet elektroniczny, jest tańszy.",
+      "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
+      "quote": "Sprzedaż biletów jednorazowych/krótkookresowych elektronicznych odbywa się w wybranych kasownikach (z wyjątkiem biletu „Grupowego”) lub przy wykorzystaniu aplikacji mobilnych"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].notes.pl",
+      "value": "Czas liczy się od skasowania, możesz się przesiadać. Kup przed wejściem: w pojeździe kartą kupisz tylko bilet elektroniczny, jest tańszy.",
+      "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
+      "quote": "ważny przez 20 minut od momentu skasowania (z możliwością przesiadek)"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].notes.pl",
+      "value": "Czas liczy się od skasowania, możesz się przesiadać. Kup przed wejściem: w pojeździe kartą kupisz tylko bilet elektroniczny, jest tańszy.",
+      "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
+      "quote": "Sprzedaż biletów jednorazowych/krótkookresowych elektronicznych odbywa się w wybranych kasownikach (z wyjątkiem biletu „Grupowego”) lub przy wykorzystaniu aplikacji mobilnych"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].notes.pl",
+      "value": "Czas liczy się od skasowania, możesz się przesiadać. Kup przed wejściem: w pojeździe kartą kupisz tylko bilet elektroniczny, jest tańszy.",
+      "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
+      "quote": "ważny przez 40 minut od momentu skasowania (z możliwością przesiadek)"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].notes.pl",
+      "value": "Czas liczy się od skasowania, możesz się przesiadać. Kup przed wejściem: w pojeździe kartą kupisz tylko bilet elektroniczny, jest tańszy.",
+      "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
+      "quote": "Sprzedaż biletów jednorazowych/krótkookresowych elektronicznych odbywa się w wybranych kasownikach (z wyjątkiem biletu „Grupowego”) lub przy wykorzystaniu aplikacji mobilnych"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].notes.pl",
+      "value": "Czas liczy się od skasowania, możesz się przesiadać. Kup przed wejściem: w pojeździe kartą kupisz tylko bilet elektroniczny, jest tańszy.",
+      "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
+      "quote": "ważny przez 120 minut od momentu skasowania (z możliwością przesiadek)"
     }
   ]
 }
