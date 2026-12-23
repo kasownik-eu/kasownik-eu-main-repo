@@ -27,7 +27,11 @@
       },
       "pairs": [
         "paper-unvalidated"
-      ]
+      ],
+      "notes": {
+        "pl": "Czas liczy się od skasowania, możesz się przesiadać. Kup przed wejściem: w pojeździe kartą kupisz tylko bilet elektroniczny, jest tańszy.",
+        "en": "The time counts from validation and you may change vehicles. Buy it before boarding: on board you can only buy the electronic ticket by card; it costs less."
+      }
     },
     {
       "category": "single",
@@ -56,7 +60,11 @@
       },
       "pairs": [
         "paper-unvalidated"
-      ]
+      ],
+      "notes": {
+        "pl": "Czas liczy się od skasowania, możesz się przesiadać. Kup przed wejściem: w pojeździe kartą kupisz tylko bilet elektroniczny, jest tańszy.",
+        "en": "The time counts from validation and you may change vehicles. Buy it before boarding: on board you can only buy the electronic ticket by card; it costs less."
+      }
     },
     {
       "category": "single",
@@ -85,7 +93,11 @@
       },
       "pairs": [
         "paper-unvalidated"
-      ]
+      ],
+      "notes": {
+        "pl": "Czas liczy się od skasowania, możesz się przesiadać. Kup przed wejściem: w pojeździe kartą kupisz tylko bilet elektroniczny, jest tańszy.",
+        "en": "The time counts from validation and you may change vehicles. Buy it before boarding: on board you can only buy the electronic ticket by card; it costs less."
+      }
     },
     {
       "category": "single",
@@ -1150,6 +1162,33 @@
       }
     }
   ],
+  "concessions": {
+    "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
+    "seniors": [
+      {
+        "who": {
+          "pl": "Od 70. urodzin",
+          "en": "From your 70th birthday"
+        },
+        "fare": "free",
+        "document": {
+          "pl": "dokument ze zdjęciem i datą urodzenia",
+          "en": "a photo ID with your date of birth"
+        }
+      },
+      {
+        "who": {
+          "pl": "Emeryci od 60 lat",
+          "en": "Pensioners aged 60 or over"
+        },
+        "fare": "reduced",
+        "document": {
+          "pl": "ważną legitymację emeryta-rencisty (może być w telefonie)",
+          "en": "a valid pensioner’s card (legitymacja emeryta-rencisty; the mobile one counts too)"
+        }
+      }
+    ]
+  },
   "rulesNote": {
     "pl": "Za przewóz bagażu i zwierząt nie pobiera się dodatkowych opłat. Od 1 stycznia 2026 r. kierujący nie sprzedają biletów.",
     "en": "There is no extra charge for luggage or animals. Since 1 January 2026 drivers do not sell tickets."

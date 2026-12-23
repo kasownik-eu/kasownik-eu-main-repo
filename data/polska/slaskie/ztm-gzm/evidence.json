@@ -784,6 +784,62 @@
       "value": "220",
       "url": "https://rj.transportgzm.pl/v2/przystanki/jaworzno/",
       "quote": "Lista przystanków: JAWORZNO Stanowisko | Linie Góra Piasku Stanowisko 1 Rozkład chronologiczny Przystanek na mapie | 220"
+    },
+    {
+      "file": "operator",
+      "path": "paymentOnBoard.pl",
+      "value": "tylko bez gotówki: karta płatnicza przy kasowniku (wybierz bilet na ekranie) albo aplikacja. Kierowca nie sprzedaje biletów.",
+      "url": "https://transportgzm.pl/aktualnosci/wieksza-elastycznosc-wyduzony-czas-waznosci-biletow-transport-gzm-z-nowa-oferta",
+      "quote": "od 1 stycznia osoby kierujące pojazdami nie będą prowadziły sprzedaży biletów"
+    },
+    {
+      "file": "operator",
+      "path": "paymentOnBoard.pl",
+      "value": "tylko bez gotówki: karta płatnicza przy kasowniku (wybierz bilet na ekranie) albo aplikacja. Kierowca nie sprzedaje biletów.",
+      "url": "https://transportgzm.pl/",
+      "quote": "System płatności kartą (zbliżeniowo) jest dostępny we wszystkich pojazdach w całej sieci Transport GZM (autobusach, tramwajach i trolejbusach)."
+    },
+    {
+      "file": "operator",
+      "path": "paymentInfo.pl",
+      "value": "papierowy bilet za gotówkę w automacie na przystanku lub w punkcie sprzedaży; w aplikacji BLIK, karta płatnicza, przelew lub środki na koncie Transport GZM",
+      "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
+      "quote": "jednorazowych/krótkookresowych, z wyjątkiem „Grupowego”, odbywa się w punktach sprzedaży, w POP oraz w automatach biletowych"
+    },
+    {
+      "file": "tickets",
+      "path": "concessions.seniors[0].fare",
+      "value": "free",
+      "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
+      "quote": "osoby, które ukończyły 70. rok życia | · dokument tożsamości zawierający datę urodzenia i zdjęcie"
+    },
+    {
+      "file": "tickets",
+      "path": "concessions.seniors[1].fare",
+      "value": "reduced",
+      "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
+      "quote": "emeryci, którzy ukończyli 60. rok życia | · ważna legitymacja emeryta-rencisty"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[0].notes.pl",
+      "value": "Czas liczy się od skasowania, możesz się przesiadać. Kup przed wejściem: w pojeździe kartą kupisz tylko bilet elektroniczny, jest tańszy.",
+      "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
+      "quote": "Sprzedaż biletów jednorazowych/krótkookresowych elektronicznych odbywa się w wybranych kasownikach (z wyjątkiem biletu „Grupowego”) lub przy wykorzystaniu aplikacji mobilnych"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].notes.pl",
+      "value": "Czas liczy się od skasowania, możesz się przesiadać. Kup przed wejściem: w pojeździe kartą kupisz tylko bilet elektroniczny, jest tańszy.",
+      "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
+      "quote": "Sprzedaż biletów jednorazowych/krótkookresowych elektronicznych odbywa się w wybranych kasownikach (z wyjątkiem biletu „Grupowego”) lub przy wykorzystaniu aplikacji mobilnych"
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].notes.pl",
+      "value": "Czas liczy się od skasowania, możesz się przesiadać. Kup przed wejściem: w pojeździe kartą kupisz tylko bilet elektroniczny, jest tańszy.",
+      "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
+      "quote": "Sprzedaż biletów jednorazowych/krótkookresowych elektronicznych odbywa się w wybranych kasownikach (z wyjątkiem biletu „Grupowego”) lub przy wykorzystaniu aplikacji mobilnych"
     }
   ]
 }
