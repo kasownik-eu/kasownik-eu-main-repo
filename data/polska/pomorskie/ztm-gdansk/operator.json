@@ -42,6 +42,38 @@
     "en": "4 Kilińskiego St (Galeria Metropolia), Mon–Fri 6:30–20:30"
   },
   "verifiedAt": "2026-12-07",
+  "related": [
+    {
+      "operator": "zkm-gdynia",
+      "relation": "sharedArea",
+      "ticketValidity": "partial",
+      "note": {
+        "pl": "Na całej trasie linii 171 i N1 ważne są bilety obu przewoźników, a w granicach Sopotu także ich bilety 1-przejazdowe, 75-minutowe i 24-godzinne. Gdzie indziej kup bilet tego, czyj pojazd jedzie.",
+        "en": "Tickets of both operators are valid along the whole of lines 171 and N1, and within Sopot so are their single-ride, 75-minute and 24-hour tickets. Elsewhere buy the ticket of the operator whose vehicle it is."
+      },
+      "coverage": {
+        "pl": "Gdańsk, Sopot, Żukowo"
+      },
+      "cities": [
+        {
+          "city": "sopot",
+          "ticketValidity": "partial",
+          "note": {
+            "pl": "W granicach Sopotu u obu ważne są bilety 1-przejazdowe, 75-minutowe, 24-godzinne i okresowe na Sopot. Wyjątek: biletu sieciowego ZTM Gdańsk nie uznaje ZKM Gdynia.",
+            "en": "Within Sopot, single-ride, 75-minute, 24-hour and Sopot period tickets are valid with both. Exception: ZKM Gdynia does not accept the ZTM Gdańsk network ticket."
+          }
+        },
+        {
+          "city": "gdansk",
+          "ticketValidity": "partial",
+          "note": {
+            "pl": "Na całej trasie linii 171 i N1 ważne są bilety obu przewoźników. Na innych liniach kup bilet tego, czyj pojazd jedzie.",
+            "en": "Tickets of both operators are valid along the whole of lines 171 and N1. On other lines buy the ticket of the operator whose vehicle it is."
+          }
+        }
+      ]
+    }
+  ],
   "sources": {
     "items": [
       {
@@ -119,6 +151,12 @@
     },
     {
       "url": "https://ztm.gda.pl/ztm/jak-podrozowac-po-gdansku-informacje-dla-turystow,a,11704"
+    },
+    {
+      "url": "https://ztm.gda.pl/bilety/taryfa-obowiazujaca-w-sopocie,a,3023"
+    },
+    {
+      "url": "https://ztm.gda.pl/bilety/zasady-obowiazywania-biletow-w-przejazdach-miedzygminnych,a,3150"
     }
   ],
   "luggageSources": [
