@@ -109,9 +109,25 @@
     },
     "otherLines": "pozostałe miejskie",
     "elsewhere": "Gdzie jeszcze jeździ {operator}",
-    "alsoHere": "{cities}: jeżdżą tu też pojazdy {operator}.",
     "unknownPair": "Nie wiemy jeszcze, czy bilet {from} jest w nich ważny. Potwierdź to u przewoźnika.",
-    "whenValid": "Kiedy jest ważny"
+    "whenValid": "Kiedy jest ważny",
+    "main": "Główny przewoźnik w mieście",
+    "whoseTicket": "Czyj bilet kupić?",
+    "linesOf": "{count, plural, one {Linia} other {Linie}} <lines></lines> to <name>{operator}</name>",
+    "othersOf": "Pozostałe linie miejskie to <name>{operator}</name>",
+    "alsoRuns": "Jeździ tu też {operator}",
+    "there": {
+      "valid": "Bilet {from} jest tam ważny.",
+      "partial": "Bilet {from} jest tam ważny częściowo.",
+      "invalid": "Bilet {from} jest tam nieważny."
+    },
+    "joint": "wspólne: bilet dowolnego z nich",
+    "inCity": {
+      "lead": "Linie miejskie {operator}:",
+      "except": "wszystkie oprócz {lines}",
+      "joint": "{lines}: bilet dowolnego z nich"
+    },
+    "runsToo": "Jeździ tu też <name>{operator}</name>"
   },
   "QuickAnswer": {
     "tickets": "Bilety jednorazowe",

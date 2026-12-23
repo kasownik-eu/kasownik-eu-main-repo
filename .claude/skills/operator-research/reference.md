@@ -71,7 +71,8 @@ Lowercase, digits and hyphens (no Polish letters): `<shortName or short name>-<m
 - `voivodeship`: only when the city lies in a different voivodeship than the operator's folder.
 - `primary: true`: only where this operator is the city's main urban transport authority / carrier **and** no other
   operator listing that city (context `cities[].operators`) is already primary there. Otherwise omit it and mention the
-  conflict in the report instead of changing another operator.
+  conflict in the report instead of changing another operator. It decides the kind of the city's page: with it the others
+  are shown as an exception, without it (two operators of equal standing, as in Sopot) nobody is chosen for the reader.
 - `lines`: only for a city another operator also lists (context `cities[].operators`), and only when the operator's page
   gives every line it runs there (a stop list by city, a line list with routes). All of them, as written on the vehicle,
   letters first, then numbers; one `evidence.json` fact per line (`file: "cities"`, path `cities[i].lines[k]`, quote: a

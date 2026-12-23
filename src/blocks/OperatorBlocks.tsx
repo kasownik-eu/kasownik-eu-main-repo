@@ -3,7 +3,6 @@ import React from 'react'
 
 import {
   CityOperatorsHeader,
-  OPERATORS_ID,
   OperatorHeader,
   PurchaseMethods,
   RelatedOperators,
@@ -21,6 +20,8 @@ import {
   columnId,
   hasContact,
   isShown,
+  OPERATORS_ID,
+  shortNames,
   type Stop,
 } from '@/components/city/sections'
 import type { OperatorView } from '@/content'
@@ -104,7 +105,7 @@ export async function SectionNavBlock({ ctx, block }: BlockProps<'sectionNav'>) 
   }
   if (!several) return <SectionNav label={t('label')} stops={stopsOf(ctx.operator)} />
 
-  const short = several.map(({ shortName, displayName }) => shortName || displayName)
+  const short = shortNames(several)
   return (
     <SectionNav
       label={t('label')}
@@ -113,8 +114,7 @@ export async function SectionNavBlock({ ctx, block }: BlockProps<'sectionNav'>) 
       operators={several.map((operator, index) => ({
         slug: operator.slug,
         name: operator.displayName,
-        // Two operators may both be called "ZTM"
-        shortName: new Set(short).size === short.length ? short[index] : operator.displayName,
+        shortName: short[index],
         stops: stopsOf(operator),
       }))}
     />
@@ -158,7 +158,7 @@ export const ServedCitiesBlock = ({ ctx }: BlockProps<'servedCities'>) => {
   return (
     <ServedCities
       cities={cities.map((city) => {
-        const operators = sharedCities[city.id] ?? []
+        const operators = sharedCities[city.id]?.operators ?? []
         const page = pathOf(cityHref(city.params), ctx.locale)
         return {
           ...city,

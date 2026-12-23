@@ -10,7 +10,11 @@ import { anchorOf } from './sections'
 import { groupTickets, quickTickets, reducedIsHalf, stubId } from './ticketGroups'
 import { validationOptions, validationSummary } from './validationOptions'
 
-type Props = { operator: OperatorView }
+type Props = {
+  operator: OperatorView
+  // Under the operator's own heading, as in the header of a shared city; `suffix` is then the one of its sections
+  column?: { suffix?: string }
+}
 
 const heading = 'text-sm font-bold tracking-wider uppercase'
 const more =
@@ -50,8 +54,8 @@ async function Seniors({ concessions, half, as: Heading }: SeniorsProps) {
 // What a traveller at the stop needs, before anything about the company: a few prices, how to pay, how to validate,
 // each with a link to the whole section. The tickets are simply the first ones of the price list: never call them the
 // cheapest or the best, the data does not say that
-export async function QuickAnswer({ operator }: Props) {
-  const { tickets, payment, validation } = await quickAnswerParts(operator)
+export async function QuickAnswer({ operator, column }: Props) {
+  const { tickets, payment, validation } = await quickAnswerParts(operator, column)
   const parts = [tickets, payment, validation].filter(Boolean)
 
   if (!parts.length) return null
@@ -78,9 +82,8 @@ export async function QuickAnswer({ operator }: Props) {
   )
 }
 
-// The three answers, each null when the data has nothing for it. With `column` they stand under the operator's own
-// heading, next to the other operators of the city (CityOperatorsHeader); `suffix` is then the one of its sections
-export async function quickAnswerParts(operator: OperatorView, column?: { suffix?: string }) {
+// The three answers, each null when the data has nothing for it
+export async function quickAnswerParts(operator: OperatorView, column?: Props['column']) {
   const Heading = column ? 'h3' : 'h2'
   const anchor = (id: string) => anchorOf(id, column?.suffix)
   const t = await getTranslations('QuickAnswer')

@@ -77,41 +77,50 @@ export async function OperatorHeader({ operator, city }: Props) {
   )
 }
 
-// On the operator's own page: where the next vehicle may be another company's, and what its ticket is worth there. Before
-// the prices, because they are the prices of the wrong ticket for whoever boards that one
+// On the operator's own page: what its ticket is worth in the vehicles of another company, and which vehicles those are,
+// city by city. Before the prices, because they are the prices of the wrong ticket for whoever boards one of them
 async function SharedAreas({ operator }: { operator: OperatorView }) {
   const areas = sharedAreas(operator)
   if (!areas.length) return null
   const t = await getTranslations('CityOperators')
-  return (
-    <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-2 border-t-2 px-4 py-2.5 text-base leading-snug sm:px-6">
+  return areas.map(({ name, validity, cities, joint }) => (
+    <div
+      key={`${name} ${validity}`}
+      className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-2 border-t-2 px-4 py-2.5 text-base leading-snug sm:px-6"
+    >
       <TriangleAlertIcon aria-hidden="true" className="mt-0.5 size-5" />
-      <ul className="grid gap-1.5">
-        {areas.map(({ name, validity, cities }) => (
-          <li key={`${name} ${validity}`}>
-            <strong>
-              {t('alsoHere', { cities: cities.map((c) => c.name).join(', '), operator: name })}
-            </strong>{' '}
+      <div>
+        <p>
+          <strong>
             {validity
               ? t(validity, { from: operator.displayName, to: name })
-              : t('unknownPair', { from: operator.displayName, to: name })}
-            {validity === 'partial' && (
-              <>
-                {' '}
-                <JumpLink
-                  to="related"
-                  className="inline-flex items-center gap-1 font-semibold underline underline-offset-4"
-                >
-                  {t('whenValid')}
-                  <ArrowRightIcon aria-hidden="true" className="size-4 shrink-0" />
-                </JumpLink>
-              </>
-            )}
-          </li>
-        ))}
-      </ul>
+              : `${t('alsoRuns', { operator: name })}.`}
+          </strong>{' '}
+          {!validity && `${t('unknownPair', { from: operator.displayName })} `}
+          {cities.some(({ lines }) => lines) && t('inCity.lead', { operator: name })}
+        </p>
+        <ul className="mt-0.5">
+          {cities.map(({ city, lines }) => (
+            <li key={city.id}>
+              <span className="font-semibold">{city.name}</span>
+              {lines &&
+                `: ${Array.isArray(lines) ? lines.join(', ') : t('inCity.except', { lines: lines.except.join(', ') })}`}
+            </li>
+          ))}
+        </ul>
+        {joint.length > 0 && <p>{t('inCity.joint', { lines: joint.join(', ') })}</p>}
+        {validity === 'partial' && (
+          <JumpLink
+            to="related"
+            className="mt-0.5 inline-flex items-center gap-1 font-semibold underline underline-offset-4"
+          >
+            {t('whenValid')}
+            <ArrowRightIcon aria-hidden="true" className="size-4 shrink-0" />
+          </JumpLink>
+        )}
+      </div>
     </div>
-  )
+  ))
 }
 
 type FactsProps = {

@@ -82,7 +82,9 @@ describe('Markdown twins of the pages', () => {
     // Each city of the Tri-City has its own rule
     const sopot = twin('pomorskie', 'sopot')
     expect(sopot).toContain('Do Gdańska lub Gdyni: bilet tego, czyja jest linia')
-    expect(sopot).toContain('Linie w tym mieście: 117, 122, 143, N1')
+    expect(sopot).toContain('Linie w tym mieście: 117, 122, 143')
+    // Shared with the other operator: nobody's own
+    expect(sopot).toContain('N1: wspólne: bilet dowolnego z nich.')
     expect(sopot).toContain('Linie w tym mieście: pozostałe miejskie')
     expect(twin('pomorskie', 'zukowo')).toContain('Na linii 171: bilet dowolnego z nich')
     expect(twin('pomorskie', 'gdansk')).toContain('Na liniach 171 i N1: bilet dowolnego z nich')
@@ -132,13 +134,16 @@ describe('Markdown twins of the pages', () => {
   it('warns on the page of an operator where another one runs too', () => {
     const twin = (slug: string) => operatorMarkdown(getOperator(slug, 'pl')!, ctx('pl'))
     const pkm = twin('pkm-jaworzno')
-    expect(pkm).toContain('Katowice, Mysłowice, Sosnowiec: jeżdżą tu też pojazdy ZTM GZM.')
-    expect(pkm).toContain('Bilet PKM Jaworzno w pojazdach ZTM GZM: nieważny.')
+    expect(pkm).toContain(
+      '**Bilet PKM Jaworzno w pojazdach ZTM GZM: nieważny.** Linie miejskie ZTM GZM:',
+    )
+    expect(pkm).toContain('- Jaworzno: 220\n')
+    expect(pkm).toContain('- Katowice: wszystkie oprócz A, E, J\n')
     expect(pkm).toMatch(/\[Katowice\]\([^)]*\) \(też ZTM GZM\)/)
     expect(twin('ztm-gdansk')).toContain(
       'Bilet ZTM Gdańsk w pojazdach ZKM Gdynia: ważny częściowo.',
     )
-    expect(twin('mpk-krakow')).not.toContain('jeżdżą tu też')
+    expect(twin('mpk-krakow')).not.toContain('Linie miejskie')
   })
 
   it('says that sample data is made up', () => {

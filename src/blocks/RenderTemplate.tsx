@@ -48,7 +48,7 @@ function Slot({ template, ctx, slot }: Props & { slot: TemplateSlot }) {
 // Without JavaScript nothing can switch the operator, so all of them are shown, one after another under their names. In
 // the first cascade layer, where !important wins over the one that hides `[hidden]` (Tailwind's base layer)
 const SHOW_EVERY_OPERATOR =
-  '@layer theme{div[data-operator]{display:block!important}section[data-operator]{display:grid!important}}'
+  '@layer theme{div[data-operator]{display:block!important}[data-answers]{display:flex!important}}'
 
 // Page shell shared by every page: top (breadcrumbs) in the content column, then <main> with the full-width
 // hero bands and the content column, and bottom full width
@@ -71,7 +71,10 @@ export function RenderTemplate({ template, ctx }: Props) {
     </>
   )
   return operators ? (
-    <OperatorChoice operators={operators.map(({ slug }) => slug)}>
+    <OperatorChoice
+      operators={operators.map(({ slug }) => slug)}
+      main={ctx.page === 'city' && ctx.city.primary !== null}
+    >
       {page}
       <noscript>
         <style>{SHOW_EVERY_OPERATOR}</style>

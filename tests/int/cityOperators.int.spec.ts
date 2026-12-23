@@ -5,13 +5,21 @@ import type { Template } from '@/blocks/schema'
 import type { PageContext } from '@/blocks/types'
 import {
   chooserLines,
+  jointLines,
   LINES_IN_CHOOSER,
   relatedInCity,
   sharedAreas,
   ticketExchange,
 } from '@/components/city/cityOperators'
-import { anchorOf, anchorSuffix, sameStop } from '@/components/city/sections'
-import type { CityView, OperatorView, RelatedView } from '@/content'
+import { anchorOf, anchorSuffix, sameStop, shortNames } from '@/components/city/sections'
+import {
+  type CityView,
+  getCities,
+  getCity,
+  getOperator,
+  type OperatorView,
+  type RelatedView,
+} from '@/content'
 
 const city = (id: string) => ({ id }) as OperatorView['cities'][number]
 const operator = (slug: string, cities: string[], related: unknown[] = []) =>
@@ -195,34 +203,115 @@ describe('the page of a city several operators run in', () => {
 })
 
 describe('an operator’s own page', () => {
-  const named = (slug: string) => ({ slug, displayName: slug.toUpperCase() })
   const page = (related: RelatedView[], sharedCities: OperatorView['sharedCities']) => ({
     slug: 'a',
     related,
-    cities: ['katowice', 'gliwice', 'sopot'].map((slug) => ({ ...city(slug), slug })),
+    cities: ['katowice', 'jaworzno', 'sopot'].map((slug) => ({ ...city(slug), slug })),
     sharedCities,
   })
-  const summary = (operators: ReturnType<typeof sharedAreas>) =>
-    operators.map(({ name, validity, cities }) => [name, validity, cities.map(({ slug }) => slug)])
+  const shared = (lines: Record<string, string[]> = {}) => ({
+    operators: ['a', 'b'].map((slug) => ({ slug, displayName: slug.toUpperCase() })),
+    lines,
+  })
+  const summary = (areas: ReturnType<typeof sharedAreas>) =>
+    areas.map(({ name, validity, cities, joint }) => [
+      name,
+      validity,
+      cities.map(({ city: { slug }, lines }) => [slug, lines]),
+      joint,
+    ])
 
-  it('says in which cities others run, and what its ticket is worth in their vehicles there', () => {
+  it('says which vehicles are the other one’s, city by city, and what its ticket is worth in them', () => {
     const rule = {
       ...row(b, 'invalid'),
-      cities: [{ city: 'sopot', ticketValidity: 'partial' as const, note: null }],
+      cities: [
+        { city: 'sopot', ticketValidity: 'partial' as const, note: null, jointLines: ['N1'] },
+      ],
     }
-    const shared = [named('a'), named('b')]
     expect(
-      summary(sharedAreas(page([rule], { katowice: shared, gliwice: shared, sopot: shared }))),
+      summary(
+        sharedAreas(
+          page([rule], {
+            katowice: shared({ b: ['A', 'E'] }), // a guest there
+            jaworzno: shared({ a: ['220'] }), // at home there: all but those
+            sopot: shared({ b: ['117', 'N1'] }),
+          }),
+        ),
+      ),
     ).toEqual([
-      ['B', 'invalid', ['katowice', 'gliwice']],
-      ['B', 'partial', ['sopot']],
+      [
+        'B',
+        'invalid',
+        [
+          ['katowice', ['A', 'E']],
+          ['jaworzno', { except: ['220'] }],
+        ],
+        [],
+      ],
+      ['B', 'partial', [['sopot', ['117']]], ['N1']],
     ])
   })
 
   it('says nothing without a shared city, and "not checked" without an entry', () => {
     expect(sharedAreas(page([row(b, 'invalid')], {}))).toEqual([])
-    expect(summary(sharedAreas(page([], { katowice: [named('b'), named('a')] })))).toEqual([
-      ['B', null, ['katowice']],
+    expect(summary(sharedAreas(page([], { katowice: shared() })))).toEqual([
+      ['B', null, [['katowice', null]], []],
     ])
+  })
+})
+
+describe('lines on which a ticket of either is valid', () => {
+  const entry = (to: OperatorView, lines?: string[]): RelatedView => ({
+    ...row(to, 'partial'),
+    cities: [
+      {
+        city: 'sopot',
+        ticketValidity: 'partial',
+        note: null,
+        ...(lines && { jointLines: lines }),
+      },
+    ],
+  })
+  const pair = (there?: string[], back?: string[]) => [
+    withRows(a, entry(b, there)),
+    withRows(b, entry(a, back)),
+  ]
+
+  it('are those that both operators name', () => {
+    expect(jointLines(pair(['N1', '171'], ['N1']), { slug: 'sopot' })).toEqual(['N1'])
+    expect(jointLines(pair(['N1']), { slug: 'sopot' })).toEqual([])
+    expect(jointLines(pair(['N1'], ['N1']), { slug: 'gdynia' })).toEqual([])
+  })
+
+  it('are nobody’s own in the chooser', () => {
+    const lines = { b: ['117', 'N1'], c: ['N1'] }
+    const shared = { operators: ['a', 'b', 'c'], lines }
+    expect(chooserLines('b', shared, ['N1'])).toEqual(['117'])
+    expect(chooserLines('c', shared, ['N1'])).toBeNull()
+  })
+
+  it('agree in the data of every city, and the city that lists them is the same for both', () => {
+    for (const { params } of getCities('pl')) {
+      const { operators, ...city } = getCity(params, 'pl')!
+      const views = operators.map((slug) => getOperator(slug, 'pl')!)
+      const named = views.flatMap((from) =>
+        from.related
+          .filter(({ operator: { slug } }) => operators.includes(slug))
+          .flatMap(
+            ({ cities }) => cities?.find((rule) => rule.city === city.slug)?.jointLines ?? [],
+          ),
+      )
+      expect([city.slug, ...jointLines(views, city)]).toEqual([city.slug, ...new Set(named)])
+    }
+  })
+})
+
+describe('the switch of the jump navigation', () => {
+  it('uses short names only when they cannot be mistaken for each other', () => {
+    const names = (...short: string[]) =>
+      shortNames(short.map((name, i) => ({ shortName: name, displayName: `${name} ${i}` })))
+    expect(names('ZTM', 'PKM')).toEqual(['ZTM', 'PKM'])
+    expect(names('ZTM', 'ZKM')).toEqual(['ZTM 0', 'ZKM 1'])
+    expect(names('ZTM', 'ZTM')).toEqual(['ZTM 0', 'ZTM 1'])
   })
 })

@@ -40,7 +40,8 @@ export const anchorOf = (id: string, suffix?: string) => (suffix ? `${id}-${suff
 export const anchorSuffix = (operator: string, city?: { operators: string[] }) =>
   city && city.operators[0] !== operator ? operator : undefined
 
-// The operator's column in the header of such a city (CityOperatorsHeader)
+// The header of such a city (CityOperatorsHeader), and the operator's own part of it
+export const OPERATORS_ID = 'operators'
 export const columnId = (operator: string) => `operator-${operator}`
 
 export type Stop = { id: string; section?: SectionId; label: string }
@@ -54,3 +55,14 @@ export const sameStop = (
   reading
     ? (operator.stops.find(({ section }) => section === reading) ?? operator.stops[0]).id
     : columnId(operator.slug)
+
+// The names of a city's operators for the switch of the jump navigation on a small screen. The full ones when two of the
+// short ones could be mistaken for each other at a glance: the same ("ZTM", "ZTM") or one letter apart ("ZTM", "ZKM")
+export const shortNames = (operators: Pick<OperatorView, 'shortName' | 'displayName'>[]) => {
+  const short = operators.map(({ shortName, displayName }) => shortName || displayName)
+  const alike = (a: string, b: string) =>
+    a.length === b.length && [...a].filter((letter, i) => letter !== b[i]).length < 2
+  return short.some((a, i) => short.slice(i + 1).some((b) => alike(a, b)))
+    ? operators.map(({ displayName }) => displayName)
+    : short
+}

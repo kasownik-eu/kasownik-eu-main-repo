@@ -1,7 +1,11 @@
 import type { CityRef, CityView, OperatorView, RelatedView } from '@/content'
 import type { ticketValidities } from '@/content/enums'
 
-// A city several operators run in: what its page and its Markdown twin say about them together. Pure, no texts
+// A city several operators run in: what its page and its Markdown twin say about them together. Pure, no texts.
+//
+// There are two kinds of such cities, and the data says which (`primary` in cities.json):
+// - with a main operator (Katowice): almost everyone needs its page, and the others are an exception to warn about;
+// - without one (Sopot): nobody comes first, the traveller has to be told whose ticket the trip needs, and choose
 
 // Whether a ticket of `from` is valid with `to`, from the `related` entry of `from` (operator.json)
 export type Exchange = {
@@ -26,8 +30,27 @@ export type TicketExchange = {
 const ruleIn = (from: Pick<OperatorView, 'related'>, to: string, city: string) => {
   const row = from.related.find(({ operator }) => operator.slug === to)
   if (!row) return null
-  const { ticketValidity, note } = row.cities?.find((rule) => rule.city === city) ?? row
-  return { validity: ticketValidity, note: note ?? null }
+  const own = row.cities?.find((rule) => rule.city === city)
+  const { ticketValidity, note } = own ?? row
+  return { validity: ticketValidity, note: note ?? null, jointLines: own?.jointLines ?? [] }
+}
+
+// What a ticket of one operator is worth in the vehicles of another one in this city; null: not checked
+export const ticketRule = (from: OperatorView, to: OperatorView, city: Pick<CityView, 'slug'>) =>
+  ruleIn(from, to.slug, city.slug)
+
+// The lines of the city that take a ticket of any of its operators, whoever runs them: only what every entry says
+export const jointLines = (
+  operators: Pick<OperatorView, 'slug' | 'related'>[],
+  city: Pick<CityView, 'slug'>,
+): string[] => {
+  const lists = operators.flatMap((from) =>
+    operators
+      .filter((to) => to.slug !== from.slug)
+      .map((to) => ruleIn(from, to.slug, city.slug)?.jointLines ?? []),
+  )
+  const [first = [], ...others] = lists
+  return first.filter((line) => others.every((list) => list.includes(line)))
 }
 
 export const ticketExchange = (
@@ -39,7 +62,7 @@ export const ticketExchange = (
   )
   const known = pairs.flatMap(({ from, to }) => {
     const rule = ruleIn(from, to.slug, city.slug)
-    return rule ? [{ from, to, ...rule }] : []
+    return rule ? [{ from, to, validity: rule.validity, note: rule.note }] : []
   })
   const unknown = known.length < pairs.length
   const [there, back] = known
@@ -57,44 +80,21 @@ export const ticketExchange = (
   }
 }
 
-export type SharedArea = {
-  // The other operator
-  name: string
-  // Of this operator's ticket in the other one's vehicles; null: not checked
-  validity: Exchange['validity'] | null
-  cities: CityRef[]
-}
-
-// For an operator's own page: with whom it shares cities, and what its ticket is worth in the other one's vehicles there
-export const sharedAreas = (
-  operator: Pick<OperatorView, 'slug' | 'related' | 'cities' | 'sharedCities'>,
-): SharedArea[] => {
-  const areas = new Map<string, SharedArea>()
-  for (const city of operator.cities)
-    for (const other of operator.sharedCities[city.id] ?? []) {
-      if (other.slug === operator.slug) continue
-      const validity = ruleIn(operator, other.slug, city.slug)?.validity ?? null
-      const key = `${other.slug} ${validity}`
-      const area = areas.get(key) ?? { name: other.displayName, validity, cities: [] }
-      area.cities.push(city)
-      areas.set(key, area)
-    }
-  return [...areas.values()]
-}
-
 // More lines than this would push the prices off the first screen of a phone: they go to the operator's facts
 export const LINES_IN_CHOOSER = 8
 
 // What the chooser says about an operator's lines, because the number on the front is all a traveller sees of a vehicle:
 // - its own list, when it is short,
 // - 'others' when every other operator of the city has a complete list: a number that is on none of them is this one's,
-// - null: we do not know, and nothing is said
+// - null: we do not know, and nothing is said.
+// Without the `joint` ones (jointLines()): either ticket is good there, so they stand apart
 export const chooserLines = (
   operator: string,
   city: Pick<CityView, 'operators' | 'lines'>,
+  joint: string[] = [],
 ): string[] | 'others' | null => {
-  const own = city.lines[operator]
-  if (own && own.length <= LINES_IN_CHOOSER) return own
+  const own = city.lines[operator]?.filter((line) => !joint.includes(line))
+  if (own && own.length <= LINES_IN_CHOOSER) return own.length ? own : null
   return city.operators.every((slug) => slug === operator || city.lines[slug]) ? 'others' : null
 }
 
@@ -114,3 +114,53 @@ export const relatedInCity = (
         !operator.cities.some(({ id }) => id === city.id)
       ),
   )
+
+export type SharedArea = {
+  // The other operator
+  name: string
+  // Of this operator's ticket in the other one's vehicles; null: not checked
+  validity: Exchange['validity'] | null
+  cities: {
+    city: CityRef
+    // The other one's lines there: a list, all but those, or null when the data does not tell
+    lines: string[] | { except: string[] } | null
+  }[]
+  // Lines where a ticket of either is valid, in any of these cities
+  joint: string[]
+}
+
+// For an operator's own page: with whom it shares cities, which vehicles there are the other one's, and what its ticket
+// is worth in them
+export const sharedAreas = (
+  operator: Pick<OperatorView, 'slug' | 'related' | 'cities' | 'sharedCities'>,
+): SharedArea[] => {
+  const areas = new Map<string, SharedArea>()
+  for (const city of operator.cities) {
+    const shared = operator.sharedCities[city.id]
+    for (const other of shared?.operators ?? []) {
+      if (other.slug === operator.slug) continue
+      const rule = ruleIn(operator, other.slug, city.slug)
+      const validity = rule?.validity ?? null
+      const joint = rule?.jointLines ?? []
+      const operators = shared.operators.map(({ slug }) => slug)
+      const lines = chooserLines(other.slug, { operators, lines: shared.lines }, joint)
+      const key = `${other.slug} ${validity}`
+      const area = areas.get(key) ?? { name: other.displayName, validity, cities: [], joint: [] }
+      area.cities.push({
+        city,
+        lines:
+          lines === 'others'
+            ? {
+                except: operators
+                  .filter((slug) => slug !== other.slug)
+                  .flatMap((slug) => shared.lines[slug])
+                  .filter((line) => !joint.includes(line)),
+              }
+            : lines,
+      })
+      area.joint = [...new Set([...area.joint, ...joint])]
+      areas.set(key, area)
+    }
+  }
+  return [...areas.values()]
+}

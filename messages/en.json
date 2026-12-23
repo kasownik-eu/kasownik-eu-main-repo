@@ -109,9 +109,25 @@
     },
     "otherLines": "all other city lines",
     "elsewhere": "Where else {operator} runs",
-    "alsoHere": "{cities}: vehicles of {operator} run here too.",
     "unknownPair": "We do not know yet whether a ticket of {from} is valid on them. Check with the operator.",
-    "whenValid": "When it is valid"
+    "whenValid": "When it is valid",
+    "main": "The city’s main operator",
+    "whoseTicket": "Whose ticket to buy?",
+    "linesOf": "{count, plural, one {Line} other {Lines}} <lines></lines>: <name>{operator}</name>",
+    "othersOf": "All other city lines: <name>{operator}</name>",
+    "alsoRuns": "{operator} runs here too",
+    "there": {
+      "valid": "A {from} ticket is valid there.",
+      "partial": "A {from} ticket is partly valid there.",
+      "invalid": "A {from} ticket is not valid there."
+    },
+    "joint": "shared: a ticket of either",
+    "inCity": {
+      "lead": "City lines of {operator}:",
+      "except": "all except {lines}",
+      "joint": "{lines}: a ticket of either"
+    },
+    "runsToo": "<name>{operator}</name> runs here too"
   },
   "QuickAnswer": {
     "tickets": "Single tickets",

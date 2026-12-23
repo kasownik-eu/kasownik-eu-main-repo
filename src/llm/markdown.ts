@@ -13,9 +13,11 @@ import type {
 import type { Locale } from '@/i18n/routing'
 import {
   chooserLines,
+  jointLines,
   relatedInCity,
   sharedAreas,
   ticketExchange,
+  ticketRule,
 } from '@/components/city/cityOperators'
 import { reducedIsHalf } from '@/components/city/ticketGroups'
 
@@ -341,15 +343,32 @@ const sourcesSection = (operator: OperatorView, level: number, m: Messages) => {
   return section(level, m.SourceFooter.sources, bullets([...lines, ...items]))
 }
 
-// Where the next vehicle may be another company's: the same lines as above the prices of the operator page
+// What the ticket is worth in the vehicles of another company, and which those are, city by city: the same as above the
+// prices of the operator page
 const sharedLines = (operator: OperatorView, m: Messages) => {
   const t = m.CityOperators
-  return bullets(
-    sharedAreas(operator).map(({ name, validity, cities }) => {
-      const values = { from: operator.displayName, to: name }
-      return `**${fmt(t.alsoHere, { cities: cities.map((city) => city.name).join(', '), operator: name })}** ${fmt(t[validity ?? 'unknownPair'], values)}`
-    }),
-  )
+  return sharedAreas(operator)
+    .map(({ name, validity, cities, joint }) => {
+      const values = { from: operator.displayName, to: name, operator: name }
+      return [
+        validity
+          ? `**${fmt(t[validity], values)}**`
+          : `**${fmt(t.alsoRuns, values)}.** ${fmt(t.unknownPair, values)}`,
+        cities.some(({ lines }) => lines) && ` ${fmt(t.inCity.lead, values)}`,
+        '\n\n',
+        bullets([
+          ...cities.map(({ city, lines }) =>
+            lines
+              ? `${city.name}: ${Array.isArray(lines) ? lines.join(', ') : fmt(t.inCity.except, { lines: lines.except.join(', ') })}`
+              : city.name,
+          ),
+          ...(joint.length ? [fmt(t.inCity.joint, { lines: joint.join(', ') })] : []),
+        ]),
+      ]
+        .filter(Boolean)
+        .join('')
+    })
+    .join('\n\n')
 }
 
 // Everything an operator page says, as the sections below `level - 1`: a city page nests it under its own heading
@@ -363,7 +382,7 @@ export const operatorSections = (
   const m = MESSAGES[ctx.locale]
   const { locale } = ctx
   const alsoHere = (id: string) =>
-    (operator.sharedCities[id] ?? []).flatMap(({ slug, displayName }) =>
+    (operator.sharedCities[id]?.operators ?? []).flatMap(({ slug, displayName }) =>
       slug === operator.slug ? [] : displayName,
     )
   const cities = operator.cities.map((city) => {
@@ -458,12 +477,15 @@ const cityOperators = (city: CityView, operators: OperatorView[], m: Messages, c
   const modeName = (mode: string) => m.TransportModes[mode as keyof Messages['TransportModes']]
   const exchange = ticketExchange(operators, city)
   const shared = operators.length > 1
+  const joint = jointLines(operators, city)
   return section(
     2,
     m.Llm.operatorsInCity,
     shared &&
       (exchange.mutual
-        ? [t.mutual[exchange.mutual.validity], exchange.mutual.note].filter(Boolean).join(' ')
+        ? exchange.mutual.note
+          ? `**${t.whoseTicket}** ${exchange.mutual.note}`
+          : t.mutual[exchange.mutual.validity]
         : `${exchange.separate ? t.separate : t.ownTickets} ${t.checkVehicle}`),
     shared &&
       !exchange.mutual &&
@@ -477,15 +499,10 @@ const cityOperators = (city: CityView, operators: OperatorView[], m: Messages, c
       ]),
     bullets(
       operators.map((operator) => {
-        const lines = city.lines[operator.slug]
         const about = [
+          shared && linesHere(operator, city, joint, m),
           operator.transportModes.length > 0 &&
             `${m.OperatorHeader.factNetworkModes}: ${operator.transportModes.map(modeName).join(', ')}`,
-          lines
-            ? `${t.linesHere}: ${lines.join(', ')}`
-            : shared &&
-              chooserLines(operator.slug, city) === 'others' &&
-              `${t.linesHere}: ${t.otherLines}`,
         ].filter(Boolean)
         // With several operators and none marked as primary, the order says nothing about them
         const main = !shared || city.primary === operator.slug
@@ -498,7 +515,44 @@ const cityOperators = (city: CityView, operators: OperatorView[], m: Messages, c
           .join('')
       }),
     ),
+    joint.length > 0 && `${joint.join(', ')}: ${t.joint}.`,
   )
+}
+
+// The operator's lines in a shared city; those that take either ticket are listed apart
+const linesHere = (operator: OperatorView, city: CityView, joint: string[], m: Messages) => {
+  const t = m.CityOperators
+  const lines = city.lines[operator.slug]?.filter((line) => !joint.includes(line))
+  if (lines?.length) return `${t.linesHere}: ${lines.join(', ')}`
+  return chooserLines(operator.slug, city, joint) === 'others' && `${t.linesHere}: ${t.otherLines}`
+}
+
+// Which vehicles are this operator's and what its ticket is worth in the others: a reader that takes only its part of the
+// page must not miss it
+const whoseVehicles = (
+  operator: OperatorView,
+  operators: OperatorView[],
+  city: CityView,
+  m: Messages,
+) => {
+  const lines = linesHere(operator, city, jointLines(operators, city), m)
+  const others = operators.filter(({ slug }) => slug !== operator.slug)
+  return bullets([
+    ...(lines ? [lines] : []),
+    ...others.map((other) => {
+      const rule = ticketRule(operator, other, city)
+      const values = {
+        from: operator.displayName,
+        to: other.displayName,
+        operator: other.displayName,
+      }
+      return rule
+        ? [fmt(m.CityOperators[rule.validity], values), rule.note && cell(rule.note)]
+            .filter(Boolean)
+            .join(' ')
+        : `${fmt(m.CityOperators.alsoRuns, values)}. ${fmt(m.CityOperators.unknownPair, values)}`
+    }),
+  ])
 }
 
 // The Markdown twin of a city page: its operators together, then the whole content of each
@@ -524,6 +578,7 @@ export const cityMarkdown = (
       section(
         2,
         fmt(m.Llm.operatorContent, { operator: operator.displayName }),
+        operators.length > 1 && whoseVehicles(operator, operators, city, m),
         operator.description,
         facts(operator, m, ctx.locale),
         ...operatorSections(operator, 3, ctx, relatedInCity(operator.related, city)),

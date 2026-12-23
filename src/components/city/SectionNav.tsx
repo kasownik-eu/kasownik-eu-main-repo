@@ -25,8 +25,8 @@ const READING_LINE = 96
 // without JavaScript; with it, the stop of the section being read is yellow. Where several operators run, the bar starts
 // with a switch: whose prices these are, and a tap leads to the same section of the other one
 export function SectionNav({ label, stops, operators, switchLabel }: Props) {
-  const chosen = useOperatorChoice()?.chosen
-  const owner = operators?.find(({ slug }) => slug === chosen)
+  const shown = useOperatorChoice()?.shown
+  const owner = operators?.find(({ slug }) => slug === shown)
   const items = useMemo(() => (owner ? [...stops, ...owner.stops] : stops), [stops, owner])
   const [current, setCurrent] = useState<string | null>(null)
   const list = useRef<HTMLUListElement>(null)
@@ -84,6 +84,7 @@ export function SectionNav({ label, stops, operators, switchLabel }: Props) {
             <li key={operator.slug} className="shrink-0">
               <OperatorLink
                 operator={operator.slug}
+                reading={Boolean(reading)}
                 to={sameStop(reading, operator)}
                 className="flex min-h-11 items-center rounded-lg border-2 px-2.5 text-[0.9375rem] font-medium whitespace-nowrap hover:bg-highlight focus-visible:-outline-offset-3 focus-visible:shadow-none aria-[current]:bg-primary aria-[current]:font-bold aria-[current]:text-primary-foreground sm:px-3"
               >

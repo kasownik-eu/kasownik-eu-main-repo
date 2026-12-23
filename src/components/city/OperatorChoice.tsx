@@ -10,14 +10,19 @@ import React, {
 } from 'react'
 import { flushSync } from 'react-dom'
 
-import { cn } from '@/lib/utils'
+import { columnId, OPERATORS_ID } from './sections'
 
 // The page of a city several operators run in holds the whole content of each of them and shows one at a time. Which one
-// is a matter of the URL: the operator whose part of the page the #anchor is in (none: the first). So every switch is a
-// plain link, can be shared, and Back undoes it. Nothing is stored in the browser
+// is a matter of the URL: the operator whose part of the page the #anchor is in. So every switch is a plain link, can be
+// shared, and Back undoes it. Nothing is stored in the browser.
+// Without an anchor a city's main operator is chosen. Where there is none, nobody is: the header compares them, and the
+// sections below it are the first one's until the reader chooses
 
 type Choice = {
-  chosen: string
+  // Whose sections are on the page
+  shown: string
+  // The same, but null as long as nobody has been chosen
+  chosen: string | null
   choose: (operator: string) => void
   // Chosen without a new URL (the browser's search on the page)
   chooseFound: (operator: string) => void
@@ -41,11 +46,14 @@ const hashTarget = () => {
 type Props = {
   // Slugs, the one shown first (and without JavaScript) at the start
   operators: string[]
+  // The first one is the city's main operator
+  main: boolean
   children: React.ReactNode
 }
 
-export function OperatorChoice({ operators: [first], children }: Props) {
-  const [chosen, setChosen] = useState(first)
+export function OperatorChoice({ operators: [first], main, children }: Props) {
+  const initial = main ? first : null
+  const [chosen, setChosen] = useState(initial)
   // Where to scroll once this operator is on the screen
   const arrival = useRef<{ operator: string; target: Element } | null>(null)
   // The URL at the time of `chooseFound`: it still names the operator shown before
@@ -57,15 +65,19 @@ export function OperatorChoice({ operators: [first], children }: Props) {
     arrival.current = null
   }, [chosen])
 
-  // Opened with an anchor of another operator: the browser found it hidden and stayed at the top
+  // Opened with an anchor of an operator that is not chosen: the browser found it hidden and stayed at the top
   useEffect(() => {
     const target = hashTarget()
     const operator = operatorOf(target)
-    if (!target || !operator || operator === first) return
-    arrival.current = { operator, target }
+    if (!target || !operator || operator === initial) return
+    // Without a main operator the header starts with whose ticket the trip needs: do not skip it
+    const header = main
+      ? null
+      : target.id === columnId(operator) && target.closest(`#${OPERATORS_ID}`)
+    arrival.current = { operator, target: header || target }
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the server does not know the anchor
     setChosen(operator)
-  }, [first])
+  }, [initial, main])
 
   // Back and Forward, or an anchor typed into the address bar. A link (JumpLink) has already switched by itself
   useEffect(() => {
@@ -73,7 +85,7 @@ export function OperatorChoice({ operators: [first], children }: Props) {
       const { hash } = window.location
       if (hash === outdatedHash.current) return
       outdatedHash.current = null
-      setChosen((now) => (hash ? (operatorOf(hashTarget()) ?? now) : first))
+      setChosen((now) => (hash ? (operatorOf(hashTarget()) ?? now) : initial))
     }
     window.addEventListener('popstate', follow)
     window.addEventListener('hashchange', follow)
@@ -81,11 +93,12 @@ export function OperatorChoice({ operators: [first], children }: Props) {
       window.removeEventListener('popstate', follow)
       window.removeEventListener('hashchange', follow)
     }
-  }, [first])
+  }, [initial])
 
   return (
     <ChoiceContext
       value={{
+        shown: chosen ?? first,
         chosen,
         choose: (operator) => {
           outdatedHash.current = null
@@ -111,8 +124,8 @@ export function OperatorPanel({
   operator: string
   children: React.ReactNode
 }) {
-  const { chosen, chooseFound } = useOperatorChoice()!
-  const shown = chosen === operator
+  const { shown: current, chooseFound } = useOperatorChoice()!
+  const shown = current === operator
   const panel = useRef<HTMLDivElement>(null)
   const onFound = useRef(chooseFound)
   useEffect(() => {
@@ -136,20 +149,11 @@ export function OperatorPanel({
   )
 }
 
-type ColumnProps = React.ComponentProps<'section'> & {
-  operator: string
-  // Hides the columns of the others on screens with no room to compare
-  whenOther: string
-}
+type ColumnProps = React.ComponentProps<'section'> & { operator: string }
 
-// An operator's short answers in the header: side by side where there is room, else only the chosen one's
-export function OperatorColumn({ operator, whenOther, className, ...props }: ColumnProps) {
-  const { chosen } = useOperatorChoice()!
-  return (
-    <section
-      data-operator={operator}
-      className={cn(className, chosen !== operator && whenOther)}
-      {...props}
-    />
-  )
+// One operator in the header of a city without a main one. All are always there: `data-chosen` is for the styles, which on
+// a small screen open only the chosen one's answers
+export function OperatorColumn({ operator, ...props }: ColumnProps) {
+  const chosen = useOperatorChoice()?.chosen === operator
+  return <section data-operator={operator} data-chosen={chosen ? '' : undefined} {...props} />
 }
