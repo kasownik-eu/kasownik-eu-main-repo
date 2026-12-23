@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
 
-import { relatedInCity, ticketExchange } from '@/components/city/cityOperators'
+import {
+  chooserLines,
+  LINES_IN_CHOOSER,
+  relatedInCity,
+  ticketExchange,
+} from '@/components/city/cityOperators'
 import type { OperatorView, RelatedView } from '@/content'
 
 const city = (id: string) => ({ id }) as OperatorView['cities'][number]
@@ -71,6 +76,22 @@ describe('tickets of the operators of one city', () => {
       unknown: true,
       mutual: null,
     })
+  })
+})
+
+describe('whose line it is', () => {
+  const lines = (list: Record<string, string[]>) => ({ operators: ['a', 'b', 'c'], lines: list })
+  const long = Array.from({ length: LINES_IN_CHOOSER + 1 }, (_, i) => String(i))
+
+  it('is the operator’s own list when it is short', () => {
+    expect(chooserLines('a', lines({ a: ['1', '2'] }))).toEqual(['1', '2'])
+  })
+
+  it('is "the others" only when every other operator has a complete list', () => {
+    expect(chooserLines('a', lines({ b: ['1'], c: long }))).toBe('others')
+    expect(chooserLines('a', lines({ a: long, b: ['1'], c: ['2'] }))).toBe('others')
+    expect(chooserLines('a', lines({ b: ['1'] }))).toBeNull()
+    expect(chooserLines('a', lines({ a: long }))).toBeNull()
   })
 })
 

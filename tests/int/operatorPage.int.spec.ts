@@ -2,13 +2,19 @@ import { describe, expect, it } from 'vitest'
 
 import { templateFile } from '@/blocks/schema'
 import { isShown } from '@/components/city/sections'
-import { groupTickets, quickTickets, type TicketSection } from '@/components/city/ticketGroups'
+import {
+  groupTickets,
+  quickTickets,
+  reducedIsHalf,
+  type TicketSection,
+} from '@/components/city/ticketGroups'
 import { validationOptions, validationSummary } from '@/components/city/validationOptions'
 import { getOperator, getOperatorSlugs, type OperatorView, type TicketView } from '@/content'
 import { operatorMarkdown, type Linker } from '@/llm/markdown'
 
 const pair = (type: 'paper' | 'app', action = 'Skasuj') => ({
   type,
+  onBoard: null,
   action,
   when: null,
   steps: ['Krok'],
@@ -137,12 +143,22 @@ describe('the summary at the top', () => {
     expect(quickTickets([paid('x')]).note).toBeNull()
   })
 
+  it('calls a reduced ticket half price only when every single ticket is exactly that', () => {
+    const at = (priceNormal: number, priceReduced?: number) =>
+      ticket('T', { priceNormal, priceReduced })
+    expect(reducedIsHalf([at(4.6, 2.3), at(3.7, 1.85)])).toBe(true)
+    expect(reducedIsHalf([at(4.6, 2.3), at(5, 3)])).toBe(false)
+    expect(reducedIsHalf([at(4.6, 2.3), at(5)])).toBe(false)
+    expect(reducedIsHalf([])).toBe(false)
+  })
+
   it('names a way to validate only when it holds for every single ticket of that form', () => {
     for (const { slug, tickets, ticketMedia } of operators) {
       const options = tickets
         .filter(({ category }) => category === 'single')
         .flatMap((one) => validationOptions(one, ticketMedia, (type) => type))
-      for (const { label, action } of validationSummary(options)) {
+      for (const { label, action, onBoard } of validationSummary(options)) {
+        if (onBoard) continue
         const actions = new Set(options.filter((o) => o.label === label).map((o) => o.action))
         expect(action, `${slug} ${label}`).toBe(actions.size === 1 ? [...actions][0] : null)
       }
@@ -155,6 +171,20 @@ describe('the summary at the top', () => {
       ),
     ).filter(({ action }) => action === null)
     expect(card.length).toBeGreaterThan(0)
+  })
+
+  it('tells the holder of a ticket bought on board whether anything is left to do', () => {
+    const onBoard = (slug: string) => {
+      const { tickets, ticketMedia } = getOperator(slug, 'pl')!
+      const single = tickets.filter(({ category }) => category === 'single')
+      return validationSummary(
+        single.flatMap((one) => validationOptions(one, ticketMedia, (type) => type)),
+      ).find(({ label }) => label === 'vehicle')?.onBoard
+    }
+    expect(onBoard('mpk-lodz')).toBe('validated')
+    expect(onBoard('pkm-jaworzno')).toBe('check')
+    // Drivers of GZM sell nothing
+    expect(onBoard('ztm-gzm')).toBeUndefined()
   })
 
   it('tells about the platform gate of the Warsaw metro', () => {

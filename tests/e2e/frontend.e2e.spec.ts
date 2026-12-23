@@ -55,7 +55,7 @@ test.describe('Frontend', () => {
       await page.goto(`http://localhost:3000/${path}/`)
       const header = page.locator('#operators')
       await expect(header).toContainText('bilet jednego jest nieważny u drugiego')
-      const choices = header.getByRole('list', { name: /Przewoźnicy w tym mieście/ })
+      const choices = header.getByRole('list', { name: /Czyja to linia/ })
       await expect(choices.getByRole('listitem')).toHaveCount(2)
       await expect(choices.getByRole('listitem').nth(0)).toContainText(first)
       await expect(choices.getByRole('listitem').nth(1)).toContainText(second)
@@ -72,6 +72,27 @@ test.describe('Frontend', () => {
     await column.getByRole('link', { name: /Wszystkie bilety i ceny/ }).click()
     await expect(page).toHaveURL(/\/pl\/polska\/operator\/pkm-jaworzno\/#tickets$/)
     await expect(page.locator('#tickets')).toBeInViewport()
+  })
+
+  test('a small phone in a shared city shows a whole price first, and each operator’s own phone number and way to pay', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 360, height: 740 })
+    await page.goto('http://localhost:3000/pl/polska/pomorskie/sopot/')
+    const first = page.locator('#operator-zkm-gdynia')
+    await expect(first.getByText(/\d,\d\d\szł/).first()).toBeInViewport({ ratio: 1 })
+
+    await page.goto('http://localhost:3000/pl/polska/slaskie/katowice/')
+    const gzm = page.locator('#operator-ztm-gzm')
+    const pkm = page.locator('#operator-pkm-jaworzno')
+    await expect(gzm).toContainText('Kierowca nie sprzedaje biletów')
+    await expect(pkm).toContainText('u kierowcy, gotówką lub kartą')
+    const calls = [gzm, pkm].map((column) => column.locator('a[href^="tel:"]'))
+    for (const call of calls) await expect(call).toHaveCount(1)
+    expect(await calls[0].getAttribute('href')).not.toBe(await calls[1].getAttribute('href'))
+    // Halved prices are no use without the document that proves the right to them
+    await expect(gzm.getByText('Emeryci od 60 lat')).toBeVisible()
+    await expect(gzm).toContainText('legitymację emeryta-rencisty')
   })
 
   test('Back closes the ticket steps popup instead of leaving the page', async ({ page }) => {
