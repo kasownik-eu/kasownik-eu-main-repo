@@ -57,7 +57,7 @@ export function Section({ id, title, lead, owner, children }: Props) {
         className="flex items-center gap-3 text-2xl font-semibold tracking-tight sm:text-3xl"
       >
         <LineMark />
-        <span>
+        <span className="min-w-0 hyphens-auto">
           {title}
           {owner && <span className="block text-lg font-bold sm:text-xl">{owner.name}</span>}
         </span>

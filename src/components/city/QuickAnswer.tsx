@@ -126,9 +126,10 @@ export async function quickAnswerParts(operator: OperatorView, column?: { page?:
           </div>
           <ul className="mt-1.5">
             {tickets.map((ticket, index) => (
-              <li key={index} className="border-line-soft py-1.5 not-last:border-b">
-                <p className="flex items-baseline justify-between gap-4">
-                  <span className="min-w-0 leading-snug font-semibold text-pretty">
+              <li key={index} className="@container border-line-soft py-1.5 not-last:border-b">
+                {/* With very large text the price stands under the name, or the name would break letter by letter */}
+                <p className="flex items-baseline justify-between gap-4 @max-[13rem]:flex-col @max-[13rem]:gap-0">
+                  <span className="min-w-0 leading-snug font-semibold text-pretty wrap-anywhere">
                     {ticket.name}
                   </span>
                   <span className="text-lg leading-tight font-extrabold whitespace-nowrap tabular-nums">

@@ -78,7 +78,7 @@ function StepList({ steps }: { steps: Steps }) {
       {steps.map((step, index) => (
         <li
           key={index}
-          className="relative grid grid-cols-[2rem_minmax(0,1fr)] items-start gap-3 text-lg not-last:before:absolute not-last:before:top-8 not-last:before:-bottom-4 not-last:before:left-3.5 not-last:before:w-1 not-last:before:bg-foreground"
+          className="relative grid grid-cols-[2rem_minmax(0,1fr)] items-start gap-3 text-lg not-last:before:absolute not-last:before:top-8 not-last:before:-bottom-4 not-last:before:left-3.5 not-last:before:w-1 not-last:before:bg-foreground @max-[13rem]:grid-cols-1 @max-[13rem]:before:hidden"
         >
           <span
             aria-hidden="true"

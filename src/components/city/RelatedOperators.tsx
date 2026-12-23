@@ -49,8 +49,8 @@ async function RelatedCard({ operator, ...row }: RelatedView) {
   const Icon = validityIcons[row.ticketValidity]
 
   return (
-    <Card className="relative h-full gap-0 overflow-hidden py-0 has-[a:hover]:bg-highlight">
-      <div className="grid grid-cols-[3.5rem_1fr] items-center gap-4 px-5 pt-5 pb-3">
+    <Card className="@container relative h-full gap-0 overflow-hidden py-0 has-[a:hover]:bg-highlight">
+      <div className="grid grid-cols-[3.5rem_minmax(0,1fr)] items-center gap-4 px-5 pt-5 pb-3 @max-[13rem]:grid-cols-1">
         <OperatorLogo
           logo={logo}
           fallback={operator.shortName || initials(operator.name)}
@@ -109,7 +109,7 @@ export async function RelatedOperators({ related, visible = VISIBLE }: Props) {
   return (
     <Section id="related" title={t('title')} lead={t('lead')}>
       <ShowMoreList
-        className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+        className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
         visible={cards.slice(0, visible)}
         hidden={cards.slice(visible)}
         showAllLabel={t('showAll', { count: related.length })}

@@ -64,7 +64,8 @@ const icons: Record<TicketMediaType, LucideIcon> = {
   vehicle: BusIcon,
 }
 
-const pill = 'h-11 rounded-full border-2 border-foreground px-3.5 text-sm font-semibold'
+const pill =
+  'h-11 rounded-full border-2 border-foreground px-3.5 text-sm font-semibold max-w-full whitespace-normal'
 
 // "Your ticket is: paper / app / card". With one form there is nothing to choose, so it is a label and not a button
 function FormPicker({
@@ -127,7 +128,7 @@ function FormAction({ option }: { option: ValidationOption }) {
       >
         <Icon className="size-5" />
       </span>
-      <div className="min-w-0">
+      <div className="min-w-0 wrap-anywhere">
         <p className="text-[1.0625rem] leading-snug font-bold">{option.action}</p>
         {option.when && <p className="mt-0.5 text-sm text-muted-foreground">{option.when}</p>}
       </div>

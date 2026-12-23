@@ -29,8 +29,8 @@ export async function OperatorHeader({ operator, city }: Props) {
   )
 
   return (
-    <Card className="gap-0 py-0">
-      <div className="relative isolate grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 overflow-hidden bg-highlight p-4 sm:gap-x-6 sm:px-6">
+    <Card className="@container gap-0 py-0">
+      <div className="relative isolate grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 overflow-hidden bg-highlight p-4 sm:gap-x-6 sm:px-6 @max-[13rem]:grid-cols-1">
         <TicketArt className="w-[min(240px,60%)]" />
         <OperatorLogo
           logo={logo}
@@ -123,7 +123,8 @@ export async function OperatorFacts({ operator, column }: FactsProps) {
     <dl
       aria-label={t('facts')}
       className={cn(
-        'grid grid-cols-2',
+        // Two columns on a phone, one when the text is very large
+        'grid grid-cols-[repeat(auto-fit,minmax(min(100%,7rem),1fr))]',
         column ? 'gap-x-6 gap-y-3' : 'gap-px border-t-2 bg-border lg:grid-cols-3',
       )}
     >
@@ -132,7 +133,7 @@ export async function OperatorFacts({ operator, column }: FactsProps) {
           key={fact.label}
           className={cn(
             !column && 'bg-card px-4 py-3 sm:px-6 sm:py-4',
-            fact.wide && (column ? 'col-span-2' : 'max-lg:col-span-2'),
+            fact.wide && (column ? 'col-span-full' : 'max-lg:col-span-full'),
           )}
         >
           <dt className="text-sm font-medium text-muted-foreground">{fact.label}</dt>

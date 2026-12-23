@@ -44,11 +44,12 @@ const tabOrder = ['single', 'short', 'long', 'luggage', 'other'] as const
 const longCard = 6
 
 const fieldLabel = 'text-[0.8125rem] text-muted-foreground'
-const ticketCard = 'gap-0 overflow-visible py-0 text-base shadow-[3px_3px_0_0_var(--foreground)]'
+const ticketCard =
+  '@container gap-0 overflow-visible py-0 text-base shadow-[3px_3px_0_0_var(--foreground)]'
 // Name and prices: two columns on phones (the reduced price under the standard one), three from md. The price columns fit
 // "PLN 3,249.00"
 const rowGrid =
-  'grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 px-4 sm:px-5 md:grid-cols-[minmax(0,1fr)_7.75rem_7.75rem]'
+  'grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 px-4 sm:px-5 md:grid-cols-[minmax(0,1fr)_7.75rem_7.75rem] @max-[13rem]:grid-cols-1'
 const priceText =
   'text-xl leading-tight font-extrabold tracking-tight whitespace-nowrap tabular-nums'
 
@@ -92,7 +93,7 @@ export async function TicketTabs({
         {notes ? t('priceInNote') : t('priceUnknown')}
       </p>
     ) : (
-      <dl className="text-right md:contents">
+      <dl className="text-right md:contents @max-[13rem]:mt-1 @max-[13rem]:text-left">
         {priceNormal != null && (
           <div className="md:col-start-2">
             <dt className="sr-only">{t('columns.normal')}</dt>
@@ -128,7 +129,9 @@ export async function TicketTabs({
         className={cn(rowGrid, 'border-line-soft py-3.5 not-last:border-b')}
       >
         <div className="min-w-0">
-          <Name className="text-[1.0625rem] leading-snug font-bold text-pretty">{ticket.name}</Name>
+          <Name className="text-[1.0625rem] leading-snug font-bold text-pretty wrap-anywhere">
+            {ticket.name}
+          </Name>
           {(ticket.validity || row.scope) && (
             <p className="mt-1 flex flex-wrap gap-x-4 gap-y-0.5 text-sm text-muted-foreground">
               {ticket.validity && (
@@ -315,7 +318,7 @@ export async function TicketTabs({
 
   // A card is a strip of tickets with one stub: the prices, and next to them (below on phones) how to validate them all
   const ticketPanel = (rows: TicketView[], category: TicketView['category']) => (
-    <div className="grid gap-6">
+    <div className="grid grid-cols-1 gap-6">
       {groupTickets(rows).map((group, index) => {
         const options = validationOptions(group.tickets[0], media, (type) => t(`media.${type}`))
         const count = group.tickets.length
