@@ -11,12 +11,15 @@ import {
 } from '@/config/site'
 import { routing } from '@/i18n/routing'
 
+import { priceListProblems } from './checkPriceLists'
+
 // After `next build`, every page must be correct for search engines (see "SEO" in CLAUDE.md):
 //  - an indexable page of a language has one <h1>, a canonical URL equal to its own, hreflang for each of its languages
 //    plus x-default (a one-language page has only its own), and JSON-LD that parses (city and operator pages: WebPage +
 //    BreadcrumbList, home: WebSite + Organization);
 //  - links to a place on the same page (the jump navigation of city and operator pages) lead to an element that exists;
 //  - with SITE_NOINDEX every page is noindex; without it only the hidden pages (the game) are;
+//  - the price list of an operator page holds exactly the tickets of the data (checkPriceLists.ts);
 //  - the ownership tags and the IndexNow key file exist when their variables are set.
 // Exit code 1 lists what is wrong.
 
@@ -119,6 +122,8 @@ if (INDEXNOW_KEY) {
     fail(`${INDEXNOW_KEY_FILE} is missing or holds another key`)
 } else if (existsSync(path.join(out, INDEXNOW_KEY_FILE)))
   fail(`${INDEXNOW_KEY_FILE} exists without INDEXNOW_KEY`)
+
+for (const problem of priceListProblems(out)) fail(problem)
 
 if (checked === 0 && !SITE_NOINDEX)
   fail('no indexable page found in out/ (run `npm run build` first)')
