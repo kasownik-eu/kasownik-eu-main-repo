@@ -84,11 +84,12 @@
     "timetables": "Timetables",
     "facts": "Key facts",
     "factModes": "Transport modes",
-    "zonesUnknown": "No zones",
-    "factZones": "Number of zones",
+    "factZones": "Fare zones",
     "factPayment": "Payment",
     "factVerified": "Verified",
-    "unknown": "—"
+    "unknown": "—",
+    "zonesUnknown": "not described yet",
+    "zonesSingle": "one, the price does not depend on the zone"
   },
   "PurchaseMethods": {
     "stepsHeading": "Step by step",
@@ -199,8 +200,8 @@
     "diagramCaption": "Schematic, not to scale.",
     "hub": "Centre",
     "outsideRoutes": "Outside the routes",
-    "none": "No zones",
-    "noneText": "We have no zone description for this operator yet."
+    "none": "We have no zone description yet",
+    "noneText": "Check on the operator’s official website whether the ticket price depends on the zone."
   },
   "SourceFooter": {
     "sources": "Sources",

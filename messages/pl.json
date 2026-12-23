@@ -84,11 +84,12 @@
     "timetables": "Rozkłady jazdy",
     "facts": "Najważniejsze informacje",
     "factModes": "Środki transportu",
-    "factZones": "Liczba stref",
-    "zonesUnknown": "Brak stref",
+    "factZones": "Strefy taryfowe",
     "factPayment": "Płatność",
     "factVerified": "Zweryfikowano",
-    "unknown": "—"
+    "unknown": "—",
+    "zonesUnknown": "brak opisu",
+    "zonesSingle": "jedna, cena nie zależy od strefy"
   },
   "PurchaseMethods": {
     "stepsHeading": "Krok po kroku",
@@ -199,8 +200,8 @@
     "diagramCaption": "Schemat poglądowy, nie w skali.",
     "hub": "Centrum",
     "outsideRoutes": "Poza trasami",
-    "none": "Brak stref",
-    "noneText": "Dla tego przewoźnika nie mamy jeszcze opisu stref."
+    "none": "Nie mamy jeszcze opisu stref",
+    "noneText": "Sprawdź na oficjalnej stronie przewoźnika, czy cena biletu zależy od strefy."
   },
   "SourceFooter": {
     "sources": "Źródła",
