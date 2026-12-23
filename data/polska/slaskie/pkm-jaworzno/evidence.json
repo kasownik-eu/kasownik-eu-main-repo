@@ -647,6 +647,13 @@
     },
     {
       "file": "tickets",
+      "path": "tickets[2].notes.pl",
+      "value": "Np. między Jaworznem a Katowicami: po drodze jest jeszcze Sosnowiec lub Mysłowice.",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/linia-E.html",
+      "quote": "Katowicka - (Sosnowiec) Orląt Lwowskich - (Mysłowice) Krakowska - Katowicka - (Katowice) Bagienna"
+    },
+    {
+      "file": "tickets",
       "path": "concessions.seniors[0].fare",
       "value": "free",
       "url": "https://www.pkm.jaworzno.pl/www/bilety/uprawnienia-do-ulg-i-przejazdow-bezplatnych/",
