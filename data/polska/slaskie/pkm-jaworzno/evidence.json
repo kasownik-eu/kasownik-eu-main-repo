@@ -13,7 +13,7 @@
       "path": "purchase[0].type",
       "value": "machine",
       "url": "https://www.pkm.jaworzno.pl/www/bilety/automaty-biletowe/",
-      "quote": "Obecnie w 32 spośród 76 eksploatowanych autobusów zamontowane są automaty biletowe."
+      "quote": "Obecnie w 27 spośród 76 eksploatowanych autobusów zamontowane są automaty biletowe."
     },
     {
       "file": "purchase",
@@ -364,6 +364,258 @@
       "value": "Cena biletu jednorazowego zależy od liczby miast (gmin) na trasie przejazdu: jedno, dwa sąsiadujące albo trzy i więcej.",
       "url": "https://www.pkm.jaworzno.pl/www/bilety/cennik-biletow/",
       "quote": "OBSZAR OBOWIĄZYWANIA BILETU STREFOWEGO | Cena biletu normalnego | Cena biletu ulgowego"
+    },
+    {
+      "file": "cities",
+      "path": "cities[0].lines[0]",
+      "value": "A",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Bory Czysta | 350 367 A E"
+    },
+    {
+      "file": "cities",
+      "path": "cities[0].lines[1]",
+      "value": "E",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Bory Czysta | 350 367 A E"
+    },
+    {
+      "file": "cities",
+      "path": "cities[0].lines[2]",
+      "value": "J",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Centrum | 303 304 305 307 314 319 322 326 328 344 350 369 370 372 373 374 A E J N1 S"
+    },
+    {
+      "file": "cities",
+      "path": "cities[0].lines[3]",
+      "value": "N1",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Biblioteka | 304 314 319 326 344 374 N1"
+    },
+    {
+      "file": "cities",
+      "path": "cities[0].lines[4]",
+      "value": "S",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Centrum | 303 304 305 307 314 319 322 326 328 344 350 369 370 372 373 374 A E J N1 S"
+    },
+    {
+      "file": "cities",
+      "path": "cities[0].lines[5]",
+      "value": "303",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Bory Bielany | 303"
+    },
+    {
+      "file": "cities",
+      "path": "cities[0].lines[6]",
+      "value": "304",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Biblioteka | 304 314 319 326 344 374 N1"
+    },
+    {
+      "file": "cities",
+      "path": "cities[0].lines[7]",
+      "value": "305",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Borowiec Dąbrowskiego | 305 311 328 N1"
+    },
+    {
+      "file": "cities",
+      "path": "cities[0].lines[8]",
+      "value": "307",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Centrum | 303 304 305 307 314 319 322 326 328 344 350 369 370 372 373 374 A E J N1 S"
+    },
+    {
+      "file": "cities",
+      "path": "cities[0].lines[9]",
+      "value": "311",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Borowiec Dąbrowskiego | 305 311 328 N1"
+    },
+    {
+      "file": "cities",
+      "path": "cities[0].lines[10]",
+      "value": "312",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Azot | 312 322 367 369"
+    },
+    {
+      "file": "cities",
+      "path": "cities[0].lines[11]",
+      "value": "314",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Biblioteka | 304 314 319 326 344 374 N1"
+    },
+    {
+      "file": "cities",
+      "path": "cities[0].lines[12]",
+      "value": "319",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Biblioteka | 304 314 319 326 344 374 N1"
+    },
+    {
+      "file": "cities",
+      "path": "cities[0].lines[13]",
+      "value": "322",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Azot | 312 322 367 369"
+    },
+    {
+      "file": "cities",
+      "path": "cities[0].lines[14]",
+      "value": "326",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Biblioteka | 304 314 319 326 344 374 N1"
+    },
+    {
+      "file": "cities",
+      "path": "cities[0].lines[15]",
+      "value": "328",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Borowiec Dąbrowskiego | 305 311 328 N1"
+    },
+    {
+      "file": "cities",
+      "path": "cities[0].lines[16]",
+      "value": "344",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Biblioteka | 304 314 319 326 344 374 N1"
+    },
+    {
+      "file": "cities",
+      "path": "cities[0].lines[17]",
+      "value": "350",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Bory Czysta | 350 367 A E"
+    },
+    {
+      "file": "cities",
+      "path": "cities[0].lines[18]",
+      "value": "367",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Azot | 312 322 367 369"
+    },
+    {
+      "file": "cities",
+      "path": "cities[0].lines[19]",
+      "value": "369",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Azot | 312 322 367 369"
+    },
+    {
+      "file": "cities",
+      "path": "cities[0].lines[20]",
+      "value": "370",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Centrum | 303 304 305 307 314 319 322 326 328 344 350 369 370 372 373 374 A E J N1 S"
+    },
+    {
+      "file": "cities",
+      "path": "cities[0].lines[21]",
+      "value": "372",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Centrum | 303 304 305 307 314 319 322 326 328 344 350 369 370 372 373 374 A E J N1 S"
+    },
+    {
+      "file": "cities",
+      "path": "cities[0].lines[22]",
+      "value": "373",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Centrum | 303 304 305 307 314 319 322 326 328 344 350 369 370 372 373 374 A E J N1 S"
+    },
+    {
+      "file": "cities",
+      "path": "cities[0].lines[23]",
+      "value": "374",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Biblioteka | 304 314 319 326 344 374 N1"
+    },
+    {
+      "file": "cities",
+      "path": "cities[2].lines[0]",
+      "value": "A",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Katowice Aleja Korfantego | A E J"
+    },
+    {
+      "file": "cities",
+      "path": "cities[2].lines[1]",
+      "value": "E",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Katowice Aleja Korfantego | A E J"
+    },
+    {
+      "file": "cities",
+      "path": "cities[2].lines[2]",
+      "value": "J",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Katowice Aleja Korfantego | A E J"
+    },
+    {
+      "file": "cities",
+      "path": "cities[3].lines[0]",
+      "value": "E",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Mysłowice Bończyka | E J"
+    },
+    {
+      "file": "cities",
+      "path": "cities[3].lines[1]",
+      "value": "J",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Mysłowice Bończyka | E J"
+    },
+    {
+      "file": "cities",
+      "path": "cities[3].lines[2]",
+      "value": "350",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Mysłowice Brzezinka Cmentarna | 350"
+    },
+    {
+      "file": "cities",
+      "path": "cities[4].lines[0]",
+      "value": "A",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Sosnowiec Jęzor Centrum Handlowe | 350 A E J S"
+    },
+    {
+      "file": "cities",
+      "path": "cities[4].lines[1]",
+      "value": "E",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Sosnowiec Jęzor Centrum Handlowe | 350 A E J S"
+    },
+    {
+      "file": "cities",
+      "path": "cities[4].lines[2]",
+      "value": "J",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Sosnowiec Centrum Logistyczne | 350 J S"
+    },
+    {
+      "file": "cities",
+      "path": "cities[4].lines[3]",
+      "value": "S",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Sosnowiec Aleja Zwycięstwa | S"
+    },
+    {
+      "file": "cities",
+      "path": "cities[4].lines[4]",
+      "value": "350",
+      "url": "https://www.pkm.jaworzno.pl/rozklady/przystanki.html",
+      "quote": "Sosnowiec Centrum Logistyczne | 350 J S"
+    },
+    {
+      "file": "operator",
+      "path": "related[0].ticketValidity",
+      "value": "invalid",
+      "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
+      "quote": "z biletem innego organizatora komunikacji niż GZM, z wyjątkiem biletów wymienionych w § 2 ust. 4"
     }
   ]
 }

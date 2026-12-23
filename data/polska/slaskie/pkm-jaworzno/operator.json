@@ -40,6 +40,20 @@
     "en": "Customer Service Centre, 9 Krakowska St, Mon and Fri 7:00–15:00, Tue–Wed 8:00–16:00, Thu 9:00–17:00"
   },
   "verifiedAt": "2026-12-05",
+  "related": [
+    {
+      "operator": "ztm-gzm",
+      "relation": "sharedArea",
+      "ticketValidity": "invalid",
+      "note": {
+        "pl": "Przejazd z biletem innego organizatora Transport GZM traktuje jak jazdę bez biletu.",
+        "en": "Transport GZM treats a ride with another organiser’s ticket as a ride without a ticket."
+      },
+      "coverage": {
+        "pl": "Jaworzno, Katowice, Mysłowice, Sosnowiec"
+      }
+    }
+  ],
   "sources": {
     "items": [
       {
@@ -155,6 +169,9 @@
     },
     {
       "url": "https://www.pkm.jaworzno.pl/www/wp-content/uploads/2026/04/CENNIK-OPLAT-OD-20260420.pdf"
+    },
+    {
+      "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm"
     }
   ],
   "luggageSources": [
