@@ -145,8 +145,8 @@
     "photoAlt": "Validation photo {index} of {count}"
   },
   "TicketTabs": {
-    "title": "Tickets and fares",
-    "lead": "Tickets validated the same way share a frame, together with the instructions. Prices are per person.",
+    "title": "Tickets and prices",
+    "lead": "Choose the type of ticket and check the price. The tickets come with instructions on how to validate them.",
     "tabsLabel": "Ticket types",
     "tabs": {
       "single": "Single",
@@ -176,6 +176,7 @@
     },
     "free": "free",
     "whereToBuy": "Where to buy: {where}",
+    "whereToBuyMostly": "Where to buy (unless the ticket says otherwise)",
     "validation": {
       "heading": "How to validate? Your ticket is:",
       "group": "Ticket form",
@@ -195,9 +196,11 @@
       "vehicle": "Bought on board"
     },
     "empty": "No tickets in this category.",
-    "rules": "Discounts and rules",
+    "rules": "Operator’s rules",
     "rulesLink": "Regulations",
-    "note": "Note",
+    "reducedHint": "The reduced price is only for people entitled to a discount.",
+    "reducedCheck": "Check whether you are: <link>operator’s rules</link>.",
+    "noteFor": "Applies to the {count} tickets below:",
     "priceInNote": "price in the note",
     "priceUnknown": "price not known"
   },
@@ -399,7 +402,7 @@
     "primaryOperator": "Main operator",
     "otherOperators": "Other operators in the city",
     "operatorContent": "Fares, how to buy and zones: {operator}",
-    "unknownPrice": "n/a",
+    "unknownPrice": "not stated",
     "purchaseValidation": "Validation",
     "purchaseVariants": "These are separate ways. Choose one:",
     "stepBuy": "buy",

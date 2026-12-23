@@ -65,10 +65,10 @@ Every page is a template: `templates/<page>/<name>.json` (`page` = `home`, `city
 ## Tickets and purchase on city and operator pages
 Both page kinds share `src/components/city/`; a change there shows on all of them, and the Markdown twins (`src/llm/markdown.ts`) must say the same.
 - Purchase `channels` of one method are **alternatives**: `PurchaseMethodView.flows` keeps each as its own flow with its own numbering, never one joined list (following two card flows in a row means paying twice). Channels with identical steps are one flow with both titles.
-- The price list (`TicketTabs`, grouping in `ticketGroups.ts`, pure) puts tickets validated the same way in one card with one instruction. What all of them share (scope, modes, where to buy, a note) is said once, the rest stays on the row. `tests/int/operatorPage.int.spec.ts` proves on every real operator that nothing gets lost.
-- A ticket's `notes` are visible to readers. A price the data lacks is left out, never drawn as a dash; with no price at all the row says so.
+- The price list (`TicketTabs`, grouping in `ticketGroups.ts`, pure) puts tickets validated the same way in one card with one instruction. What all of them share (scope, modes, where to buy) is said once, the rest stays on the row; where most are sold in the same place, only the exceptions repeat it. `tests/int/operatorPage.int.spec.ts` checks the grouping on every real operator, not what is drawn.
+- A ticket's `notes` are visible to readers, always next to the ticket: on its row, or once above consecutive tickets that share it (`TicketRun`). Never as footnotes: they say who may buy the ticket. A price the data lacks is left out, never drawn as a dash; with no price at all the row says so.
 - No `zones.json` means "not described yet", never "no zones" (that is `enabled: false`).
-- Closed tabs and purchase instructions stay in the HTML (`keepMounted`, `hiddenUntilFound`) for search engines and Ctrl+F. The steps of a ticket's form ("how to validate") do not: they are rendered when opened, and the twins list them.
+- Closed ticket tabs (`keepMounted`) and purchase instructions (`hiddenUntilFound`) stay in the HTML for search engines; Ctrl+F finds only the purchase instructions, not the closed ticket tabs. The steps of a ticket's form ("how to validate") do not: they are rendered when opened, and the twins list them.
 - The order purchase, tickets, zones is fixed: dictionary texts say "the ticket list below".
 
 ## UI rules

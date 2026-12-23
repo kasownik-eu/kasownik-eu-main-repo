@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { templateFile } from '@/blocks/schema'
 import { isShown } from '@/components/city/sections'
-import { groupTickets } from '@/components/city/ticketGroups'
+import { groupTickets, type TicketSection } from '@/components/city/ticketGroups'
 import { getOperator, getOperatorSlugs, type OperatorView, type TicketView } from '@/content'
 import { operatorMarkdown, type Linker } from '@/llm/markdown'
 
@@ -19,6 +19,7 @@ const ticket = (name: string, rest: Partial<TicketView> = {}): TicketView => ({
   ...rest,
 })
 const names = (tickets: TicketView[]) => tickets.map(({ name }) => name)
+const rowsOf = (section: TicketSection) => section.runs.flatMap(({ rows }) => rows)
 
 const operators = getOperatorSlugs().map((slug) => getOperator(slug, 'pl')!)
 
@@ -40,7 +41,7 @@ describe('price list cards', () => {
     ])
     expect(group).toMatchObject({ scope: 'Sieć', whereToBuy: null, modes: ['bus'] })
     expect(
-      group.sections[0].rows.map(({ scope, whereToBuy, modes }) => [scope, whereToBuy, modes]),
+      rowsOf(group.sections[0]).map(({ scope, whereToBuy, modes }) => [scope, whereToBuy, modes]),
     ).toEqual([
       [null, 'automat', null],
       [null, 'kiosk', null],
@@ -50,48 +51,57 @@ describe('price list cards', () => {
   it('do not lift a value some ticket of the card lacks', () => {
     const [group] = groupTickets([ticket('A', { whereToBuy: 'automat' }), ticket('B')])
     expect(group.whereToBuy).toBeNull()
-    expect(group.sections[0].rows[0].whereToBuy).toBe('automat')
+    expect(rowsOf(group.sections[0])[0].whereToBuy).toBe('automat')
+  })
+
+  it('say once where most of the tickets are sold, and the exceptions on their rows', () => {
+    const sold = (whereToBuy: string) => ticket(whereToBuy, { whereToBuy })
+    const [group] = groupTickets([sold('automat'), sold('automat'), sold('kiosk')])
+    expect(group).toMatchObject({ whereToBuy: 'automat', whereToBuyVaries: true })
+    expect(rowsOf(group.sections[0]).map((row) => row.whereToBuy)).toEqual([null, null, 'kiosk'])
+    // All the same: nothing to except
+    expect(groupTickets([sold('automat'), sold('automat')])[0].whereToBuyVaries).toBe(false)
+    // A ticket that names no place must not seem to be sold where the others are
+    const [silent] = groupTickets([sold('automat'), sold('automat'), ticket('?')])
+    expect(silent).toMatchObject({ whereToBuy: null, whereToBuyVaries: false })
   })
 
   it('split a long card by scope, but not into one heading per ticket', () => {
     const zones = (scopes: string[]) => scopes.map((scope, i) => ticket(`T${i}`, { scope }))
     const [split] = groupTickets(zones(['A', 'B', 'A', 'B', 'A', 'B']))
-    expect(split.sections.map(({ scope, rows }) => [scope, rows.length])).toEqual([
+    expect(split.sections.map((section) => [section.scope, rowsOf(section).length])).toEqual([
       ['A', 3],
       ['B', 3],
     ])
     const [flat] = groupTickets(zones(['A', 'B', 'C', 'D', 'E', 'A']))
     expect(flat.sections).toHaveLength(1)
-    expect(flat.sections[0].rows[1].scope).toBe('B')
+    expect(rowsOf(flat.sections[0])[1].scope).toBe('B')
   })
 
-  it('keep a single note on its ticket, number a repeated one and lift one that all share', () => {
+  it('keep a note next to its tickets: one run per stretch of tickets that share it', () => {
     const note = (notes?: string) => ticket('T', { notes })
-    const [mixed] = groupTickets([note('x'), note('x'), note('y'), note()])
-    expect(mixed.sections[0]).toMatchObject({ note: null, footnotes: ['x'] })
-    expect(mixed.sections[0].rows.map((row) => [row.note, row.footnote])).toEqual([
+    const [group] = groupTickets([note('x'), note('x'), note('y'), note(), note('x')])
+    expect(group.sections[0].runs.map((run) => [run.note, run.rows.length])).toEqual([
+      ['x', 2],
+      ['y', 1],
       [null, 1],
-      [null, 1],
-      ['y', null],
-      [null, null],
+      ['x', 1],
     ])
-    const [shared] = groupTickets([note('x'), note('x')])
-    expect(shared.sections[0]).toMatchObject({ note: 'x', footnotes: [] })
-    // One ticket alone keeps its note on the row
-    expect(groupTickets([note('x')])[0].sections[0]).toMatchObject({ note: null, footnotes: [] })
   })
 
   it('lose nothing of any real operator', () => {
     for (const { slug, tickets } of operators) {
       const shown = groupTickets(tickets).flatMap((group) =>
         group.sections.flatMap((section) =>
-          section.rows.map((row) => ({
-            ticket: row.ticket,
-            scope: row.scope ?? section.scope ?? group.scope,
-            where: row.whereToBuy ?? group.whereToBuy,
-            modes: row.modes ?? group.modes,
-            note: row.note ?? section.note ?? section.footnotes[(row.footnote ?? 0) - 1] ?? null,
-          })),
+          section.runs.flatMap(({ note, rows }) =>
+            rows.map((row) => ({
+              ticket: row.ticket,
+              scope: row.scope ?? section.scope ?? group.scope,
+              where: row.whereToBuy ?? group.whereToBuy,
+              modes: row.modes ?? group.modes,
+              note,
+            })),
+          ),
         ),
       )
       expect(new Set(shown.map((row) => row.ticket)).size, slug).toBe(tickets.length)
@@ -163,7 +173,7 @@ describe('the jump navigation', () => {
     const operator = operators.find(({ zones }) => zones && !zones.enabled)!
     expect(isShown('zones', { operator })).toBe(false)
     const unknown: OperatorView = { ...operator, zones: null, hotline: null, servicePoint: null }
-    expect(isShown('zones', { operator: unknown })).toBe(true) // says that we have no description yet
+    expect(isShown('zones', { operator: unknown })).toBe(false) // one sentence is not a stop
     expect(isShown('help', { operator: unknown })).toBe(false)
     expect(isShown('related', { operator })).toBe(false)
     expect(isShown('related', { operator, sameCity: [operator] })).toBe(true)

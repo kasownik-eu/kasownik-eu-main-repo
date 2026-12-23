@@ -29,7 +29,7 @@ export async function ZoneInfo({ zones }: Props) {
 
   if (!zones) {
     return (
-      <Section id="zones" title={t('title')} lead={t('lead')}>
+      <Section id="zones" title={t('title')}>
         <Alert role="note" className="px-4 py-3">
           <MapIcon aria-hidden="true" />
           <AlertTitle>{t('none')}</AlertTitle>

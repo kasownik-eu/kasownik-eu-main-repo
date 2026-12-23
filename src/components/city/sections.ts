@@ -22,7 +22,7 @@ export const isShown = (id: SectionId, { operator, sameCity = [] }: PageParts): 
     case 'help':
       return hasContact(operator)
     case 'zones':
-      return operator.zones?.enabled !== false // no data yet: the section says so
+      return operator.zones?.enabled === true // without a description the section has only a sentence: not a stop
     case 'cities':
       return operator.cities.length > 0
     case 'related':

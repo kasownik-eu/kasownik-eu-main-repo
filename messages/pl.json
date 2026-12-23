@@ -146,7 +146,7 @@
   },
   "TicketTabs": {
     "title": "Bilety i cennik",
-    "lead": "Bilety, które kasuje się tak samo, są w jednej ramce razem z instrukcją kasowania. Ceny dotyczą jednej osoby.",
+    "lead": "Wybierz rodzaj biletu i sprawdź cenę. Przy biletach jest instrukcja, jak je skasować.",
     "tabsLabel": "Rodzaje biletów",
     "tabs": {
       "single": "Jednorazowe",
@@ -176,6 +176,7 @@
     },
     "free": "bezpłatnie",
     "whereToBuy": "Gdzie kupić: {where}",
+    "whereToBuyMostly": "Gdzie kupić (jeśli przy bilecie nie ma inaczej)",
     "validation": {
       "heading": "Jak skasować? Masz bilet:",
       "group": "Rodzaj biletu",
@@ -195,9 +196,11 @@
       "vehicle": "Kupiony w pojeździe"
     },
     "empty": "Brak biletów w tej kategorii.",
-    "rules": "Ulgi i zasady",
+    "rules": "Zasady przewoźnika",
     "rulesLink": "Regulamin",
-    "note": "Uwaga",
+    "reducedHint": "Cena ulgowa jest tylko dla osób, które mają prawo do ulgi.",
+    "reducedCheck": "Sprawdź, czy je masz: <link>przepisy przewoźnika</link>.",
+    "noteFor": "Dotyczy {count} biletów poniżej:",
     "priceInNote": "cena w opisie",
     "priceUnknown": "brak danych o cenie"
   },

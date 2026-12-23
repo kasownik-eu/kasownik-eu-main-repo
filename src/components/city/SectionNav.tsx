@@ -1,9 +1,10 @@
 'use client'
 
-import Link from 'next/link'
 import React, { useEffect, useRef, useState } from 'react'
 
 import { cn } from '@/lib/utils'
+
+import { JumpLink } from './JumpLink'
 
 type Props = {
   label: string
@@ -51,8 +52,10 @@ export function SectionNav({ label, items }: Props) {
   useEffect(() => {
     const bar = list.current
     const link = bar?.querySelector<HTMLElement>('[aria-current]')
-    if (bar && link)
-      bar.scrollTo({ left: link.offsetLeft - (bar.clientWidth - link.offsetWidth) / 2 })
+    // Above the first section nothing is current: back to the start of the line
+    bar?.scrollTo({
+      left: link ? link.offsetLeft - (bar.clientWidth - link.offsetWidth) / 2 : 0,
+    })
   }, [current])
 
   return (
@@ -66,13 +69,9 @@ export function SectionNav({ label, items }: Props) {
           return (
             <li key={item.id} className="flex shrink-0 items-center">
               {index > 0 && <span aria-hidden="true" className="h-1 w-4 bg-foreground sm:w-8" />}
-              {/* next/link and not <a>: the router keeps its own state in the history entry, which the Back button of the
-                  ticket popup relies on (TicketValidation) */}
-              <Link
-                href={`#${item.id}`}
-                prefetch={false}
+              <JumpLink
+                to={item.id}
                 aria-current={active ? 'location' : undefined}
-                onClick={() => document.getElementById(item.id)?.focus({ preventScroll: true })}
                 className="group flex min-h-11 items-center gap-2 rounded-lg px-1.5 text-[0.9375rem] font-medium whitespace-nowrap hover:underline hover:underline-offset-4 focus-visible:-outline-offset-3 focus-visible:shadow-none aria-[current]:font-bold"
               >
                 <span
@@ -83,7 +82,7 @@ export function SectionNav({ label, items }: Props) {
                   )}
                 />
                 {item.label}
-              </Link>
+              </JumpLink>
             </li>
           )
         })}

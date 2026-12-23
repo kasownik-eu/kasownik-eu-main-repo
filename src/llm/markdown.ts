@@ -102,6 +102,7 @@ const ticketsSection = (operator: OperatorView, level: number, m: Messages, loca
   const hasModes = tickets.some((ticket) => ticket.transportModes?.length)
   const modeName = (mode: string) => m.TransportModes[mode as keyof Messages['TransportModes']]
   const parts: string[] = []
+  if (tickets.some((ticket) => ticket.priceReduced != null)) parts.push(t.reducedHint)
 
   for (const category of CATEGORIES) {
     const rows = tickets.filter((ticket) => ticket.category === category)
@@ -125,7 +126,9 @@ const ticketsSection = (operator: OperatorView, level: number, m: Messages, loca
             ticket.validity ?? '',
             ticket.scope ?? '',
             ...(hasModes ? [(ticket.transportModes ?? []).map(modeName).join(', ')] : []),
-            price(ticket.priceNormal, operator.currency, locale, m),
+            ticket.priceNormal == null && ticket.priceReduced == null && ticket.notes
+              ? t.priceInNote
+              : price(ticket.priceNormal, operator.currency, locale, m),
             price(ticket.priceReduced, operator.currency, locale, m),
             ticket.whereToBuy ?? '',
           ]),

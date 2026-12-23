@@ -104,7 +104,8 @@ export type PurchaseMethodView = Omit<
   flows: PurchaseFlowView[]
   // Whose app it is, set only when the operator has both kinds, so two "Mobile app" methods can be told apart
   app: 'operator' | 'thirdParty' | null
-  // Some of the flows happen inside the vehicle (validator, machine on board, driver)
+  // Every flow happens inside the vehicle (validator, machine on board, driver). With only some of them on board the
+  // method says nothing: next to "validate in the validator" it would send the buyer of an already validated ticket there
   onBoard: boolean
   photos: { image: MediaView; caption: string; alt: string | null }[]
 }
@@ -287,7 +288,7 @@ const purchaseMethods = (operator: RawOperator, locale: Locale): PurchaseMethodV
           ? [{ titles: [], steps: localize(steps, locale) }]
           : [],
       app: bothApps ? appOf(method) : null,
-      onBoard: channels.some((channel) => ON_BOARD.has(channel.channel)),
+      onBoard: channels.length > 0 && channels.every((channel) => ON_BOARD.has(channel.channel)),
       photos: (photos ?? []).map((photo) => ({
         image: media(operator, photo.image, locale)!,
         caption: pickLocale(photo.caption, locale),

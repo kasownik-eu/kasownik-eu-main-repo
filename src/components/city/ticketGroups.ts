@@ -7,8 +7,8 @@ import type { TransportMode } from '@/content/enums'
 // - Tickets validated in exactly the same way share a card, so "how to validate" is said once and not 26 times.
 // - What every ticket of a card has in common (scope, where to buy, modes) is said once for the card.
 // - A long card is split by scope, when that makes real groups and not one heading per ticket.
-// - A note shared by a whole section is said once above it; one shared by some of its tickets becomes a numbered
-//   footnote; one ticket's own note stays with the ticket (some carry prices or say who may buy it).
+// - A note is always next to its tickets, because many say who may buy them: consecutive tickets with the same note form
+//   a run with the note above it. Never a footnote: under a long list it is screens away from the price.
 
 export type TicketRow = {
   ticket: TicketView
@@ -16,18 +16,15 @@ export type TicketRow = {
   scope: string | null
   whereToBuy: string | null
   modes: TransportMode[] | null
-  note: string | null
-  // Number of the section's footnote, from 1
-  footnote: number | null
 }
+
+// Consecutive tickets with the same note (or with none)
+export type TicketRun = { note: string | null; rows: TicketRow[] }
 
 export type TicketSection = {
   // Heading of the section; null when the card is one list
   scope: string | null
-  // Applies to every ticket of the section
-  note: string | null
-  rows: TicketRow[]
-  footnotes: string[]
+  runs: TicketRun[]
 }
 
 export type TicketGroup = {
@@ -35,6 +32,8 @@ export type TicketGroup = {
   // Common to the whole card; null when its tickets differ (then each row says its own) or say nothing
   scope: string | null
   whereToBuy: string | null
+  // `whereToBuy` holds for most tickets only: the others say their own on the row
+  whereToBuyVaries: boolean
   modes: TransportMode[] | null
   sections: TicketSection[]
 }
@@ -63,6 +62,17 @@ const common = <T>(
   return tickets.every((ticket) => JSON.stringify(valueOf(ticket) ?? null) === key) ? first : null
 }
 
+// Where most of the tickets are sold, or null. One odd ticket must not make twenty rows repeat the same line, but a
+// ticket that says nothing must not inherit a place either, so all of them have to name one
+const mostlySoldAt = (tickets: TicketView[]) => {
+  const [largest] = groupBy(tickets, (ticket) => ticket.whereToBuy ?? '').sort(
+    (a, b) => b.length - a.length,
+  )
+  return tickets.every((ticket) => ticket.whereToBuy) && largest.length > tickets.length / 2
+    ? (largest[0].whereToBuy ?? null)
+    : null
+}
+
 const modesOf = (ticket: TicketView) =>
   ticket.transportModes?.length ? ticket.transportModes : null
 
@@ -71,35 +81,31 @@ const sectionOf = (
   scope: string | null,
   group: Pick<TicketGroup, 'scope' | 'whereToBuy' | 'modes'>,
 ): TicketSection => {
-  const note = tickets.length > 1 ? common(tickets, (ticket) => ticket.notes) : null
-  const uses = new Map<string, number>()
-  for (const { notes } of tickets) if (notes) uses.set(notes, (uses.get(notes) ?? 0) + 1)
-  const footnotes = note ? [] : [...uses].filter(([, count]) => count > 1).map(([text]) => text)
-
-  return {
-    scope,
-    note,
-    footnotes,
-    rows: tickets.map((ticket) => {
-      const footnote = ticket.notes ? footnotes.indexOf(ticket.notes) + 1 : 0
-      return {
-        ticket,
-        scope: (scope ?? group.scope) ? null : (ticket.scope ?? null),
-        whereToBuy: group.whereToBuy ? null : (ticket.whereToBuy ?? null),
-        modes: group.modes ? null : modesOf(ticket),
-        note: note || footnote ? null : (ticket.notes ?? null),
-        footnote: footnote || null,
-      }
-    }),
+  const runs: TicketRun[] = []
+  for (const ticket of tickets) {
+    const row = {
+      ticket,
+      scope: (scope ?? group.scope) ? null : (ticket.scope ?? null),
+      whereToBuy: ticket.whereToBuy === group.whereToBuy ? null : (ticket.whereToBuy ?? null),
+      modes: group.modes ? null : modesOf(ticket),
+    }
+    const note = ticket.notes ?? null
+    const last = runs.at(-1)
+    if (last?.note === note) last.rows.push(row)
+    else runs.push({ note, rows: [row] })
   }
+  return { scope, runs }
 }
 
 export const groupTickets = (tickets: TicketView[]): TicketGroup[] =>
   groupBy(tickets, (ticket) => JSON.stringify([ticket.validation, ticket.media ?? []])).map(
     (members) => {
+      const whereToBuy = mostlySoldAt(members)
       const group = {
         scope: common(members, (ticket) => ticket.scope),
-        whereToBuy: common(members, (ticket) => ticket.whereToBuy),
+        whereToBuy,
+        whereToBuyVaries:
+          whereToBuy !== null && members.some((ticket) => ticket.whereToBuy !== whereToBuy),
         modes: common(members, modesOf),
       }
       const byScope = groupBy(members, (ticket) => ticket.scope ?? '')
@@ -117,3 +123,7 @@ export const groupTickets = (tickets: TicketView[]): TicketGroup[] =>
       }
     },
   )
+
+// Anchor of a card's "how to validate"
+export const stubId = (category: TicketView['category'], index: number) =>
+  `validate-${category}-${index + 1}`

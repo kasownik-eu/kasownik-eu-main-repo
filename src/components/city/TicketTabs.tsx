@@ -1,5 +1,4 @@
 import { ArrowDownIcon, ClockIcon, InfoIcon, MapPinIcon } from 'lucide-react'
-import Link from 'next/link'
 import { getFormatter, getTranslations } from 'next-intl/server'
 import React from 'react'
 
@@ -11,10 +10,19 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import type { LuggageView, TicketMediaView, TicketView } from '@/content'
 import { cn } from '@/lib/utils'
 
+import { JumpLink } from './JumpLink'
 import { ModeBadges } from './ModeBadges'
 import { anchorTarget, Section } from './Section'
-import { groupTickets, type TicketGroup, type TicketRow, type TicketSection } from './ticketGroups'
-import { TicketValidation, type ValidationOption } from './TicketValidation'
+import {
+  groupTickets,
+  stubId,
+  type TicketGroup,
+  type TicketRow,
+  type TicketRun,
+  type TicketSection,
+} from './ticketGroups'
+import { TicketValidation } from './TicketValidation'
+import { validationOptions } from './validationOptions'
 
 type Props = {
   tickets: TicketView[]
@@ -34,9 +42,10 @@ const longCard = 6
 
 const fieldLabel = 'text-[0.8125rem] text-muted-foreground'
 const ticketCard = 'gap-0 overflow-visible py-0 text-base shadow-[3px_3px_0_0_var(--foreground)]'
-// Name and prices: two columns on phones (the reduced price under the standard one), three from md
+// Name and prices: two columns on phones (the reduced price under the standard one), three from md. The price columns fit
+// "PLN 3,249.00"
 const rowGrid =
-  'grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 px-4 sm:px-5 md:grid-cols-[minmax(0,1fr)_6.5rem_6.5rem]'
+  'grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 px-4 sm:px-5 md:grid-cols-[minmax(0,1fr)_7.75rem_7.75rem]'
 const priceText =
   'text-xl leading-tight font-extrabold tracking-tight whitespace-nowrap tabular-nums'
 
@@ -69,45 +78,6 @@ export async function TicketTabs({
     have: t('validation.have'),
     close: t('validation.close'),
   }
-  // The ticket's forms in its own order. Dictionary pairs give the action and steps of each form; a form's own name and
-  // photo come from the operator's `media` entry. Without pairs the operator-wide `media` entry gives everything
-  const photoOf = (entry: TicketMediaView | undefined) =>
-    entry?.photo
-      ? {
-          src: entry.photo.image.url,
-          alt: entry.photo.alt || entry.photo.image.alt || entry.photo.caption,
-          caption: entry.photo.caption,
-        }
-      : null
-  const optionsOf = (ticket: TicketView): ValidationOption[] => [
-    ...ticket.validation.map((pair) => {
-      const entry = media.find((item) => item.type === pair.type)
-      return {
-        type: pair.type,
-        label: entry?.name || t(`media.${pair.type}`),
-        action: pair.action,
-        when: pair.when,
-        steps: pair.steps,
-        photo: photoOf(entry),
-      }
-    }),
-    ...(ticket.media ?? []).flatMap((type) => {
-      const entry = media.find((item) => item.type === type)
-      return entry?.action
-        ? [
-            {
-              type,
-              label: entry.name || t(`media.${type}`),
-              action: entry.action,
-              when: entry.when ?? null,
-              steps: entry.steps ?? [],
-              photo: photoOf(entry),
-            },
-          ]
-        : []
-    }),
-  ]
-
   // A price the data does not have is left out, never drawn as a dash: "Reduced —" reads as "no reduced fare", which we
   // do not know. A ticket priced per stop has its price in the note
   const prices = ({ priceNormal, priceReduced, notes }: TicketView) =>
@@ -125,7 +95,10 @@ export async function TicketTabs({
         )}
         {priceReduced != null && (
           <div className="md:col-start-3">
-            <dt className={cn(fieldLabel, 'inline md:sr-only')}>{t('columns.reduced')} </dt>
+            {/* The only price of its row keeps its label: it must not pass for the standard one */}
+            <dt className={cn(fieldLabel, 'inline', priceNormal != null && 'md:sr-only')}>
+              {t('columns.reduced')}{' '}
+            </dt>
             <dd
               className={cn(
                 'inline font-semibold whitespace-nowrap tabular-nums md:text-xl md:leading-tight',
@@ -139,20 +112,17 @@ export async function TicketTabs({
       </dl>
     )
 
-  const ticketRow = (row: TicketRow, index: number, Name: 'h3' | 'h4') => {
+  const noteText = 'border-l-4 border-primary pl-3 text-sm'
+  const ticketRow = (row: TicketRow, index: number, Name: 'h3' | 'h4', note: string | null) => {
     const { ticket } = row
     return (
-      <li key={index} className={cn(rowGrid, 'border-line-soft py-3.5 not-last:border-b')}>
+      <li
+        key={index}
+        data-ticket=""
+        className={cn(rowGrid, 'border-line-soft py-3.5 not-last:border-b')}
+      >
         <div className="min-w-0">
-          <Name className="text-[1.0625rem] leading-snug font-bold text-pretty">
-            {ticket.name}
-            {row.footnote && (
-              <sup className="ml-1.5 inline-grid size-5 place-items-center rounded-full bg-foreground text-xs leading-none text-background">
-                <span className="sr-only">{t('note')} </span>
-                {row.footnote}
-              </sup>
-            )}
-          </Name>
+          <Name className="text-[1.0625rem] leading-snug font-bold text-pretty">{ticket.name}</Name>
           {(ticket.validity || row.scope) && (
             <p className="mt-1 flex flex-wrap gap-x-4 gap-y-0.5 text-sm text-muted-foreground">
               {ticket.validity && (
@@ -160,7 +130,7 @@ export async function TicketTabs({
                   <ClockIcon aria-hidden="true" className="size-3.5 shrink-0 self-center" />
                   <span>
                     <span className="sr-only">{t('columns.validity')}: </span>
-                    {ticket.validity}
+                    <span data-validity="">{ticket.validity}</span>
                   </span>
                 </span>
               )}
@@ -180,62 +150,66 @@ export async function TicketTabs({
               <ModeBadges modes={row.modes} />
             </div>
           )}
-          {row.whereToBuy && (
-            <p className="mt-1.5 text-sm text-muted-foreground">
-              {t('whereToBuy', { where: row.whereToBuy })}
-            </p>
-          )}
         </div>
         {prices(ticket)}
-        {row.note && (
-          <p className="col-span-full mt-2 max-w-[68ch] border-l-4 border-primary pl-3 text-sm">
-            {row.note}
+        {row.whereToBuy && (
+          <p className="col-span-full mt-1.5 max-w-[68ch] text-sm text-muted-foreground md:col-span-1">
+            {t('whereToBuy', { where: row.whereToBuy })}
+          </p>
+        )}
+        {note && (
+          <p data-note="" className={cn(noteText, 'col-span-full mt-2 max-w-[68ch]')}>
+            {note}
           </p>
         )}
       </li>
     )
   }
 
-  const ticketSection = (section: TicketSection, index: number) => (
+  // A note shared by a run of tickets stands above them; the yellow line shows where the run ends
+  const ticketRun = (
+    { note, rows }: TicketRun,
+    index: number,
+    Name: 'h3' | 'h4',
+    whole: boolean,
+  ) =>
+    note && rows.length > 1 ? (
+      <li
+        key={index}
+        data-run=""
+        className={cn('not-last:border-b not-last:border-line-soft', !whole && 'flex')}
+      >
+        {!whole && <span aria-hidden="true" className="w-1 shrink-0 bg-primary" />}
+        <div className="min-w-0 flex-1">
+          <p
+            className={cn('border-b border-line-soft px-4 py-3 text-sm sm:px-5', !whole && 'pl-3')}
+          >
+            <span className="block max-w-[68ch]">
+              <strong>{t('noteFor', { count: rows.length })}</strong>{' '}
+              <span data-note="">{note}</span>
+            </span>
+          </p>
+          <ul>{rows.map((row, i) => ticketRow(row, i, Name, null))}</ul>
+        </div>
+      </li>
+    ) : (
+      rows.map((row, i) => ticketRow(row, i, Name, note))
+    )
+
+  const ticketSection = ({ scope, runs }: TicketSection, index: number) => (
     <div key={index} className={cn(index > 0 && 'border-t-2')}>
-      {section.scope && (
+      {scope && (
         <h3 className="flex items-center gap-2 bg-muted px-4 py-2.5 font-bold sm:px-5">
           <MapPinIcon aria-hidden="true" className="size-4 shrink-0" />
-          {section.scope}
+          {scope}
         </h3>
       )}
-      {section.note && (
-        // A line under it: the note is about all tickets below, not only the first one
-        <div className="border-b border-line-soft px-4 py-3.5 sm:px-5">
-          <p className="max-w-[68ch] border-l-4 border-primary pl-3 text-sm">{section.note}</p>
-        </div>
-      )}
-      <ul>{section.rows.map((row, i) => ticketRow(row, i, section.scope ? 'h4' : 'h3'))}</ul>
-      {section.footnotes.length > 0 && (
-        <ol className="grid gap-2 border-t border-line-soft px-4 py-3.5 text-sm sm:px-5">
-          {section.footnotes.map((note, i) => (
-            <li key={i} className="grid max-w-[72ch] grid-cols-[1.25rem_1fr] gap-2.5">
-              <span
-                aria-hidden="true"
-                className="grid size-5 place-items-center rounded-full bg-foreground text-xs font-bold text-background"
-              >
-                {i + 1}
-              </span>
-              <span>
-                <span className="sr-only">
-                  {t('note')} {i + 1}:{' '}
-                </span>
-                {note}
-              </span>
-            </li>
-          ))}
-        </ol>
-      )}
+      <ul>{runs.map((run, i) => ticketRun(run, i, scope ? 'h4' : 'h3', runs.length === 1))}</ul>
     </div>
   )
 
   // What all tickets of a card have in common, under its rows
-  const groupFacts = ({ scope, modes, whereToBuy }: TicketGroup) =>
+  const groupFacts = ({ scope, modes, whereToBuy, whereToBuyVaries }: TicketGroup) =>
     (scope || modes || whereToBuy) && (
       <dl className="mt-auto flex flex-wrap gap-x-8 gap-y-3 border-t-2 px-4 py-3.5 text-sm sm:px-5">
         {scope && (
@@ -254,7 +228,9 @@ export async function TicketTabs({
         )}
         {whereToBuy && (
           <div className="min-w-0 flex-[1_1_16rem]">
-            <dt className={fieldLabel}>{t('columns.whereToBuy')}</dt>
+            <dt className={fieldLabel}>
+              {t(whereToBuyVaries ? 'whereToBuyMostly' : 'columns.whereToBuy')}
+            </dt>
             <dd className="mt-0.5 font-medium">{whereToBuy}</dd>
           </div>
         )}
@@ -262,14 +238,14 @@ export async function TicketTabs({
     )
 
   // Side panel of the step-by-step popup: the ticket the steps are for, or the list of them
-  const popupSummary = ({ tickets: members, whereToBuy }: TicketGroup) => {
+  const popupSummary = ({ tickets: members, whereToBuy, whereToBuyVaries }: TicketGroup) => {
     const cost = ({ priceNormal, priceReduced }: TicketView) =>
       priceNormal != null
         ? price(priceNormal)
         : priceReduced != null && `${t('columns.reduced')} ${price(priceReduced)}`
     const where = whereToBuy && (
       <p className="border-t-2 border-foreground pt-3 text-sm font-medium">
-        {t('whereToBuy', { where: whereToBuy })}
+        {t(whereToBuyVaries ? 'whereToBuyMostly' : 'columns.whereToBuy')}: {whereToBuy}
       </p>
     )
     if (members.length > 1)
@@ -332,33 +308,35 @@ export async function TicketTabs({
   }
 
   // A card is a strip of tickets with one stub: the prices, and next to them (below on phones) how to validate them all
-  const ticketPanel = (rows: TicketView[], id: string) => (
+  const ticketPanel = (rows: TicketView[], category: TicketView['category']) => (
     <div className="grid gap-6">
       {groupTickets(rows).map((group, index) => {
-        const options = optionsOf(group.tickets[0])
+        const options = validationOptions(group.tickets[0], media, (type) => t(`media.${type}`))
         const count = group.tickets.length
-        const stubId = `validate-${id}-${index + 1}`
+        const stub = stubId(category, index)
         return (
           <Card
             key={index}
             className={cn(ticketCard, options.length > 0 && 'lg:grid lg:grid-cols-[1fr_22rem]')}
           >
-            {/* Clips the grey headings to the card's round corners */}
-            <div className="flex min-w-0 flex-col overflow-hidden rounded-t-xl lg:rounded-tr-none lg:rounded-bl-xl">
+            {/* Clips the grey headings to the card's round corners (`clip`, not `hidden`: the column names are sticky) */}
+            <div className="flex min-w-0 flex-col overflow-clip rounded-t-xl lg:rounded-tr-none lg:rounded-bl-xl">
               {options.length > 0 && count > longCard && (
-                // next/link and not <a>: see SectionNav
-                <Link
-                  href={`#${stubId}`}
-                  prefetch={false}
+                <JumpLink
+                  to={stub}
                   className="flex min-h-11 items-center gap-1.5 border-b-2 bg-highlight px-4 font-semibold underline underline-offset-4 focus-visible:-outline-offset-3 focus-visible:shadow-none sm:px-5 lg:hidden"
                 >
                   {t('validation.popupTitle')}
                   <ArrowDownIcon aria-hidden="true" className="size-4" />
-                </Link>
+                </JumpLink>
               )}
               <div
                 aria-hidden="true"
-                className={cn(rowGrid, 'hidden border-b-2 py-2 md:grid', fieldLabel)}
+                className={cn(
+                  rowGrid,
+                  'sticky top-13.5 z-10 hidden border-b-2 bg-card py-2 md:grid',
+                  fieldLabel,
+                )}
               >
                 <span>{t('columns.ticket')}</span>
                 <span className="text-right">{t('columns.normal')}</span>
@@ -369,7 +347,7 @@ export async function TicketTabs({
             </div>
             {options.length > 0 && (
               <div
-                id={stubId}
+                id={stub}
                 tabIndex={-1}
                 className={cn(
                   'relative rounded-b-xl border-t-2 border-dashed bg-highlight lg:rounded-l-none lg:rounded-r-xl lg:border-t-0 lg:border-l-2',
@@ -379,6 +357,7 @@ export async function TicketTabs({
                 <StubNotches />
                 <TicketValidation
                   title={count > 1 ? t('validation.groupTitle', { count }) : group.tickets[0].name}
+                  ofGroup={count > 1}
                   options={options}
                   labels={validationLabels}
                   summary={popupSummary(group)}
@@ -430,6 +409,25 @@ export async function TicketTabs({
         <p className="text-muted-foreground">{t('empty')}</p>
       ) : (
         <Tabs defaultValue={tabs[0]} className="gap-5">
+          {tickets.some((ticket) => ticket.priceReduced != null) && (
+            <p className="-mt-2 max-w-[68ch] text-sm">
+              {t('reducedHint')}{' '}
+              {rulesUrl &&
+                t.rich('reducedCheck', {
+                  link: (chunks) => (
+                    <a
+                      href={rulesUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold underline underline-offset-3"
+                    >
+                      {chunks}
+                      <span className="sr-only"> {tCommon('opensInNewTab')}</span>
+                    </a>
+                  ),
+                })}
+            </p>
+          )}
           <TabsList
             aria-label={t('tabsLabel')}
             className="h-auto w-full flex-wrap justify-start gap-2 rounded-2xl p-2 group-data-horizontal/tabs:h-auto sm:w-fit"
@@ -447,7 +445,14 @@ export async function TicketTabs({
 
           {/* keepMounted: the prices of every tab are in the HTML, not only the first tab's */}
           {tabs.map((id) => (
-            <TabsContent key={id} value={id} tabIndex={0} keepMounted className="text-base">
+            <TabsContent
+              key={id}
+              value={id}
+              data-category={id}
+              tabIndex={0}
+              keepMounted
+              className="text-base"
+            >
               <p className="mb-4 text-muted-foreground">{t(`intro.${id}`)}</p>
               {id === 'luggage'
                 ? luggagePanel

@@ -37,8 +37,9 @@ export type ValidationOption = {
 }
 
 type Props = {
-  // The ticket, or the tickets, these steps are for
+  // The ticket these steps are for, or how many tickets share them (`ofGroup`)
   title: string
+  ofGroup?: boolean
   options: ValidationOption[]
   labels: {
     heading: string
@@ -134,7 +135,7 @@ function FormAction({ option }: { option: ValidationOption }) {
 
 // "How to validate?" next to the tickets it applies to: pick the form of the ticket you have, see the action, open the
 // steps. On a long price list it stays in view while the prices scroll (from lg)
-export function TicketValidation({ title, options, labels, summary }: Props) {
+export function TicketValidation({ title, ofGroup = false, options, labels, summary }: Props) {
   const [selected, setSelected] = useState(options[0].type)
   const [open, setOpen] = useState(false)
   const [popupOpen, setPopupOpen] = useState(false)
@@ -203,10 +204,10 @@ export function TicketValidation({ title, options, labels, summary }: Props) {
             <div className="grid min-w-0 flex-[3_1_0] content-start gap-5 p-8">
               <div>
                 <p className="text-[0.8125rem] font-bold tracking-wider text-muted-foreground uppercase">
-                  {labels.popupTitle}
+                  {ofGroup ? title : labels.popupTitle}
                 </p>
                 <DialogTitle className="mt-0.5 text-3xl leading-tight font-extrabold">
-                  {title}
+                  {ofGroup ? labels.popupTitle : title}
                 </DialogTitle>
               </div>
               <div className="grid gap-2.5">
