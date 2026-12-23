@@ -83,6 +83,7 @@ describe('content views', () => {
   it('builds cities from the operators that list them, primary operator first', () => {
     expect(getCities('pl').map((city) => city.slug)).toEqual(['testowo', 'wspolne'])
     expect(getCity(city('wspolne'), 'pl')?.operators).toEqual(['inny', 'testowy'])
+    expect(getCity(city('testowo'), 'pl')?.lines).toEqual({})
     expect(getCity(city('testowo'), 'pl')).toMatchObject({
       id: 'polska/slaskie/testowo',
       params: city('testowo'),

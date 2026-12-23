@@ -71,6 +71,11 @@ Lowercase, digits and hyphens (no Polish letters): `<shortName or short name>-<m
 - `primary: true`: only where this operator is the city's main urban transport authority / carrier **and** no other
   operator listing that city (context `cities[].operators`) is already primary there. Otherwise omit it and mention the
   conflict in the report instead of changing another operator.
+- `lines`: only for a city another operator also lists (context `cities[].operators`), and only when the operator's page
+  gives every line it runs there (a stop list by city, a line list with routes). All of them, as written on the vehicle,
+  letters first, then numbers; one `evidence.json` fact per line (`file: "cities"`, path `cities[i].lines[k]`, quote: a
+  stop or route that names the line). An incomplete list would call the operator's own bus somebody else's: then omit it
+  and say so in the report.
 
 ## Source pages
 
@@ -211,7 +216,7 @@ for a way the dictionary has no key for, until the user has confirmed a new key;
 }
 ```
 
-- `verifiedAt` = `today` from the context. `file`: `operator`, `tickets`, `purchase` or `zones`. `url` + `xpath` exactly as
+- `verifiedAt` = `today` from the context. `file`: `operator`, `cities`, `tickets`, `purchase` or `zones`. `url` + `xpath` exactly as
   in one of the `*Sources` entries.
 - `path` addresses the value inside that file: `tickets[3].priceNormal`, `tickets[3].priceReduced`, `luggage[0].fee`,
   `media[0].action.pl`, `media[0].when.pl`, `media[0].steps[1].pl` (own entries only),

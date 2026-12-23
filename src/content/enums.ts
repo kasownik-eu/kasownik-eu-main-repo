@@ -71,7 +71,7 @@ export const validationKinds = ['punch', 'qr', 'tap', 'none'] as const
 export const stepKinds = ['buy', 'validate'] as const
 
 // The data files whose facts evidence.json can back with a quote from an official page
-export const evidenceFiles = ['operator', 'tickets', 'purchase', 'zones'] as const
+export const evidenceFiles = ['operator', 'cities', 'tickets', 'purchase', 'zones'] as const
 
 export const operatorRelations = ['neighbourCity', 'sharedArea', 'regional', 'private'] as const
 

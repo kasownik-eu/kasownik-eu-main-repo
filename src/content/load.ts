@@ -106,6 +106,10 @@ export type RawCity = {
   voivodeship: string
   // Primary operator first, then by name
   operators: string[]
+  // The operator marked `primary`; null when none is, and then the order says nothing about them
+  primary: string | null
+  // Operator slug -> its lines in this city, for the operators that give them
+  lines: Record<string, string[]>
 }
 
 // The URL segment of a country or voivodeship in one language
@@ -514,6 +518,8 @@ export const loadCatalog = (root = contentDir(), templatesRoot = templatesDir())
           country,
           voivodeship,
           operators: [operator.slug],
+          primary: null,
+          lines: entry.lines ? { [operator.slug]: entry.lines } : {},
         })
       } else {
         if (JSON.stringify(city.name) !== JSON.stringify(entry.name)) {
@@ -522,6 +528,7 @@ export const loadCatalog = (root = contentDir(), templatesRoot = templatesDir())
           )
         }
         city.operators.push(operator.slug)
+        if (entry.lines) city.lines[operator.slug] = entry.lines
       }
       if (entry.primary) primaries.set(id, [...(primaries.get(id) ?? []), operator.slug])
     }
@@ -574,6 +581,12 @@ export const loadCatalog = (root = contentDir(), templatesRoot = templatesDir())
     if (primary.length > 1) {
       problems.push(
         `city "${city.id}" is marked primary by several operators: ${primary.join(', ')}`,
+      )
+    }
+    city.primary = primary[0] ?? null
+    for (const slug of city.operators.length === 1 ? Object.keys(city.lines) : []) {
+      problems.push(
+        `city "${city.id}" has "lines" of "${slug}", but no other operator runs there: there is nothing to tell apart`,
       )
     }
     city.operators.sort((a, b) => (a === primary[0] ? -1 : b === primary[0] ? 1 : byName(a, b)))

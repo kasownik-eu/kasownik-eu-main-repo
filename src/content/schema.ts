@@ -122,8 +122,8 @@ export const operatorFile = z.strictObject({
   blocks: z.array(operatorBlockSchema).nullish(),
 })
 
-// The cities this operator serves. A city may be listed by several operators; `primary` picks whose content
-// fills the city page (default: the first operator by name)
+// The cities this operator serves. A city may be listed by several operators; `primary` picks whose full content
+// fills the city page (default: the first operator by name). All of them share its header
 export const citiesFile = z.array(
   z.strictObject({
     // The URL segment /<country>/<voivodeship>/<slug>; a namesake in the same voivodeship gets `_2`, `_3`…
@@ -132,6 +132,9 @@ export const citiesFile = z.array(
     // Defaults to the operator's voivodeship (folder); set it for carriers crossing voivodeship borders
     voivodeship: slug.optional(),
     primary: z.boolean().optional(),
+    // Only for a city shared with another operator: every line this operator runs there, as written on the vehicle. It
+    // tells a traveller whose vehicle has come, so it is the complete list from the operator's page or nothing
+    lines: z.array(z.string().trim().min(1).max(8)).min(1).optional(),
   }),
 )
 
@@ -188,7 +191,8 @@ export const evidenceFile = z.strictObject({
   facts: z.array(
     z.strictObject({
       file: z.enum(evidenceFiles),
-      // Where the value sits in that file, e.g. `tickets[3].priceNormal`, `luggage[0].fee`, `purchase[1].type`
+      // Where the value sits in that file, e.g. `tickets[3].priceNormal`, `luggage[0].fee`, `purchase[1].type`,
+      // `cities[2].lines[0]`
       path: z.string().min(1),
       value: z.union([z.string(), z.number(), z.boolean()]),
       url: z.url(),

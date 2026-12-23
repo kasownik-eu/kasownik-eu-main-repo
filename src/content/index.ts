@@ -169,6 +169,10 @@ export type OperatorView = OperatorSummary & {
 export type CityView = CityRef & {
   // Primary operator first
   operators: string[]
+  // The operator marked `primary`, null when none is: then none may be called the main one
+  primary: string | null
+  // Operator slug -> all its lines in this city (cities.json `lines`), for the operators that give them
+  lines: Record<string, string[]>
   // The latest `verifiedAt` of its operators (the date the data was last checked against the official pages)
   verifiedAt: string | null
 }
@@ -396,6 +400,8 @@ export const getCity = (params: CityParams, locale: Locale): CityView | null => 
   return {
     ...cityRef(city, locale),
     operators: city.operators,
+    primary: city.primary,
+    lines: city.lines,
     verifiedAt: dates.length ? dates.reduce((a, b) => (a > b ? a : b)) : null,
   }
 }

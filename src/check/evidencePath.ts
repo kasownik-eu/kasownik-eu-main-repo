@@ -3,11 +3,14 @@ import type { EvidenceFile } from '@/content/schema'
 
 export type Fact = EvidenceFile['facts'][number]
 
-// The data a fact's `path` is relative to. purchase.json is an array, so it is addressed as `purchase[1].type`
+// The data a fact's `path` is relative to. cities.json and purchase.json are arrays, so they are addressed as
+// `cities[2].lines[0]` and `purchase[1].type`
 const rootOf = (operator: RawOperator, file: Fact['file']): unknown => {
   switch (file) {
     case 'operator':
       return operator.info
+    case 'cities':
+      return { cities: operator.cities }
     case 'tickets':
       return operator.tickets
     case 'zones':

@@ -123,7 +123,7 @@ data/
       voivodeship.json          # { code: "PL-24", name }
       ztm-gzm/                  # operator; the folder name is its URL slug
         operator.json           # basic info, related operators, source pages
-        cities.json             # cities it serves: [{ slug, name, primary? }]
+        cities.json             # cities it serves: [{ slug, name, primary?, lines? }]
         purchase.json           # how to buy a ticket and start the ride (each channel is a flow of its own)
         tickets.json            # tickets, luggage, rules
         zones.json              # fare zones and the diagram drawn from them
@@ -132,8 +132,8 @@ data/
 
 - Texts shown to users are `{ "pl": "…", "en": "…" }`; `en` is optional and falls back to Polish.
 - A city exists once some operator lists it in `cities.json`. Several operators may list the same city (same `slug`
-  and `name`); the one with `"primary": true` (default: first by name) fills the city page, the others are shown as
-  related. A city belongs to the operator's voivodeship unless its entry sets `"voivodeship"`.
+  and `name`); the one with `"primary": true` (default: first by name) fills the city page; all of them share its header,
+  with their `"lines"` in that city when given (every line of the operator there, only for a shared city). A city belongs to the operator's voivodeship unless its entry sets `"voivodeship"`.
 - Only `operator.json` is required; the other files and `images/` are optional.
 - `npm run validate:data` checks everything (schema, unknown keys, missing images, links between operators, city
   names) and lists every problem with its file. `npm run build` does the same and fails on any problem.
