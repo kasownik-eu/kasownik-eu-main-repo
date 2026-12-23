@@ -890,6 +890,33 @@
       }
     }
   ],
+  "concessions": {
+    "url": "https://mpk.krakow.pl/bilety-kmk",
+    "seniors": [
+      {
+        "who": {
+          "pl": "Od 70. urodzin",
+          "en": "From your 70th birthday"
+        },
+        "fare": "free",
+        "document": {
+          "pl": "dokument ze zdjęciem potwierdzający wiek",
+          "en": "a photo ID that proves your age"
+        }
+      },
+      {
+        "who": {
+          "pl": "Emeryci przed 70. urodzinami",
+          "en": "Old-age pensioners under 70"
+        },
+        "fare": "reduced",
+        "document": {
+          "pl": "legitymację emeryta (albo prawomocną decyzję o emeryturze) i dokument potwierdzający tożsamość",
+          "en": "your pensioner’s card (or the final decision granting your pension) and an identity document"
+        }
+      }
+    ]
+  },
   "rulesNote": {
     "pl": "Za przewóz bagażu i zwierząt nie pobiera się opłat. Bilet papierowy skasuj od razu po wejściu do pojazdu, a bilet w aplikacji kup jako pierwszą czynność po wejściu.",
     "en": "There is no charge for luggage or animals. Validate a paper ticket right after boarding, and buy an app ticket as the first thing after boarding."
