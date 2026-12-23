@@ -42,14 +42,41 @@
   {
     "type": "driver",
     "subtitle": {
-      "pl": "tylko karnety 75-minutowe i 24-godzinne za gotówkę",
-      "en": "only 75-minute and 24-hour ticket pairs, cash"
+      "pl": "tylko gotówka: dwa złączone bilety ulgowe, 75-minutowe lub 24-godzinne",
+      "en": "cash only: two joined reduced tickets, 75-minute or 24-hour"
     },
     "validation": [
       "punch"
     ],
-    "channels": [
-      "driver-cash-unvalidated-ticket"
+    "steps": [
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Zaraz po wejściu do pojazdu podejdź do kierowcy i poproś o bilet 75-minutowy albo 24-godzinny.",
+          "en": "Right after boarding, go to the driver and ask for a 75-minute or 24-hour ticket."
+        }
+      },
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Zapłać gotówką. Przygotuj odliczoną kwotę, bo bez możliwości wydania reszty kierowca może nie sprzedać biletu.",
+          "en": "Pay in cash. Have the exact amount ready: a driver who cannot give change may not sell you a ticket."
+        }
+      },
+      {
+        "kind": "buy",
+        "text": {
+          "pl": "Dostaniesz dwa złączone bilety ulgowe. Razem kosztują tyle, co jeden normalny.",
+          "en": "You get two joined reduced tickets. Together they cost as much as one normal ticket."
+        }
+      },
+      {
+        "kind": "validate",
+        "text": {
+          "pl": "Nie masz prawa do ulgi? Skasuj w kasowniku oba bilety. Masz prawo do ulgi? Skasuj jeden.",
+          "en": "Not entitled to a discount? Validate both tickets in the validator. Entitled? Validate one."
+        }
+      }
     ]
   },
   {

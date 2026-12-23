@@ -58,8 +58,8 @@
         "paper-unvalidated"
       ],
       "notes": {
-        "pl": "U kierowcy za gotówkę kupisz karnet: dwa połączone bilety ulgowe. Przy przejeździe bez ulgi skasuj oba odcinki.",
-        "en": "The driver sells a pair of joined reduced tickets for cash. Without a discount, validate both parts."
+        "pl": "U kierowcy (tylko gotówka) dostaniesz dwa złączone bilety ulgowe. Nie masz prawa do ulgi? Skasuj oba.",
+        "en": "The driver (cash only) gives you two joined reduced tickets. Not entitled to a discount? Validate both."
       }
     },
     {
@@ -89,8 +89,8 @@
         "paper-unvalidated-timed"
       ],
       "notes": {
-        "pl": "U kierowcy za gotówkę kupisz karnet: dwa połączone bilety ulgowe. Przy przejeździe bez ulgi skasuj oba odcinki.",
-        "en": "The driver sells a pair of joined reduced tickets for cash. Without a discount, validate both parts."
+        "pl": "U kierowcy (tylko gotówka) dostaniesz dwa złączone bilety ulgowe. Nie masz prawa do ulgi? Skasuj oba.",
+        "en": "The driver (cash only) gives you two joined reduced tickets. Not entitled to a discount? Validate both."
       }
     },
     {
@@ -720,6 +720,33 @@
       }
     }
   ],
+  "concessions": {
+    "url": "https://zkmgdynia.pl/taryfa/uprawnienia-do-przejazdow-ulgowych-i-bezplatnych/",
+    "seniors": [
+      {
+        "who": {
+          "pl": "Od 70. urodzin",
+          "en": "From your 70th birthday"
+        },
+        "fare": "free",
+        "document": {
+          "pl": "dokument ze zdjęciem potwierdzający wiek",
+          "en": "a photo ID that proves your age"
+        }
+      },
+      {
+        "who": {
+          "pl": "Emeryci i renciści",
+          "en": "Old-age and disability pensioners"
+        },
+        "fare": "reduced",
+        "document": {
+          "pl": "legitymację emeryta-rencisty i dokument ze zdjęciem",
+          "en": "your pensioner’s card (legitymacja emeryta-rencisty) and a photo ID"
+        }
+      }
+    ]
+  },
   "rulesNote": {
     "pl": "Skasuj bilet natychmiast po wejściu do pojazdu. Dwa bilety ulgowe 75-minutowe lub 24-godzinne skasowane razem dają bilet normalny.",
     "en": "Validate your ticket as soon as you board. Two reduced 75-minute or 24-hour tickets validated together make one full fare ticket."
