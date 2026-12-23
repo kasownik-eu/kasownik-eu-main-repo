@@ -80,8 +80,9 @@ describe('Markdown twins of the pages', () => {
     expect(katowice).toContain('Linie w tym mieście: A, E, J')
     expect(twin('slaskie', 'jaworzno')).toContain('Linie w tym mieście: 220')
     // Each city of the Tri-City has its own rule
-    expect(twin('pomorskie', 'sopot')).toContain('W granicach Sopotu')
-    expect(twin('pomorskie', 'gdansk')).toContain('Na całej trasie linii 171 i N1')
+    expect(twin('pomorskie', 'sopot')).toContain('Poza tym kup bilet tego, czyj pojazd jedzie')
+    expect(twin('pomorskie', 'zukowo')).toContain('Na linii 171 ważne są bilety obu')
+    expect(twin('pomorskie', 'gdansk')).toContain('Na liniach 171 i N1 ważne są bilety obu')
     // Without an entry in the data nothing is claimed
     const unknown = twin('pomorskie', 'sopot', (operator) => ({ ...operator, related: [] }))
     expect(unknown).toContain('Nie mamy jeszcze informacji')
