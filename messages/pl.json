@@ -134,7 +134,7 @@
   },
   "TicketTabs": {
     "title": "Bilety i cennik",
-    "lead": "Wybierz bilet. Pod każdym zobaczysz, jak go skasować. Ceny dotyczą jednej osoby.",
+    "lead": "Bilety, które kasuje się tak samo, są w jednej ramce razem z instrukcją kasowania. Ceny dotyczą jednej osoby.",
     "tabsLabel": "Rodzaje biletów",
     "tabs": {
       "single": "Jednorazowe",
@@ -171,7 +171,9 @@
       "hideSteps": "Ukryj kroki",
       "have": "Masz bilet:",
       "popupTitle": "Jak skasować bilet",
-      "close": "Zamknij"
+      "close": "Zamknij",
+      "groupTitle": "Te same zasady dla {count} biletów",
+      "appliesTo": "Dotyczy tych biletów:"
     },
     "media": {
       "paper": "Papierowy",
@@ -182,7 +184,10 @@
     },
     "empty": "Brak biletów w tej kategorii.",
     "rules": "Ulgi i zasady",
-    "rulesLink": "Regulamin"
+    "rulesLink": "Regulamin",
+    "note": "Uwaga",
+    "priceInNote": "cena w opisie",
+    "priceUnknown": "brak danych o cenie"
   },
   "ZoneInfo": {
     "title": "Strefy",
@@ -306,9 +311,9 @@
         "validity1": "20 min",
         "ticket2": "Bilet 24-godzinny",
         "validity2": "24 godz.",
-        "validity": "Ważność",
         "normal": "Normalny",
-        "reduced": "Ulgowy"
+        "reduced": "Ulgowy",
+        "ticket": "Bilet"
       },
       "zones": {
         "label": "Podgląd: schemat trzech stref, Strefa 1, Strefa 2 i Strefa 3, z krótkim opisem każdej",

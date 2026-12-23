@@ -134,7 +134,7 @@
   },
   "TicketTabs": {
     "title": "Tickets and fares",
-    "lead": "Choose a ticket. Under each one you will see how to validate it. Prices are per person.",
+    "lead": "Tickets validated the same way share a frame, together with the instructions. Prices are per person.",
     "tabsLabel": "Ticket types",
     "tabs": {
       "single": "Single",
@@ -171,7 +171,9 @@
       "hideSteps": "Hide steps",
       "have": "You have:",
       "popupTitle": "How to validate the ticket",
-      "close": "Close"
+      "close": "Close",
+      "groupTitle": "The same steps for {count} tickets",
+      "appliesTo": "Applies to these tickets:"
     },
     "media": {
       "paper": "Paper",
@@ -182,7 +184,10 @@
     },
     "empty": "No tickets in this category.",
     "rules": "Discounts and rules",
-    "rulesLink": "Regulations"
+    "rulesLink": "Regulations",
+    "note": "Note",
+    "priceInNote": "price in the note",
+    "priceUnknown": "price not known"
   },
   "ZoneInfo": {
     "title": "Zones",
@@ -306,9 +311,9 @@
         "validity1": "20 min",
         "ticket2": "24-hour ticket",
         "validity2": "24 h",
-        "validity": "Validity",
         "normal": "Standard",
-        "reduced": "Reduced"
+        "reduced": "Reduced",
+        "ticket": "Ticket"
       },
       "zones": {
         "label": "Preview: a diagram of three zones, Zone 1, Zone 2 and Zone 3, each with a short description",
