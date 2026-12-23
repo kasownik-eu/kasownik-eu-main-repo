@@ -658,6 +658,27 @@
       "value": "Gmina Szemud",
       "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/",
       "quote": "gm. Szemud (linie 191 i 193): Bojano"
+    },
+    {
+      "file": "operator",
+      "path": "related[0].ticketValidity",
+      "value": "partial",
+      "url": "https://ztm.gda.pl/bilety/zasady-obowiazywania-biletow-w-przejazdach-miedzygminnych,a,3150",
+      "quote": "na całej długości linii 171 i N1 obowiązują bilety emitowane zarówno przez ZTM w Gdańsku jak i ZKM w Gdyni"
+    },
+    {
+      "file": "operator",
+      "path": "related[0].cities[0].ticketValidity",
+      "value": "partial",
+      "url": "https://ztm.gda.pl/bilety/taryfa-obowiazujaca-w-sopocie,a,3023",
+      "quote": "w granicach Sopotu wzajemnie honorowane są przez ZKM w Gdyni i ZTM w Gdańsku następujące rodzaje biletów: - jednorazowe: jednoprzejazdowe 75-minutowe 24-godzinne - okresowe ważne w granicach gminy Sopot W pojazdach ZKM w Gdyni nie są natomiast honorowane bilety sieciowe ZTM w Gdańsku."
+    },
+    {
+      "file": "operator",
+      "path": "related[0].cities[1].ticketValidity",
+      "value": "partial",
+      "url": "https://ztm.gda.pl/bilety/zasady-obowiazywania-biletow-w-przejazdach-miedzygminnych,a,3150",
+      "quote": "na całej długości linii 171 i N1 obowiązują bilety emitowane zarówno przez ZTM w Gdańsku jak i ZKM w Gdyni"
     }
   ]
 }
