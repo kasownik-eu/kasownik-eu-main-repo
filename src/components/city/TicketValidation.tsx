@@ -295,7 +295,7 @@ export function TicketValidation({ title, ofGroup = false, options, labels, summ
             render={
               <Button
                 variant="link"
-                className="mt-3 h-11 px-0 text-[0.9375rem] font-semibold text-foreground underline underline-offset-4"
+                className="mt-3 h-auto min-h-11 max-w-full px-0 text-left whitespace-normal text-[0.9375rem] font-semibold text-foreground underline underline-offset-4"
               />
             }
           >

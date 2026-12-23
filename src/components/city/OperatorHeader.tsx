@@ -123,8 +123,8 @@ export async function OperatorFacts({ operator, column }: FactsProps) {
     <dl
       aria-label={t('facts')}
       className={cn(
-        // Two columns on a phone, one when the text is very large
-        'grid grid-cols-[repeat(auto-fit,minmax(min(100%,7rem),1fr))]',
+        // Two columns on a phone (34%: never three, or the third cell of the row stays empty), one when the text is very large
+        'grid grid-cols-[repeat(auto-fit,minmax(min(100%,max(7rem,34%)),1fr))]',
         column ? 'gap-x-6 gap-y-3' : 'gap-px border-t-2 bg-border lg:grid-cols-3',
       )}
     >
