@@ -127,3 +127,15 @@ export const groupTickets = (tickets: TicketView[]): TicketGroup[] =>
 // Anchor of a card's "how to validate"
 export const stubId = (category: TicketView['category'], index: number) =>
   `validate-${category}-${index + 1}`
+
+const QUICK = 3
+
+// The first tickets of the price list, for the summary at the top of the page: single rides whose price is one number.
+// `note` is set when they all share it; otherwise each ticket shows its own
+export const quickTickets = (tickets: TicketView[]) => {
+  const first = groupTickets(tickets.filter(({ category }) => category === 'single'))
+    .flatMap((group) => group.tickets)
+    .filter(({ priceNormal }) => priceNormal != null)
+    .slice(0, QUICK)
+  return { tickets: first, note: first.length > 1 ? common(first, ({ notes }) => notes) : null }
+}

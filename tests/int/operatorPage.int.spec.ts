@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest'
 
 import { templateFile } from '@/blocks/schema'
 import { isShown } from '@/components/city/sections'
-import { groupTickets, type TicketSection } from '@/components/city/ticketGroups'
+import { groupTickets, quickTickets, type TicketSection } from '@/components/city/ticketGroups'
+import { validationOptions, validationSummary } from '@/components/city/validationOptions'
 import { getOperator, getOperatorSlugs, type OperatorView, type TicketView } from '@/content'
 import { operatorMarkdown, type Linker } from '@/llm/markdown'
 
@@ -113,6 +114,51 @@ describe('price list cards', () => {
         expect(row.modes ?? [], row.ticket.name).toEqual(row.ticket.transportModes ?? [])
       }
     }
+  })
+})
+
+describe('the summary at the top', () => {
+  it('has the first priced single tickets of the price list, for every operator', () => {
+    for (const { slug, tickets } of operators) {
+      const quick = quickTickets(tickets).tickets
+      expect(quick.length, slug).toBeGreaterThan(0)
+      expect(quick.length, slug).toBeLessThanOrEqual(3)
+      for (const { category, priceNormal } of quick) {
+        expect(category, slug).toBe('single')
+        expect(priceNormal, slug).toBeGreaterThan(0)
+      }
+    }
+  })
+
+  it('says a note once only when all its tickets share it', () => {
+    const paid = (notes?: string) => ticket('T', { priceNormal: 4, notes })
+    expect(quickTickets([paid('x'), paid('x')]).note).toBe('x')
+    expect(quickTickets([paid('x'), paid('y')]).note).toBeNull()
+    expect(quickTickets([paid('x')]).note).toBeNull()
+  })
+
+  it('names a way to validate only when it holds for every single ticket of that form', () => {
+    for (const { slug, tickets, ticketMedia } of operators) {
+      const options = tickets
+        .filter(({ category }) => category === 'single')
+        .flatMap((one) => validationOptions(one, ticketMedia, (type) => type))
+      for (const { label, action } of validationSummary(options)) {
+        const actions = new Set(options.filter((o) => o.label === label).map((o) => o.action))
+        expect(action, `${slug} ${label}`).toBe(actions.size === 1 ? [...actions][0] : null)
+      }
+    }
+    // Tapped once for a 30-minute ticket, on entry and exit for a single ride
+    const bialystok = getOperator('bkm-bialystok', 'pl')!
+    const card = validationSummary(
+      bialystok.tickets.flatMap((one) =>
+        validationOptions(one, bialystok.ticketMedia, (type) => type),
+      ),
+    ).filter(({ action }) => action === null)
+    expect(card.length).toBeGreaterThan(0)
+  })
+
+  it('tells about the platform gate of the Warsaw metro', () => {
+    expect(quickTickets(getOperator('ztm-warszawa', 'pl')!.tickets).note).toContain('W metrze')
   })
 })
 

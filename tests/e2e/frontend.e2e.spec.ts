@@ -38,12 +38,12 @@ test.describe('Frontend', () => {
 
   test('a city shows its primary operator and switches language', async ({ page }) => {
     await page.goto('http://localhost:3000/pl/polska/slaskie/katowice/')
-    await expect(page.locator('h1').first()).toContainText('Zarząd Transportu Metropolitalnego')
+    await expect(page.locator('h1').first()).toHaveText('Katowice')
     await expect(page.getByText('20 minut').first()).toBeVisible()
 
     await page.locator('nav a[lang=en]').click()
     await expect(page).toHaveURL(/\/en\/poland\/silesia\/katowice\/$/)
-    await expect(page.locator('h1').first()).toContainText('Zarząd Transportu Metropolitalnego')
+    await expect(page.locator('h1').first()).toHaveText('Katowice')
   })
 
   test('Back closes the ticket steps popup instead of leaving the page', async ({ page }) => {
@@ -102,6 +102,27 @@ test.describe('Frontend', () => {
     await page.goBack()
     expect(await page.evaluate(() => 'notReloaded' in window)).toBe(true)
   })
+
+  for (const path of ['pl/polska/operator/ztm-warszawa', 'en/poland/lesser-poland/krakow'])
+    test(`a phone shows prices, payment and validation before anything else: ${path}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 390, height: 844 })
+      await page.goto(`http://localhost:3000/${path}/`)
+      const main = page.locator('main')
+      await expect(main.getByText(/^(PLN\s)?\d+[.,]\d\d(\szł)?$/).first()).toBeInViewport({
+        ratio: 1,
+      })
+      await expect(main.getByRole('heading', { level: 2 }).nth(1)).toBeInViewport({ ratio: 1 })
+
+      // The link leads to the instruction, and focus goes with it
+      await main
+        .getByRole('link', { name: /^(Kasowanie krok po kroku|Validating, step by step)$/ })
+        .click()
+      await expect(page).toHaveURL(/#validate-single-1$/)
+      await expect(page.locator('#validate-single-1')).toBeInViewport()
+      await expect(page.locator('#validate-single-1')).toBeFocused()
+    })
 
   test('on a phone a long price list links to its instruction, whose steps unfold in the card', async ({
     page,

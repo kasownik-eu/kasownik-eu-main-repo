@@ -68,7 +68,7 @@ export const operatorPage = (locale: Locale) => ({
             sources: operator.sources?.items?.map((item) => item.url),
             breadcrumbs: [
               { name: t('operators'), url: pageUrl({ pathname: '/operators' }, locale) },
-              { name: operator.name, url },
+              { name: operator.displayName, url },
             ],
           })}
         />

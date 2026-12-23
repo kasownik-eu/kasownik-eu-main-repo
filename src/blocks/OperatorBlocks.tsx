@@ -17,10 +17,10 @@ import type { BlockProps } from './types'
 
 // Thin wrappers: the operator modules in src/components/city fed from the page context
 
-// On a city page the city name replaces the operator's own label
+// On a city page the city is the heading
 export const OperatorHeaderBlock = ({ ctx }: BlockProps<'operatorHeader'>) =>
   ctx.page === 'city' ? (
-    <OperatorHeader operator={ctx.operator} label={ctx.city.name} />
+    <OperatorHeader operator={ctx.operator} city={ctx.city.name} />
   ) : (
     <OperatorHeader operator={ctx.operator} />
   )

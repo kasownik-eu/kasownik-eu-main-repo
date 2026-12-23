@@ -85,11 +85,20 @@
     "facts": "Key facts",
     "factModes": "Transport modes",
     "factZones": "Fare zones",
-    "factPayment": "Payment",
     "factVerified": "Verified",
     "unknown": "—",
     "zonesUnknown": "not described yet",
     "zonesSingle": "one, the price does not depend on the zone"
+  },
+  "QuickAnswer": {
+    "tickets": "Single tickets",
+    "price": "standard price",
+    "allTickets": "All tickets and prices ({count})",
+    "payment": "Payment",
+    "howToBuy": "How to buy, step by step",
+    "validation": "How to validate",
+    "depends": "depends on the ticket, see the instructions next to the prices",
+    "howToValidate": "Validating, step by step"
   },
   "SectionNav": {
     "label": "On this page",

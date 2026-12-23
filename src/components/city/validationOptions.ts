@@ -46,3 +46,20 @@ export const validationOptions = (
       : []
   }),
 ]
+
+// One line per form for the summary at the top. The same form can be validated in different ways (a card tapped once for
+// a 30-minute ticket, on entry and exit for a single ride): then `action` is null, because naming one of them would be
+// wrong for the holders of the other ticket.
+// - Without "when": it is the first thing an exception changes (in the Warsaw metro it is before boarding), and the note
+//   that says so is next to the full steps
+// - Without tickets bought on board: their action says how to buy one
+export const validationSummary = (options: ValidationOption[]) => {
+  const forms = new Map<TicketMediaType, { label: string; action: string | null }>()
+  for (const { type, label, action } of options) {
+    if (type === 'vehicle') continue
+    const seen = forms.get(type)
+    if (!seen) forms.set(type, { label, action })
+    else if (seen.action !== action) seen.action = null
+  }
+  return [...forms.values()]
+}

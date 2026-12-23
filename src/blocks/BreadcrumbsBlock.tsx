@@ -17,7 +17,7 @@ import type { BlockProps } from './types'
 export async function BreadcrumbsBlock({ ctx }: BlockProps<'breadcrumbs'>) {
   if (ctx.page === 'city') return <CityBreadcrumbs city={ctx.city.name} region={ctx.city.region} />
   if (ctx.page === 'operator')
-    return <CityBreadcrumbs city={ctx.operator.name} section="operators" />
+    return <CityBreadcrumbs city={ctx.operator.displayName} section="operators" />
 
   // Lists: "Miasta › Polska" / "Przewoźnicy › Polska"
   const t = await getTranslations(ctx.page === 'cities' ? 'CitiesList' : 'OperatorsList')

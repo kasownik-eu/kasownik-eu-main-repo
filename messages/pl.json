@@ -85,11 +85,20 @@
     "facts": "Najważniejsze informacje",
     "factModes": "Środki transportu",
     "factZones": "Strefy taryfowe",
-    "factPayment": "Płatność",
     "factVerified": "Zweryfikowano",
     "unknown": "—",
     "zonesUnknown": "brak opisu",
     "zonesSingle": "jedna, cena nie zależy od strefy"
+  },
+  "QuickAnswer": {
+    "tickets": "Bilety jednorazowe",
+    "price": "cena normalna",
+    "allTickets": "Wszystkie bilety i ceny ({count})",
+    "payment": "Płatność",
+    "howToBuy": "Jak kupić krok po kroku",
+    "validation": "Jak skasować",
+    "depends": "zależy od biletu, instrukcja jest przy cenach",
+    "howToValidate": "Kasowanie krok po kroku"
   },
   "SectionNav": {
     "label": "Na tej stronie",
