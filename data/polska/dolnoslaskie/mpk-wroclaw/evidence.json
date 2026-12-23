@@ -786,6 +786,13 @@
       "quote": "Bilet w kasowniku w pojeździe można kupić za pomocą karty URBANCARD EP (na Elektronicznej Portmonetce) lub karty płatniczej z funkcją zbliżeniową."
     },
     {
+      "file": "operator",
+      "path": "paymentOnBoard.pl",
+      "value": "tylko bez gotówki: karta płatnicza lub URBANCARD EP w kasowniku, wybierz bilet na ekranie. Biletu kupionego w ten sposób już nie kasujesz.",
+      "url": "https://www.wroclaw.pl/komunikacja/mpk-wroclaw-ceny-biletow",
+      "quote": "Bilety, które zostaną zakupione w automatach w tramwajach lub w autobusie kodują się na karcie płatniczej i nie ma możliwości zapłacenia za nie gotówką."
+    },
+    {
       "file": "tickets",
       "path": "concessions.seniors[0].fare",
       "value": "free",
