@@ -663,15 +663,15 @@
       "file": "operator",
       "path": "related[0].ticketValidity",
       "value": "partial",
-      "url": "https://ztm.gda.pl/bilety/zasady-obowiazywania-biletow-w-przejazdach-miedzygminnych,a,3150",
-      "quote": "na całej długości linii 171 i N1 obowiązują bilety emitowane zarówno przez ZTM w Gdańsku jak i ZKM w Gdyni"
+      "url": "https://ztm.gda.pl/bilety/taryfa-obowiazujaca-w-sopocie,a,3023",
+      "quote": "w granicach Sopotu wzajemnie honorowane są przez ZKM w Gdyni i ZTM w Gdańsku następujące rodzaje biletów: - jednorazowe: jednoprzejazdowe 75-minutowe 24-godzinne - okresowe ważne w granicach gminy Sopot"
     },
     {
       "file": "operator",
       "path": "related[0].cities[0].ticketValidity",
       "value": "partial",
-      "url": "https://ztm.gda.pl/bilety/taryfa-obowiazujaca-w-sopocie,a,3023",
-      "quote": "w granicach Sopotu wzajemnie honorowane są przez ZKM w Gdyni i ZTM w Gdańsku następujące rodzaje biletów: - jednorazowe: jednoprzejazdowe 75-minutowe 24-godzinne - okresowe ważne w granicach gminy Sopot W pojazdach ZKM w Gdyni nie są natomiast honorowane bilety sieciowe ZTM w Gdańsku."
+      "url": "https://ztm.gda.pl/bilety/zasady-obowiazywania-biletow-w-przejazdach-miedzygminnych,a,3150",
+      "quote": "na całej długości linii 171 i N1 obowiązują bilety emitowane zarówno przez ZTM w Gdańsku jak i ZKM w Gdyni"
     },
     {
       "file": "operator",
@@ -679,6 +679,62 @@
       "value": "partial",
       "url": "https://ztm.gda.pl/bilety/zasady-obowiazywania-biletow-w-przejazdach-miedzygminnych,a,3150",
       "quote": "na całej długości linii 171 i N1 obowiązują bilety emitowane zarówno przez ZTM w Gdańsku jak i ZKM w Gdyni"
+    },
+    {
+      "file": "cities",
+      "path": "cities[1].lines[0]",
+      "value": "G",
+      "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/",
+      "quote": "Gdańsk (linie G i 31 oraz linie N1 i 171 współorganizowane z ZTM w Gdańsku)"
+    },
+    {
+      "file": "cities",
+      "path": "cities[1].lines[1]",
+      "value": "N1",
+      "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/",
+      "quote": "Gdańsk (linie G i 31 oraz linie N1 i 171 współorganizowane z ZTM w Gdańsku)"
+    },
+    {
+      "file": "cities",
+      "path": "cities[1].lines[2]",
+      "value": "31",
+      "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/",
+      "quote": "Gdańsk (linie G i 31 oraz linie N1 i 171 współorganizowane z ZTM w Gdańsku)"
+    },
+    {
+      "file": "cities",
+      "path": "cities[1].lines[3]",
+      "value": "171",
+      "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/",
+      "quote": "Gdańsk (linie G i 31 oraz linie N1 i 171 współorganizowane z ZTM w Gdańsku)"
+    },
+    {
+      "file": "cities",
+      "path": "cities[8].lines[0]",
+      "value": "Z",
+      "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/",
+      "quote": "gm. Żukowo (linie Z, 171, 191 i 193): Chwaszczyno, Małkowo, Miszewko, Miszewo, Tuchom, Żukowo"
+    },
+    {
+      "file": "cities",
+      "path": "cities[8].lines[1]",
+      "value": "171",
+      "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/",
+      "quote": "gm. Żukowo (linie Z, 171, 191 i 193): Chwaszczyno, Małkowo, Miszewko, Miszewo, Tuchom, Żukowo"
+    },
+    {
+      "file": "cities",
+      "path": "cities[8].lines[2]",
+      "value": "191",
+      "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/",
+      "quote": "gm. Żukowo (linie Z, 171, 191 i 193): Chwaszczyno, Małkowo, Miszewko, Miszewo, Tuchom, Żukowo"
+    },
+    {
+      "file": "cities",
+      "path": "cities[8].lines[3]",
+      "value": "193",
+      "url": "https://zkmgdynia.pl/zkm/czym-sie-zajmujemy/",
+      "quote": "gm. Żukowo (linie Z, 171, 191 i 193): Chwaszczyno, Małkowo, Miszewko, Miszewo, Tuchom, Żukowo"
     }
   ]
 }

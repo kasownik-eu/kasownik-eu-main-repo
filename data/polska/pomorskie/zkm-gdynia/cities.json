@@ -11,7 +11,13 @@
     "name": {
       "pl": "Gdańsk",
       "en": "Gdansk"
-    }
+    },
+    "lines": [
+      "G",
+      "N1",
+      "31",
+      "171"
+    ]
   },
   {
     "slug": "kosakowo",
@@ -55,6 +61,12 @@
     "slug": "zukowo",
     "name": {
       "pl": "Żukowo"
-    }
+    },
+    "lines": [
+      "Z",
+      "171",
+      "191",
+      "193"
+    ]
   }
 ]
