@@ -124,6 +124,21 @@ test.describe('Frontend', () => {
       await expect(page.locator('#validate-single-1')).toBeFocused()
     })
 
+  test('a link into a closed ticket tab opens the tab and takes the focus there', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('http://localhost:3000/pl/polska/operator/ztm-warszawa/')
+    const single = page.getByRole('tab', { name: 'Jednorazowe' })
+    await page.getByRole('tab', { name: 'Długookresowe' }).click()
+    await expect(single).toHaveAttribute('aria-selected', 'false')
+
+    await page.getByRole('link', { name: 'Kasowanie krok po kroku' }).click()
+    await expect(single).toHaveAttribute('aria-selected', 'true')
+    await expect(page.locator('#validate-single-1')).toBeInViewport()
+    await expect(page.locator('#validate-single-1')).toBeFocused()
+  })
+
   test('on a phone a long price list links to its instruction, whose steps unfold in the card', async ({
     page,
   }) => {
