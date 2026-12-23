@@ -90,8 +90,10 @@ describe('Markdown twins of the pages', () => {
     const unknown = twin('pomorskie', 'sopot', (operator) => ({ ...operator, related: [] }))
     expect(unknown).toContain('Nie mamy jeszcze informacji')
     expect(unknown).not.toContain('nieważny')
-    // GZM meets PKM Jaworzno in Katowice, not in Gliwice
-    expect(twin('slaskie', 'gliwice')).not.toContain('PKM Jaworzno')
+    // GZM meets PKM Jaworzno in Katowice, not in Gliwice, whose twin only says so in the list of GZM's cities
+    const gliwice = twin('slaskie', 'gliwice')
+    expect(gliwice).toMatch(/\[Katowice\]\([^)]*\) \(też PKM Jaworzno\)/)
+    expect(gliwice.replaceAll('(też PKM Jaworzno)', '')).not.toContain('PKM Jaworzno')
   })
 
   it('says how to pay on board, and what pensioners pay with which document, for every operator of a city', () => {
@@ -111,6 +113,18 @@ describe('Markdown twins of the pages', () => {
     const without = cityMarkdown(city, bare, ctx('pl'))
     expect(without).not.toContain('Płatność w pojeździe')
     expect(without).not.toContain('Emeryci i seniorzy')
+  })
+
+  it('warns on the page of an operator where another one runs too', () => {
+    const twin = (slug: string) => operatorMarkdown(getOperator(slug, 'pl')!, ctx('pl'))
+    const pkm = twin('pkm-jaworzno')
+    expect(pkm).toContain('Katowice, Mysłowice, Sosnowiec: jeżdżą tu też pojazdy ZTM GZM.')
+    expect(pkm).toContain('Bilet PKM Jaworzno w pojazdach ZTM GZM: nieważny.')
+    expect(pkm).toMatch(/\[Katowice\]\([^)]*\) \(też ZTM GZM\)/)
+    expect(twin('ztm-gdansk')).toContain(
+      'Bilet ZTM Gdańsk w pojazdach ZKM Gdynia: ważny częściowo.',
+    )
+    expect(twin('mpk-krakow')).not.toContain('jeżdżą tu też')
   })
 
   it('says that sample data is made up', () => {

@@ -11,7 +11,12 @@ import type {
   ZonesView,
 } from '@/content'
 import type { Locale } from '@/i18n/routing'
-import { chooserLines, relatedInCity, ticketExchange } from '@/components/city/cityOperators'
+import {
+  chooserLines,
+  relatedInCity,
+  sharedAreas,
+  ticketExchange,
+} from '@/components/city/cityOperators'
 import { quickTickets, reducedIsHalf } from '@/components/city/ticketGroups'
 
 // Plain-text (Markdown) twins of the city and operator pages, for language models and other agents. Pure functions
@@ -336,6 +341,17 @@ const sourcesSection = (operator: OperatorView, level: number, m: Messages) => {
   return section(level, m.SourceFooter.sources, bullets([...lines, ...items]))
 }
 
+// Where the next vehicle may be another company's: the same lines as above the prices of the operator page
+const sharedLines = (operator: OperatorView, m: Messages) => {
+  const t = m.CityOperators
+  return bullets(
+    sharedAreas(operator).map(({ name, validity, cities }) => {
+      const values = { from: operator.displayName, to: name }
+      return `**${fmt(t.alsoHere, { cities: cities.map((city) => city.name).join(', '), operator: name })}** ${fmt(t[validity ?? 'unknownPair'], values)}`
+    }),
+  )
+}
+
 // Everything an operator page says, as the sections below `level - 1`: a city page nests it under its own heading
 export const operatorSections = (
   operator: OperatorView,
@@ -346,7 +362,15 @@ export const operatorSections = (
 ): string[] => {
   const m = MESSAGES[ctx.locale]
   const { locale } = ctx
-  const cities = operator.cities.map((city) => link(city.name, ctx.links.city(city).md))
+  const alsoHere = (id: string) =>
+    (operator.sharedCities[id] ?? []).flatMap(({ slug, displayName }) =>
+      slug === operator.slug ? [] : displayName,
+    )
+  const cities = operator.cities.map((city) => {
+    const others = alsoHere(city.id).join(', ')
+    const name = link(city.name, ctx.links.city(city).md)
+    return others ? `${name} (${fmt(m.OperatorPage.alsoOperator, { operator: others })})` : name
+  })
   return [
     cities.length > 0 &&
       section(level, m.OperatorPage.servedCities, m.OperatorPage.servedCitiesLead, bullets(cities)),
@@ -417,6 +441,7 @@ export const operatorMarkdown = (
     operator.sampleData && `> ${m.Llm.sampleWarning}`,
     operator.description,
     pageLinks(ctx.links.operator(operator), otherLanguage, m),
+    sharedLines(operator, m),
     facts(operator, m, ctx.locale),
     ...operatorSections(operator, 2, ctx),
     `---\n\n${m.Llm.disclaimer}`,
@@ -632,6 +657,7 @@ export const fullMarkdown = (
         operator.sampleData && `> ${m.Llm.sampleWarning}`,
         operator.description,
         pageLinks(ctx.links.operator(operator), null, m),
+        sharedLines(operator, m),
         facts(operator, m, locale),
         ...operatorSections(operator, 3, ctx),
       ]

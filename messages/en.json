@@ -107,7 +107,10 @@
       "valid": "Tickets of both operators are valid with each other.",
       "partial": "A ticket of one operator is not valid everywhere with the other."
     },
-    "otherLines": "all other city lines"
+    "otherLines": "all other city lines",
+    "alsoHere": "{cities}: vehicles of {operator} run here too.",
+    "unknownPair": "We do not know yet whether a ticket of {from} is valid on them. Check with the operator.",
+    "whenValid": "When it is valid"
   },
   "QuickAnswer": {
     "tickets": "Single tickets",
@@ -261,7 +264,9 @@
   },
   "OperatorPage": {
     "servedCities": "Cities served",
-    "servedCitiesLead": "The same tickets and rules apply in each of these cities."
+    "servedCitiesLead": "The same tickets and rules apply in each of these cities.",
+    "servedCitiesShared": "Where another operator runs too, its name is next to the city: check whose vehicle it is there.",
+    "alsoOperator": "also {operator}"
   },
   "RelatedOperators": {
     "title": "Related operators",

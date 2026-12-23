@@ -1,4 +1,4 @@
-import type { CityView, OperatorView, RelatedView } from '@/content'
+import type { CityRef, CityView, OperatorView, RelatedView } from '@/content'
 import type { ticketValidities } from '@/content/enums'
 
 // A city several operators run in: what its page and its Markdown twin say about them together. Pure, no texts
@@ -21,19 +21,25 @@ export type TicketExchange = {
   unknown: boolean
 }
 
+// The rule for a ticket of an operator in the vehicles of another one, in one city: the city's own rule, if there is one,
+// replaces the general one. null: not checked
+const ruleIn = (from: Pick<OperatorView, 'related'>, to: string, city: string) => {
+  const row = from.related.find(({ operator }) => operator.slug === to)
+  if (!row) return null
+  const { ticketValidity, note } = row.cities?.find((rule) => rule.city === city) ?? row
+  return { validity: ticketValidity, note: note ?? null }
+}
+
 export const ticketExchange = (
   operators: OperatorView[],
-  // Its own rule, if there is one, replaces the general one
   city: Pick<CityView, 'slug'>,
 ): TicketExchange => {
   const pairs = operators.flatMap((from) =>
     operators.filter((to) => to.slug !== from.slug).map((to) => ({ from, to })),
   )
   const known = pairs.flatMap(({ from, to }) => {
-    const row = from.related.find(({ operator }) => operator.slug === to.slug)
-    if (!row) return []
-    const { ticketValidity, note } = row.cities?.find((rule) => rule.city === city.slug) ?? row
-    return [{ from, to, validity: ticketValidity, note: note ?? null }]
+    const rule = ruleIn(from, to.slug, city.slug)
+    return rule ? [{ from, to, ...rule }] : []
   })
   const unknown = known.length < pairs.length
   const [there, back] = known
@@ -49,6 +55,31 @@ export const ticketExchange = (
       same && there.validity !== 'invalid' ? { validity: there.validity, note: there.note } : null,
     separate: !unknown && known.every(({ validity }) => validity === 'invalid'),
   }
+}
+
+export type SharedArea = {
+  // The other operator
+  name: string
+  // Of this operator's ticket in the other one's vehicles; null: not checked
+  validity: Exchange['validity'] | null
+  cities: CityRef[]
+}
+
+// For an operator's own page: with whom it shares cities, and what its ticket is worth in the other one's vehicles there
+export const sharedAreas = (
+  operator: Pick<OperatorView, 'slug' | 'related' | 'cities' | 'sharedCities'>,
+): SharedArea[] => {
+  const areas = new Map<string, SharedArea>()
+  for (const city of operator.cities)
+    for (const other of operator.sharedCities[city.id] ?? []) {
+      if (other.slug === operator.slug) continue
+      const validity = ruleIn(operator, other.slug, city.slug)?.validity ?? null
+      const key = `${other.slug} ${validity}`
+      const area = areas.get(key) ?? { name: other.displayName, validity, cities: [] }
+      area.cities.push(city)
+      areas.set(key, area)
+    }
+  return [...areas.values()]
 }
 
 // More lines than this would push the prices off the first screen of a phone: they go to the operator's facts

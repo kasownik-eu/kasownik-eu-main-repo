@@ -167,6 +167,8 @@ export type OperatorView = OperatorSummary & {
   rulesUrl: string | null
   zones: ZonesView | null
   related: RelatedView[]
+  // City id -> all its operators in the order of its page, for the cities another operator runs in too
+  sharedCities: Record<string, { slug: string; displayName: string }[]>
   sources: SourcesView | null
   // Template names for the operator's city and operator pages
   templates: { city: string; operator: string }
@@ -314,7 +316,7 @@ const purchaseMethods = (operator: RawOperator, locale: Locale): PurchaseMethodV
 
 const view = (operator: RawOperator, locale: Locale): OperatorView => {
   const { info, tickets, zones } = operator
-  const { operators, dictionary } = getCatalog()
+  const { operators, cities, dictionary } = getCatalog()
   const pairs = new Map(dictionary.pairs.map((entry) => [entry.key, entry]))
 
   return {
@@ -362,6 +364,18 @@ const view = (operator: RawOperator, locale: Locale): OperatorView => {
       ...localize(row, locale),
       operator: summary(operators.get(row.operator)!, locale),
     })),
+    sharedCities: Object.fromEntries(
+      operator.cityIds
+        .map((id) => cities.get(id)!)
+        .filter((city) => city.operators.length > 1)
+        .map((city) => [
+          city.id,
+          city.operators.map((slug) => ({
+            slug,
+            displayName: pickLocale(operators.get(slug)!.info.displayName, locale),
+          })),
+        ]),
+    ),
     sources: info.sources ? localize(info.sources, locale) : null,
     templates: {
       city: info.templates?.city ?? DEFAULT_TEMPLATE,

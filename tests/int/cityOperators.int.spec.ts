@@ -4,6 +4,7 @@ import {
   chooserLines,
   LINES_IN_CHOOSER,
   relatedInCity,
+  sharedAreas,
   ticketExchange,
 } from '@/components/city/cityOperators'
 import type { OperatorView, RelatedView } from '@/content'
@@ -105,5 +106,38 @@ describe('related operators on a city page', () => {
   it('leave out one that shares the area in another city', () => {
     const shown = relatedInCity(rows, { id: 'gliwice', operators: ['a'] })
     expect(shown.map(({ operator: { slug } }) => slug)).toEqual(['c'])
+  })
+})
+
+describe('an operator’s own page', () => {
+  const named = (slug: string) => ({ slug, displayName: slug.toUpperCase() })
+  const page = (related: RelatedView[], sharedCities: OperatorView['sharedCities']) => ({
+    slug: 'a',
+    related,
+    cities: ['katowice', 'gliwice', 'sopot'].map((slug) => ({ ...city(slug), slug })),
+    sharedCities,
+  })
+  const summary = (operators: ReturnType<typeof sharedAreas>) =>
+    operators.map(({ name, validity, cities }) => [name, validity, cities.map(({ slug }) => slug)])
+
+  it('says in which cities others run, and what its ticket is worth in their vehicles there', () => {
+    const rule = {
+      ...row(b, 'invalid'),
+      cities: [{ city: 'sopot', ticketValidity: 'partial' as const, note: null }],
+    }
+    const shared = [named('a'), named('b')]
+    expect(
+      summary(sharedAreas(page([rule], { katowice: shared, gliwice: shared, sopot: shared }))),
+    ).toEqual([
+      ['B', 'invalid', ['katowice', 'gliwice']],
+      ['B', 'partial', ['sopot']],
+    ])
+  })
+
+  it('says nothing without a shared city, and "not checked" without an entry', () => {
+    expect(sharedAreas(page([row(b, 'invalid')], {}))).toEqual([])
+    expect(summary(sharedAreas(page([], { katowice: [named('b'), named('a')] })))).toEqual([
+      ['B', null, ['katowice']],
+    ])
   })
 })

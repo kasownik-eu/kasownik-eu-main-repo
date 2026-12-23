@@ -17,7 +17,7 @@ import { relatedInCity } from '@/components/city/cityOperators'
 import type { SectionOwner } from '@/components/city/Section'
 import { hasContact, isShown } from '@/components/city/sections'
 import type { OperatorView } from '@/content'
-import { operatorHref } from '@/i18n/hrefs'
+import { cityHref, operatorHref } from '@/i18n/hrefs'
 import { getPathname } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 
@@ -28,10 +28,12 @@ import type { BlockProps, PageContext } from './types'
 
 type OperatorContext = PageContext<'city' | 'operator'>
 
-const pageOf = (operator: OperatorView, locale: Locale) => {
-  const path = getPathname({ href: operatorHref(operator.params), locale })
+const pathOf = (href: Parameters<typeof getPathname>[0]['href'], locale: Locale) => {
+  const path = getPathname({ href, locale })
   return path.endsWith('/') ? path : `${path}/`
 }
+const pageOf = (operator: OperatorView, locale: Locale) =>
+  pathOf(operatorHref(operator.params), locale)
 
 const relatedOf = (ctx: OperatorContext) =>
   ctx.page === 'city' ? relatedInCity(ctx.operator.related, ctx.city) : ctx.operator.related
@@ -125,9 +127,23 @@ export const ZonesBlock = async ({ ctx }: BlockProps<'zones'>) => (
   />
 )
 
-export const ServedCitiesBlock = ({ ctx }: BlockProps<'servedCities'>) => (
-  <ServedCities cities={ctx.operator.cities} />
-)
+export const ServedCitiesBlock = ({ ctx }: BlockProps<'servedCities'>) => {
+  const { slug, cities, sharedCities } = ctx.operator
+  return (
+    <ServedCities
+      cities={cities.map((city) => {
+        const operators = sharedCities[city.id] ?? []
+        const page = pathOf(cityHref(city.params), ctx.locale)
+        return {
+          ...city,
+          others: operators.flatMap((other) => (other.slug === slug ? [] : other.displayName)),
+          // A shared city's page may start with another operator, but this reader comes from this one
+          href: operators.length && operators[0].slug !== slug ? `${page}#operator-${slug}` : page,
+        }
+      })}
+    />
+  )
+}
 
 // On a city page without the city's other operators: its header shows them
 export const RelatedOperatorsBlock = ({ ctx, block }: BlockProps<'relatedOperators'>) => (

@@ -1,4 +1,4 @@
-import { ExternalLinkIcon, PhoneIcon } from 'lucide-react'
+import { ArrowRightIcon, ExternalLinkIcon, PhoneIcon, TriangleAlertIcon } from 'lucide-react'
 import { getFormatter, getTranslations } from 'next-intl/server'
 import React from 'react'
 
@@ -8,7 +8,9 @@ import { Card } from '@/components/ui/card'
 import type { OperatorView } from '@/content'
 import { cn } from '@/lib/utils'
 
+import { sharedAreas } from './cityOperators'
 import { initials } from './format'
+import { JumpLink } from './JumpLink'
 import { ModeBadges } from './ModeBadges'
 import { OperatorLogo } from './OperatorLogo'
 import { QuickAnswer } from './QuickAnswer'
@@ -55,6 +57,8 @@ export async function OperatorHeader({ operator, city }: Props) {
         </div>
       </div>
 
+      {!city && <SharedAreas operator={operator} />}
+
       <QuickAnswer operator={operator} />
 
       <OperatorFacts operator={operator} />
@@ -70,6 +74,43 @@ export async function OperatorHeader({ operator, city }: Props) {
         </div>
       )}
     </Card>
+  )
+}
+
+// On the operator's own page: where the next vehicle may be another company's, and what its ticket is worth there. Before
+// the prices, because they are the prices of the wrong ticket for whoever boards that one
+async function SharedAreas({ operator }: { operator: OperatorView }) {
+  const areas = sharedAreas(operator)
+  if (!areas.length) return null
+  const t = await getTranslations('CityOperators')
+  return (
+    <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-2 border-t-2 px-4 py-2.5 text-base leading-snug sm:px-6">
+      <TriangleAlertIcon aria-hidden="true" className="mt-0.5 size-5" />
+      <ul className="grid gap-1.5">
+        {areas.map(({ name, validity, cities }) => (
+          <li key={`${name} ${validity}`}>
+            <strong>
+              {t('alsoHere', { cities: cities.map((c) => c.name).join(', '), operator: name })}
+            </strong>{' '}
+            {validity
+              ? t(validity, { from: operator.displayName, to: name })
+              : t('unknownPair', { from: operator.displayName, to: name })}
+            {validity === 'partial' && (
+              <>
+                {' '}
+                <JumpLink
+                  to="related"
+                  className="inline-flex items-center gap-1 font-semibold underline underline-offset-4"
+                >
+                  {t('whenValid')}
+                  <ArrowRightIcon aria-hidden="true" className="size-4 shrink-0" />
+                </JumpLink>
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }
 
