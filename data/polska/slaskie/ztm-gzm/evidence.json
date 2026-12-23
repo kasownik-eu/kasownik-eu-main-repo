@@ -777,6 +777,13 @@
       "value": "invalid",
       "url": "https://www.pkm.jaworzno.pl/www/bilety/regulamin-przewozow/",
       "quote": "bilety wyemitowane przez PKM Sp. z o.o. oraz bilety innych podmiotów na mocy odrębnych porozumień (aktualny wykaz dostępny jest na stronie www.pkm.jaworzno.pl)"
+    },
+    {
+      "file": "cities",
+      "path": "cities[13].lines[0]",
+      "value": "220",
+      "url": "https://rj.transportgzm.pl/v2/przystanki/jaworzno/",
+      "quote": "Lista przystanków: JAWORZNO Stanowisko | Linie Góra Piasku Stanowisko 1 Rozkład chronologiczny Przystanek na mapie | 220"
     }
   ]
 }
