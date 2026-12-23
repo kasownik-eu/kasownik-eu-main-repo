@@ -15,23 +15,26 @@ import type { ZonesView } from '@/content'
 import { cn } from '@/lib/utils'
 
 import { Section, type SectionOwner } from './Section'
+import { anchorOf } from './sections'
 import { ZoneDiagram } from './ZoneDiagram'
 
 type Props = {
   zones: ZonesView | null
   owner?: SectionOwner
+  // anchorSuffix() of the operator
+  suffix?: string
 }
 
 // Skipped for single-fare cities (`enabled: false`). Without any zone data a placeholder says so.
 // The schematic first (rings share the row with the table, bands and chips are wide), then the zones as a table
-export async function ZoneInfo({ zones, owner }: Props) {
+export async function ZoneInfo({ zones, owner, suffix }: Props) {
   if (zones && !zones.enabled) return null
 
   const t = await getTranslations('ZoneInfo')
 
   if (!zones) {
     return (
-      <Section id="zones" title={t('title')} owner={owner}>
+      <Section id={anchorOf('zones', suffix)} title={t('title')} owner={owner}>
         <Alert role="note" className="px-4 py-3">
           <MapIcon aria-hidden="true" />
           <AlertTitle>{t('none')}</AlertTitle>
@@ -44,7 +47,7 @@ export async function ZoneInfo({ zones, owner }: Props) {
   const beside = zones.diagram.type === 'rings'
 
   return (
-    <Section id="zones" title={t('title')} lead={t('lead')} owner={owner}>
+    <Section id={anchorOf('zones', suffix)} title={t('title')} lead={t('lead')} owner={owner}>
       <div className={cn('grid grid-cols-1 gap-6', beside && 'md:grid-cols-[1.3fr_1fr]')}>
         <ZoneDiagram zones={zones} />
 

@@ -132,8 +132,9 @@ data/
 
 - Texts shown to users are `{ "pl": "…", "en": "…" }`; `en` is optional and falls back to Polish.
 - A city exists once some operator lists it in `cities.json`. Several operators may list the same city (same `slug`
-  and `name`); the one with `"primary": true` (default: first by name) fills the city page; all of them share its header,
-  with their `"lines"` in that city when given (every line of the operator there, only for a shared city). A city belongs to the operator's voivodeship unless its entry sets `"voivodeship"`.
+  and `name`); the city page has the whole content of each of them and a switch between them. `"primary": true` marks
+  the city's main operator: the page is then its page, with the others as an exception. Without it nobody comes first and
+  the header compares them. `"lines"`: every line of the operator there, only for a shared city. A city belongs to the operator's voivodeship unless its entry sets `"voivodeship"`.
 - Only `operator.json` is required; the other files and `images/` are optional.
 - `npm run validate:data` checks everything (schema, unknown keys, missing images, links between operators, city
   names) and lists every problem with its file. `npm run build` does the same and fails on any problem.

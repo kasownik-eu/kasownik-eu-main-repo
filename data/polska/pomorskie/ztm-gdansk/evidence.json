@@ -632,6 +632,34 @@
       "quote": "w granicach Sopotu wzajemnie honorowane są przez ZKM w Gdyni i ZTM w Gdańsku następujące rodzaje biletów: - jednorazowe: jednoprzejazdowe 75-minutowe 24-godzinne - okresowe ważne w granicach gminy Sopot"
     },
     {
+      "file": "operator",
+      "path": "related[0].cities[0].jointLines[0]",
+      "value": "N1",
+      "url": "https://zkmgdynia.pl/taryfa/przepisy-taryfowe/",
+      "quote": "Na liniach 171 i N1 w granicach Gminy Gdynia i Gminy Gdańsk lub w przejazdach międzygminnych obowiązują ceny biletów jednorazowych i okresowych, przepisy taryfowe oraz uprawnienia do przejazdów ulgowych i bezpłatnych, uchwalone zarówno przez Radę Miasta Gdańska, jak i przez Radę Miasta Gdyni – do wyboru przez pasażera."
+    },
+    {
+      "file": "operator",
+      "path": "related[0].cities[0].jointLines[1]",
+      "value": "171",
+      "url": "https://zkmgdynia.pl/taryfa/przepisy-taryfowe/",
+      "quote": "Na liniach 171 i N1 w granicach Gminy Gdynia i Gminy Gdańsk lub w przejazdach międzygminnych obowiązują ceny biletów jednorazowych i okresowych, przepisy taryfowe oraz uprawnienia do przejazdów ulgowych i bezpłatnych, uchwalone zarówno przez Radę Miasta Gdańska, jak i przez Radę Miasta Gdyni – do wyboru przez pasażera."
+    },
+    {
+      "file": "operator",
+      "path": "related[0].cities[1].jointLines[0]",
+      "value": "171",
+      "url": "https://zkmgdynia.pl/taryfa/przepisy-taryfowe/",
+      "quote": "Na liniach 171 i N1 w granicach Gminy Gdynia i Gminy Gdańsk lub w przejazdach międzygminnych obowiązują ceny biletów jednorazowych i okresowych, przepisy taryfowe oraz uprawnienia do przejazdów ulgowych i bezpłatnych, uchwalone zarówno przez Radę Miasta Gdańska, jak i przez Radę Miasta Gdyni – do wyboru przez pasażera."
+    },
+    {
+      "file": "operator",
+      "path": "related[0].cities[2].jointLines[0]",
+      "value": "N1",
+      "url": "https://zkmgdynia.pl/taryfa/przepisy-taryfowe/",
+      "quote": "Na liniach 171 i N1 w granicach Gminy Gdynia i Gminy Gdańsk lub w przejazdach międzygminnych obowiązują ceny biletów jednorazowych i okresowych, przepisy taryfowe oraz uprawnienia do przejazdów ulgowych i bezpłatnych, uchwalone zarówno przez Radę Miasta Gdańska, jak i przez Radę Miasta Gdyni – do wyboru przez pasażera."
+    },
+    {
       "file": "tickets",
       "path": "concessions.seniors[0].fare",
       "value": "free",

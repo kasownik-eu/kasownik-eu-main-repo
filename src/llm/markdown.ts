@@ -11,8 +11,15 @@ import type {
   ZonesView,
 } from '@/content'
 import type { Locale } from '@/i18n/routing'
-import { chooserLines, relatedInCity, ticketExchange } from '@/components/city/cityOperators'
-import { quickTickets, reducedIsHalf } from '@/components/city/ticketGroups'
+import {
+  chooserLines,
+  jointLines,
+  relatedInCity,
+  sharedAreas,
+  ticketExchange,
+  ticketRule,
+} from '@/components/city/cityOperators'
+import { reducedIsHalf } from '@/components/city/ticketGroups'
 
 // Plain-text (Markdown) twins of the city and operator pages, for language models and other agents. Pure functions
 // from the content views to strings: no file access, no React, no next-intl. Every fixed string is in
@@ -336,6 +343,34 @@ const sourcesSection = (operator: OperatorView, level: number, m: Messages) => {
   return section(level, m.SourceFooter.sources, bullets([...lines, ...items]))
 }
 
+// What the ticket is worth in the vehicles of another company, and which those are, city by city: the same as above the
+// prices of the operator page
+const sharedLines = (operator: OperatorView, m: Messages) => {
+  const t = m.CityOperators
+  return sharedAreas(operator)
+    .map(({ name, validity, cities, joint }) => {
+      const values = { from: operator.displayName, to: name, operator: name }
+      return [
+        validity
+          ? `**${fmt(t[validity], values)}**`
+          : `**${fmt(t.alsoRuns, values)}.** ${fmt(t.unknownPair, values)}`,
+        cities.some(({ lines }) => lines) && ` ${fmt(t.inCity.lead, values)}`,
+        '\n\n',
+        bullets([
+          ...cities.map(({ city, lines }) =>
+            lines
+              ? `${city.name}: ${Array.isArray(lines) ? lines.join(', ') : fmt(t.inCity.except, { lines: lines.except.join(', ') })}`
+              : city.name,
+          ),
+          ...(joint.length ? [fmt(t.inCity.joint, { lines: joint.join(', ') })] : []),
+        ]),
+      ]
+        .filter(Boolean)
+        .join('')
+    })
+    .join('\n\n')
+}
+
 // Everything an operator page says, as the sections below `level - 1`: a city page nests it under its own heading
 export const operatorSections = (
   operator: OperatorView,
@@ -346,7 +381,15 @@ export const operatorSections = (
 ): string[] => {
   const m = MESSAGES[ctx.locale]
   const { locale } = ctx
-  const cities = operator.cities.map((city) => link(city.name, ctx.links.city(city).md))
+  const alsoHere = (id: string) =>
+    (operator.sharedCities[id]?.operators ?? []).flatMap(({ slug, displayName }) =>
+      slug === operator.slug ? [] : displayName,
+    )
+  const cities = operator.cities.map((city) => {
+    const others = alsoHere(city.id).join(', ')
+    const name = link(city.name, ctx.links.city(city).md)
+    return others ? `${name} (${fmt(m.OperatorPage.alsoOperator, { operator: others })})` : name
+  })
   return [
     cities.length > 0 &&
       section(level, m.OperatorPage.servedCities, m.OperatorPage.servedCitiesLead, bullets(cities)),
@@ -417,6 +460,7 @@ export const operatorMarkdown = (
     operator.sampleData && `> ${m.Llm.sampleWarning}`,
     operator.description,
     pageLinks(ctx.links.operator(operator), otherLanguage, m),
+    sharedLines(operator, m),
     facts(operator, m, ctx.locale),
     ...operatorSections(operator, 2, ctx),
     `---\n\n${m.Llm.disclaimer}`,
@@ -433,12 +477,15 @@ const cityOperators = (city: CityView, operators: OperatorView[], m: Messages, c
   const modeName = (mode: string) => m.TransportModes[mode as keyof Messages['TransportModes']]
   const exchange = ticketExchange(operators, city)
   const shared = operators.length > 1
+  const joint = jointLines(operators, city)
   return section(
     2,
     m.Llm.operatorsInCity,
     shared &&
       (exchange.mutual
-        ? [t.mutual[exchange.mutual.validity], exchange.mutual.note].filter(Boolean).join(' ')
+        ? exchange.mutual.note
+          ? `**${t.whoseTicket}** ${exchange.mutual.note}`
+          : t.mutual[exchange.mutual.validity]
         : `${exchange.separate ? t.separate : t.ownTickets} ${t.checkVehicle}`),
     shared &&
       !exchange.mutual &&
@@ -452,15 +499,10 @@ const cityOperators = (city: CityView, operators: OperatorView[], m: Messages, c
       ]),
     bullets(
       operators.map((operator) => {
-        const lines = city.lines[operator.slug]
         const about = [
+          shared && linesHere(operator, city, joint, m),
           operator.transportModes.length > 0 &&
             `${m.OperatorHeader.factNetworkModes}: ${operator.transportModes.map(modeName).join(', ')}`,
-          lines
-            ? `${t.linesHere}: ${lines.join(', ')}`
-            : shared &&
-              chooserLines(operator.slug, city) === 'others' &&
-              `${t.linesHere}: ${t.otherLines}`,
         ].filter(Boolean)
         // With several operators and none marked as primary, the order says nothing about them
         const main = !shared || city.primary === operator.slug
@@ -473,40 +515,47 @@ const cityOperators = (city: CityView, operators: OperatorView[], m: Messages, c
           .join('')
       }),
     ),
+    joint.length > 0 && `${fmt(t.inCity.joint, { lines: joint.join(', ') })}.`,
   )
 }
 
-// The other operators of a city: the same short answers as in the header, the rest is on their own pages
-const quickSection = (operator: OperatorView, m: Messages, ctx: Context) => {
-  const { tickets, note } = quickTickets(operator.tickets)
-  return section(
-    2,
-    operator.displayName,
-    operator.name !== operator.displayName && operator.name,
-    tickets.length > 0 && `${m.Llm.quickPrices}:`,
-    tickets.length > 0 &&
-      bullets(
-        tickets.map((ticket) =>
-          [
-            `${cell(ticket.name)}: ${price(ticket.priceNormal, operator.currency, ctx.locale, m)}`,
-            cell(ticket.scope),
-            !note && cell(ticket.notes),
-          ]
+// The operator's lines in a shared city; those that take either ticket are listed apart
+const linesHere = (operator: OperatorView, city: CityView, joint: string[], m: Messages) => {
+  const t = m.CityOperators
+  const lines = city.lines[operator.slug]?.filter((line) => !joint.includes(line))
+  if (lines?.length) return `${t.linesHere}: ${lines.join(', ')}`
+  return chooserLines(operator.slug, city, joint) === 'others' && `${t.linesHere}: ${t.otherLines}`
+}
+
+// Which vehicles are this operator's and what its ticket is worth in the others: a reader that takes only its part of the
+// page must not miss it
+const whoseVehicles = (
+  operator: OperatorView,
+  operators: OperatorView[],
+  city: CityView,
+  m: Messages,
+) => {
+  const lines = linesHere(operator, city, jointLines(operators, city), m)
+  const others = operators.filter(({ slug }) => slug !== operator.slug)
+  return bullets([
+    ...(lines ? [lines] : []),
+    ...others.map((other) => {
+      const rule = ticketRule(operator, other, city)
+      const values = {
+        from: operator.displayName,
+        to: other.displayName,
+        operator: other.displayName,
+      }
+      return rule
+        ? [fmt(m.CityOperators[rule.validity], values), rule.note && cell(rule.note)]
             .filter(Boolean)
-            .join('. '),
-        ),
-      ),
-    note,
-    facts(operator, m, ctx.locale),
-    seniors(operator, 3, m),
-    link(
-      fmt(m.Llm.fullContent, { operator: operator.displayName }),
-      ctx.links.operator(operator).md,
-    ),
-  )
+            .join(' ')
+        : `${fmt(m.CityOperators.alsoRuns, values)}. ${fmt(m.CityOperators.unknownPair, values)}`
+    }),
+  ])
 }
 
-// The Markdown twin of a city page: all its operators side by side, then the first one's whole content
+// The Markdown twin of a city page: its operators together, then the whole content of each
 export const cityMarkdown = (
   city: CityView,
   operators: OperatorView[],
@@ -514,7 +563,6 @@ export const cityMarkdown = (
   otherLanguage: PageLinks | null = null,
 ): string => {
   const m = MESSAGES[ctx.locale]
-  const [main, ...others] = operators
   const verified = city.verifiedAt
     ? `${m.Llm.verified}: ${new Date(city.verifiedAt).toLocaleDateString(ctx.locale, { dateStyle: 'long', timeZone: 'UTC' })}`
     : null
@@ -526,13 +574,15 @@ export const cityMarkdown = (
       [city.region && `${m.Llm.region}: ${city.region}`, verified].filter(Boolean) as string[],
     ),
     cityOperators(city, operators, m, ctx),
-    ...others.map((operator) => quickSection(operator, m, ctx)),
-    section(
-      2,
-      fmt(m.Llm.operatorContent, { operator: main.displayName }),
-      main.description,
-      facts(main, m, ctx.locale),
-      ...operatorSections(main, 3, ctx, relatedInCity(main.related, city)),
+    ...operators.map((operator) =>
+      section(
+        2,
+        fmt(m.Llm.operatorContent, { operator: operator.displayName }),
+        operators.length > 1 && whoseVehicles(operator, operators, city, m),
+        operator.description,
+        facts(operator, m, ctx.locale),
+        ...operatorSections(operator, 3, ctx, relatedInCity(operator.related, city)),
+      ),
     ),
     `---\n\n${m.Llm.disclaimer}`,
   ]
@@ -632,6 +682,7 @@ export const fullMarkdown = (
         operator.sampleData && `> ${m.Llm.sampleWarning}`,
         operator.description,
         pageLinks(ctx.links.operator(operator), null, m),
+        sharedLines(operator, m),
         facts(operator, m, locale),
         ...operatorSections(operator, 3, ctx),
       ]

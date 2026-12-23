@@ -25,6 +25,9 @@ type BlockDefinition = {
   settings: z.ZodObject
   // Also allowed in an operator's own `blocks` (operator.json), placed by the template's "operatorBlocks"
   operatorContent?: boolean
+  // Content of one operator: in a city several operators run in it is rendered for each of them, and the reader sees the
+  // chosen one's (RenderTemplate). The other blocks are the page's own and appear once
+  perOperator?: boolean
 }
 
 // Sections of an operator's content that the jump navigation can point to (the value is the section's #anchor), and the
@@ -44,14 +47,14 @@ const none = () => z.strictObject({})
 const define = <P extends readonly PageKind[], S extends z.ZodObject>(
   pages: P,
   settings: S,
-  options: { operatorContent?: boolean } = {},
+  options: Pick<BlockDefinition, 'operatorContent' | 'perOperator'> = {},
 ) => ({ pages, settings, ...options }) satisfies BlockDefinition
 
 export const blockDefinitions = {
   // Shared: "Cities › Poland › region › city" on detail pages, "Cities › Poland" on lists
   breadcrumbs: define(TREE_PAGES, none()),
 
-  // City and operator pages (content of the page's operator; on a city page, the city's primary operator)
+  // City and operator pages
   sampleNotice: define(OPERATOR_PAGES, none()),
   operatorHeader: define(OPERATOR_PAGES, none()),
   // Bar with links to the page's sections that stays at the top while the page scrolls. A section with nothing to show
@@ -60,20 +63,21 @@ export const blockDefinitions = {
     OPERATOR_PAGES,
     z.strictObject({ sections: z.array(z.enum(sectionIds)).min(2) }),
   ),
-  purchaseMethods: define(OPERATOR_PAGES, none()),
-  tickets: define(OPERATOR_PAGES, none()),
-  zones: define(OPERATOR_PAGES, none()),
-  servedCities: define(OPERATOR_PAGES, none()),
+  purchaseMethods: define(OPERATOR_PAGES, none(), { perOperator: true }),
+  tickets: define(OPERATOR_PAGES, none(), { perOperator: true }),
+  zones: define(OPERATOR_PAGES, none(), { perOperator: true }),
+  servedCities: define(OPERATOR_PAGES, none(), { perOperator: true }),
   relatedOperators: define(
     OPERATOR_PAGES,
     z.strictObject({
       // Cards shown before "Show all"
       visible: z.int().min(1).max(12).optional(),
     }),
+    { perOperator: true },
   ),
   sourceFooter: define(OPERATOR_PAGES, none()),
   // Placeholder: the operator's own `blocks` from operator.json are rendered here
-  operatorBlocks: define(OPERATOR_PAGES, none()),
+  operatorBlocks: define(OPERATOR_PAGES, none(), { perOperator: true }),
 
   // List pages
   pageHeading: define(
@@ -177,6 +181,9 @@ export const templateFile = z
       })
   })
 export type Template = z.infer<typeof templateFile>
+
+export const isPerOperator = (type: BlockType) =>
+  Boolean((blockDefinitions[type] as BlockDefinition).perOperator)
 
 export const allowsPage = (type: BlockType, page: PageKind) =>
   (blockDefinitions[type].pages as readonly PageKind[]).includes(page)

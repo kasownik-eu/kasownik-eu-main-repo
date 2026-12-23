@@ -111,6 +111,9 @@ export const operatorFile = z.strictObject({
               city: citySlug,
               ticketValidity: z.enum(ticketValidities),
               note: optionalText,
+              // Lines in this city whose vehicles take a ticket of either operator along the whole route, whoever runs
+              // them. They are nobody's own: the page shows them apart. The entry of the other operator lists the same
+              jointLines: z.array(z.string().min(1)).min(1).optional(),
             }),
           )
           .min(1)
@@ -138,8 +141,9 @@ export const operatorFile = z.strictObject({
   blocks: z.array(operatorBlockSchema).nullish(),
 })
 
-// The cities this operator serves. A city may be listed by several operators; `primary` picks whose full content
-// fills the city page (default: the first operator by name). All of them share its header
+// The cities this operator serves. A city may be listed by several operators, and its page has the whole
+// content of each. `primary` marks the city's main operator, whose page it then is, with the others as an exception; without
+// it nobody comes first and the page compares them
 export const citiesFile = z.array(
   z.strictObject({
     // The URL segment /<country>/<voivodeship>/<slug>; a namesake in the same voivodeship gets `_2`, `_3`…

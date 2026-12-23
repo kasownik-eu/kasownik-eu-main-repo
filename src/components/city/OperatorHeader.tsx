@@ -1,4 +1,4 @@
-import { ExternalLinkIcon, PhoneIcon } from 'lucide-react'
+import { ArrowRightIcon, ExternalLinkIcon, PhoneIcon, TriangleAlertIcon } from 'lucide-react'
 import { getFormatter, getTranslations } from 'next-intl/server'
 import React from 'react'
 
@@ -8,7 +8,9 @@ import { Card } from '@/components/ui/card'
 import type { OperatorView } from '@/content'
 import { cn } from '@/lib/utils'
 
+import { sharedAreas } from './cityOperators'
 import { initials } from './format'
+import { JumpLink } from './JumpLink'
 import { ModeBadges } from './ModeBadges'
 import { OperatorLogo } from './OperatorLogo'
 import { QuickAnswer } from './QuickAnswer'
@@ -55,6 +57,8 @@ export async function OperatorHeader({ operator, city }: Props) {
         </div>
       </div>
 
+      {!city && <SharedAreas operator={operator} />}
+
       <QuickAnswer operator={operator} />
 
       <OperatorFacts operator={operator} />
@@ -71,6 +75,52 @@ export async function OperatorHeader({ operator, city }: Props) {
       )}
     </Card>
   )
+}
+
+// On the operator's own page: what its ticket is worth in the vehicles of another company, and which vehicles those are,
+// city by city. Before the prices, because they are the prices of the wrong ticket for whoever boards one of them
+async function SharedAreas({ operator }: { operator: OperatorView }) {
+  const areas = sharedAreas(operator)
+  if (!areas.length) return null
+  const t = await getTranslations('CityOperators')
+  return areas.map(({ name, validity, cities, joint }) => (
+    <div
+      key={`${name} ${validity}`}
+      className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-2 border-t-2 px-4 py-2.5 text-base leading-snug sm:px-6"
+    >
+      <TriangleAlertIcon aria-hidden="true" className="mt-0.5 size-5" />
+      <div>
+        <p>
+          <strong>
+            {validity
+              ? t(validity, { from: operator.displayName, to: name })
+              : `${t('alsoRuns', { operator: name })}.`}
+          </strong>{' '}
+          {!validity && `${t('unknownPair', { from: operator.displayName })} `}
+          {cities.some(({ lines }) => lines) && t('inCity.lead', { operator: name })}
+        </p>
+        <ul className="mt-0.5">
+          {cities.map(({ city, lines }) => (
+            <li key={city.id}>
+              <span className="font-semibold">{city.name}</span>
+              {lines &&
+                `: ${Array.isArray(lines) ? lines.join(', ') : t('inCity.except', { lines: lines.except.join(', ') })}`}
+            </li>
+          ))}
+        </ul>
+        {joint.length > 0 && <p>{t('inCity.joint', { lines: joint.join(', ') })}</p>}
+        {validity === 'partial' && (
+          <JumpLink
+            to="related"
+            className="mt-0.5 inline-flex items-center gap-1 font-semibold underline underline-offset-4"
+          >
+            {t('whenValid')}
+            <ArrowRightIcon aria-hidden="true" className="size-4 shrink-0" />
+          </JumpLink>
+        )}
+      </div>
+    </div>
+  ))
 }
 
 type FactsProps = {
@@ -123,8 +173,8 @@ export async function OperatorFacts({ operator, column }: FactsProps) {
     <dl
       aria-label={t('facts')}
       className={cn(
-        // Two columns on a phone, one when the text is very large
-        'grid grid-cols-[repeat(auto-fit,minmax(min(100%,7rem),1fr))]',
+        // Two columns on a phone (34%: never three, or the third cell of the row stays empty), one when the text is very large
+        'grid grid-cols-[repeat(auto-fit,minmax(min(100%,max(7rem,34%)),1fr))]',
         column ? 'gap-x-6 gap-y-3' : 'gap-px border-t-2 bg-border lg:grid-cols-3',
       )}
     >

@@ -17,11 +17,12 @@ import { priceListProblems, sharedCityProblems } from './checkPriceLists'
 //  - an indexable page of a language has one <h1>, a canonical URL equal to its own, hreflang for each of its languages
 //    plus x-default (a one-language page has only its own), and JSON-LD that parses (city and operator pages: WebPage +
 //    BreadcrumbList, home: WebSite + Organization);
+//  - no id is on a page twice (a city several operators run in has the sections of each);
 //  - links to a place on the same page (the jump navigation of city and operator pages) lead to an element that exists,
 //    and so do links to a place on another page (the other operators of a city);
 //  - with SITE_NOINDEX every page is noindex; without it only the hidden pages (the game) are;
 //  - the price list of an operator page holds exactly the tickets of the data, and a city several operators run in
-//    shows each of them with its first prices and its lines (checkPriceLists.ts);
+//    has the whole price list of each, their first prices and their lines (checkPriceLists.ts);
 //  - the ownership tags and the IndexNow key file exist when their variables are set.
 // Exit code 1 lists what is wrong.
 
@@ -61,6 +62,9 @@ for (const file of pages(out)) {
   if (h1 !== 1) fail(`${url}: ${h1} <h1> elements, expected exactly 1`)
 
   const body = html.replace(/<script[\s\S]*?<\/script>/g, '')
+  const ids = [...body.matchAll(/<[a-z][^>]*?\sid="([^"]+)"/gi)].map((m) => m[1])
+  for (const id of new Set(ids.filter((id, i) => ids.indexOf(id) !== i)))
+    fail(`${url}: two elements have the id "${id}"`)
   for (const id of new Set([...body.matchAll(/\shref="#([^"]+)"/g)].map((m) => m[1])))
     if (!body.includes(` id="${id}"`))
       fail(`${url}: a link points to #${id}, which is not on the page`)

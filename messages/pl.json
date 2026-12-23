@@ -107,7 +107,27 @@
       "valid": "Bilety obu przewoźników są wzajemnie ważne.",
       "partial": "Bilet jednego przewoźnika nie wszędzie jest ważny u drugiego."
     },
-    "otherLines": "pozostałe miejskie"
+    "otherLines": "pozostałe miejskie",
+    "elsewhere": "Gdzie jeszcze jeździ {operator}",
+    "unknownPair": "Nie wiemy jeszcze, czy bilet {from} jest w nich ważny. Potwierdź to u przewoźnika.",
+    "whenValid": "Kiedy jest ważny",
+    "main": "Główny przewoźnik w mieście",
+    "whoseTicket": "Czyj bilet kupić?",
+    "linesOf": "{count, plural, one {Linia} other {Linie}} <lines></lines> to <name>{operator}</name>",
+    "othersOf": "Pozostałe linie miejskie to <name>{operator}</name>",
+    "alsoRuns": "Jeździ tu też {operator}",
+    "there": {
+      "valid": "Bilet {from} jest tam ważny.",
+      "partial": "Bilet {from} jest tam ważny częściowo.",
+      "invalid": "Bilet {from} jest tam nieważny."
+    },
+    "joint": "wspólne: bilet dowolnego z nich",
+    "inCity": {
+      "lead": "Linie miejskie {operator}:",
+      "except": "wszystkie oprócz {lines}",
+      "joint": "{lines}: bilet dowolnego z nich"
+    },
+    "runsToo": "Jeździ tu też <name>{operator}</name>"
   },
   "QuickAnswer": {
     "tickets": "Bilety jednorazowe",
@@ -135,7 +155,8 @@
       "cities": "Miasta",
       "related": "Inni przewoźnicy"
     },
-    "operators": "Przewoźnicy"
+    "operators": "Przewoźnicy",
+    "switch": "Czyje ceny i instrukcje widzisz"
   },
   "PurchaseMethods": {
     "stepsHeading": "Krok po kroku",
@@ -261,7 +282,9 @@
   },
   "OperatorPage": {
     "servedCities": "Obsługiwane miasta",
-    "servedCitiesLead": "Te same bilety i zasady obowiązują w każdym z tych miast."
+    "servedCitiesLead": "Te same bilety i zasady obowiązują w każdym z tych miast.",
+    "servedCitiesShared": "Gdzie jeździ też inny przewoźnik, przy mieście jest jego nazwa: tam sprawdź, czyj pojazd jedzie.",
+    "alsoOperator": "też {operator}"
   },
   "RelatedOperators": {
     "title": "Powiązani przewoźnicy",
@@ -454,8 +477,6 @@
     "singleFare": "Jedna strefa taryfowa: cena nie zależy od strefy.",
     "relatedValidity": "Twój bilet",
     "rules": "Regulamin",
-    "quickPrices": "Bilety jednorazowe (cena normalna)",
-    "fullContent": "Pełny cennik, kupowanie i strefy: {operator}",
     "paymentOnBoard": "Płatność w pojeździe",
     "paymentBefore": "Płatność przed wejściem do pojazdu",
     "concessions": "Kto jeździ taniej lub za darmo (pełna lista przewoźnika)"

@@ -63,17 +63,24 @@
           "city": "gdansk",
           "ticketValidity": "partial",
           "note": {
-            "pl": "Na liniach 171 i N1: bilet dowolnego z nich na całej trasie, w pojeździe płać kartą. Na innych liniach: bilet tego, czyja jest linia.",
-            "en": "On lines 171 and N1: a ticket of either along the whole route; on board pay by card. On other lines: a ticket of the operator whose line it is."
-          }
+            "pl": "Na liniach 171 i N1: bilet dowolnego z nich na całej trasie. Na innych liniach: bilet tego, czyja jest linia.",
+            "en": "On lines 171 and N1: a ticket of either along the whole route. On other lines: a ticket of the operator whose line it is."
+          },
+          "jointLines": [
+            "N1",
+            "171"
+          ]
         },
         {
           "city": "zukowo",
           "ticketValidity": "partial",
           "note": {
-            "pl": "Na linii 171: bilet dowolnego z nich na całej trasie, w pojeździe płać kartą. Na innych liniach: bilet tego, czyja jest linia.",
-            "en": "On line 171: a ticket of either along the whole route; on board pay by card. On other lines: a ticket of the operator whose line it is."
-          }
+            "pl": "Na linii 171: bilet dowolnego z nich na całej trasie. Na innych liniach: bilet tego, czyja jest linia.",
+            "en": "On line 171: a ticket of either along the whole route. On other lines: a ticket of the operator whose line it is."
+          },
+          "jointLines": [
+            "171"
+          ]
         },
         {
           "city": "sopot",
@@ -81,7 +88,10 @@
           "note": {
             "pl": "Tylko po Sopocie: bilet dowolnego z nich (okresowy: na Sopot). Do Gdańska lub Gdyni: bilet tego, czyja jest linia. W N1: bilet dowolnego.",
             "en": "Within Sopot: a ticket of either (period ticket: for Sopot). To Gdansk or Gdynia: a ticket of the operator whose line it is. On N1: a ticket of either."
-          }
+          },
+          "jointLines": [
+            "N1"
+          ]
         }
       ]
     }
