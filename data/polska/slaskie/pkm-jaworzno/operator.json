@@ -31,8 +31,12 @@
   ],
   "currency": "PLN",
   "paymentInfo": {
-    "pl": "gotówka i karta płatnicza u kierowcy, monety i karta zbliżeniowa w automacie, karta zbliżeniowa w terminalu Open Payment System, płatności internetowe w aplikacji i sklepie internetowym",
-    "en": "cash or payment card at the driver, coins or contactless card at the machine, contactless card at the Open Payment System terminal, online payment in the app and the web shop"
+    "pl": "aplikacja mPKM Jaworzno; bilety okresowe także w sklepie internetowym i punktach sprzedaży",
+    "en": "the mPKM Jaworzno app; period tickets also in the web shop and at points of sale"
+  },
+  "paymentOnBoard": {
+    "pl": "u kierowcy, gotówką lub kartą. Zapytaj, czy bilet trzeba skasować. Kartą zapłacisz też w terminalu biletowym, a w niektórych autobusach monetami w automacie.",
+    "en": "from the driver, by cash or card. Ask whether the ticket needs validating. Cards also work at the ticket terminal, and some buses have a machine that takes coins."
   },
   "hotline": "+48 32 753 55 47",
   "servicePoint": {
@@ -155,6 +159,13 @@
       },
       {
         "label": {
+          "pl": "Uprawnienia do ulg",
+          "en": "Who travels reduced or free"
+        },
+        "url": "https://www.pkm.jaworzno.pl/www/bilety/uprawnienia-do-ulg-i-przejazdow-bezplatnych/"
+      },
+      {
+        "label": {
           "pl": "Kontakt",
           "en": "Contact"
         },
@@ -172,6 +183,9 @@
     },
     {
       "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm"
+    },
+    {
+      "url": "https://www.pkm.jaworzno.pl/www/bilety/uprawnienia-do-ulg-i-przejazdow-bezplatnych/"
     }
   ],
   "luggageSources": [

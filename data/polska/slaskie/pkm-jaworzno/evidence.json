@@ -616,6 +616,48 @@
       "value": "invalid",
       "url": "https://transportgzm.pl/documents/taryfa-przewozu-osob-i-bagazu-w-komunikacji-miejskiej-transport-gzm",
       "quote": "z biletem innego organizatora komunikacji niż GZM, z wyjątkiem biletów wymienionych w § 2 ust. 4"
+    },
+    {
+      "file": "operator",
+      "path": "paymentOnBoard.pl",
+      "value": "u kierowcy, gotówką lub kartą. Zapytaj, czy bilet trzeba skasować. Kartą zapłacisz też w terminalu biletowym, a w niektórych autobusach monetami w automacie.",
+      "url": "https://www.pkm.jaworzno.pl/www/bilety/cennik-biletow/",
+      "quote": "Sprzedaż u kierowcy z kasy fiskalnej. | Wszystkie bilety jednorazowe i czasowe na okaziciela. | Gotówka, karty płatnicze (zbliżeniowo)."
+    },
+    {
+      "file": "operator",
+      "path": "paymentOnBoard.pl",
+      "value": "u kierowcy, gotówką lub kartą. Zapytaj, czy bilet trzeba skasować. Kartą zapłacisz też w terminalu biletowym, a w niektórych autobusach monetami w automacie.",
+      "url": "https://www.pkm.jaworzno.pl/www/bilety/automaty-biletowe/",
+      "quote": "Obecnie w 27 spośród 76 eksploatowanych autobusów zamontowane są automaty biletowe."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].notes.pl",
+      "value": "Np. z Jaworzna do Sosnowca lub Mysłowic: te dwa miasta liczą się jak jedno.",
+      "url": "https://www.pkm.jaworzno.pl/www/bilety/cennik-biletow/",
+      "quote": "Teren miast Mysłowice i Sosnowiec traktować należy jako teren jednego miasta (gminy)."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].notes.pl",
+      "value": "Np. między Jaworznem a Katowicami: po drodze jest jeszcze Sosnowiec lub Mysłowice.",
+      "url": "https://www.pkm.jaworzno.pl/www/bilety/cennik-biletow/",
+      "quote": "Teren miast Mysłowice i Sosnowiec traktować należy jako teren jednego miasta (gminy)."
+    },
+    {
+      "file": "tickets",
+      "path": "concessions.seniors[0].fare",
+      "value": "free",
+      "url": "https://www.pkm.jaworzno.pl/www/bilety/uprawnienia-do-ulg-i-przejazdow-bezplatnych/",
+      "quote": "Osoby, które ukończyły 70. rok życia. | Dowód osobisty lub inny dokument ze zdjęciem umożliwiający stwierdzenie tożsamości i wieku."
+    },
+    {
+      "file": "tickets",
+      "path": "concessions.seniors[1].fare",
+      "value": "reduced",
+      "url": "https://www.pkm.jaworzno.pl/www/bilety/uprawnienia-do-ulg-i-przejazdow-bezplatnych/",
+      "quote": "Emeryci i renciści, którzy ukończyli 55. rok życia. | Dokument tożsamości wraz z legitymacją emeryta (rencisty) lub dokument tożsamości wraz z potwierdzeniem wypłaty świadczenia z poprzedniego miesiąca."
     }
   ]
 }
