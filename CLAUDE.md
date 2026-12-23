@@ -37,7 +37,7 @@ Checklist for a person (Search Console, Bing, IndexNow, host settings): `docs/se
 - Staging: `SITE_NOINDEX=1` (the develop deploy sets it by default; production never) makes every page `noindex`, `sitemap.xml` empty and robots.txt without a sitemap line; robots.txt never disallows pages (a crawler must read the noindex tag), only the tagless files (`*.md`, `llms.txt`, `llms-full.txt`). `check:llm` and `check:seo` know the flag.
 - Structured data: `src/seo/jsonLd.ts` (pure builders, `<` escaped) emitted by `src/components/site/JsonLd.tsx` from the `_views` pages. Home: `WebSite` + `Organization` (name and URL only); city and operator: `WebPage` (`dateModified` = `verifiedAt`, `isBasedOn` = the operator's `sources`) + `BreadcrumbList` matching the visible trail. Never invent properties (`sameAs`, ratings); no FAQPage/Dataset.
 - `GOOGLE_SITE_VERIFICATION` / `BING_SITE_VERIFICATION` (optional) become `<meta>` ownership tags. `INDEXNOW_KEY`: prebuild writes `public/indexnow-key.txt` (git-ignored); `npm run indexnow [-- --dry-run]` submits the LIVE sitemap, aborts unless the live key file matches, and runs only after the host has the new files, never in the build.
-- `npm run check:seo` (after `build`, in CI next to `check:og`/`check:llm`): one `<h1>`, own canonical, hreflang + x-default, JSON-LD parses and has the expected types, noindex matches the flag, ownership tags and key file. Tests: `tests/int/seo.int.spec.ts`.
+- `npm run check:seo` (after `build`, in CI next to `check:og`/`check:llm`): one `<h1>`, own canonical, hreflang + x-default, JSON-LD parses and has the expected types, noindex matches the flag, ownership tags and key file, every `href="#x"` has its `id="x"` on the page. Tests: `tests/int/seo.int.spec.ts`.
 
 ## LLM output (llms.txt, Markdown twins, sitemap)
 The site is also published for language models; everything is generated at build time from the same content views as the pages, never written by hand and never read from `fs`.
@@ -59,7 +59,17 @@ Every page is a template: `templates/<page>/<name>.json` (`page` = `home`, `city
 - A block is `{ "type": "<blockType>", ...settings }`. Types, the pages each is allowed on and their settings (strict Zod) live in `src/blocks/schema.ts` (no React); components in `src/blocks/*Block(s).tsx`, mapped in `src/blocks/registry.tsx`.
 - Add a block: 1) `define(pages, settings)` in `blockDefinitions`, 2) a component typed `BlockProps<'yourType'>` (ctx is narrowed to its pages, texts in settings arrive localized), built from shadcn components / `src/components`, 3) register it (TypeScript fails until you do), 4) `npm run generate:schemas`, 5) user-facing fixed strings go to `messages/{pl,en}.json`.
 - Texts in block settings are `{ pl, en }` like content. `notice` and `text` are generic parts; blocks with `operatorContent: true` may also be used in an operator's own `blocks` (operator.json), rendered where the template has `{ "type": "operatorBlocks" }`.
+- `sectionNav` (city, operator) is the jump bar: `"sections": ["purchase", "help", …]` are the anchors of the page's sections in page order. The loader rejects a section whose block the template lacks; a section with nothing to show is left out at render time (`src/components/city/sections.ts`). Links are `next/link`, never `<a>`: the ticket popup's Back button relies on the router's history state.
 - Every page kind needs `default.json`; an operator picks others with `"templates": { "city": "<name>", "operator": "<name>" }`. The loader rejects unknown blocks, misspelled settings, blocks used on the wrong page and missing templates.
+
+## Tickets and purchase on city and operator pages
+Both page kinds share `src/components/city/`; a change there shows on all of them, and the Markdown twins (`src/llm/markdown.ts`) must say the same.
+- Purchase `channels` of one method are **alternatives**: `PurchaseMethodView.flows` keeps each as its own flow with its own numbering, never one joined list (following two card flows in a row means paying twice). Channels with identical steps are one flow with both titles.
+- The price list (`TicketTabs`, grouping in `ticketGroups.ts`, pure) puts tickets validated the same way in one card with one instruction. What all of them share (scope, modes, where to buy, a note) is said once, the rest stays on the row. `tests/int/operatorPage.int.spec.ts` proves on every real operator that nothing gets lost.
+- A ticket's `notes` are visible to readers. A price the data lacks is left out, never drawn as a dash; with no price at all the row says so.
+- No `zones.json` means "not described yet", never "no zones" (that is `enabled: false`).
+- Closed tabs and instructions stay in the HTML (`keepMounted`, `hiddenUntilFound`) for search engines and Ctrl+F.
+- The order purchase, tickets, zones is fixed: dictionary texts say "the ticket list below".
 
 ## UI rules
 - Use ONLY shadcn/ui components (install via `npx shadcn@latest add <name>`).

@@ -135,7 +135,8 @@ work and add new ones.
   Every type listed here must be described in the file's `media` list, and a form never appears in both `pairs` and
   `media` of one ticket.
 - `notes` (`{pl,en}`, optional): the operator's own remark about this ticket that no step covers, e.g. an unused
-  package can be refunded within the deadline. Only what a source states (needs an evidence quote).
+  package can be refunded within the deadline. Only what a source states (needs an evidence quote). Readers see it in
+  the price list; tickets with the same remark get the same text word for word, so the page can print it once.
 - `media` (file level, one entry per form): the operator's **name** of a form (`name`, e.g. `Metrokarta`) and a `photo`.
   `action`, `when` and `steps` are written **only** for a form that tickets list in `media` because no pair fits:
   how a ride is started with a ticket of that form, from the operator's sentences.
