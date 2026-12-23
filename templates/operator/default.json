@@ -2,6 +2,10 @@
   "description": "Operator page: target of related-carrier cards and home of carriers that serve no city",
   "top": [{ "type": "breadcrumbs" }],
   "main": [
+    {
+      "type": "sectionNav",
+      "sections": ["purchase", "help", "tickets", "zones", "cities", "related"]
+    },
     { "type": "sampleNotice" },
     { "type": "operatorHeader" },
     { "type": "operatorBlocks" },

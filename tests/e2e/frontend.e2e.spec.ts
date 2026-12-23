@@ -7,12 +7,17 @@ test.describe('Frontend', () => {
     await expect(page).toHaveURL(/\/pl\/$/)
     await expect(page.locator('h1').first()).toHaveText('Bilety krok po kroku')
 
-    await page.getByRole('combobox', { name: 'Wpisz miasto lub przewoźnika' }).first().fill('katowic')
+    await page
+      .getByRole('combobox', { name: 'Wpisz miasto lub przewoźnika' })
+      .first()
+      .fill('katowic')
     await page.getByRole('option', { name: /Katowice/ }).click()
     await expect(page).toHaveURL(/\/pl\/polska\/slaskie\/katowice\/$/)
   })
 
-  test('the header search opens a dialog and picks a result with the keyboard', async ({ page }) => {
+  test('the header search opens a dialog and picks a result with the keyboard', async ({
+    page,
+  }) => {
     await page.goto('http://localhost:3000/pl/miasta/')
     await page.locator('header').getByRole('button', { name: 'Szukaj' }).click()
     const dialog = page.getByRole('dialog', { name: 'Wyszukiwarka' })
@@ -66,5 +71,50 @@ test.describe('Frontend', () => {
     expect(await page.evaluate(() => 'notReloaded' in window)).toBe(true)
     await page.goBack()
     await expect(page).toHaveURL(/\/pl\/miasta\/$/)
+  })
+
+  test('the jump navigation leads to the prices, and Back still only closes the popup', async ({
+    page,
+  }) => {
+    await page.goto('http://localhost:3000/pl/polska/operator/ztm-gzm/')
+    await page.evaluate(() => Object.assign(window, { notReloaded: true }))
+    const nav = page.getByRole('navigation', { name: 'Na tej stronie' })
+    const prices = nav.getByRole('link', { name: 'Ceny' })
+
+    await prices.click()
+    await expect(page).toHaveURL(/#tickets$/)
+    await expect(prices).toHaveAttribute('aria-current', 'location')
+    // The bar stays at the top and does not cover the heading
+    await expect(nav).toBeInViewport()
+    const bar = (await nav.boundingBox())!
+    const heading = (await page.getByRole('heading', { name: 'Bilety i cennik' }).boundingBox())!
+    expect(bar.y).toBeLessThan(1)
+    expect(heading.y).toBeGreaterThanOrEqual(bar.y + bar.height)
+
+    // The history entry of a jump link has the router's state, so the popup's Back and Forward do not reload the page
+    const dialog = page.getByRole('dialog')
+    await page.getByRole('button', { name: 'Pokaż krok po kroku' }).first().click()
+    await expect(dialog).toBeVisible()
+    await page.goBack()
+    await expect(dialog).toBeHidden()
+    await expect(page).toHaveURL(/#tickets$/)
+    await page.goForward()
+    await page.goBack()
+    expect(await page.evaluate(() => 'notReloaded' in window)).toBe(true)
+  })
+
+  test('the price list shows notes and does not merge ways to pay', async ({ page }) => {
+    await page.goto('http://localhost:3000/pl/polska/operator/ztm-gzm/')
+    await expect(
+      page
+        .getByText('Na bilecie ulgowym wszystkie osoby z grupy muszą mieć prawo do ulgi.')
+        .first(),
+    ).toBeVisible()
+
+    await page.getByRole('button', { name: /^Płatność kartą/ }).click()
+    const flow = page.getByRole('heading', { name: 'Karta lub telefon: Start/Stop' }).locator('..')
+    await expect(flow).toBeVisible()
+    await expect(flow.getByRole('listitem').first()).toContainText('1')
+    await expect(flow.getByRole('listitem')).toHaveCount(4)
   })
 })

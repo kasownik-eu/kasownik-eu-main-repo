@@ -91,6 +91,17 @@
     "zonesUnknown": "brak opisu",
     "zonesSingle": "jedna, cena nie zależy od strefy"
   },
+  "SectionNav": {
+    "label": "Na tej stronie",
+    "sections": {
+      "purchase": "Jak kupić",
+      "help": "Kontakt",
+      "tickets": "Ceny",
+      "zones": "Strefy",
+      "cities": "Miasta",
+      "related": "Inni przewoźnicy"
+    }
+  },
   "PurchaseMethods": {
     "stepsHeading": "Krok po kroku",
     "variants": "{count, plural, few {# sposoby do wyboru, każdy działa osobno} other {# sposobów do wyboru, każdy działa osobno}}",

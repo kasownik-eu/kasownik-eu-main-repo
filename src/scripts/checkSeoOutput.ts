@@ -15,6 +15,7 @@ import { routing } from '@/i18n/routing'
 //  - an indexable page of a language has one <h1>, a canonical URL equal to its own, hreflang for each of its languages
 //    plus x-default (a one-language page has only its own), and JSON-LD that parses (city and operator pages: WebPage +
 //    BreadcrumbList, home: WebSite + Organization);
+//  - links to a place on the same page (the jump navigation of city and operator pages) lead to an element that exists;
 //  - with SITE_NOINDEX every page is noindex; without it only the hidden pages (the game) are;
 //  - the ownership tags and the IndexNow key file exist when their variables are set.
 // Exit code 1 lists what is wrong.
@@ -53,6 +54,11 @@ for (const file of pages(out)) {
 
   const h1 = (html.match(/<h1[\s>]/g) ?? []).length
   if (h1 !== 1) fail(`${url}: ${h1} <h1> elements, expected exactly 1`)
+
+  const body = html.replace(/<script[\s\S]*?<\/script>/g, '')
+  for (const id of new Set([...body.matchAll(/\shref="#([^"]+)"/g)].map((m) => m[1])))
+    if (!body.includes(` id="${id}"`))
+      fail(`${url}: a link points to #${id}, which is not on the page`)
 
   const links = [...html.matchAll(/<link\b[^>]*>/g)].map((m) => m[0])
   const canonical = links.find((l) => attr(l, 'rel') === 'canonical')

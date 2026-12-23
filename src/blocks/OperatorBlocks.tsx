@@ -1,14 +1,17 @@
+import { getTranslations } from 'next-intl/server'
 import React from 'react'
 
 import {
   OperatorHeader,
   PurchaseMethods,
   RelatedOperators,
+  SectionNav,
   ServedCities,
   SourceFooter,
   TicketTabs,
   ZoneInfo,
 } from '@/components/city'
+import { isShown } from '@/components/city/sections'
 
 import type { BlockProps } from './types'
 
@@ -21,6 +24,20 @@ export const OperatorHeaderBlock = ({ ctx }: BlockProps<'operatorHeader'>) =>
   ) : (
     <OperatorHeader operator={ctx.operator} />
   )
+
+export async function SectionNavBlock({ ctx, block }: BlockProps<'sectionNav'>) {
+  const t = await getTranslations('SectionNav')
+  const parts = { operator: ctx.operator, sameCity: ctx.page === 'city' ? ctx.sameCity : [] }
+
+  return (
+    <SectionNav
+      label={t('label')}
+      items={block.sections
+        .filter((id) => isShown(id, parts))
+        .map((id) => ({ id, label: t(`sections.${id}`) }))}
+    />
+  )
+}
 
 export const PurchaseMethodsBlock = ({ ctx }: BlockProps<'purchaseMethods'>) => (
   <PurchaseMethods methods={ctx.operator.purchaseMethods} operator={ctx.operator} />

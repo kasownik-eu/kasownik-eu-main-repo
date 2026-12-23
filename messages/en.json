@@ -91,6 +91,17 @@
     "zonesUnknown": "not described yet",
     "zonesSingle": "one, the price does not depend on the zone"
   },
+  "SectionNav": {
+    "label": "On this page",
+    "sections": {
+      "purchase": "How to buy",
+      "help": "Contact",
+      "tickets": "Prices",
+      "zones": "Zones",
+      "cities": "Cities",
+      "related": "Other operators"
+    }
+  },
   "PurchaseMethods": {
     "stepsHeading": "Step by step",
     "variants": "{count, plural, other {# ways to choose from, each works on its own}}",

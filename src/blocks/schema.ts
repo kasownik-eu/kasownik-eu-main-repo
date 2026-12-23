@@ -27,6 +27,19 @@ type BlockDefinition = {
   operatorContent?: boolean
 }
 
+// Sections of an operator's content that the jump navigation can point to (the value is the section's #anchor), and the
+// block that renders each
+export const sectionBlocks = {
+  purchase: 'purchaseMethods',
+  help: 'purchaseMethods',
+  tickets: 'tickets',
+  zones: 'zones',
+  cities: 'servedCities',
+  related: 'relatedOperators',
+} as const
+export type SectionId = keyof typeof sectionBlocks
+const sectionIds = Object.keys(sectionBlocks) as [SectionId, ...SectionId[]]
+
 const none = () => z.strictObject({})
 const define = <P extends readonly PageKind[], S extends z.ZodObject>(
   pages: P,
@@ -41,6 +54,12 @@ export const blockDefinitions = {
   // City and operator pages (content of the page's operator; on a city page, the city's primary operator)
   sampleNotice: define(OPERATOR_PAGES, none()),
   operatorHeader: define(OPERATOR_PAGES, none()),
+  // Bar with links to the page's sections that stays at the top while the page scrolls. A section with nothing to show
+  // is left out on that page; the order should be the page's own
+  sectionNav: define(
+    OPERATOR_PAGES,
+    z.strictObject({ sections: z.array(z.enum(sectionIds)).min(2) }),
+  ),
   purchaseMethods: define(OPERATOR_PAGES, none()),
   tickets: define(OPERATOR_PAGES, none()),
   zones: define(OPERATOR_PAGES, none()),
@@ -130,14 +149,33 @@ export const operatorBlockTypes = blockTypes.filter(
 )
 export const operatorBlockSchema = blockSchemaOf(operatorBlockTypes)
 
-export const templateFile = z.strictObject({
-  // What the template is for; not rendered
-  description: z.string().optional(),
-  top: z.array(blockSchema).optional(),
-  hero: z.array(blockSchema).optional(),
-  main: z.array(blockSchema).optional(),
-  bottom: z.array(blockSchema).optional(),
-})
+export const templateFile = z
+  .strictObject({
+    // What the template is for; not rendered
+    description: z.string().optional(),
+    top: z.array(blockSchema).optional(),
+    hero: z.array(blockSchema).optional(),
+    main: z.array(blockSchema).optional(),
+    bottom: z.array(blockSchema).optional(),
+  })
+  .superRefine((template, ctx) => {
+    // The jump navigation may only list sections some block of the template renders
+    const used = new Set<string>(
+      templateSlots.flatMap((slot) => (template[slot] ?? []).map((block) => block.type)),
+    )
+    for (const slot of templateSlots)
+      template[slot]?.forEach((block, index) => {
+        if (block.type !== 'sectionNav') return
+        block.sections.forEach((id, position) => {
+          if (used.has(sectionBlocks[id])) return
+          ctx.addIssue({
+            code: 'custom',
+            path: [slot, index, 'sections', position],
+            message: `"${id}" needs the block "${sectionBlocks[id]}", which this template does not have`,
+          })
+        })
+      })
+  })
 export type Template = z.infer<typeof templateFile>
 
 export const allowsPage = (type: BlockType, page: PageKind) =>
