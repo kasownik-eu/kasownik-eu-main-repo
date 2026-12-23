@@ -19,12 +19,15 @@ import { initials } from './format'
 import { ModeBadges } from './ModeBadges'
 import { OperatorLogo } from './OperatorLogo'
 import { Section } from './Section'
+import { anchorOf } from './sections'
 import { ShowMoreList } from './ShowMoreList'
 
 type Props = {
   related: RelatedView[]
   // Cards shown before "Show all"
   visible?: number
+  // anchorSuffix() of the operator
+  suffix?: string
 }
 
 type Related = Omit<RelatedView, 'operator'>
@@ -100,14 +103,14 @@ async function RelatedCard({ operator, ...row }: RelatedView) {
 }
 
 // Other carriers in the area; the whole card links to the carrier's own page
-export async function RelatedOperators({ related, visible = VISIBLE }: Props) {
+export async function RelatedOperators({ related, visible = VISIBLE, suffix }: Props) {
   if (!related.length) return null
 
   const t = await getTranslations('RelatedOperators')
   const cards = related.map((row) => <RelatedCard key={row.operator.slug} {...row} />)
 
   return (
-    <Section id="related" title={t('title')} lead={t('lead')}>
+    <Section id={anchorOf('related', suffix)} title={t('title')} lead={t('lead')}>
       <ShowMoreList
         className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
         visible={cards.slice(0, visible)}

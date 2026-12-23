@@ -13,6 +13,7 @@ import { cn } from '@/lib/utils'
 import { JumpLink } from './JumpLink'
 import { ModeBadges } from './ModeBadges'
 import { anchorTarget, Section, type SectionOwner } from './Section'
+import { anchorOf } from './sections'
 import {
   groupTickets,
   stubId,
@@ -35,6 +36,8 @@ type Props = {
   concessionsUrl?: string | null
   currency: string
   owner?: SectionOwner
+  // anchorSuffix() of the operator
+  suffix?: string
 }
 
 // Fixed tab order: single, short, long, luggage, other (a tab with nothing to list is hidden)
@@ -62,6 +65,7 @@ export async function TicketTabs({
   concessionsUrl,
   currency,
   owner,
+  suffix,
 }: Props) {
   const entitledUrl = concessionsUrl || rulesUrl
   const t = await getTranslations('TicketTabs')
@@ -322,7 +326,7 @@ export async function TicketTabs({
       {groupTickets(rows).map((group, index) => {
         const options = validationOptions(group.tickets[0], media, (type) => t(`media.${type}`))
         const count = group.tickets.length
-        const stub = stubId(category, index)
+        const stub = anchorOf(stubId(category, index), suffix)
         return (
           <Card
             key={index}
@@ -413,7 +417,7 @@ export async function TicketTabs({
   )
 
   return (
-    <Section id="tickets" title={t('title')} lead={t('lead')} owner={owner}>
+    <Section id={anchorOf('tickets', suffix)} title={t('title')} lead={t('lead')} owner={owner}>
       {tabs.length === 0 ? (
         <p className="text-muted-foreground">{t('empty')}</p>
       ) : (

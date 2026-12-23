@@ -1,5 +1,6 @@
-import { ArrowDownIcon, TriangleAlertIcon } from 'lucide-react'
+import { ArrowDownIcon, ArrowRightIcon, CircleCheckIcon, TriangleAlertIcon } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
+import Link from 'next/link'
 import React from 'react'
 
 import { TicketArt } from '@/components/site/decor'
@@ -10,41 +11,45 @@ import { cn } from '@/lib/utils'
 
 import { chooserLines, LINES_IN_CHOOSER, ticketExchange } from './cityOperators'
 import { initials } from './format'
-import { JumpLink } from './JumpLink'
+import { OperatorLink } from './JumpLink'
+import { OperatorColumn } from './OperatorChoice'
 import { OperatorFacts, OperatorLinks } from './OperatorHeader'
 import { OperatorLogo } from './OperatorLogo'
 import { quickAnswerParts } from './QuickAnswer'
 import { anchorTarget } from './Section'
+import { anchorSuffix, columnId } from './sections'
 
 type Props = {
   city: CityView
-  // All operators of the city, the one whose full content follows on this page first
+  // All operators of the city, the one shown at the start first
   operators: OperatorView[]
-  // The page of an operator whose full content is not on this one
+  // The operator's own page
   pageOf: (operator: OperatorView) => string
 }
 
 export const OPERATORS_ID = 'operators'
 const chooserId = 'operators-chooser'
 
-const columnId = (operator: OperatorView) => `operator-${operator.slug}`
-
-// Side by side from md (two) or lg (three); more than that stay in one column. `heads`: the chooser then stands right
-// above the columns and is their heading
-const layouts: Record<number, { grid: string; cells: string; heads: string; empty: string }> = {
+// Side by side from md (two) or lg (three), to compare them; the chooser then stands right above the columns and is their
+// heading (`heads`). Below that, and with more operators, only the chosen one's column is shown (`others`)
+type Layout = { grid: string; cells: string; heads: string; empty: string; others: string }
+const layouts: Record<number, Layout> = {
   2: {
     grid: 'md:grid-cols-2',
     cells: 'md:row-span-5 md:grid-rows-subgrid',
     heads: 'md:sr-only',
     empty: 'max-md:hidden',
+    others: 'max-md:hidden',
   },
   3: {
     grid: 'lg:grid-cols-3',
     cells: 'lg:row-span-5 lg:grid-rows-subgrid',
     heads: 'lg:sr-only',
     empty: 'max-lg:hidden',
+    others: 'max-lg:hidden',
   },
 }
+const oneAtATime: Layout = { grid: '', cells: '', heads: '', empty: 'hidden', others: 'hidden' }
 
 async function Lines({ lines }: { lines: ReturnType<typeof chooserLines> }) {
   if (!lines) return null
@@ -69,19 +74,20 @@ async function Lines({ lines }: { lines: ReturnType<typeof chooserLines> }) {
 }
 
 // Header of a city where several operators run. Buying the wrong one's ticket is the expensive mistake here, so it goes:
-// are the tickets shared, whose vehicle is it (logo, lines), and then the same answers for each of them, none ranked
+// are the tickets shared, whose vehicle is it (logo, lines), and then the same answers for each of them, none ranked.
+// The chooser also decides whose sections follow below the header (OperatorChoice)
 export async function CityOperatorsHeader({ city, operators, pageOf }: Props) {
   const t = await getTranslations('CityOperators')
   const tHeader = await getTranslations('OperatorHeader')
   const exchange = ticketExchange(operators, city)
-  const layout = layouts[operators.length] ?? { grid: '', cells: '', heads: '', empty: 'hidden' }
+  const layout = layouts[operators.length] ?? oneAtATime
   const linesOf = (operator: OperatorView) => city.lines[operator.slug] ?? []
   const cell = 'flex flex-col bg-card px-4 sm:px-6'
 
   const columns = await Promise.all(
-    operators.map(async (operator, index) => ({
+    operators.map(async (operator) => ({
       operator,
-      parts: await quickAnswerParts(operator, { page: index === 0 ? undefined : pageOf(operator) }),
+      parts: await quickAnswerParts(operator, { suffix: anchorSuffix(operator.slug, city) }),
     })),
   )
 
@@ -128,9 +134,10 @@ export async function CityOperatorsHeader({ city, operators, pageOf }: Props) {
         {operators.map((operator) => (
           // With very large text the logo stands above the name, so that no name is cut
           <li key={operator.slug} className="@container bg-card">
-            <JumpLink
-              to={columnId(operator)}
-              className="flex h-full items-center gap-3 px-4 py-2 hover:bg-highlight focus-visible:-outline-offset-3 focus-visible:shadow-none sm:gap-4 sm:px-6 sm:py-4 @max-[13rem]:flex-wrap"
+            <OperatorLink
+              operator={operator.slug}
+              to={columnId(operator.slug)}
+              className="group flex h-full items-center gap-3 px-4 py-2 hover:bg-highlight focus-visible:-outline-offset-3 focus-visible:shadow-none aria-[current]:bg-primary aria-[current]:text-primary-foreground sm:gap-4 sm:px-6 sm:py-4 @max-[13rem]:flex-wrap"
             >
               <OperatorLogo
                 logo={operator.logo}
@@ -147,24 +154,29 @@ export async function CityOperatorsHeader({ city, operators, pageOf }: Props) {
                   <Lines lines={chooserLines(operator.slug, city)} />
                 </span>
               </span>
-              <ArrowDownIcon aria-hidden="true" className="size-5 shrink-0 @max-[13rem]:hidden" />
-            </JumpLink>
+              <span aria-hidden="true" className="shrink-0 @max-[13rem]:hidden">
+                <ArrowDownIcon className="size-6 group-aria-[current]:hidden" />
+                <CircleCheckIcon className="hidden size-6 group-aria-[current]:block" />
+              </span>
+            </OperatorLink>
           </li>
         ))}
       </ul>
 
       <div className={cn('grid grid-cols-1 gap-0.5 border-t-2 bg-foreground', layout.grid)}>
         {columns.map(({ operator, parts: { tickets, payment, validation } }) => (
-          <section
+          <OperatorColumn
             key={operator.slug}
-            id={columnId(operator)}
+            operator={operator.slug}
+            whenOther={layout.others}
+            id={columnId(operator.slug)}
             tabIndex={-1}
-            aria-labelledby={`${columnId(operator)}-title`}
+            aria-labelledby={`${columnId(operator.slug)}-title`}
             className={cn('grid grid-cols-1 gap-0.5', layout.cells, anchorTarget)}
           >
             <div className={cn(cell, 'bg-highlight py-3')}>
               <h2
-                id={`${columnId(operator)}-title`}
+                id={`${columnId(operator.slug)}-title`}
                 className={cn('text-xl leading-tight font-extrabold', layout.heads)}
               >
                 {operator.displayName}
@@ -191,8 +203,16 @@ export async function CityOperatorsHeader({ city, operators, pageOf }: Props) {
                 }}
               />
               <OperatorLinks operator={operator} />
+              {/* Its own page has what this one does not: every city it runs in */}
+              <Link
+                href={`${pageOf(operator)}#cities`}
+                className="inline-flex min-h-11 items-center gap-1.5 self-start font-semibold underline underline-offset-4"
+              >
+                {t('elsewhere', { operator: operator.displayName })}
+                <ArrowRightIcon aria-hidden="true" className="size-4 shrink-0" />
+              </Link>
             </div>
-          </section>
+          </OperatorColumn>
         ))}
       </div>
     </Card>

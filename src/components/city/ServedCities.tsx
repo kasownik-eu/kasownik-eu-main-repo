@@ -7,15 +7,18 @@ import type { CityRef } from '@/content'
 import { cn } from '@/lib/utils'
 
 import { Section } from './Section'
+import { anchorOf } from './sections'
 
 type Props = {
   // `href`: the city's page, with this operator chosen there. `others`: names of the other operators that run in the city
   cities: (CityRef & { href: string; others: string[] })[]
+  // anchorSuffix() of the operator
+  suffix?: string
 }
 
 // Every city that points to this operator; each opens the same content in that city's context. Compact on purpose: some
 // carriers serve over 40 cities, and all their links stay in the page
-export async function ServedCities({ cities }: Props) {
+export async function ServedCities({ cities, suffix }: Props) {
   if (!cities.length) return null
 
   const t = await getTranslations('OperatorPage')
@@ -24,7 +27,7 @@ export async function ServedCities({ cities }: Props) {
 
   return (
     <Section
-      id="cities"
+      id={anchorOf('cities', suffix)}
       title={t('servedCities')}
       lead={[t('servedCitiesLead'), shared && t('servedCitiesShared')].filter(Boolean).join(' ')}
     >

@@ -24,7 +24,7 @@ import type { OperatorView, PurchaseMethodView } from '@/content'
 
 import { PhoneLink } from './OperatorHeader'
 import { anchorTarget, OtherOwners, Section, type SectionOwner } from './Section'
-import { hasContact } from './sections'
+import { anchorOf, hasContact } from './sections'
 
 type Props = {
   methods: PurchaseMethodView[]
@@ -32,6 +32,8 @@ type Props = {
   owner?: SectionOwner
   // The same for the help card, which is one operator's phone number
   helpOwner?: SectionOwner
+  // anchorSuffix() of the operator
+  suffix?: string
 }
 
 type Steps = PurchaseMethodView['flows'][number]['steps']
@@ -141,12 +143,12 @@ const chip = 'h-auto max-w-full rounded-md px-2.5 text-[0.8125rem] font-semibold
 
 // Each method expands in place (independent rows, first open); instructions sit right under it. The whole row is the
 // button. Closed instructions stay in the HTML (`hiddenUntilFound`), so search engines and Ctrl+F reach them
-export async function PurchaseMethods({ methods, operator, owner, helpOwner }: Props) {
+export async function PurchaseMethods({ methods, operator, owner, helpOwner, suffix }: Props) {
   const t = await getTranslations('PurchaseMethods')
   const contactName = operator.shortName || operator.name
 
   return (
-    <Section id="purchase" title={t('title')} lead={t('lead')} owner={owner}>
+    <Section id={anchorOf('purchase', suffix)} title={t('title')} lead={t('lead')} owner={owner}>
       {!methods.length ? (
         <p className="text-muted-foreground">{t('empty')}</p>
       ) : (
@@ -284,7 +286,7 @@ export async function PurchaseMethods({ methods, operator, owner, helpOwner }: P
 
       {hasContact(operator) && (
         <Card
-          id="help"
+          id={anchorOf('help', suffix)}
           tabIndex={-1}
           className={cn('mt-6 gap-3 bg-highlight px-4 py-5 text-base sm:px-6', anchorTarget)}
         >

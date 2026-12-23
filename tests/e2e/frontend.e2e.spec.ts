@@ -1,4 +1,11 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
+
+// A shared city's page answers taps only once React runs (the dev server is slow at it), which is when the operator not
+// shown becomes findable
+const openSharedCity = async (page: Page, path: string) => {
+  await page.goto(`http://localhost:3000${path}`)
+  await expect(page.locator('[data-operator][hidden="until-found"]').first()).toBeAttached()
+}
 
 // Runs against `next dev` (playwright.config.ts) with the operators in data/
 test.describe('Frontend', () => {
@@ -63,15 +70,107 @@ test.describe('Frontend', () => {
       await expect(header.getByText(/\d,\d\d\szł/).first()).toBeInViewport({ ratio: 1 })
     }
 
-    // The second operator's answers are one tap away, its whole price list two
-    await page.goto('http://localhost:3000/pl/polska/slaskie/katowice/')
-    await page.locator('#operators a[href="#operator-pkm-jaworzno"]').click()
-    const column = page.getByRole('region', { name: 'PKM Jaworzno' })
+    // The second operator's answers are one tap away, its whole price list two, on the same page
+    await openSharedCity(page, '/pl/polska/slaskie/katowice/')
+    const column = page.getByRole('region', { name: 'PKM Jaworzno', exact: true })
+    await expect(column).toBeHidden()
+    await page.locator('#operators ul a[href="#operator-pkm-jaworzno"]').click()
     await expect(column).toBeFocused()
     await expect(column.getByText('4,00 zł')).toBeInViewport()
+    await expect(page.locator('#operator-ztm-gzm')).toBeHidden()
     await column.getByRole('link', { name: /Wszystkie bilety i ceny/ }).click()
-    await expect(page).toHaveURL(/\/pl\/polska\/operator\/pkm-jaworzno\/#tickets$/)
-    await expect(page.locator('#tickets')).toBeInViewport()
+    await expect(page).toHaveURL(/\/katowice\/#tickets-pkm-jaworzno$/)
+    const prices = page.getByRole('region', { name: 'Bilety i cennik PKM Jaworzno' })
+    await expect(prices).toBeInViewport()
+    await expect(prices.getByRole('listitem').filter({ hasText: 'trzy i więcej' })).toContainText(
+      '5,00 zł',
+    )
+    // Nothing of the other operator is left where it could be read as this one's
+    await expect(page.getByRole('heading', { level: 2, name: 'ZTM GZM' })).toHaveCount(0)
+  })
+
+  test('the bar of a shared city switches the operator without leaving the section, and Back undoes it', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await openSharedCity(page, '/pl/polska/slaskie/katowice/')
+    const nav = page.getByRole('navigation', { name: 'Na tej stronie' })
+    const operators = nav.getByRole('list', { name: 'Czyje ceny i instrukcje widzisz' })
+    const gzm = operators.getByRole('link', { name: 'ZTM GZM' })
+    const pkm = operators.getByRole('link', { name: 'PKM Jaworzno' })
+    const pricesOf = (name: string) =>
+      page.getByRole('heading', { level: 2, name: `Bilety i cennik ${name}` })
+
+    await expect(gzm).toHaveAttribute('aria-current', 'true')
+    await nav.getByRole('link', { name: 'ZTM GZM: Ceny' }).click()
+    await expect(pricesOf('ZTM GZM')).toBeInViewport()
+
+    await pkm.click()
+    await expect(page).toHaveURL(/#tickets-pkm-jaworzno$/)
+    await expect(pkm).toHaveAttribute('aria-current', 'true')
+    await expect(gzm).not.toHaveAttribute('aria-current')
+    await expect(pricesOf('PKM Jaworzno')).toBeInViewport()
+    await expect(page.locator('#tickets-pkm-jaworzno')).toBeFocused()
+    await expect(pricesOf('ZTM GZM')).toHaveCount(0)
+    await expect(nav.getByRole('link', { name: 'PKM Jaworzno: Ceny' })).toBeVisible()
+
+    await page.goBack()
+    await expect(gzm).toHaveAttribute('aria-current', 'true')
+    await expect(pricesOf('ZTM GZM')).toBeInViewport()
+  })
+
+  test('a link to another operator of a shared city opens the page with it', async ({ page }) => {
+    // Typed or shared
+    await openSharedCity(page, '/pl/polska/slaskie/katowice/#tickets-pkm-jaworzno')
+    const prices = page.getByRole('region', { name: 'Bilety i cennik PKM Jaworzno' })
+    await expect(prices).toBeInViewport()
+    // Back closes the popup and does not bring the first operator back
+    await prices.getByRole('button', { name: 'Pokaż krok po kroku' }).first().click()
+    await expect(page.getByRole('dialog')).toBeVisible()
+    await page.goBack()
+    await expect(page.getByRole('dialog')).toBeHidden()
+    await expect(prices).toBeVisible()
+
+    // From the operator's own page, on a phone, where only the chosen column is shown
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('http://localhost:3000/pl/polska/operator/pkm-jaworzno/')
+    await expect(page.locator('main')).toContainText(
+      'Bilet PKM Jaworzno w pojazdach ZTM GZM: nieważny',
+    )
+    await page.locator('#cities').getByRole('link', { name: 'Katowice też ZTM GZM' }).click()
+    await expect(page.locator('#operator-pkm-jaworzno').getByText('4,00 zł')).toBeInViewport()
+    await expect(page.locator('#operator-ztm-gzm')).toBeHidden()
+  })
+
+  test('without JavaScript a shared city shows every operator', async ({ browser }) => {
+    const context = await browser.newContext({
+      javaScriptEnabled: false,
+      viewport: { width: 390, height: 844 },
+    })
+    const page = await context.newPage()
+    await page.goto('http://localhost:3000/pl/polska/slaskie/katowice/')
+    for (const name of ['ZTM GZM', 'PKM Jaworzno']) {
+      await expect(page.getByRole('region', { name, exact: true })).toBeVisible()
+      await expect(page.getByRole('region', { name: `Bilety i cennik ${name}` })).toBeVisible()
+    }
+    await page
+      .getByRole('list', { name: 'Czyje ceny i instrukcje widzisz' })
+      .getByRole('link', { name: 'PKM Jaworzno' })
+      .click()
+    await expect(page.locator('[data-operator="pkm-jaworzno"] h2').first()).toBeVisible()
+    await context.close()
+  })
+
+  test('the browser’s search on the page finds the operator that is not shown', async ({
+    page,
+  }) => {
+    await openSharedCity(page, '/pl/polska/slaskie/katowice/')
+    const other = page.locator('[data-operator="pkm-jaworzno"][hidden]')
+    await expect(other).toHaveAttribute('hidden', 'until-found')
+    // What the browser does on a match (its search box is out of reach here)
+    await other.dispatchEvent('beforematch')
+    await expect(page.getByRole('region', { name: 'Bilety i cennik PKM Jaworzno' })).toBeVisible()
+    await expect(page.getByRole('region', { name: 'Bilety i cennik ZTM GZM' })).toBeHidden()
   })
 
   test('a small phone in a shared city shows a whole price first, and each operator’s own phone number and way to pay', async ({

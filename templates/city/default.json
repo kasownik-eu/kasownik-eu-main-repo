@@ -1,5 +1,5 @@
 {
-  "description": "City page: the city's primary operator fills it, the city's other operators show as related",
+  "description": "City page: the content of the city's operator; with several, of each of them, one shown at a time (the primary one first)",
   "top": [{ "type": "breadcrumbs" }],
   "main": [
     {

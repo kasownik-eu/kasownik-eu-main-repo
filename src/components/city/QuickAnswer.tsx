@@ -1,12 +1,12 @@
 import { ArrowRightIcon } from 'lucide-react'
 import { getFormatter, getTranslations } from 'next-intl/server'
-import Link from 'next/link'
 import React from 'react'
 
 import type { ConcessionsView, OperatorView, TicketView } from '@/content'
 import { cn } from '@/lib/utils'
 
 import { JumpLink } from './JumpLink'
+import { anchorOf } from './sections'
 import { groupTickets, quickTickets, reducedIsHalf, stubId } from './ticketGroups'
 import { validationOptions, validationSummary } from './validationOptions'
 
@@ -16,30 +16,12 @@ const heading = 'text-sm font-bold tracking-wider uppercase'
 const more =
   'mt-auto inline-flex min-h-11 items-center gap-1.5 self-start font-semibold underline underline-offset-4'
 
-type MoreProps = {
-  // Anchor of the section, on this page or on `page`
-  to: string
-  page?: string
-  children: React.ReactNode
-}
-
-function More({ to, page, children }: MoreProps) {
-  const content = (
-    <>
-      {children}
-      <ArrowRightIcon aria-hidden="true" className="size-4 shrink-0" />
-    </>
-  )
-  return page ? (
-    <Link href={`${page}#${to}`} className={more}>
-      {content}
-    </Link>
-  ) : (
-    <JumpLink to={to} className={more}>
-      {content}
-    </JumpLink>
-  )
-}
+const More = ({ to, children }: { to: string; children: React.ReactNode }) => (
+  <JumpLink to={to} className={more}>
+    {children}
+    <ArrowRightIcon aria-hidden="true" className="size-4 shrink-0" />
+  </JumpLink>
+)
 
 type SeniorsProps = { concessions: ConcessionsView; half: boolean; as: 'h3' | 'h4' }
 
@@ -97,11 +79,10 @@ export async function QuickAnswer({ operator }: Props) {
 }
 
 // The three answers, each null when the data has nothing for it. With `column` they stand under the operator's own
-// heading, next to the other operators of the city (CityOperatorsHeader); `page` is then the operator's page, when its
-// full content is there and not on this one
-export async function quickAnswerParts(operator: OperatorView, column?: { page?: string }) {
+// heading, next to the other operators of the city (CityOperatorsHeader); `suffix` is then the one of its sections
+export async function quickAnswerParts(operator: OperatorView, column?: { suffix?: string }) {
   const Heading = column ? 'h3' : 'h2'
-  const page = column?.page
+  const anchor = (id: string) => anchorOf(id, column?.suffix)
   const t = await getTranslations('QuickAnswer')
   const tTickets = await getTranslations('TicketTabs')
   const format = await getFormatter()
@@ -154,9 +135,7 @@ export async function quickAnswerParts(operator: OperatorView, column?: { page?:
               as={column ? 'h4' : 'h3'}
             />
           )}
-          <More to="tickets" page={page}>
-            {t('allTickets', { count: operator.tickets.length })}
-          </More>
+          <More to={anchor('tickets')}>{t('allTickets', { count: operator.tickets.length })}</More>
         </>
       ) : null,
     payment:
@@ -179,9 +158,7 @@ export async function quickAnswerParts(operator: OperatorView, column?: { page?:
           ) : (
             <p className="mt-1.5 text-pretty">{operator.paymentInfo}</p>
           )}
-          <More to="purchase" page={page}>
-            {t('howToBuy')}
-          </More>
+          <More to={anchor('purchase')}>{t('howToBuy')}</More>
         </>
       ) : null,
     validation:
@@ -198,9 +175,7 @@ export async function quickAnswerParts(operator: OperatorView, column?: { page?:
               </div>
             ))}
           </dl>
-          <More to={stubId('single', firstStub)} page={page}>
-            {t('howToValidate')}
-          </More>
+          <More to={anchor(stubId('single', firstStub))}>{t('howToValidate')}</More>
         </>
       ) : null,
   }

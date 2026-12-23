@@ -138,8 +138,8 @@ export const operatorFile = z.strictObject({
   blocks: z.array(operatorBlockSchema).nullish(),
 })
 
-// The cities this operator serves. A city may be listed by several operators; `primary` picks whose full content
-// fills the city page (default: the first operator by name). All of them share its header
+// The cities this operator serves. A city may be listed by several operators; `primary` picks which of them
+// its page starts with (default: the first by name). The page has the whole content of each
 export const citiesFile = z.array(
   z.strictObject({
     // The URL segment /<country>/<voivodeship>/<slug>; a namesake in the same voivodeship gets `_2`, `_3`…

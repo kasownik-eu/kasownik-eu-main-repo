@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest'
 
+import { slotParts } from '@/blocks/resolve'
+import type { Template } from '@/blocks/schema'
+import type { PageContext } from '@/blocks/types'
 import {
   chooserLines,
   LINES_IN_CHOOSER,
@@ -7,7 +10,8 @@ import {
   sharedAreas,
   ticketExchange,
 } from '@/components/city/cityOperators'
-import type { OperatorView, RelatedView } from '@/content'
+import { anchorOf, anchorSuffix, sameStop } from '@/components/city/sections'
+import type { CityView, OperatorView, RelatedView } from '@/content'
 
 const city = (id: string) => ({ id }) as OperatorView['cities'][number]
 const operator = (slug: string, cities: string[], related: unknown[] = []) =>
@@ -106,6 +110,87 @@ describe('related operators on a city page', () => {
   it('leave out one that shares the area in another city', () => {
     const shown = relatedInCity(rows, { id: 'gliwice', operators: ['a'] })
     expect(shown.map(({ operator: { slug } }) => slug)).toEqual(['c'])
+  })
+})
+
+describe('the page of a city several operators run in', () => {
+  const template = {
+    main: [
+      { type: 'operatorHeader' },
+      { type: 'operatorBlocks' },
+      { type: 'tickets' },
+      { type: 'notice', text: { pl: 'Strona' } },
+      { type: 'zones' },
+    ],
+  } as Template
+  const own = { type: 'notice', text: { pl: 'Tylko B' } }
+  const view = (slug: string, blocks: unknown[] = []) => ({ ...operator(slug, []), blocks })
+  const [first, second, third] = [view('a'), view('b', [own]), view('c')]
+  const ctx = {
+    page: 'city',
+    locale: 'pl',
+    city: { slug: 'katowice', operators: ['a', 'b', 'c'] },
+    operator: first,
+    sameCity: [second, third],
+  } as unknown as PageContext<'city'>
+
+  it('has the sections of every operator, and the blocks of the page itself once', () => {
+    const parts = slotParts(template, 'main', ctx)
+    expect(
+      parts.map((part) =>
+        part.operators
+          ? part.operators.map(({ operator: slug, blocks }) => [slug, ...blocks.map((b) => b.type)])
+          : part.blocks.map((b) => b.type),
+      ),
+    ).toEqual([
+      ['operatorHeader'],
+      [
+        ['a', 'tickets'],
+        ['b', 'notice', 'tickets'], // its own blocks stay with it
+        ['c', 'tickets'],
+      ],
+      ['notice'],
+      [
+        ['a', 'zones'],
+        ['b', 'zones'],
+        ['c', 'zones'],
+      ],
+    ])
+  })
+
+  it('gives each part its own operator and the others to switch to', () => {
+    const [, part] = slotParts(template, 'main', ctx)
+    expect(
+      part.operators!.map((own) => [
+        own.ctx.operator.slug,
+        ...own.ctx.sameCity.map(({ slug }) => slug),
+      ]),
+    ).toEqual([
+      ['a', 'b', 'c'],
+      ['b', 'a', 'c'],
+      ['c', 'a', 'b'],
+    ])
+  })
+
+  it('keeps the plain anchors for the first operator and adds the slug for the others', () => {
+    const anchors = (slug: string, shared?: Pick<CityView, 'operators'>) =>
+      anchorOf('tickets', anchorSuffix(slug, shared))
+    expect(anchors('a', ctx.city)).toBe('tickets')
+    expect(anchors('b', ctx.city)).toBe('tickets-b')
+    expect(anchors('b')).toBe('tickets') // on its own page
+  })
+
+  it('switches to the section being read, or to the start of an operator that lacks it', () => {
+    const b = {
+      slug: 'b',
+      stops: [
+        { id: 'purchase-b', section: 'purchase' as const, label: '' },
+        { id: 'tickets-b', section: 'tickets' as const, label: '' },
+      ],
+    }
+    expect(sameStop('tickets', b)).toBe('tickets-b')
+    expect(sameStop('zones', b)).toBe('purchase-b')
+    expect(sameStop(undefined, b)).toBe('operator-b')
   })
 })
 

@@ -115,6 +115,20 @@ describe('Markdown twins of the pages', () => {
     expect(without).not.toContain('Emeryci i seniorzy')
   })
 
+  it('has the whole price list of every operator of a city, not only of the first one', () => {
+    const city = getCity({ country: 'polska', voivodeship: 'slaskie', city: 'katowice' }, 'pl')!
+    const list = city.operators.map((operator) => getOperator(operator, 'pl')!)
+    const md = cityMarkdown(city, list, ctx('pl'))
+    const [first, second] = list.map(({ displayName }) => md.indexOf(`strefy: ${displayName}`))
+    expect(first).toBeGreaterThan(0)
+    expect(second).toBeGreaterThan(first)
+    const parts = [md.slice(first, second), md.slice(second)]
+    list.forEach((operator, index) => {
+      for (const { name } of operator.tickets) expect(parts[index]).toContain(`| ${name} |`)
+      expect(parts[index]).toContain(operator.hotline)
+    })
+  })
+
   it('warns on the page of an operator where another one runs too', () => {
     const twin = (slug: string) => operatorMarkdown(getOperator(slug, 'pl')!, ctx('pl'))
     const pkm = twin('pkm-jaworzno')

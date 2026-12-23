@@ -108,6 +108,7 @@
       "partial": "Bilet jednego przewoźnika nie wszędzie jest ważny u drugiego."
     },
     "otherLines": "pozostałe miejskie",
+    "elsewhere": "Gdzie jeszcze jeździ {operator}",
     "alsoHere": "{cities}: jeżdżą tu też pojazdy {operator}.",
     "unknownPair": "Nie wiemy jeszcze, czy bilet {from} jest w nich ważny. Potwierdź to u przewoźnika.",
     "whenValid": "Kiedy jest ważny"
@@ -138,7 +139,8 @@
       "cities": "Miasta",
       "related": "Inni przewoźnicy"
     },
-    "operators": "Przewoźnicy"
+    "operators": "Przewoźnicy",
+    "switch": "Czyje ceny i instrukcje widzisz"
   },
   "PurchaseMethods": {
     "stepsHeading": "Krok po kroku",
@@ -459,8 +461,6 @@
     "singleFare": "Jedna strefa taryfowa: cena nie zależy od strefy.",
     "relatedValidity": "Twój bilet",
     "rules": "Regulamin",
-    "quickPrices": "Bilety jednorazowe (cena normalna)",
-    "fullContent": "Pełny cennik, kupowanie i strefy: {operator}",
     "paymentOnBoard": "Płatność w pojeździe",
     "paymentBefore": "Płatność przed wejściem do pojazdu",
     "concessions": "Kto jeździ taniej lub za darmo (pełna lista przewoźnika)"

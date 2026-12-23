@@ -24,7 +24,8 @@ const cityTitle = (
     ? t('cityTitleInRegion', { city: city.name, region: city.region })
     : t('cityTitle', { city: city.name })
 
-// The city is an entry point: all its operators share the header, the primary one's content and template fill the rest
+// The city is an entry point: its operators share the header, then comes the content of each, one shown at a time,
+// starting with the primary one, whose template it is
 export const cityPage = (locale: Locale) => ({
   generateStaticParams: () => getCityParams(locale),
 

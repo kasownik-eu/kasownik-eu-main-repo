@@ -32,3 +32,25 @@ export const isShown = (
       return related.length > 0
   }
 }
+
+// The page of a city several operators run in has these sections once per operator. The first operator keeps the plain
+// anchors (#tickets), as on a page with one operator, and the others add their slug (#tickets-pkm-jaworzno)
+export const anchorOf = (id: string, suffix?: string) => (suffix ? `${id}-${suffix}` : id)
+
+export const anchorSuffix = (operator: string, city?: { operators: string[] }) =>
+  city && city.operators[0] !== operator ? operator : undefined
+
+// The operator's column in the header of such a city (CityOperatorsHeader)
+export const columnId = (operator: string) => `operator-${operator}`
+
+export type Stop = { id: string; section?: SectionId; label: string }
+
+// Where the switch of the jump navigation leads: the section being read, but the other operator's. One that does not have
+// it (no zones described) is shown from its first section, and above the sections from its short answers in the header
+export const sameStop = (
+  reading: SectionId | undefined,
+  operator: { slug: string; stops: Stop[] },
+): string =>
+  reading
+    ? (operator.stops.find(({ section }) => section === reading) ?? operator.stops[0]).id
+    : columnId(operator.slug)

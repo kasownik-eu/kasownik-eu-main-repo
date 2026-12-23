@@ -17,7 +17,7 @@ import {
   sharedAreas,
   ticketExchange,
 } from '@/components/city/cityOperators'
-import { quickTickets, reducedIsHalf } from '@/components/city/ticketGroups'
+import { reducedIsHalf } from '@/components/city/ticketGroups'
 
 // Plain-text (Markdown) twins of the city and operator pages, for language models and other agents. Pure functions
 // from the content views to strings: no file access, no React, no next-intl. Every fixed string is in
@@ -501,37 +501,7 @@ const cityOperators = (city: CityView, operators: OperatorView[], m: Messages, c
   )
 }
 
-// The other operators of a city: the same short answers as in the header, the rest is on their own pages
-const quickSection = (operator: OperatorView, m: Messages, ctx: Context) => {
-  const { tickets, note } = quickTickets(operator.tickets)
-  return section(
-    2,
-    operator.displayName,
-    operator.name !== operator.displayName && operator.name,
-    tickets.length > 0 && `${m.Llm.quickPrices}:`,
-    tickets.length > 0 &&
-      bullets(
-        tickets.map((ticket) =>
-          [
-            `${cell(ticket.name)}: ${price(ticket.priceNormal, operator.currency, ctx.locale, m)}`,
-            cell(ticket.scope),
-            !note && cell(ticket.notes),
-          ]
-            .filter(Boolean)
-            .join('. '),
-        ),
-      ),
-    note,
-    facts(operator, m, ctx.locale),
-    seniors(operator, 3, m),
-    link(
-      fmt(m.Llm.fullContent, { operator: operator.displayName }),
-      ctx.links.operator(operator).md,
-    ),
-  )
-}
-
-// The Markdown twin of a city page: all its operators side by side, then the first one's whole content
+// The Markdown twin of a city page: its operators together, then the whole content of each
 export const cityMarkdown = (
   city: CityView,
   operators: OperatorView[],
@@ -539,7 +509,6 @@ export const cityMarkdown = (
   otherLanguage: PageLinks | null = null,
 ): string => {
   const m = MESSAGES[ctx.locale]
-  const [main, ...others] = operators
   const verified = city.verifiedAt
     ? `${m.Llm.verified}: ${new Date(city.verifiedAt).toLocaleDateString(ctx.locale, { dateStyle: 'long', timeZone: 'UTC' })}`
     : null
@@ -551,13 +520,14 @@ export const cityMarkdown = (
       [city.region && `${m.Llm.region}: ${city.region}`, verified].filter(Boolean) as string[],
     ),
     cityOperators(city, operators, m, ctx),
-    ...others.map((operator) => quickSection(operator, m, ctx)),
-    section(
-      2,
-      fmt(m.Llm.operatorContent, { operator: main.displayName }),
-      main.description,
-      facts(main, m, ctx.locale),
-      ...operatorSections(main, 3, ctx, relatedInCity(main.related, city)),
+    ...operators.map((operator) =>
+      section(
+        2,
+        fmt(m.Llm.operatorContent, { operator: operator.displayName }),
+        operator.description,
+        facts(operator, m, ctx.locale),
+        ...operatorSections(operator, 3, ctx, relatedInCity(operator.related, city)),
+      ),
     ),
     `---\n\n${m.Llm.disclaimer}`,
   ]

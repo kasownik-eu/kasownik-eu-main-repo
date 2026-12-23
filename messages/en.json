@@ -108,6 +108,7 @@
       "partial": "A ticket of one operator is not valid everywhere with the other."
     },
     "otherLines": "all other city lines",
+    "elsewhere": "Where else {operator} runs",
     "alsoHere": "{cities}: vehicles of {operator} run here too.",
     "unknownPair": "We do not know yet whether a ticket of {from} is valid on them. Check with the operator.",
     "whenValid": "When it is valid"
@@ -138,7 +139,8 @@
       "cities": "Cities",
       "related": "Other operators"
     },
-    "operators": "Operators"
+    "operators": "Operators",
+    "switch": "Whose prices and instructions you see"
   },
   "PurchaseMethods": {
     "stepsHeading": "Step by step",
@@ -459,8 +461,6 @@
     "singleFare": "One fare area: the price does not depend on the zone.",
     "relatedValidity": "Your ticket",
     "rules": "Regulations",
-    "quickPrices": "Single tickets (normal price)",
-    "fullContent": "Full price list, buying and zones: {operator}",
     "paymentOnBoard": "Payment on board",
     "paymentBefore": "Payment before boarding",
     "concessions": "Who travels reduced or free (the operator’s full list)"
