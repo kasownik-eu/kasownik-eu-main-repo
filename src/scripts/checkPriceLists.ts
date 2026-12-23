@@ -109,6 +109,13 @@ export const sharedCityProblems = (out: string): string[] => {
             )
           )
             problems.push(`${url}: the column of ${slug} lacks "${name}" with its price`)
+        for (const text of [
+          operator.paymentOnBoard,
+          operator.hotline,
+          ...(operator.concessions?.seniors.flatMap(({ who, document }) => [who, document]) ?? []),
+        ])
+          if (text && !clean(column?.textContent).includes(clean(text)))
+            problems.push(`${url}: the column of ${slug} lacks "${text}"`)
         const lines = city.lines[slug]
         const listed = [...(row?.querySelectorAll('[data-slot=badge]') ?? [])].map((badge) =>
           clean(badge.textContent),

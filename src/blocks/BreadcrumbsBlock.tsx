@@ -22,7 +22,7 @@ export async function BreadcrumbsBlock({ ctx }: BlockProps<'breadcrumbs'>) {
   // Lists: "Miasta › Polska" / "Przewoźnicy › Polska"
   const t = await getTranslations(ctx.page === 'cities' ? 'CitiesList' : 'OperatorsList')
   return (
-    <Breadcrumb aria-label={t('breadcrumbs')} className="py-4">
+    <Breadcrumb aria-label={t('breadcrumbs')} className="pt-3 pb-1 sm:py-4">
       <BreadcrumbList>
         <BreadcrumbItem>
           <BreadcrumbLink render={<Link href={ctx.page === 'cities' ? '/cities' : '/operators'} />}>

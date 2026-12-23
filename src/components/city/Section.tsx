@@ -25,6 +25,22 @@ type Props = {
 // moves the keyboard there too, without drawing a focus ring around the whole section
 export const anchorTarget = 'scroll-mt-16 outline-none focus-visible:shadow-none'
 
+export const OtherOwners = ({ owner }: { owner?: SectionOwner }) =>
+  owner?.others.length ? (
+    <p className="mt-1 flex flex-wrap gap-x-6">
+      {owner.others.map(({ label, href }) => (
+        <Link
+          key={href}
+          href={href}
+          className="inline-flex min-h-11 items-center gap-1.5 font-semibold underline underline-offset-4"
+        >
+          {label}
+          <ArrowRightIcon aria-hidden="true" className="size-4 shrink-0" />
+        </Link>
+      ))}
+    </p>
+  ) : null
+
 // Module shell: h2 + lead, labelled for assistive tech
 export function Section({ id, title, lead, owner, children }: Props) {
   const headingId = `${id}-title`
@@ -47,20 +63,7 @@ export function Section({ id, title, lead, owner, children }: Props) {
         </span>
       </h2>
       {lead && <p className="mt-2 text-lg text-muted-foreground">{lead}</p>}
-      {owner && owner.others.length > 0 && (
-        <p className="mt-1 flex flex-wrap gap-x-6">
-          {owner.others.map(({ label, href }) => (
-            <Link
-              key={href}
-              href={href}
-              className="inline-flex min-h-11 items-center gap-1.5 font-semibold underline underline-offset-4"
-            >
-              {label}
-              <ArrowRightIcon aria-hidden="true" className="size-4 shrink-0" />
-            </Link>
-          ))}
-        </p>
-      )}
+      <OtherOwners owner={owner} />
       <div className="mt-6">{children}</div>
     </section>
   )

@@ -6,7 +6,6 @@ import {
   IdCardIcon,
   type LucideIcon,
   MessageSquareIcon,
-  PhoneIcon,
   SmartphoneIcon,
   StoreIcon,
   TicketIcon,
@@ -23,13 +22,16 @@ import { cn } from '@/lib/utils'
 import type { purchaseMethodTypes } from '@/content/enums'
 import type { OperatorView, PurchaseMethodView } from '@/content'
 
-import { anchorTarget, Section, type SectionOwner } from './Section'
+import { PhoneLink } from './OperatorHeader'
+import { anchorTarget, OtherOwners, Section, type SectionOwner } from './Section'
 import { hasContact } from './sections'
 
 type Props = {
   methods: PurchaseMethodView[]
   operator: OperatorView
   owner?: SectionOwner
+  // The same for the help card, which is one operator's phone number
+  helpOwner?: SectionOwner
 }
 
 type Steps = PurchaseMethodView['flows'][number]['steps']
@@ -76,7 +78,7 @@ function StepList({ steps }: { steps: Steps }) {
       {steps.map((step, index) => (
         <li
           key={index}
-          className="relative grid grid-cols-[2rem_1fr] items-start gap-3 text-lg not-last:before:absolute not-last:before:top-8 not-last:before:-bottom-4 not-last:before:left-3.5 not-last:before:w-1 not-last:before:bg-foreground"
+          className="relative grid grid-cols-[2rem_minmax(0,1fr)] items-start gap-3 text-lg not-last:before:absolute not-last:before:top-8 not-last:before:-bottom-4 not-last:before:left-3.5 not-last:before:w-1 not-last:before:bg-foreground"
         >
           <span
             aria-hidden="true"
@@ -89,7 +91,7 @@ function StepList({ steps }: { steps: Steps }) {
           >
             {index + 1}
           </span>
-          <span>
+          <span className="min-w-0 wrap-anywhere">
             <StepText text={step.text} links={step.links} />
           </span>
         </li>
@@ -133,13 +135,13 @@ async function PhotoList({ photos }: { photos: Photos }) {
 const hasValidateStep = (method: PurchaseMethodView) =>
   method.flows.some((flow) => flow.steps.some((step) => step.kind === 'validate'))
 
-const panel = 'grid content-start gap-4 p-4 sm:p-6'
+const panel = 'grid grid-cols-1 content-start gap-4 p-4 sm:p-6'
 const panelHeading = 'text-sm font-semibold tracking-wide uppercase'
-const chip = 'h-auto rounded-md px-2.5 text-[0.8125rem] font-semibold'
+const chip = 'h-auto max-w-full rounded-md px-2.5 text-[0.8125rem] font-semibold whitespace-normal'
 
 // Each method expands in place (independent rows, first open); instructions sit right under it. The whole row is the
 // button. Closed instructions stay in the HTML (`hiddenUntilFound`), so search engines and Ctrl+F reach them
-export async function PurchaseMethods({ methods, operator, owner }: Props) {
+export async function PurchaseMethods({ methods, operator, owner, helpOwner }: Props) {
   const t = await getTranslations('PurchaseMethods')
   const contactName = operator.shortName || operator.name
 
@@ -148,23 +150,24 @@ export async function PurchaseMethods({ methods, operator, owner }: Props) {
       {!methods.length ? (
         <p className="text-muted-foreground">{t('empty')}</p>
       ) : (
-        <div className="grid gap-3">
+        <div className="grid grid-cols-1 gap-3">
           {methods.map((method, index) => {
             const Icon = icons[method.type]
             const { flows } = method
 
             return (
-              <Card key={index} className="gap-0 py-0">
+              <Card key={index} className="@container gap-0 py-0">
                 <Collapsible defaultOpen={index === 0}>
                   <h3>
-                    <CollapsibleTrigger className="group flex min-h-19 w-full items-center gap-3 bg-highlight px-4 py-3.5 text-left transition-colors hover:bg-highlight-hover data-panel-open:border-b-2 sm:gap-4 sm:px-5">
+                    <CollapsibleTrigger className="group flex min-h-19 w-full items-center gap-3 bg-highlight px-4 py-3.5 text-left transition-colors hover:bg-highlight-hover data-panel-open:border-b-2 sm:gap-4 sm:px-5 @max-[13rem]:flex-wrap @max-[13rem]:justify-between">
                       <span
                         className="grid size-11 shrink-0 place-items-center rounded-lg bg-primary text-primary-foreground ring-2 ring-border ring-inset"
                         aria-hidden="true"
                       >
                         <Icon className="size-5" />
                       </span>
-                      <span className="grid min-w-0 flex-1 justify-items-start gap-0.5">
+                      {/* With very large text it stands below the icon and the button, so that nothing is cut */}
+                      <span className="grid min-w-0 flex-1 justify-items-start gap-0.5 wrap-anywhere @max-[13rem]:order-last @max-[13rem]:basis-full">
                         <span className="text-lg leading-snug font-semibold">
                           {method.title ||
                             t(method.app ? `app.${method.app}` : `type.${method.type}`)}
@@ -215,11 +218,11 @@ export async function PurchaseMethods({ methods, operator, owner }: Props) {
                         a yellow side panel; 2px black seams between */}
                     <div
                       className={cn(
-                        'grid gap-0.5 bg-foreground',
+                        'grid grid-cols-1 gap-0.5 bg-foreground',
                         method.photos.length > 0 && 'lg:grid-cols-[3fr_2fr]',
                       )}
                     >
-                      <div className="grid gap-0.5">
+                      <div className="grid grid-cols-1 gap-0.5">
                         {flows.length > 1 && (
                           <p className="bg-card px-4 py-3 font-semibold sm:px-6">
                             {t('variants', { count: flows.length })}
@@ -227,7 +230,7 @@ export async function PurchaseMethods({ methods, operator, owner }: Props) {
                         )}
                         <div
                           className={cn(
-                            'grid gap-0.5',
+                            'grid grid-cols-1 gap-0.5',
                             flows.length > 1 && 'md:grid-cols-2',
                             flows.length === 3 && 'lg:grid-cols-3',
                           )}
@@ -285,7 +288,13 @@ export async function PurchaseMethods({ methods, operator, owner }: Props) {
           tabIndex={-1}
           className={cn('mt-6 gap-3 bg-highlight px-4 py-5 text-base sm:px-6', anchorTarget)}
         >
-          <h3 className="text-lg font-semibold">{t('helpTitle')}</h3>
+          <div>
+            <h3 className="text-lg font-semibold">
+              {t('helpTitle')}
+              {helpOwner && <span className="block font-bold">{helpOwner.name}</span>}
+            </h3>
+            <OtherOwners owner={helpOwner} />
+          </div>
           <dl className="grid gap-x-8 gap-y-4 md:grid-cols-[auto_1fr]">
             {operator.hotline && (
               <div>
@@ -293,13 +302,7 @@ export async function PurchaseMethods({ methods, operator, owner }: Props) {
                   {t('hotline', { operator: contactName })}
                 </dt>
                 <dd>
-                  <a
-                    href={`tel:${operator.hotline.replace(/\s+/g, '')}`}
-                    className="inline-flex min-h-11 items-center gap-2 text-xl font-bold underline underline-offset-4"
-                  >
-                    <PhoneIcon aria-hidden="true" className="size-5" />
-                    {operator.hotline}
-                  </a>
+                  <PhoneLink number={operator.hotline} />
                 </dd>
               </div>
             )}

@@ -31,6 +31,8 @@ type Props = {
   luggage: LuggageView[]
   rulesNote?: string | null
   rulesUrl?: string | null
+  // The operator's list of who may travel reduced or free; without it the regulations have to do
+  concessionsUrl?: string | null
   currency: string
   owner?: SectionOwner
 }
@@ -56,9 +58,11 @@ export async function TicketTabs({
   luggage,
   rulesNote,
   rulesUrl,
+  concessionsUrl,
   currency,
   owner,
 }: Props) {
+  const entitledUrl = concessionsUrl || rulesUrl
   const t = await getTranslations('TicketTabs')
   const tCommon = await getTranslations('Common')
   const format = await getFormatter()
@@ -412,13 +416,13 @@ export async function TicketTabs({
       ) : (
         <Tabs defaultValue={tabs[0]} className="gap-5">
           {tickets.some((ticket) => ticket.priceReduced != null) && (
-            <p className="-mt-2 max-w-[68ch] text-sm">
+            <p className="-mt-2 max-w-[68ch]">
               {t('reducedHint')}{' '}
-              {rulesUrl &&
-                t.rich('reducedCheck', {
+              {entitledUrl &&
+                t.rich(concessionsUrl ? 'reducedList' : 'reducedCheck', {
                   link: (chunks) => (
                     <a
-                      href={rulesUrl}
+                      href={entitledUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="font-semibold underline underline-offset-3"

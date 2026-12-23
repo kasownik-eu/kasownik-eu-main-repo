@@ -128,6 +128,20 @@ export const groupTickets = (tickets: TicketView[]): TicketGroup[] =>
 export const stubId = (category: TicketView['category'], index: number) =>
   `validate-${category}-${index + 1}`
 
+// "Reduced" says nothing about how much. Said as "half price" only when it is that for every single ticket
+export const reducedIsHalf = (tickets: TicketView[]) => {
+  const priced = tickets.filter(
+    ({ category, priceNormal }) => category === 'single' && priceNormal != null,
+  )
+  return (
+    priced.length > 0 &&
+    priced.every(
+      ({ priceNormal, priceReduced }) =>
+        priceReduced != null && Math.abs(priceReduced * 2 - priceNormal!) < 0.005,
+    )
+  )
+}
+
 const QUICK = 3
 
 // The first tickets of the price list, for the summary at the top of the page: single rides whose price is one number.

@@ -89,10 +89,11 @@
     "factVerified": "Verified",
     "unknown": "—",
     "zonesUnknown": "not described yet",
-    "zonesSingle": "one, the price does not depend on the zone"
+    "zonesSingle": "one, the price does not depend on the zone",
+    "factHotline": "{operator} helpline"
   },
   "CityOperators": {
-    "chooser": "Operators in this city. Choose whose vehicle you are taking",
+    "chooser": "Whose line is it? Choose the operator:",
     "separate": "Each operator here has its own tickets: one operator's ticket is not valid with another.",
     "ownTickets": "Each operator here has its own price list.",
     "checkVehicle": "Check whose vehicle it is before you buy.",
@@ -104,8 +105,9 @@
     "linesHere": "Lines in this city",
     "mutual": {
       "valid": "Tickets of both operators are valid with each other.",
-      "partial": "The two operators share some of their tickets."
-    }
+      "partial": "A ticket of one operator is not valid everywhere with the other."
+    },
+    "otherLines": "all other city lines"
   },
   "QuickAnswer": {
     "tickets": "Single tickets",
@@ -115,7 +117,13 @@
     "howToBuy": "How to buy, step by step",
     "validation": "How to validate",
     "depends": "depends on the ticket, see the instructions next to the prices",
-    "howToValidate": "Validating, step by step"
+    "howToValidate": "Validating, step by step",
+    "onBoard": "On board:",
+    "beforeBoarding": "Before boarding:",
+    "boughtOnBoard": {
+      "validated": "it is already validated",
+      "check": "check that it shows the date and time of validation. If not, ask the driver."
+    }
   },
   "SectionNav": {
     "label": "On this page",
@@ -229,11 +237,12 @@
     "reducedCheck": "Check whether you are: <link>operator’s rules</link>.",
     "noteFor": "Applies to the {count} tickets below:",
     "priceInNote": "price in the note",
-    "priceUnknown": "price not known"
+    "priceUnknown": "price not known",
+    "reducedList": "Check whether you do: <link>who travels free or reduced</link>."
   },
   "ZoneInfo": {
     "title": "Zones",
-    "lead": "The ticket price depends on the zones you travel through.",
+    "lead": "Zones show where a ticket is valid. Check the area given next to each ticket.",
     "noteTitle": "Good to know",
     "zone": "Zone",
     "covers": "Covers",
@@ -446,7 +455,10 @@
     "relatedValidity": "Your ticket",
     "rules": "Regulations",
     "quickPrices": "Single tickets (normal price)",
-    "fullContent": "Full price list, buying and zones: {operator}"
+    "fullContent": "Full price list, buying and zones: {operator}",
+    "paymentOnBoard": "Payment on board",
+    "paymentBefore": "Payment before boarding",
+    "concessions": "Who travels reduced or free (the operator’s full list)"
   },
   "Game": {
     "title": "Draw a track",
@@ -506,5 +518,11 @@
         }
       }
     }
+  },
+  "Seniors": {
+    "title": "Pensioners and seniors",
+    "free": "<b>{who}: free.</b> Take {document}.",
+    "reduced": "<b>{who}: reduced ticket.</b> Take {document}.",
+    "reducedHalf": "<b>{who}: reduced ticket at half price.</b> Take {document}."
   }
 }

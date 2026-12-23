@@ -1,6 +1,7 @@
 import { z } from 'zod'
 
 import {
+  concessionFares,
   channelKinds,
   dictionaryParams,
   accessKinds,
@@ -87,6 +88,10 @@ export const operatorFile = z.strictObject({
   zoneCount: z.number().int().nonnegative().nullish(),
   currency: z.string().nullish(),
   paymentInfo: optionalText,
+  // What works once the doors are closed (the reader's label is "On board"): the devices, the driver, and what is not
+  // accepted there. With it `paymentInfo` lists only the ways to pay before boarding: a traveller who reads "cash" and
+  // boards a vehicle that takes none rides without a ticket
+  paymentOnBoard: optionalText,
   hotline: z.string().nullish(),
   servicePoint: optionalText,
   verifiedAt: z.iso.date().nullish(),
@@ -269,6 +274,25 @@ export const ticketsFile = z.strictObject({
         whereToBuy: optionalText,
       }),
     )
+    .nullish(),
+  // Who rides cheaper. A reduced price alone says "for those entitled" and leaves the reader guessing
+  concessions: z
+    .strictObject({
+      // The operator's own list of who may travel free or reduced, and with which document
+      url: z.url(),
+      // Older people: one row per rule, as the operator words it (an age, or a pension plus a card)
+      seniors: z
+        .array(
+          z.strictObject({
+            who: localizedText,
+            fare: z.enum(concessionFares),
+            // What to carry, in the accusative after "take"
+            document: localizedText,
+          }),
+        )
+        .min(1)
+        .max(4),
+    })
     .nullish(),
   rulesNote: optionalText,
   rulesUrl: url,

@@ -51,6 +51,22 @@ export const ticketExchange = (
   }
 }
 
+// More lines than this would push the prices off the first screen of a phone: they go to the operator's facts
+export const LINES_IN_CHOOSER = 8
+
+// What the chooser says about an operator's lines, because the number on the front is all a traveller sees of a vehicle:
+// - its own list, when it is short,
+// - 'others' when every other operator of the city has a complete list: a number that is on none of them is this one's,
+// - null: we do not know, and nothing is said
+export const chooserLines = (
+  operator: string,
+  city: Pick<CityView, 'operators' | 'lines'>,
+): string[] | 'others' | null => {
+  const own = city.lines[operator]
+  if (own && own.length <= LINES_IN_CHOOSER) return own
+  return city.operators.every((slug) => slug === operator || city.lines[slug]) ? 'others' : null
+}
+
 // `related` is written once per operator, but a city page shows only what concerns the city: not the operators its
 // header already shows, and not one that shares the operator's area somewhere else (GZM meets PKM Jaworzno in Katowice,
 // not in Gliwice)

@@ -15,7 +15,7 @@ import {
 } from '@/components/city'
 import { relatedInCity } from '@/components/city/cityOperators'
 import type { SectionOwner } from '@/components/city/Section'
-import { isShown } from '@/components/city/sections'
+import { hasContact, isShown } from '@/components/city/sections'
 import type { OperatorView } from '@/content'
 import { operatorHref } from '@/i18n/hrefs'
 import { getPathname } from '@/i18n/navigation'
@@ -81,8 +81,16 @@ export async function SectionNavBlock({ ctx, block }: BlockProps<'sectionNav'>) 
       items={[
         ...(shared ? [{ id: OPERATORS_ID, label: t('operators') }] : []),
         ...block.sections
-          .filter((id) => isShown(id, parts))
-          .map((id) => ({ id, label: t(`sections.${id}`) })),
+          // In a shared city every phone number is in the header, under its own operator
+          .filter((id) => isShown(id, parts) && !(shared && id === 'help'))
+          // The sections below the header are one operator's: a passenger of the other must see that before tapping
+          .map((id) => ({
+            id,
+            label:
+              shared && id !== 'related'
+                ? `${ctx.operator.shortName || ctx.operator.displayName}: ${t(`sections.${id}`)}`
+                : t(`sections.${id}`),
+          })),
       ]}
     />
   )
@@ -93,6 +101,7 @@ export const PurchaseMethodsBlock = async ({ ctx }: BlockProps<'purchaseMethods'
     methods={ctx.operator.purchaseMethods}
     operator={ctx.operator}
     owner={await ownerOf(ctx, 'purchase')}
+    helpOwner={await ownerOf(ctx, 'help', (operator) => !hasContact(operator))}
   />
 )
 
@@ -103,6 +112,7 @@ export const TicketsBlock = async ({ ctx }: BlockProps<'tickets'>) => (
     luggage={ctx.operator.luggage}
     rulesNote={ctx.operator.rulesNote}
     rulesUrl={ctx.operator.rulesUrl}
+    concessionsUrl={ctx.operator.concessions?.url}
     currency={ctx.operator.currency}
     owner={await ownerOf(ctx, 'tickets')}
   />

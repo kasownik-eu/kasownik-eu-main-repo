@@ -1,4 +1,4 @@
-import { ExternalLinkIcon } from 'lucide-react'
+import { ExternalLinkIcon, PhoneIcon } from 'lucide-react'
 import { getFormatter, getTranslations } from 'next-intl/server'
 import React from 'react'
 
@@ -99,6 +99,16 @@ export async function OperatorFacts({ operator, column }: FactsProps) {
   const lines = column?.lines ? { ...column.lines, wide: true } : null
   const facts: { label: string; value: React.ReactNode; wide?: boolean }[] = [
     ...(lines ? [lines] : []),
+    // The help card of the page is the first operator's: without this a passenger of another one rings the wrong company
+    ...(column && operator.hotline
+      ? [
+          {
+            label: t('factHotline', { operator: operator.displayName }),
+            value: <PhoneLink number={operator.hotline} />,
+            wide: true,
+          },
+        ]
+      : []),
     modes,
     { label: t('factZones'), value: zones },
     {
@@ -125,13 +135,23 @@ export async function OperatorFacts({ operator, column }: FactsProps) {
             fact.wide && (column ? 'col-span-2' : 'max-lg:col-span-2'),
           )}
         >
-          <dt className="text-[0.8125rem] font-medium text-muted-foreground">{fact.label}</dt>
+          <dt className="text-sm font-medium text-muted-foreground">{fact.label}</dt>
           <dd className="mt-1 font-semibold">{fact.value ?? t('unknown')}</dd>
         </div>
       ))}
     </dl>
   )
 }
+
+export const PhoneLink = ({ number }: { number: string }) => (
+  <a
+    href={`tel:${number.replace(/\s+/g, '')}`}
+    className="inline-flex min-h-11 items-center gap-2 text-xl font-bold underline underline-offset-4"
+  >
+    <PhoneIcon aria-hidden="true" className="size-5" />
+    {number}
+  </a>
+)
 
 export async function OperatorLinks({ operator }: { operator: OperatorView }) {
   const t = await getTranslations('OperatorHeader')

@@ -23,6 +23,7 @@ export const validationOptions = (
     const entry = media.find((item) => item.type === pair.type)
     return {
       type: pair.type,
+      onBoard: pair.onBoard,
       label: entry?.name || nameOf(pair.type),
       action: pair.action,
       when: pair.when,
@@ -52,14 +53,16 @@ export const validationOptions = (
 // wrong for the holders of the other ticket.
 // - Without "when": it is the first thing an exception changes (in the Warsaw metro it is before boarding), and the note
 //   that says so is next to the full steps
-// - Without tickets bought on board: their action says how to buy one
+// - A ticket bought on board: its action says how to buy one, so `onBoard` tells the holder what is left to do
+type ValidationForm = { label: string; action: string | null; onBoard: ValidationOption['onBoard'] }
+
 export const validationSummary = (options: ValidationOption[]) => {
-  const forms = new Map<TicketMediaType, { label: string; action: string | null }>()
-  for (const { type, label, action } of options) {
-    if (type === 'vehicle') continue
+  const forms = new Map<TicketMediaType, ValidationForm>()
+  for (const { type, label, action, onBoard = null } of options) {
+    if (type === 'vehicle' && !onBoard) continue
     const seen = forms.get(type)
-    if (!seen) forms.set(type, { label, action })
-    else if (seen.action !== action) seen.action = null
+    if (!seen) forms.set(type, { label, action, onBoard })
+    else if (seen.action !== action) Object.assign(seen, { action: null, onBoard: null })
   }
   return [...forms.values()]
 }

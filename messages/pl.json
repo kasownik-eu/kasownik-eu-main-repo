@@ -89,10 +89,11 @@
     "factVerified": "Zweryfikowano",
     "unknown": "—",
     "zonesUnknown": "brak opisu",
-    "zonesSingle": "jedna, cena nie zależy od strefy"
+    "zonesSingle": "jedna, cena nie zależy od strefy",
+    "factHotline": "Infolinia {operator}"
   },
   "CityOperators": {
-    "chooser": "Przewoźnicy w tym mieście. Wybierz, czyim pojazdem jedziesz",
+    "chooser": "Czyja to linia? Wybierz przewoźnika:",
     "separate": "Każdy przewoźnik ma tu osobne bilety: bilet jednego jest nieważny u drugiego.",
     "ownTickets": "Każdy przewoźnik ma tu własny cennik.",
     "checkVehicle": "Zanim kupisz, sprawdź, czyj pojazd jedzie.",
@@ -104,8 +105,9 @@
     "linesHere": "Linie w tym mieście",
     "mutual": {
       "valid": "Bilety obu przewoźników są wzajemnie ważne.",
-      "partial": "Bilety obu przewoźników są częściowo wspólne."
-    }
+      "partial": "Bilet jednego przewoźnika nie wszędzie jest ważny u drugiego."
+    },
+    "otherLines": "pozostałe miejskie"
   },
   "QuickAnswer": {
     "tickets": "Bilety jednorazowe",
@@ -115,7 +117,13 @@
     "howToBuy": "Jak kupić krok po kroku",
     "validation": "Jak skasować",
     "depends": "zależy od biletu, instrukcja jest przy cenach",
-    "howToValidate": "Kasowanie krok po kroku"
+    "howToValidate": "Kasowanie krok po kroku",
+    "onBoard": "W pojeździe:",
+    "beforeBoarding": "Zanim wsiądziesz:",
+    "boughtOnBoard": {
+      "validated": "jest już skasowany",
+      "check": "sprawdź, czy jest na nim data i godzina skasowania. Jeśli nie, zapytaj kierowcę."
+    }
   },
   "SectionNav": {
     "label": "Na tej stronie",
@@ -229,11 +237,12 @@
     "reducedCheck": "Sprawdź, czy je masz: <link>przepisy przewoźnika</link>.",
     "noteFor": "Dotyczy {count} biletów poniżej:",
     "priceInNote": "cena w opisie",
-    "priceUnknown": "brak danych o cenie"
+    "priceUnknown": "brak danych o cenie",
+    "reducedList": "Sprawdź, czy je masz: <link>kto jeździ taniej lub za darmo</link>."
   },
   "ZoneInfo": {
     "title": "Strefy",
-    "lead": "Cena biletu zależy od stref, przez które jedziesz.",
+    "lead": "Strefy pokazują, gdzie obowiązuje bilet. Przy każdym bilecie sprawdź, na jakim obszarze jest ważny.",
     "noteTitle": "Ważne",
     "zone": "Strefa",
     "covers": "Obejmuje",
@@ -446,7 +455,10 @@
     "relatedValidity": "Twój bilet",
     "rules": "Regulamin",
     "quickPrices": "Bilety jednorazowe (cena normalna)",
-    "fullContent": "Pełny cennik, kupowanie i strefy: {operator}"
+    "fullContent": "Pełny cennik, kupowanie i strefy: {operator}",
+    "paymentOnBoard": "Płatność w pojeździe",
+    "paymentBefore": "Płatność przed wejściem do pojazdu",
+    "concessions": "Kto jeździ taniej lub za darmo (pełna lista przewoźnika)"
   },
   "Game": {
     "title": "Narysuj tor",
@@ -506,5 +518,11 @@
         }
       }
     }
+  },
+  "Seniors": {
+    "title": "Emeryci i seniorzy",
+    "free": "<b>{who}: bezpłatnie.</b> Weź {document}.",
+    "reduced": "<b>{who}: bilet ulgowy.</b> Weź {document}.",
+    "reducedHalf": "<b>{who}: bilet ulgowy za pół ceny.</b> Weź {document}."
   }
 }

@@ -18,7 +18,8 @@ Texts marked `{pl, en}` are `{ "pl": "…", "en": "…" }`: Polish is required, 
 | `currency` | `PLN` for Polish operators. |
 | `hotline` | Customer information phone number as published on the operator's official contact page, e.g. `+48 52 582 27 44` or `19 115`; `null` if only an email exists. Trusted as published, no evidence quote needed (same for `servicePoint`). |
 | `servicePoint` | `{pl, en}`, the main customer service point: address and opening hours in one line, e.g. `ul. Toruńska 174, pon.–pt. 7:00–18:00` / `174 Toruńska St, Mon–Fri 7:00–18:00`. |
-| `paymentInfo` | `{pl, en}`, short list of accepted ways to pay, e.g. `gotówka, karta, BLIK, aplikacja` / `cash, card, BLIK, app`. |
+| `paymentOnBoard` | `{pl, en}`, how to pay **inside the vehicle**, one or two short sentences: devices and what they take, whether the driver sells tickets, for what (cash, card, exact amount) and which ones. Say "the driver does not sell tickets" or "no cash" only with a sentence of the operator that says so. No prices. Evidence: `paymentOnBoard.pl`. |
+| `paymentInfo` | `{pl, en}`, short list of accepted ways to pay. With `paymentOnBoard` it is shown as "before boarding", so leave out what works only on board: `gotówka lub karta w automatach na przystankach, aplikacja` / `cash or card at ticket machines at stops, the app`. |
 | `logo` | `{ "file": "logo.svg", "alt": { "pl": "Logo ZDMiKP", "en": "ZDMiKP logo" } }`; the file must exist in `images/`. |
 
 ### Writing `pageDescription` for search
@@ -161,6 +162,12 @@ work and add new ones.
   name (`Rower`), `note` limits in a few words, `fee` a number only when the page states a price (leave it out when
   carrying is free), `feeText` for a fee that is not a plain price (`bezpłatnie poza szczytem`), `conditions` the rules
   of exactly that type in at most 2 short sentences. A general rule ("not on seats") belongs only to the `luggage` row.
+- `concessions`: `url` = the operator's own page (or tariff) with the list of who travels reduced or free, not the conduct
+  rules; `seniors` (1-4) = the older traveller's rows only: `who` with the age or the pension (`Emeryci od 60 lat`),
+  `fare` `free | reduced`, `document` in the accusative after "Weź" / "Take" (`legitymację emeryta-rencisty`). Keep the
+  conditions apart exactly as the list does (old-age pensioners from 60 but disability pensioners at any age are two
+  different rows; a limit to residents of a town belongs in `who`). Evidence: `concessions.seniors[i].fare`, the quote
+  holding both the person and the document. No list found = no `concessions`.
 - `rulesNote` (max 2 sentences) and `rulesUrl` (the regulations page).
 - Omit empty fields instead of writing `null`, `""` or `"-"`.
 

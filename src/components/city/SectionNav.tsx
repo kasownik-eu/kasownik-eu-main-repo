@@ -61,7 +61,7 @@ export function SectionNav({ label, items }: Props) {
   return (
     <nav
       aria-label={label}
-      className="sticky top-0 z-30 -mx-4 mb-5 border-b-2 bg-background sm:-mx-6"
+      className="sticky top-0 z-30 -mx-4 mb-3 border-b-2 bg-background sm:-mx-6 sm:mb-5"
     >
       <ul ref={list} className="relative flex items-center overflow-x-auto px-3 py-1 sm:px-5">
         {items.map((item, index) => {

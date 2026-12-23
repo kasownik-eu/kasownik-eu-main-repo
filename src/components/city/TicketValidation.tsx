@@ -28,6 +28,8 @@ import type { TicketMediaType } from '@/content/enums'
 
 export type ValidationOption = {
   type: TicketMediaType
+  // Only for a ticket bought in the vehicle (dictionary pairs)
+  onBoard?: 'validated' | 'check' | null
   label: string
   action: string
   when: string | null

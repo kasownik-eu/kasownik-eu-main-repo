@@ -3,16 +3,16 @@ import { getFormatter, getTranslations } from 'next-intl/server'
 import Link from 'next/link'
 import React from 'react'
 
-import type { OperatorView, TicketView } from '@/content'
+import type { ConcessionsView, OperatorView, TicketView } from '@/content'
 import { cn } from '@/lib/utils'
 
 import { JumpLink } from './JumpLink'
-import { groupTickets, quickTickets, stubId } from './ticketGroups'
+import { groupTickets, quickTickets, reducedIsHalf, stubId } from './ticketGroups'
 import { validationOptions, validationSummary } from './validationOptions'
 
 type Props = { operator: OperatorView }
 
-const heading = 'text-[0.8125rem] font-bold tracking-wider uppercase'
+const heading = 'text-sm font-bold tracking-wider uppercase'
 const more =
   'mt-auto inline-flex min-h-11 items-center gap-1.5 self-start font-semibold underline underline-offset-4'
 
@@ -41,6 +41,30 @@ function More({ to, page, children }: MoreProps) {
   )
 }
 
+type SeniorsProps = { concessions: ConcessionsView; half: boolean; as: 'h3' | 'h4' }
+
+// "Do I pay less?" is the first question of an older traveller, and the answer is not "senior: reduced": it is an age, or
+// a pension and the card that proves it. Next to the prices, because a reduced ticket without the document means a fine
+async function Seniors({ concessions, half, as: Heading }: SeniorsProps) {
+  const t = await getTranslations('Seniors')
+  return (
+    <div className="mt-2.5 border-l-4 border-primary pl-3">
+      <Heading className="font-bold">{t('title')}</Heading>
+      <ul className="mt-0.5 grid gap-1">
+        {concessions.seniors.map(({ who, fare, document }) => (
+          <li key={who} className="text-pretty">
+            {t.rich(fare === 'reduced' && half ? 'reducedHalf' : fare, {
+              who,
+              document,
+              b: (chunks) => <strong>{chunks}</strong>,
+            })}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 // What a traveller at the stop needs, before anything about the company: a few prices, how to pay, how to validate,
 // each with a link to the whole section. The tickets are simply the first ones of the price list: never call them the
 // cheapest or the best, the data does not say that
@@ -52,7 +76,7 @@ export async function QuickAnswer({ operator }: Props) {
   return (
     <div
       className={cn(
-        'grid gap-0.5 border-t-2 bg-foreground',
+        'grid grid-cols-1 gap-0.5 border-t-2 bg-foreground text-base',
         parts.length === 3 && 'md:grid-cols-2 lg:grid-cols-3',
         parts.length === 2 && 'md:grid-cols-2',
       )}
@@ -98,7 +122,7 @@ export async function quickAnswerParts(operator: OperatorView, column?: { page?:
         <>
           <div className="flex flex-wrap items-baseline justify-between gap-x-4">
             <Heading className={heading}>{t('tickets')}</Heading>
-            <p className="text-[0.8125rem] font-medium text-muted-foreground">{t('price')}</p>
+            <p className="text-muted-foreground">{t('price')}</p>
           </div>
           <ul className="mt-1.5">
             {tickets.map((ticket, index) => (
@@ -115,36 +139,61 @@ export async function quickAnswerParts(operator: OperatorView, column?: { page?:
                   </span>
                 </p>
                 {scopes.size > 1 && ticket.scope && (
-                  <p className="text-sm text-muted-foreground">{ticket.scope}</p>
+                  <p className="text-muted-foreground">{ticket.scope}</p>
                 )}
-                {!note && ticket.notes && <p className="mt-0.5 text-sm">{ticket.notes}</p>}
+                {!note && ticket.notes && <p className="mt-0.5">{ticket.notes}</p>}
               </li>
             ))}
           </ul>
-          {note && <p className="mt-1 border-l-4 border-primary pl-3 text-sm">{note}</p>}
+          {note && <p className="mt-1 border-l-4 border-primary pl-3">{note}</p>}
+          {operator.concessions && (
+            <Seniors
+              concessions={operator.concessions}
+              half={reducedIsHalf(operator.tickets)}
+              as={column ? 'h4' : 'h3'}
+            />
+          )}
           <More to="tickets" page={page}>
             {t('allTickets', { count: operator.tickets.length })}
           </More>
         </>
       ) : null,
-    payment: operator.paymentInfo ? (
-      <>
-        <Heading className={heading}>{t('payment')}</Heading>
-        <p className="mt-1.5 text-pretty">{operator.paymentInfo}</p>
-        <More to="purchase" page={page}>
-          {t('howToBuy')}
-        </More>
-      </>
-    ) : null,
+    payment:
+      operator.paymentInfo || operator.paymentOnBoard ? (
+        <>
+          <Heading className={heading}>{t('payment')}</Heading>
+          {operator.paymentOnBoard ? (
+            <dl className="mt-1.5 grid gap-1.5 text-pretty">
+              <div>
+                <dt className="inline font-semibold">{t('onBoard')} </dt>
+                <dd className="inline">{operator.paymentOnBoard}</dd>
+              </div>
+              {operator.paymentInfo && (
+                <div>
+                  <dt className="inline font-semibold">{t('beforeBoarding')} </dt>
+                  <dd className="inline">{operator.paymentInfo}</dd>
+                </div>
+              )}
+            </dl>
+          ) : (
+            <p className="mt-1.5 text-pretty">{operator.paymentInfo}</p>
+          )}
+          <More to="purchase" page={page}>
+            {t('howToBuy')}
+          </More>
+        </>
+      ) : null,
     validation:
       forms.length > 0 ? (
         <>
           <Heading className={heading}>{t('validation')}</Heading>
           <dl className="mt-1.5 grid gap-1">
-            {forms.map(({ label, action }, index) => (
+            {forms.map(({ label, action, onBoard }, index) => (
               <div key={index}>
                 <dt className="inline font-semibold">{label}: </dt>
-                <dd className="inline">{action ?? t('depends')}</dd>
+                <dd className="inline">
+                  {onBoard ? t(`boughtOnBoard.${onBoard}`) : (action ?? t('depends'))}
+                </dd>
               </div>
             ))}
           </dl>

@@ -109,9 +109,14 @@ export type PurchaseMethodView = Omit<
   onBoard: boolean
   photos: { image: MediaView; caption: string; alt: string | null }[]
 }
+const onBoardKind = (key: string) =>
+  key === 'vehicle-validated' ? 'validated' : key === 'vehicle-check-validation' ? 'check' : null
+
 // How a ride is started with a ticket on one form of it, from the dictionary pair the ticket names
 export type TicketValidationView = {
   type: TicketMediaType
+  // Only for a ticket bought in the vehicle: is it validated at purchase, or must the passenger check that
+  onBoard: 'validated' | 'check' | null
   action: string
   when: string | null
   steps: string[]
@@ -126,6 +131,7 @@ export type TicketMediaView = Omit<
   photo: { image: MediaView; caption: string; alt: string | null } | null
 }
 export type LuggageView = Localized<NonNullable<TicketsFile['luggage']>[number]>
+export type ConcessionsView = Localized<NonNullable<TicketsFile['concessions']>>
 export type ZonesView = Localized<ZonesFile>
 export type ZonesEnabledView = Extract<ZonesView, { enabled: true }>
 export type RelatedView = Omit<
@@ -147,6 +153,7 @@ export type OperatorView = OperatorSummary & {
   zoneCount: number | null
   currency: string
   paymentInfo: string | null
+  paymentOnBoard: string | null
   hotline: string | null
   servicePoint: string | null
   verifiedAt: string | null
@@ -155,6 +162,7 @@ export type OperatorView = OperatorSummary & {
   // How a ride is started with each form of ticket
   ticketMedia: TicketMediaView[]
   luggage: LuggageView[]
+  concessions: ConcessionsView | null
   rulesNote: string | null
   rulesUrl: string | null
   zones: ZonesView | null
@@ -292,7 +300,9 @@ const purchaseMethods = (operator: RawOperator, locale: Locale): PurchaseMethodV
           ? [{ titles: [], steps: localize(steps, locale) }]
           : [],
       app: bothApps ? appOf(method) : null,
-      onBoard: channels.length > 0 && channels.every((channel) => ON_BOARD.has(channel.channel)),
+      onBoard: channels.length
+        ? channels.every((channel) => ON_BOARD.has(channel.channel))
+        : method.type === 'driver',
       photos: (photos ?? []).map((photo) => ({
         image: media(operator, photo.image, locale)!,
         caption: pickLocale(photo.caption, locale),
@@ -318,6 +328,7 @@ const view = (operator: RawOperator, locale: Locale): OperatorView => {
     zoneCount: info.zoneCount ?? null,
     currency: info.currency || 'PLN',
     paymentInfo: text(info.paymentInfo, locale),
+    paymentOnBoard: text(info.paymentOnBoard, locale),
     hotline: info.hotline ?? null,
     servicePoint: text(info.servicePoint, locale),
     verifiedAt: info.verifiedAt ?? null,
@@ -327,7 +338,9 @@ const view = (operator: RawOperator, locale: Locale): OperatorView => {
       validation: (ticket.pairs ?? []).flatMap((key) => {
         const pair = pairs.get(key)
         const resolved = pair && resolvePair(pair, pairs, locale)
-        return pair && resolved ? [{ type: pair.medium, ...resolved }] : []
+        return pair && resolved
+          ? [{ type: pair.medium, onBoard: onBoardKind(pair.basedOn ?? pair.key), ...resolved }]
+          : []
       }),
     })),
     ticketMedia: (tickets?.media ?? []).map(({ photo, ...item }) => ({
@@ -341,6 +354,7 @@ const view = (operator: RawOperator, locale: Locale): OperatorView => {
         : null,
     })),
     luggage: localize(tickets?.luggage ?? [], locale),
+    concessions: tickets?.concessions ? localize(tickets.concessions, locale) : null,
     rulesNote: text(tickets?.rulesNote, locale),
     rulesUrl: tickets?.rulesUrl ?? null,
     zones: zones ? localize(zones, locale) : null,

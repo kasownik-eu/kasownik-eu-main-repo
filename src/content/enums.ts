@@ -10,6 +10,9 @@ export const logoBackgrounds = ['light', 'dark'] as const
 
 export const ticketCategories = ['single', 'short', 'long', 'other'] as const
 
+// What someone entitled to a concession pays (tickets.json `concessions`)
+export const concessionFares = ['free', 'reduced'] as const
+
 // What a luggage row is about (rules for carrying it); a closed list, so a row is always one of these kinds
 export const luggageTypes = ['luggage', 'bike', 'pet', 'stroller', 'other'] as const
 

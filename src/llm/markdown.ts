@@ -11,8 +11,8 @@ import type {
   ZonesView,
 } from '@/content'
 import type { Locale } from '@/i18n/routing'
-import { relatedInCity, ticketExchange } from '@/components/city/cityOperators'
-import { quickTickets } from '@/components/city/ticketGroups'
+import { chooserLines, relatedInCity, ticketExchange } from '@/components/city/cityOperators'
+import { quickTickets, reducedIsHalf } from '@/components/city/ticketGroups'
 
 // Plain-text (Markdown) twins of the city and operator pages, for language models and other agents. Pure functions
 // from the content views to strings: no file access, no React, no next-intl. Every fixed string is in
@@ -351,11 +351,31 @@ export const operatorSections = (
     cities.length > 0 &&
       section(level, m.OperatorPage.servedCities, m.OperatorPage.servedCitiesLead, bullets(cities)),
     purchaseSection(operator, level, m),
+    seniors(operator, level, m),
     ticketsSection(operator, level, m, locale),
     zonesSection(operator.zones, level, m),
     relatedSection(related, level, m, ctx),
     sourcesSection(operator, level, m),
   ].filter((part): part is string => Boolean(part))
+}
+
+// The same rows as under the prices of the page (QuickAnswer)
+const seniors = ({ concessions, tickets }: OperatorView, level: number, m: Messages) => {
+  if (!concessions) return null
+  const reduced = reducedIsHalf(tickets) ? 'reducedHalf' : 'reduced'
+  return section(
+    level,
+    m.Seniors.title,
+    bullets(
+      concessions.seniors.map(({ who, fare, document }) =>
+        fmt(m.Seniors[fare === 'free' ? 'free' : reduced].replace(/<\/?b>/g, '**'), {
+          who,
+          document,
+        }),
+      ),
+    ),
+    link(m.Llm.concessions, concessions.url),
+  )
 }
 
 const facts = (operator: OperatorView, m: Messages, locale: Locale) => {
@@ -366,7 +386,9 @@ const facts = (operator: OperatorView, m: Messages, locale: Locale) => {
       operator.timetableUrl && `${m.Llm.timetable}: ${operator.timetableUrl}`,
       operator.hotline && `${m.Llm.hotline}: ${operator.hotline}`,
       operator.servicePoint && `${m.Llm.servicePoint}: ${cell(operator.servicePoint)}`,
-      operator.paymentInfo && `${m.Llm.payment}: ${cell(operator.paymentInfo)}`,
+      operator.paymentOnBoard && `${m.Llm.paymentOnBoard}: ${cell(operator.paymentOnBoard)}`,
+      operator.paymentInfo &&
+        `${operator.paymentOnBoard ? m.Llm.paymentBefore : m.Llm.payment}: ${cell(operator.paymentInfo)}`,
       `${m.Llm.currency}: ${operator.currency}`,
       operator.transportModes.length &&
         `${m.Llm.modes}: ${operator.transportModes.map(modeName).join(', ')}`,
@@ -434,7 +456,11 @@ const cityOperators = (city: CityView, operators: OperatorView[], m: Messages, c
         const about = [
           operator.transportModes.length > 0 &&
             `${m.OperatorHeader.factNetworkModes}: ${operator.transportModes.map(modeName).join(', ')}`,
-          lines && `${t.linesHere}: ${lines.join(', ')}`,
+          lines
+            ? `${t.linesHere}: ${lines.join(', ')}`
+            : shared &&
+              chooserLines(operator.slug, city) === 'others' &&
+              `${t.linesHere}: ${t.otherLines}`,
         ].filter(Boolean)
         // With several operators and none marked as primary, the order says nothing about them
         const main = !shared || city.primary === operator.slug
@@ -472,6 +498,7 @@ const quickSection = (operator: OperatorView, m: Messages, ctx: Context) => {
       ),
     note,
     facts(operator, m, ctx.locale),
+    seniors(operator, 3, m),
     link(
       fmt(m.Llm.fullContent, { operator: operator.displayName }),
       ctx.links.operator(operator).md,
