@@ -124,7 +124,7 @@ data/
       ztm-gzm/                  # operator; the folder name is its URL slug
         operator.json           # basic info, related operators, source pages
         cities.json             # cities it serves: [{ slug, name, primary? }]
-        purchase.json           # how to buy a ticket and start the ride (one flow of steps)
+        purchase.json           # how to buy a ticket and start the ride (each channel is a flow of its own)
         tickets.json            # tickets, luggage, rules
         zones.json              # fare zones and the diagram drawn from them
         images/                 # logo, validator photos ({ "file": "logo.svg" } in the JSON)

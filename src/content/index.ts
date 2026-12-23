@@ -9,6 +9,7 @@ import {
 } from '@/search/config'
 
 import {
+  type ChannelKind,
   defaultLocale,
   type locales,
   type LogoBackground,
@@ -87,9 +88,24 @@ export type OperatorSummary = {
   cities: CityRef[]
 }
 
-export type PurchaseMethodView = Omit<Localized<PurchaseFile[number]>, 'photos' | 'steps'> & {
-  // Own steps or the dictionary channels' steps (these may carry `links`)
-  steps?: ChannelStep[] | null
+// One complete way through buying a ticket and starting the ride
+export type PurchaseFlowView = {
+  // Titles of the dictionary channels it describes (several when their steps are the same); empty for the method's own
+  // steps
+  titles: string[]
+  steps: ChannelStep[]
+}
+export type PurchaseMethodView = Omit<
+  Localized<PurchaseFile[number]>,
+  'photos' | 'steps' | 'channels' | 'params'
+> & {
+  // One flow per dictionary channel. They are alternatives (a machine at the stop OR on board, one tap OR Start/Stop):
+  // never join them into one numbered list, or a rider would follow two ways to pay one after the other
+  flows: PurchaseFlowView[]
+  // Whose app it is, set only when the operator has both kinds, so two "Mobile app" methods can be told apart
+  app: 'operator' | 'thirdParty' | null
+  // Some of the flows happen inside the vehicle (validator, machine on board, driver)
+  onBoard: boolean
   photos: { image: MediaView; caption: string; alt: string | null }[]
 }
 // How a ride is started with a ticket on one form of it, from the dictionary pair the ticket names
@@ -223,10 +239,67 @@ const summary = (operator: RawOperator, locale: Locale): OperatorSummary => {
   }
 }
 
+const ON_BOARD = new Set<ChannelKind>(['contactless', 'driver', 'machine-vehicle'])
+
+// Channels with word-for-word the same steps (the operator's office and a partner's shop) are one flow with both titles,
+// not two ways to choose from
+const mergeSameFlows = (flows: PurchaseFlowView[]): PurchaseFlowView[] => {
+  const bySteps = new Map<string, PurchaseFlowView>()
+  for (const { titles, steps } of flows) {
+    const key = JSON.stringify(steps)
+    const same = bySteps.get(key)
+    bySteps.set(key, { titles: [...(same?.titles ?? []), ...titles], steps })
+  }
+  return [...bySteps.values()]
+}
+
+const purchaseMethods = (operator: RawOperator, locale: Locale): PurchaseMethodView[] => {
+  const { dictionary } = getCatalog()
+  const byKey = new Map(dictionary.channels.map((entry) => [entry.key, entry]))
+  const channelsOf = (method: PurchaseFile[number]) =>
+    (method.channels ?? []).flatMap((key) => byKey.get(key) ?? [])
+  const appOf = (method: PurchaseFile[number]) => {
+    if (method.type !== 'app') return null
+    const kinds = new Set(channelsOf(method).map((entry) => entry.channel))
+    if (kinds.size !== 1) return null
+    return kinds.has('app-operator')
+      ? 'operator'
+      : kinds.has('app-third-party')
+        ? 'thirdParty'
+        : null
+  }
+  const apps = new Set(operator.purchase.map(appOf))
+  const bothApps = apps.has('operator') && apps.has('thirdParty')
+
+  return operator.purchase.map((method) => {
+    const { photos, steps, channels: _keys, params, ...rest } = method
+    const channels = channelsOf(method)
+    return {
+      ...localize(rest, locale),
+      flows: channels.length
+        ? mergeSameFlows(
+            channels.map((channel) => ({
+              titles: [channel.title[locale]],
+              steps: resolveChannel(channel, params, dictionary.glossary, locale),
+            })),
+          )
+        : steps?.length
+          ? [{ titles: [], steps: localize(steps, locale) }]
+          : [],
+      app: bothApps ? appOf(method) : null,
+      onBoard: channels.some((channel) => ON_BOARD.has(channel.channel)),
+      photos: (photos ?? []).map((photo) => ({
+        image: media(operator, photo.image, locale)!,
+        caption: pickLocale(photo.caption, locale),
+        alt: text(photo.alt, locale),
+      })),
+    }
+  })
+}
+
 const view = (operator: RawOperator, locale: Locale): OperatorView => {
   const { info, tickets, zones } = operator
   const { operators, dictionary } = getCatalog()
-  const channels = new Map(dictionary.channels.map((entry) => [entry.key, entry]))
   const pairs = new Map(dictionary.pairs.map((entry) => [entry.key, entry]))
 
   return {
@@ -243,25 +316,7 @@ const view = (operator: RawOperator, locale: Locale): OperatorView => {
     hotline: info.hotline ?? null,
     servicePoint: text(info.servicePoint, locale),
     verifiedAt: info.verifiedAt ?? null,
-    purchaseMethods: operator.purchase.map(({ photos, ...method }) => ({
-      ...localize(method, locale),
-      // Dictionary channels give the steps; a method with its own `steps` keeps them
-      ...(method.channels?.length
-        ? {
-            steps: method.channels.flatMap((key) => {
-              const channel = channels.get(key)
-              return channel
-                ? resolveChannel(channel, method.params, dictionary.glossary, locale)
-                : []
-            }),
-          }
-        : {}),
-      photos: (photos ?? []).map((photo) => ({
-        image: media(operator, photo.image, locale)!,
-        caption: pickLocale(photo.caption, locale),
-        alt: text(photo.alt, locale),
-      })),
-    })),
+    purchaseMethods: purchaseMethods(operator, locale),
     tickets: (tickets?.tickets ?? []).map((ticket) => ({
       ...localize(ticket, locale),
       validation: (ticket.pairs ?? []).flatMap((key) => {

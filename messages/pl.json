@@ -92,9 +92,10 @@
   },
   "PurchaseMethods": {
     "stepsHeading": "Krok po kroku",
+    "variants": "{count, plural, few {# sposoby do wyboru, każdy działa osobno} other {# sposobów do wyboru, każdy działa osobno}}",
     "photosHeading": "Tak to wygląda",
     "title": "Jak kupić bilet i rozpocząć przejazd",
-    "lead": "Wybierz sposób zakupu i naciśnij „Pokaż instrukcję”. Instrukcja otworzy się pod nim.",
+    "lead": "Wybierz sposób zakupu, a pod nim otworzy się instrukcja.",
     "empty": "Brak informacji o sposobach zakupu.",
     "show": "Pokaż instrukcję",
     "hide": "Ukryj instrukcję",
@@ -108,6 +109,11 @@
       "sms": "Zakup przez SMS",
       "other": "Inny sposób"
     },
+    "app": {
+      "operator": "Aplikacja przewoźnika",
+      "thirdParty": "Inne aplikacje"
+    },
+    "onBoard": "w pojeździe",
     "validationKind": {
       "punch": "kasuj w kasowniku",
       "qr": "zeskanuj kod QR w pojeździe",
@@ -378,6 +384,7 @@
     "operatorContent": "Cennik, kupowanie i strefy: {operator}",
     "unknownPrice": "brak danych",
     "purchaseValidation": "Kasowanie",
+    "purchaseVariants": "To osobne sposoby. Wybierz jeden:",
     "stepBuy": "zakup",
     "stepValidate": "kasowanie",
     "noValidation": "Ten bilet nie wymaga kasowania.",

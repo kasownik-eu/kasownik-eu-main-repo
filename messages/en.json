@@ -92,9 +92,10 @@
   },
   "PurchaseMethods": {
     "stepsHeading": "Step by step",
+    "variants": "{count, plural, other {# ways to choose from, each works on its own}}",
     "photosHeading": "What it looks like",
     "title": "How to buy a ticket and start your ride",
-    "lead": "Choose a way to buy and press “Show instructions”. The instructions open right below it.",
+    "lead": "Choose a way to buy and its instructions open right below.",
     "empty": "No information about ways to buy tickets.",
     "show": "Show instructions",
     "hide": "Hide instructions",
@@ -108,6 +109,11 @@
       "sms": "Buy by SMS",
       "other": "Other way"
     },
+    "app": {
+      "operator": "The operator's app",
+      "thirdParty": "Other apps"
+    },
+    "onBoard": "on board",
     "validationKind": {
       "punch": "validate in the validator",
       "qr": "scan the QR code on board",
@@ -378,6 +384,7 @@
     "operatorContent": "Fares, how to buy and zones: {operator}",
     "unknownPrice": "n/a",
     "purchaseValidation": "Validation",
+    "purchaseVariants": "These are separate ways. Choose one:",
     "stepBuy": "buy",
     "stepValidate": "validate",
     "noValidation": "This ticket does not need validating.",

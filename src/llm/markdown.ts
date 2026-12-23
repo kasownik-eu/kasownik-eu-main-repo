@@ -5,6 +5,7 @@ import type {
   CityView,
   OperatorSummary,
   OperatorView,
+  PurchaseFlowView,
   TicketView,
   ZonesView,
 } from '@/content'
@@ -194,24 +195,30 @@ const ticketsSection = (operator: OperatorView, level: number, m: Messages, loca
 const purchaseSection = (operator: OperatorView, level: number, m: Messages) => {
   const p = m.PurchaseMethods
   const methods = operator.purchaseMethods.map((method) => {
-    const title = method.title || p.type[method.type]
-    const steps = method.steps ?? []
+    const title = method.title || (method.app ? p.app[method.app] : p.type[method.type])
+    const { flows } = method
     const kinds = (method.validation ?? []).map((kind) =>
       kind === 'none' ? method.noValidationText || p.noValidationDefault : p.validationHint[kind],
     )
+    const stepLines = (steps: PurchaseFlowView['steps']) =>
+      numbered(
+        steps.map(
+          (step) =>
+            `[${step.kind === 'buy' ? m.Llm.stepBuy : m.Llm.stepValidate}] ${cell(step.text)}`,
+        ),
+      )
+    const titled = (flow: PurchaseFlowView) =>
+      `**${flow.titles.join(' / ')}**\n\n${stepLines(flow.steps)}`
     return section(
       level + 1,
       title,
       method.subtitle,
-      steps.length > 0 &&
-        numbered(
-          steps.map(
-            (step) =>
-              `[${step.kind === 'buy' ? m.Llm.stepBuy : m.Llm.stepValidate}] ${cell(step.text)}`,
-          ),
-        ),
+      // Several flows are alternatives: each has its own title and its own numbering
+      ...(flows.length > 1
+        ? [m.Llm.purchaseVariants, ...flows.map(titled)]
+        : flows.map((flow) => (flow.titles.length > 1 ? titled(flow) : stepLines(flow.steps)))),
       // Without steps of its own the method only has the short hint of how it is validated
-      !steps.some((step) => step.kind === 'validate') &&
+      !flows.some((flow) => flow.steps.some((step) => step.kind === 'validate')) &&
         kinds.length > 0 &&
         `${m.Llm.purchaseValidation}: ${kinds.join(' ')}`,
     )
