@@ -9,6 +9,10 @@ its commit messages (see "Commit messages" in [README.md](README.md)). Do not ad
 ### Other changes
 
 - **feat**: a city with a main operator is that operator's page, with one plain line about the others and no operator buttons in the shortcuts bar
+- **feat**: show an alpha notice on every page, in the Markdown twins and in llms.txt
+- **feat**: a taller site notice that can be closed for the page on screen
+- **fix**: alpha notice says data may be incomplete, full sentence for Markdown and llms.txt
+- **fix**: the site notice now says Kasownik is a test version
 
 ## 2026-12-23
 
