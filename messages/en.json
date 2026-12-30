@@ -23,9 +23,8 @@
     "alt": "{name} · Kasownik.eu: tickets step by step",
     "siteAlt": "Kasownik.eu — {slogan}"
   },
-  "AlphaNotice": {
-    "text": "Kasownik is in alpha: data may have gaps, check the operator.",
-    "full": "Kasownik is in alpha. Data may be incomplete, so check it on the operator’s website."
+  "TestStageNotice": {
+    "text": "Kasownik is in the testing stage. Data may be incomplete, check with the operator."
   },
   "Common": {
     "opensInNewTab": "(opens in a new tab)"

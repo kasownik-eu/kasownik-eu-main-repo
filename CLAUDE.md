@@ -18,8 +18,8 @@ The site is a static export (`output: 'export'`, HTML in `out/`) built from JSON
 - Write JSON as `JSON.stringify(value, null, 2) + '\n'`; `data/` is in `.prettierignore`.
 - No middleware/proxy, rewrites, route handlers that read the request, or server actions: they don't exist in a static export. Localized URLs are real folders: `src/app/(frontend)/pl/miasta` and `src/app/(frontend)/en/cities` both render `_views/CitiesPage.tsx`; add a route in both locales and in `src/i18n/routing.ts`.
 
-## Alpha notice
-While the site is in alpha every page starts with `src/components/site/AlphaBanner.tsx` (in `LocaleLayout`, so the 404 too), and the Markdown twins, `llms.txt` and `llms-full.txt` repeat it. Texts in `messages/*.json`: `AlphaNotice.text` is the banner (short: one line on a 390 px phone), `AlphaNotice.full` the Markdown and llms.txt.
+## Test stage notice
+While the site is in testing every page starts with `src/components/site/TestStageBanner.tsx` (in `LocaleLayout`, so the 404 too), and the Markdown twins, `llms.txt` and `llms-full.txt` repeat it. One text for all of them: `TestStageNotice.text` in `messages/*.json`. On a 390 px phone it must stay within two tight lines (e2e test: prices on the first screen).
 
 ## Privacy policy
 `/pl/polityka-prywatnosci` is Polish only (a deliberate exception to "a route in both locales"). Text: `legal/polityka-prywatnosci.html`; its `{{NAME}}` placeholders are filled at build time from environment variables (variables of the GitHub environments `develop` and `main`, which the deploy workflows name), with example defaults in `src/legal/privacyPolicy.ts`. A new placeholder needs a default there, a line in both deploy workflows and in `.env.example`. Linked from `SiteFooter`.
