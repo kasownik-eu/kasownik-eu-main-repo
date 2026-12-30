@@ -23,6 +23,10 @@
     "alt": "{name} · Kasownik.eu: tickets step by step",
     "siteAlt": "Kasownik.eu — {slogan}"
   },
+  "TestStageNotice": {
+    "text": "Kasownik is in the testing stage. Data may be incomplete, check with the operator.",
+    "close": "Close the notice"
+  },
   "Common": {
     "opensInNewTab": "(opens in a new tab)"
   },

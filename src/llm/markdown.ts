@@ -51,6 +51,9 @@ const cell = (value: string | number | null | undefined) =>
 
 const link = (label: string, url: string) => `[${label}](${url})`
 
+// The banner of every page, in front of everything an agent might quote
+const testNotice = (m: Messages) => `> ${m.TestStageNotice.text}`
+
 const section = (level: number, title: string, ...body: (string | null | false | undefined)[]) =>
   [`${'#'.repeat(level)} ${title}`, ...body.filter((part): part is string => Boolean(part))].join(
     '\n\n',
@@ -460,6 +463,7 @@ export const operatorMarkdown = (
   const m = MESSAGES[ctx.locale]
   return [
     `# ${operator.displayName}${operator.name !== operator.displayName ? ` — ${operator.name}` : ''}`,
+    testNotice(m),
     operator.sampleData && `> ${m.Llm.sampleWarning}`,
     operator.description,
     pageLinks(ctx.links.operator(operator), otherLanguage, m),
@@ -593,6 +597,7 @@ export const cityMarkdown = (
     : null
   return [
     `# ${city.name}`,
+    testNotice(m),
     operators.some((operator) => operator.sampleData) && `> ${m.Llm.sampleWarning}`,
     pageLinks(ctx.links.city(city), otherLanguage, m),
     bullets(
@@ -638,6 +643,7 @@ export const llmsTxt = (input: {
   const parts = [
     '# Kasownik.eu',
     `> ${MESSAGES.en.Llm.siteSummary}\n> ${MESSAGES.pl.Llm.siteSummary}`,
+    `${MESSAGES.en.TestStageNotice.text}\n\n${MESSAGES.pl.TestStageNotice.text}`,
     `${MESSAGES.en.Llm.disclaimer}\n\n${MESSAGES.pl.Llm.disclaimer}`,
     // how to read the site as an agent: plain paragraphs, the llms.txt format allows no heading before the link sections
     ...(['en', 'pl'] as const).map(
@@ -690,6 +696,7 @@ export const fullMarkdown = (
   return [
     `# Kasownik.eu (${locale})`,
     `> ${m.Llm.siteSummary}`,
+    testNotice(m),
     m.Llm.disclaimer,
     section(
       2,
