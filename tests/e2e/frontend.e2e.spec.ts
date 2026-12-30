@@ -53,6 +53,21 @@ test.describe('Frontend', () => {
     await expect(page.locator('h1').first()).toHaveText('Katowice')
   })
 
+  test('the test stage notice closes for the page on screen only', async ({ page }) => {
+    await page.goto('http://localhost:3000/pl/')
+    const notice = page.getByRole('note').filter({ hasText: 'wersja testowa' })
+    const close = page.getByRole('button', { name: 'Zamknij komunikat' })
+    await close.click()
+    await expect(notice).toHaveCount(0)
+    // A link inside the site, so the layout stays mounted: page.goto would hide a banner that stays closed
+    await page.getByRole('banner').getByRole('button', { name: 'Miasta' }).click()
+    await expect(page).toHaveURL(/\/pl\/miasta\/$/)
+    await expect(notice).toBeVisible()
+    await close.click()
+    await page.reload()
+    await expect(notice).toBeVisible()
+  })
+
   // A phone with the browser's own bars on the screen
   const phone = { width: 390, height: 664 }
 
@@ -99,7 +114,9 @@ test.describe('Frontend', () => {
     const ztm = page.getByRole('region', { name: 'ZTM Gdańsk', exact: true })
     await expect(zkm.getByRole('link').first()).toContainText('Linie: pozostałe miejskie')
     await expect(ztm.getByRole('link').first()).toContainText('Linie: 117 122 143')
-    // The first price of both, on the first screen
+    // The first price on the first screen even under the notice of the test stage, that of both once it is closed
+    await expect(zkm.getByText('4,80 zł').first()).toBeInViewport({ ratio: 1 })
+    await page.getByRole('button', { name: 'Zamknij komunikat' }).click()
     for (const operator of [zkm, ztm])
       await expect(operator.getByText('4,80 zł').first()).toBeInViewport({ ratio: 1 })
     await expect(page.locator('main [aria-current="true"]')).toHaveCount(0)

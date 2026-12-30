@@ -24,7 +24,8 @@
     "siteAlt": "Kasownik.eu — {slogan}"
   },
   "TestStageNotice": {
-    "text": "Kasownik – wersja testowa. Dane mogą być niekompletne, sprawdź u przewoźnika."
+    "text": "Kasownik – wersja testowa. Dane mogą być niekompletne, sprawdź u przewoźnika.",
+    "close": "Zamknij komunikat"
   },
   "Common": {
     "opensInNewTab": "(otwiera się w nowej karcie)"
