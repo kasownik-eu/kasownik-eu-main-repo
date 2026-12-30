@@ -71,10 +71,7 @@ export function RenderTemplate({ template, ctx }: Props) {
     </>
   )
   return operators ? (
-    <OperatorChoice
-      operators={operators.map(({ slug }) => slug)}
-      main={ctx.page === 'city' && ctx.city.primary !== null}
-    >
+    <OperatorChoice operators={operators.map(({ slug }) => slug)}>
       {page}
       <noscript>
         <style>{SHOW_EVERY_OPERATOR}</style>

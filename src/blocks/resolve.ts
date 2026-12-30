@@ -10,7 +10,7 @@ const resolveBlocks = (blocks: Block[], ctx: PageContext): Block[] =>
 export const resolveSlot = (template: Template, slot: TemplateSlot, ctx: PageContext): Block[] =>
   resolveBlocks(template[slot] ?? [], ctx)
 
-// All operators of a city several of them run in, null on every other page
+// All operators that share the page of a city, null on every other page, also in a city with a main operator
 export const cityOperators = (ctx: PageContext) =>
   ctx.page === 'city' && ctx.sameCity.length ? [ctx.operator, ...ctx.sameCity] : null
 
@@ -18,7 +18,7 @@ type OperatorPart = { operator: string; ctx: PageContext<'city'>; blocks: Block[
 // Blocks of the page itself (`null`), or the same run of blocks once for every operator of the city
 export type SlotPart = { blocks: Block[]; operators: null } | { operators: OperatorPart[] }
 
-// In a city several operators run in, consecutive `perOperator` blocks become one part per operator, each with a context
+// Where several operators share a city's page, consecutive `perOperator` blocks become one part per operator, each with a context
 // of its own: `operator` is the one the part is about and `sameCity` the others
 export const slotParts = (
   template: Template,

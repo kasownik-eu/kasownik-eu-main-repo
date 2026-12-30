@@ -12,7 +12,7 @@ import {
   TicketTabs,
   ZoneInfo,
 } from '@/components/city'
-import { relatedInCity } from '@/components/city/cityOperators'
+import { otherOperators, relatedInCity } from '@/components/city/cityOperators'
 import type { SectionOwner } from '@/components/city/Section'
 import {
   anchorOf,
@@ -51,7 +51,7 @@ const relatedOf = (ctx: OperatorContext) =>
 const suffixOf = (ctx: OperatorContext) =>
   ctx.page === 'city' ? anchorSuffix(ctx.operator.slug, ctx.city) : undefined
 
-// Only where several operators run: with one there is nobody to mix it up with
+// Only where operators share the page: on the page of one there is nobody to mix it up with
 const ownerOf = async (
   ctx: OperatorContext,
   id: SectionId,
@@ -71,7 +71,7 @@ const ownerOf = async (
   }
 }
 
-// On a city page the city is the heading, and all its operators share it
+// On a city page the city is the heading. The operators share it where none is the main one
 export const OperatorHeaderBlock = ({ ctx }: BlockProps<'operatorHeader'>) =>
   ctx.page !== 'city' ? (
     <OperatorHeader operator={ctx.operator} />
@@ -82,7 +82,11 @@ export const OperatorHeaderBlock = ({ ctx }: BlockProps<'operatorHeader'>) =>
       pageOf={(operator) => pageOf(operator, ctx.locale)}
     />
   ) : (
-    <OperatorHeader operator={ctx.operator} city={ctx.city.name} />
+    <OperatorHeader
+      operator={ctx.operator}
+      city={ctx.city.name}
+      others={otherOperators([ctx.operator, ...ctx.others], ctx.city)}
+    />
   )
 
 export async function SectionNavBlock({ ctx, block }: BlockProps<'sectionNav'>) {
@@ -158,13 +162,17 @@ export const ServedCitiesBlock = ({ ctx }: BlockProps<'servedCities'>) => {
   return (
     <ServedCities
       cities={cities.map((city) => {
-        const operators = sharedCities[city.id]?.operators ?? []
+        const { operators = [], primary } = sharedCities[city.id] ?? {}
         const page = pathOf(cityHref(city.params), ctx.locale)
         return {
           ...city,
           others: operators.flatMap((other) => (other.slug === slug ? [] : other.displayName)),
-          // A shared city's page may start with another operator, but this reader comes from this one
-          href: operators.length && operators[0].slug !== slug ? `${page}#${columnId(slug)}` : page,
+          // A shared page starts with another operator, but this reader comes from this one. The page of a city with a
+          // main operator has only that one
+          href:
+            operators.length && !primary && operators[0].slug !== slug
+              ? `${page}#${columnId(slug)}`
+              : page,
         }
       })}
       suffix={suffixOf(ctx)}
@@ -172,7 +180,7 @@ export const ServedCitiesBlock = ({ ctx }: BlockProps<'servedCities'>) => {
   )
 }
 
-// On a city page without the city's other operators: its header shows them
+// On a city page without the city's other operators: its header names them
 export const RelatedOperatorsBlock = ({ ctx, block }: BlockProps<'relatedOperators'>) => (
   <RelatedOperators related={relatedOf(ctx)} visible={block.visible} suffix={suffixOf(ctx)} />
 )

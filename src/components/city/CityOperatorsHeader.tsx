@@ -8,20 +8,14 @@ import { Card } from '@/components/ui/card'
 import type { CityView, OperatorView } from '@/content'
 import { cn } from '@/lib/utils'
 
-import {
-  chooserLines,
-  jointLines,
-  LINES_IN_CHOOSER,
-  ticketExchange,
-  ticketRule,
-} from './cityOperators'
+import { chooserLines, jointLines, LINES_IN_CHOOSER, ticketExchange } from './cityOperators'
 import { initials } from './format'
 import { OperatorLink } from './JumpLink'
 import { LineBadges } from './LineBadges'
-import { OperatorColumn, OperatorPanel } from './OperatorChoice'
+import { OperatorColumn } from './OperatorChoice'
 import { OperatorFacts, OperatorLinks } from './OperatorHeader'
 import { OperatorLogo } from './OperatorLogo'
-import { QuickAnswer, quickAnswerParts } from './QuickAnswer'
+import { quickAnswerParts } from './QuickAnswer'
 import { anchorTarget } from './Section'
 import { anchorSuffix, columnId, OPERATORS_ID } from './sections'
 import { quickTickets } from './ticketGroups'
@@ -36,18 +30,6 @@ type Props = {
 
 const chooserId = 'operators-chooser'
 
-// Header of a city where several operators run. Buying the wrong one's ticket is the expensive mistake here, but the
-// question is not the same in every city (cityOperators.ts), so there are two headers. Both also decide whose sections
-// follow below (OperatorChoice)
-export function CityOperatorsHeader(props: Props) {
-  const Answers = props.city.primary ? MainOperator : EqualOperators
-  return (
-    <Card id={OPERATORS_ID} tabIndex={-1} className={cn('gap-0 py-0 text-base', anchorTarget)}>
-      <Answers {...props} />
-    </Card>
-  )
-}
-
 const CityName = ({ children, className }: { children: string; className?: string }) => (
   <h1
     className={cn(
@@ -58,128 +40,6 @@ const CityName = ({ children, className }: { children: string; className?: strin
     {children}
   </h1>
 )
-
-// The city's main operator is what almost everybody rides with: its answers come at once, as in a city with one operator,
-// and what the others run is an exception above them. The same card for each operator, one on the screen; the others are
-// one tap away and lead back
-function MainOperator({ city, operators, pageOf }: Props) {
-  return (
-    <div className="bg-highlight">
-      <CityName className="px-4 pt-3 sm:px-6 sm:pt-5">{city.name}</CityName>
-      {operators.map((operator) => (
-        <OperatorPanel key={operator.slug} operator={operator.slug}>
-          <OperatorCard operator={operator} city={city} operators={operators} pageOf={pageOf} />
-        </OperatorPanel>
-      ))}
-    </div>
-  )
-}
-
-async function OperatorCard({
-  operator,
-  city,
-  operators,
-  pageOf,
-}: Props & { operator: OperatorView }) {
-  const t = await getTranslations('CityOperators')
-  const main = city.primary === operator.slug
-  const id = columnId(operator.slug)
-  return (
-    // The city's name stands right above: a link here scrolls to it, not into the middle of it
-    <section
-      id={id}
-      tabIndex={-1}
-      aria-labelledby={`${id}-title`}
-      className={cn(anchorTarget, 'scroll-mt-28 sm:scroll-mt-32')}
-    >
-      <div className="@container px-4 pt-1.5 pb-3 sm:px-6 sm:pt-3 sm:pb-5">
-        <div className="flex items-center gap-3 @max-[13rem]:flex-wrap sm:gap-4">
-          <Logo operator={operator} />
-          <div className="min-w-0 flex-1 @max-[13rem]:basis-full">
-            <h2 id={`${id}-title`} className="text-xl leading-tight font-extrabold sm:text-2xl">
-              {operator.displayName}
-            </h2>
-            {main ? (
-              <p className="text-sm text-muted-foreground sm:text-base">{t('main')}</p>
-            ) : (
-              <Lines operator={operator} city={city} operators={operators} />
-            )}
-          </div>
-        </div>
-      </div>
-
-      <ul className="grid gap-0.5 border-t-2 bg-foreground">
-        {operators
-          .filter(({ slug }) => slug !== operator.slug)
-          .map((other) => (
-            <li key={other.slug} className="@container bg-card">
-              <OtherOperator from={operator} to={other} city={city} operators={operators} />
-            </li>
-          ))}
-      </ul>
-
-      <QuickAnswer operator={operator} column={{ suffix: anchorSuffix(operator.slug, city) }} />
-      <div className="flex flex-col gap-4 border-t-2 bg-card px-4 py-4 sm:px-6">
-        <Facts operator={operator} city={city} pageOf={pageOf} />
-      </div>
-    </section>
-  )
-}
-
-type OtherProps = {
-  from: OperatorView
-  to: OperatorView
-  city: CityView
-  operators: OperatorView[]
-}
-
-// "Lines A, E, J are PKM Jaworzno, and the ticket of ZTM GZM is not valid there": whoever boards one of those needs other
-// prices, which is where the row leads
-async function OtherOperator({ from, to, city, operators }: OtherProps) {
-  const t = await getTranslations('CityOperators')
-  const rule = ticketRule(from, to, city)
-  const joint = jointLines(operators, city)
-  const lines = chooserLines(to.slug, city, joint)
-  // What the other operator says about it. For the main one's ticket the answer alone, to keep the prices on the first
-  // screen: "not valid" on a few lines. Not valid in most vehicles of the city deserves the reason
-  const note = rule?.validity === 'invalid' && city.primary === from.slug ? null : rule?.note
-  return (
-    <OperatorLink
-      operator={to.slug}
-      to={columnId(to.slug)}
-      className="group flex items-center gap-3 px-4 py-2.5 hover:bg-highlight focus-visible:-outline-offset-3 focus-visible:shadow-none sm:gap-4 sm:px-6 @max-[13rem]:flex-wrap"
-    >
-      <Logo operator={to} className="size-11 text-sm sm:size-14 sm:text-base" />
-      <span className="grid min-w-0 flex-1 gap-0.5 leading-snug @max-[13rem]:basis-full">
-        <strong className="leading-snug sm:text-lg">
-          {t.rich(lines === null ? 'runsToo' : lines === 'others' ? 'othersOf' : 'linesOf', {
-            count: lines?.length ?? 0,
-            operator: to.displayName,
-            lines: () => (Array.isArray(lines) ? <LineBadges lines={lines} /> : null),
-            // Looks like a link on a phone, where there is no room for the arrow
-            name: (chunks) => <span className="underline underline-offset-4">{chunks}</span>,
-          })}
-        </strong>
-        {/* A partial rule is told by its note: "partly valid" alone helps nobody */}
-        {(rule?.validity !== 'partial' || !note) && (
-          <span>
-            {t(rule ? `there.${rule.validity}` : 'unknownPair', { from: from.displayName })}
-          </span>
-        )}
-        {note && <span>{note}</span>}
-        {!note && joint.length > 0 && (
-          <span>
-            <LineBadges lines={joint} /> {t('joint')}
-          </span>
-        )}
-      </span>
-      <ArrowRightIcon
-        aria-hidden="true"
-        className="size-6 shrink-0 group-hover:translate-x-0.5 motion-safe:transition-transform max-sm:hidden"
-      />
-    </OperatorLink>
-  )
-}
 
 // Side by side from md (two) or lg (three), to compare them. Below that, and with more operators, a list in which only the
 // chosen one's answers are open (`closed`); a closed one shows its first prices
@@ -208,9 +68,11 @@ const list: Layout = {
   only: '',
 }
 
-// Without a main operator nobody comes first: whose ticket the trip needs, whose vehicle it is (logo, lines), and the
-// same answers for each of them, none marked before the reader chooses one
-async function EqualOperators({ city, operators, pageOf }: Props) {
+// Header of a city several operators run in and none is the main one (cityOperators.ts). Buying the wrong one's ticket is
+// the expensive mistake here and nobody comes first: whose ticket the trip needs, whose vehicle it is (logo, lines), and the
+// same answers for each of them, none marked before the reader chooses one. Also decides whose sections follow below
+// (OperatorChoice)
+export async function CityOperatorsHeader({ city, operators, pageOf }: Props) {
   const t = await getTranslations('CityOperators')
   const layout = layouts[operators.length] ?? list
   const joint = jointLines(operators, city)
@@ -224,7 +86,7 @@ async function EqualOperators({ city, operators, pageOf }: Props) {
   )
 
   return (
-    <>
+    <Card id={OPERATORS_ID} tabIndex={-1} className={cn('gap-0 py-0 text-base', anchorTarget)}>
       <div className="relative isolate overflow-hidden bg-highlight px-4 py-3 sm:px-6 sm:py-5">
         <TicketArt className="w-[min(240px,60%)]" />
         <CityName>{city.name}</CityName>
@@ -304,7 +166,7 @@ async function EqualOperators({ city, operators, pageOf }: Props) {
           </OperatorColumn>
         ))}
       </div>
-    </>
+    </Card>
   )
 }
 

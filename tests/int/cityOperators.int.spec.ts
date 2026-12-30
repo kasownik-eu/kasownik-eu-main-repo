@@ -6,9 +6,11 @@ import type { PageContext } from '@/blocks/types'
 import {
   chooserLines,
   jointLines,
+  otherOperators,
   LINES_IN_CHOOSER,
   relatedInCity,
   sharedAreas,
+  sharesPage,
   ticketExchange,
 } from '@/components/city/cityOperators'
 import { anchorOf, anchorSuffix, sameStop, shortNames } from '@/components/city/sections'
@@ -89,6 +91,28 @@ describe('tickets of the operators of one city', () => {
       unknown: true,
       mutual: null,
     })
+  })
+})
+
+describe('a city with a main operator', () => {
+  it('has a page of that operator alone', () => {
+    expect(sharesPage({ operators: ['a', 'b'], primary: 'a' })).toBe(false)
+    expect(sharesPage({ operators: ['a', 'b'], primary: null })).toBe(true)
+    expect(sharesPage({ operators: ['a'], primary: null })).toBe(false)
+  })
+
+  it('says what its ticket is worth with each other operator, and null when nobody checked', () => {
+    const main = withRows(a, row(b, 'invalid'))
+    const others = otherOperators([main, b, withRows(c, row(a, 'valid'))], {
+      slug: 'katowice',
+      lines: { b: ['1'] },
+    })
+    expect(
+      others.map(({ operator: { slug }, lines, validity }) => [slug, lines, validity]),
+    ).toEqual([
+      ['b', ['1'], 'invalid'],
+      ['c', null, null],
+    ])
   })
 })
 
@@ -211,6 +235,7 @@ describe('an operator’s own page', () => {
   })
   const shared = (lines: Record<string, string[]> = {}) => ({
     operators: ['a', 'b'].map((slug) => ({ slug, displayName: slug.toUpperCase() })),
+    primary: null,
     lines,
   })
   const summary = (areas: ReturnType<typeof sharedAreas>) =>

@@ -6,9 +6,11 @@ import { Button } from '@/components/ui/button'
 import { TicketArt } from '@/components/site/decor'
 import { Card } from '@/components/ui/card'
 import type { OperatorView } from '@/content'
+import { operatorHref } from '@/i18n/hrefs'
+import { Link } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
 
-import { sharedAreas } from './cityOperators'
+import { otherLabel, type OtherOperator, sharedAreas } from './cityOperators'
 import { initials } from './format'
 import { JumpLink } from './JumpLink'
 import { ModeBadges } from './ModeBadges'
@@ -19,10 +21,45 @@ type Props = {
   operator: OperatorView
   // City page: the city the page is about
   city?: string
+  // City page: the other operators that run there
+  others?: OtherOperator[]
+}
+
+// One plain line per operator, on purpose without a logo or prices: the page is the main operator's, and this only keeps
+// a passenger of the other from buying the wrong ticket
+async function OtherOperators({ main, others }: { main: OperatorView; others: OtherOperator[] }) {
+  const t = await getTranslations('CityOperators')
+  const rule = ({ operator, validity, note, joint }: OtherOperator) => {
+    if (validity === null) return t('unknown')
+    if (note) return note
+    const names = { from: main.displayName, to: operator.displayName }
+    const worth = validity === 'valid' ? t('other.valid', names) : t('partial', names)
+    return joint.length ? `${worth} ${t('inCity.joint', { lines: joint.join(', ') })}` : worth
+  }
+  return (
+    <ul data-others="" className="col-span-full grid gap-1 text-sm sm:col-start-2 sm:text-base">
+      {others.map((other) => (
+        <li key={other.operator.slug} className="max-w-[68ch]">
+          <Link
+            href={operatorHref(other.operator.params)}
+            className="inline-block py-1 underline underline-offset-4"
+          >
+            {t(`other.${otherLabel(other.lines)}`, {
+              lines: other.lines?.join(', ') ?? '',
+              operator: other.operator.displayName,
+            })}
+            {other.validity === 'invalid' && `, ${t('other.separate')}`}
+            <ArrowRightIcon aria-hidden="true" className="ml-1.5 inline size-4" />
+          </Link>
+          {other.validity !== 'invalid' && <p className="text-muted-foreground">{rule(other)}</p>}
+        </li>
+      ))}
+    </ul>
+  )
 }
 
 // Who it is in one line, then the answers (QuickAnswer); the facts and the company itself come last
-export async function OperatorHeader({ operator, city }: Props) {
+export async function OperatorHeader({ operator, city, others = [] }: Props) {
   const t = await getTranslations('OperatorHeader')
   const { logo, name, displayName } = operator
   // The name people use; the legal name stays under it
@@ -55,6 +92,7 @@ export async function OperatorHeader({ operator, city }: Props) {
             </p>
           )}
         </div>
+        {others.length > 0 && <OtherOperators main={operator} others={others} />}
       </div>
 
       {!city && <SharedAreas operator={operator} />}
