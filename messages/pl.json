@@ -24,7 +24,8 @@
     "siteAlt": "Kasownik.eu — {slogan}"
   },
   "AlphaNotice": {
-    "text": "Kasownik w wersji alfa: są braki, sprawdź u przewoźnika."
+    "text": "Kasownik to alfa: mogą być braki, sprawdź u przewoźnika.",
+    "full": "Kasownik jest w wersji alfa. Dane mogą być niepełne, sprawdź je na stronie przewoźnika."
   },
   "Common": {
     "opensInNewTab": "(otwiera się w nowej karcie)"

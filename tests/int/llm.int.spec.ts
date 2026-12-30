@@ -24,7 +24,7 @@ const links: Linker = {
   }),
 }
 const ctx = (locale: 'pl' | 'en'): Context => ({ locale, links })
-const alpha = { pl: pl.AlphaNotice.text, en: en.AlphaNotice.text }
+const alpha = { pl: pl.AlphaNotice.full, en: en.AlphaNotice.full }
 
 const operators = (locale: 'pl' | 'en') =>
   getOperatorParams(locale).map((params) => getOperator(params.slug, locale, params.country)!)

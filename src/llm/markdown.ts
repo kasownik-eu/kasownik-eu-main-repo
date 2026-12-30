@@ -52,7 +52,7 @@ const cell = (value: string | number | null | undefined) =>
 const link = (label: string, url: string) => `[${label}](${url})`
 
 // The banner of every page, in front of everything an agent might quote
-const alphaNotice = (m: Messages) => `> ${m.AlphaNotice.text}`
+const alphaNotice = (m: Messages) => `> ${m.AlphaNotice.full}`
 
 const section = (level: number, title: string, ...body: (string | null | false | undefined)[]) =>
   [`${'#'.repeat(level)} ${title}`, ...body.filter((part): part is string => Boolean(part))].join(
@@ -643,7 +643,7 @@ export const llmsTxt = (input: {
   const parts = [
     '# Kasownik.eu',
     `> ${MESSAGES.en.Llm.siteSummary}\n> ${MESSAGES.pl.Llm.siteSummary}`,
-    `${MESSAGES.en.AlphaNotice.text}\n\n${MESSAGES.pl.AlphaNotice.text}`,
+    `${MESSAGES.en.AlphaNotice.full}\n\n${MESSAGES.pl.AlphaNotice.full}`,
     `${MESSAGES.en.Llm.disclaimer}\n\n${MESSAGES.pl.Llm.disclaimer}`,
     // how to read the site as an agent: plain paragraphs, the llms.txt format allows no heading before the link sections
     ...(['en', 'pl'] as const).map(
