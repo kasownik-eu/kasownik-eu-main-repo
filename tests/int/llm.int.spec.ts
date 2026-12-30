@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest'
 
+import en from '../../messages/en.json'
+import pl from '../../messages/pl.json'
+
 import {
   getCity,
   getCityParams,
@@ -21,6 +24,7 @@ const links: Linker = {
   }),
 }
 const ctx = (locale: 'pl' | 'en'): Context => ({ locale, links })
+const alpha = { pl: pl.AlphaNotice.text, en: en.AlphaNotice.text }
 
 const operators = (locale: 'pl' | 'en') =>
   getOperatorParams(locale).map((params) => getOperator(params.slug, locale, params.country)!)
@@ -33,6 +37,7 @@ describe('Markdown twins of the pages', () => {
         const md = operatorMarkdown(operator, ctx(locale))
         expect(md.startsWith(`# ${operator.displayName}`)).toBe(true)
         expect(md).toContain('| ---')
+        expect(md).toContain(`> ${alpha[locale]}`)
         // A hole in the data or a placeholder nobody filled in
         expect(md).not.toMatch(/undefined|\[object|NaN|<[a-zA-Z]+>/)
         // A table row keeps its cells: the number of unescaped pipes is the same in the header and every row
@@ -51,6 +56,7 @@ describe('Markdown twins of the pages', () => {
         const list = city.operators.map((slug) => getOperator(slug, locale)!)
         const md = cityMarkdown(city, list, ctx(locale))
         expect(md.startsWith(`# ${city.name}`)).toBe(true)
+        expect(md).toContain(`> ${alpha[locale]}`)
         // With several operators, only the one the data marks as primary is called the main one
         expect(md.includes(`(${locale === 'pl' ? 'Główny przewoźnik' : 'Main operator'})`)).toBe(
           list.length === 1 || city.primary !== null,
@@ -202,6 +208,8 @@ describe('llms.txt', () => {
       'Dla agentów AI',
       'Accept: text/markdown',
       'index.html.md',
+      alpha.pl,
+      alpha.en,
     ]) {
       expect(text).toContain(needle)
     }

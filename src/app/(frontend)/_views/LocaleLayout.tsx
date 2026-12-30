@@ -5,6 +5,7 @@ import React from 'react'
 
 import '../globals.css'
 
+import { AlphaBanner } from '@/components/site/AlphaBanner'
 import { KonamiTrigger } from '@/components/site/KonamiTrigger'
 import { SiteHeader } from '@/components/site/SiteHeader'
 import { getSearchSource } from '@/content'
@@ -52,6 +53,7 @@ export const localeLayout = (locale: Locale) => ({
           <NextIntlClientProvider>
             {/* Only the data version goes into the page; the search data itself is fetched on first use */}
             <SearchSourceProvider source={getSearchSource(locale)}>
+              <AlphaBanner />
               <SiteHeader />
               {children}
               <KonamiTrigger />

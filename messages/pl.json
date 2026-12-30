@@ -23,6 +23,9 @@
     "alt": "{name} · Kasownik.eu: bilety krok po kroku",
     "siteAlt": "Kasownik.eu — {slogan}"
   },
+  "AlphaNotice": {
+    "text": "Kasownik w wersji alfa: są braki, sprawdź u przewoźnika."
+  },
   "Common": {
     "opensInNewTab": "(otwiera się w nowej karcie)"
   },
