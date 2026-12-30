@@ -171,7 +171,11 @@ export type OperatorView = OperatorSummary & {
   // operator runs in too
   sharedCities: Record<
     string,
-    { operators: { slug: string; displayName: string }[]; lines: CityView['lines'] }
+    {
+      operators: { slug: string; displayName: string }[]
+      primary: string | null
+      lines: CityView['lines']
+    }
   >
   sources: SourcesView | null
   // Template names for the operator's city and operator pages
@@ -379,6 +383,7 @@ const view = (operator: RawOperator, locale: Locale): OperatorView => {
               slug,
               displayName: pickLocale(operators.get(slug)!.info.displayName, locale),
             })),
+            primary: city.primary,
             lines: city.lines,
           },
         ]),

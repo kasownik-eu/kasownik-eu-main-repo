@@ -12,11 +12,11 @@ import { flushSync } from 'react-dom'
 
 import { columnId, OPERATORS_ID } from './sections'
 
-// The page of a city several operators run in holds the whole content of each of them and shows one at a time. Which one
+// The page of a city several operators run in and none is the main one holds the whole content of each of them and shows one at a time. Which one
 // is a matter of the URL: the operator whose part of the page the #anchor is in. So every switch is a plain link, can be
 // shared, and Back undoes it. Nothing is stored in the browser.
-// Without an anchor a city's main operator is chosen. Where there is none, nobody is: the header compares them, and the
-// sections below it are the first one's until the reader chooses
+// Without an anchor nobody is chosen: the header compares them, and the sections below it are the first one's until the
+// reader chooses
 
 type Choice = {
   // Whose sections are on the page
@@ -46,14 +46,11 @@ const hashTarget = () => {
 type Props = {
   // Slugs, the one shown first (and without JavaScript) at the start
   operators: string[]
-  // The first one is the city's main operator
-  main: boolean
   children: React.ReactNode
 }
 
-export function OperatorChoice({ operators: [first], main, children }: Props) {
-  const initial = main ? first : null
-  const [chosen, setChosen] = useState(initial)
+export function OperatorChoice({ operators: [first], children }: Props) {
+  const [chosen, setChosen] = useState<string | null>(null)
   // Where to scroll once this operator is on the screen
   const arrival = useRef<{ operator: string; target: Element } | null>(null)
   // The URL at the time of `chooseFound`: it still names the operator shown before
@@ -69,15 +66,13 @@ export function OperatorChoice({ operators: [first], main, children }: Props) {
   useEffect(() => {
     const target = hashTarget()
     const operator = operatorOf(target)
-    if (!target || !operator || operator === initial) return
-    // Without a main operator the header starts with whose ticket the trip needs: do not skip it
-    const header = main
-      ? null
-      : target.id === columnId(operator) && target.closest(`#${OPERATORS_ID}`)
+    if (!target || !operator) return
+    // The header starts with whose ticket the trip needs: do not skip it
+    const header = target.id === columnId(operator) && target.closest(`#${OPERATORS_ID}`)
     arrival.current = { operator, target: header || target }
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the server does not know the anchor
     setChosen(operator)
-  }, [initial, main])
+  }, [])
 
   // Back and Forward, or an anchor typed into the address bar. A link (JumpLink) has already switched by itself
   useEffect(() => {
@@ -85,7 +80,7 @@ export function OperatorChoice({ operators: [first], main, children }: Props) {
       const { hash } = window.location
       if (hash === outdatedHash.current) return
       outdatedHash.current = null
-      setChosen((now) => (hash ? (operatorOf(hashTarget()) ?? now) : initial))
+      setChosen((now) => (hash ? (operatorOf(hashTarget()) ?? now) : null))
     }
     window.addEventListener('popstate', follow)
     window.addEventListener('hashchange', follow)
@@ -93,7 +88,7 @@ export function OperatorChoice({ operators: [first], main, children }: Props) {
       window.removeEventListener('popstate', follow)
       window.removeEventListener('hashchange', follow)
     }
-  }, [initial])
+  }, [])
 
   return (
     <ChoiceContext
@@ -151,7 +146,7 @@ export function OperatorPanel({
 
 type ColumnProps = React.ComponentProps<'section'> & { operator: string }
 
-// One operator in the header of a city without a main one. All are always there: `data-chosen` is for the styles, which on
+// One operator in the header of such a city. All are always there: `data-chosen` is for the styles, which on
 // a small screen open only the chosen one's answers
 export function OperatorColumn({ operator, ...props }: ColumnProps) {
   const chosen = useOperatorChoice()?.chosen === operator

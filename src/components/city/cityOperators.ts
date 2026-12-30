@@ -4,7 +4,8 @@ import type { ticketValidities } from '@/content/enums'
 // A city several operators run in: what its page and its Markdown twin say about them together. Pure, no texts.
 //
 // There are two kinds of such cities, and the data says which (`primary` in cities.json):
-// - with a main operator (Katowice): almost everyone needs its page, and the others are an exception to warn about;
+// - with a main operator (Katowice): the page is that operator's, like in a city of one, and each other operator is one
+//   line of its header (otherOperators);
 // - without one (Sopot): nobody comes first, the traveller has to be told whose ticket the trip needs, and choose
 
 // Whether a ticket of `from` is valid with `to`, from the `related` entry of `from` (operator.json)
@@ -52,6 +53,44 @@ export const jointLines = (
   const [first = [], ...others] = lists
   return first.filter((line) => others.every((list) => list.includes(line)))
 }
+
+// Whether the operators of a city share its page. Not in a city with a main one
+export const sharesPage = (city: Pick<CityView, 'operators' | 'primary'>): boolean =>
+  city.operators.length > 1 && !city.primary
+
+export type OtherOperator = {
+  operator: OperatorView
+  // Its own lines there, without those that take a ticket of either
+  lines: string[] | null
+  // What a ticket of the main operator is worth there; null: not checked, and that is said
+  validity: Exchange['validity'] | null
+  note: string | null
+  joint: string[]
+}
+
+// The operators of a city besides its main one, which comes first in the list
+export const otherOperators = (
+  operators: OperatorView[],
+  city: Pick<CityView, 'slug' | 'lines'>,
+): OtherOperator[] => {
+  const [main, ...others] = operators
+  return others.map((operator) => {
+    const rule = ticketRule(main, operator, city)
+    const joint = jointLines([main, operator], city)
+    const lines = city.lines[operator.slug]?.filter((line) => !joint.includes(line)) ?? []
+    return {
+      operator,
+      lines: lines.length ? lines : null,
+      validity: rule?.validity ?? null,
+      note: rule?.note ?? null,
+      joint,
+    }
+  })
+}
+
+// The message (`CityOperators.other`) that names the operator and its lines
+export const otherLabel = (lines: string[] | null) =>
+  !lines ? 'none' : lines.length === 1 ? 'one' : 'many'
 
 export const ticketExchange = (
   operators: OperatorView[],

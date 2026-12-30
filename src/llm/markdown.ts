@@ -14,8 +14,11 @@ import type { Locale } from '@/i18n/routing'
 import {
   chooserLines,
   jointLines,
+  otherLabel,
+  otherOperators,
   relatedInCity,
   sharedAreas,
+  sharesPage,
   ticketExchange,
   ticketRule,
 } from '@/components/city/cityOperators'
@@ -478,6 +481,28 @@ const cityOperators = (city: CityView, operators: OperatorView[], m: Messages, c
   const exchange = ticketExchange(operators, city)
   const shared = operators.length > 1
   const joint = jointLines(operators, city)
+  if (shared && !sharesPage(city)) {
+    const [main] = operators
+    return section(
+      2,
+      m.Llm.operatorsInCity,
+      bullets([
+        `${link(main.displayName, ctx.links.operator(main).md)} (${m.Llm.primaryOperator})`,
+        ...otherOperators(operators, city).map(({ operator, lines, validity, note }) => {
+          const names = { from: main.displayName, to: operator.displayName }
+          const label = fmt(t.other[otherLabel(lines)], {
+            lines: lines?.join(', ') ?? '',
+            operator: link(operator.displayName, ctx.links.operator(operator).md),
+          })
+          if (validity === 'invalid') return `${label}, ${t.other.separate}`
+          if (validity === null) return `${label}. ${t.unknown}`
+          const worth = validity === 'valid' ? t.other.valid : t.partial
+          return `${label}. ${note ? cell(note) : fmt(worth, names)}`
+        }),
+      ]),
+      joint.length > 0 && `${fmt(t.inCity.joint, { lines: joint.join(', ') })}.`,
+    )
+  }
   return section(
     2,
     m.Llm.operatorsInCity,
@@ -555,7 +580,7 @@ const whoseVehicles = (
   ])
 }
 
-// The Markdown twin of a city page: its operators together, then the whole content of each
+// The Markdown twin of a city page: its operators together, then the whole content of those whose page it is
 export const cityMarkdown = (
   city: CityView,
   operators: OperatorView[],
@@ -574,11 +599,11 @@ export const cityMarkdown = (
       [city.region && `${m.Llm.region}: ${city.region}`, verified].filter(Boolean) as string[],
     ),
     cityOperators(city, operators, m, ctx),
-    ...operators.map((operator) =>
+    ...(sharesPage(city) ? operators : operators.slice(0, 1)).map((operator) =>
       section(
         2,
         fmt(m.Llm.operatorContent, { operator: operator.displayName }),
-        operators.length > 1 && whoseVehicles(operator, operators, city, m),
+        sharesPage(city) && whoseVehicles(operator, operators, city, m),
         operator.description,
         facts(operator, m, ctx.locale),
         ...operatorSections(operator, 3, ctx, relatedInCity(operator.related, city)),

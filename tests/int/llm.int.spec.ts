@@ -59,7 +59,8 @@ describe('Markdown twins of the pages', () => {
         for (const operator of list) {
           expect(md).toContain(operator.displayName)
           const [first] = quickTickets(operator.tickets).tickets
-          expect(md).toContain(first.name)
+          // Beside a main operator the others are only named: their prices are on their own pages
+          if (!city.primary || city.primary === operator.slug) expect(md).toContain(first.name)
         }
       }
     })
@@ -76,9 +77,9 @@ describe('Markdown twins of the pages', () => {
       return cityMarkdown(city, list, ctx('pl'))
     }
     const katowice = twin('slaskie', 'katowice')
-    expect(katowice).toContain('bilet jednego jest nieważny u drugiego')
-    expect(katowice).toContain('Linie w tym mieście: A, E, J')
-    expect(twin('slaskie', 'jaworzno')).toContain('Linie w tym mieście: 220')
+    expect(katowice).toMatch(/Linie A, E, J: \[PKM Jaworzno\]\(\S+\), osobny bilet/)
+    expect(katowice).not.toContain('strefy: PKM Jaworzno')
+    expect(twin('slaskie', 'jaworzno')).toMatch(/Linia 220: \[ZTM GZM\]\(\S+\), osobny bilet/)
     // Each city of the Tri-City has its own rule
     const sopot = twin('pomorskie', 'sopot')
     expect(sopot).toContain('Do Gdańska lub Gdyni: bilet tego, czyja jest linia')
@@ -99,7 +100,7 @@ describe('Markdown twins of the pages', () => {
   })
 
   it('says how to pay on board, and what pensioners pay with which document, for every operator of a city', () => {
-    const city = getCity({ country: 'polska', voivodeship: 'slaskie', city: 'katowice' }, 'pl')!
+    const city = getCity({ country: 'polska', voivodeship: 'pomorskie', city: 'sopot' }, 'pl')!
     const list = city.operators.map((operator) => getOperator(operator, 'pl')!)
     const md = cityMarkdown(city, list, ctx('pl'))
     for (const operator of list) {
@@ -118,7 +119,7 @@ describe('Markdown twins of the pages', () => {
   })
 
   it('has the whole price list of every operator of a city, not only of the first one', () => {
-    const city = getCity({ country: 'polska', voivodeship: 'slaskie', city: 'katowice' }, 'pl')!
+    const city = getCity({ country: 'polska', voivodeship: 'pomorskie', city: 'sopot' }, 'pl')!
     const list = city.operators.map((operator) => getOperator(operator, 'pl')!)
     const md = cityMarkdown(city, list, ctx('pl'))
     const [first, second] = list.map(({ displayName }) => md.indexOf(`strefy: ${displayName}`))

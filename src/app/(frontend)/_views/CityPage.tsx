@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import React from 'react'
 
 import { RenderTemplate } from '@/blocks/RenderTemplate'
+import { sharesPage } from '@/components/city/cityOperators'
 import { JsonLd } from '@/components/site/JsonLd'
 import { getCity, getCityParams, getOperator, getTemplate, hasNamesake } from '@/content'
 import { cityHref, type CityParams } from '@/i18n/hrefs'
@@ -24,8 +25,8 @@ const cityTitle = (
     ? t('cityTitleInRegion', { city: city.name, region: city.region })
     : t('cityTitle', { city: city.name })
 
-// The city is an entry point: its operators share the header, then comes the content of each, one shown at a time,
-// starting with the primary one, whose template it is
+// The city is an entry point. With a main operator (or only one) it is that operator's page; without one its operators
+// share the header, then comes the content of each, one shown at a time. The template is the first one's
 export const cityPage = (locale: Locale) => ({
   generateStaticParams: () => getCityParams(locale),
 
@@ -56,7 +57,9 @@ export const cityPage = (locale: Locale) => ({
     if (!city) notFound()
 
     // Every listed operator exists: the content loader rejects dangling references
-    const [operator, ...sameCity] = city.operators.map((slug) => getOperator(slug, locale)!)
+    const [operator, ...rest] = city.operators.map((slug) => getOperator(slug, locale)!)
+    const sameCity = sharesPage(city) ? rest : []
+    const others = sharesPage(city) ? [] : rest
 
     const [t, tMeta] = await Promise.all([
       getTranslations({ locale, namespace: 'CityPage' }),
@@ -73,7 +76,7 @@ export const cityPage = (locale: Locale) => ({
             name: cityTitle(tMeta, city, locale),
             verifiedAt: city.verifiedAt, // as article:modified_time and the sitemap: the latest of its operators
             about: { type: 'City', name: city.name },
-            // The header quotes prices of every operator
+            // Of the operators whose prices are on the page
             sources: [operator, ...sameCity].flatMap(
               ({ sources }) => sources?.items?.map((item) => item.url) ?? [],
             ),
@@ -86,7 +89,7 @@ export const cityPage = (locale: Locale) => ({
         />
         <RenderTemplate
           template={getTemplate('city', operator.templates.city)}
-          ctx={{ page: 'city', locale, city, operator, sameCity }}
+          ctx={{ page: 'city', locale, city, operator, sameCity, others }}
         />
       </>
     )

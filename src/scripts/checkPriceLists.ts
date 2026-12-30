@@ -3,7 +3,7 @@ import path from 'node:path'
 
 import { JSDOM } from 'jsdom'
 
-import { jointLines } from '@/components/city/cityOperators'
+import { jointLines, otherLabel, otherOperators, sharesPage } from '@/components/city/cityOperators'
 import { anchorOf, anchorSuffix, columnId, OPERATORS_ID } from '@/components/city/sections'
 import { quickTickets } from '@/components/city/ticketGroups'
 import {
@@ -92,7 +92,8 @@ export const priceListProblems = (out: string): string[] =>
     }),
   )
 
-// The page of a city several operators run in: every operator has its column in the header, with its own first prices and
+// The page of a city several operators run in. With a main one: a line per other operator in its header, with its lines and
+// a link to its page, and nothing else of it. Without: every operator has its column in the header, with its own first prices and
 // the lines the data gives it, and its own whole price list in its own part of the page, of which only the first one's is
 // shown at the start; a city of one operator has none of this
 export const sharedCityProblems = (out: string): string[] => {
@@ -102,12 +103,42 @@ export const sharedCityProblems = (out: string): string[] => {
       const city = getCity(params, locale)!
       const url = pageUrl(cityHref(params), locale)
       const html = readFileSync(path.join(out, new URL(url).pathname, 'index.html'), 'utf8')
-      const shared = city.operators.length > 1
+      const shared = sharesPage(city)
       if (html.includes(' id="operators"') !== shared)
         problems.push(`${url}: ${city.operators.length} operators, but the shared header says else`)
-      if (!shared) continue
+      const others = shared
+        ? []
+        : otherOperators(
+            city.operators.map((slug) => getOperator(slug, locale)!),
+            city,
+          )
+      if (html.includes(' data-others=""') !== others.length > 0)
+        problems.push(`${url}: ${others.length} other operators, but the header says else`)
+      if (!shared && !others.length) continue
 
       const { document } = new JSDOM(html.replace(/<script[\s\S]*?<\/script>/g, '')).window
+      if (others.length)
+        problems.push(
+          ...listProblems(
+            document.querySelector('#tickets'),
+            getOperator(city.operators[0], locale)!,
+            locale,
+            url,
+          ),
+        )
+      others.forEach(({ operator, lines }, index) => {
+        const link = document.querySelectorAll('[data-others] > li')[index]?.querySelector('a')
+        const label = messages[locale].CityOperators.other[otherLabel(lines)]
+          .replace('{lines}', lines?.join(', ') ?? '')
+          .replace('{operator}', operator.displayName)
+        const page = new URL(pageUrl(operatorHref(operator.params), locale)).pathname
+        if (!clean(link?.textContent).startsWith(clean(label)))
+          problems.push(`${url}: the header lacks "${label}"`)
+        if (link?.getAttribute('href')?.replace(/\/?$/, '/') !== page)
+          problems.push(`${url}: the line of ${operator.slug} does not lead to its page`)
+      })
+      if (!shared) continue
+
       const header = clean(document.getElementById(OPERATORS_ID)?.textContent)
       const parts = [...document.querySelectorAll('div[data-operator]')]
       const shown = parts.filter((part) => !part.hasAttribute('hidden'))
@@ -135,16 +166,12 @@ export const sharedCityProblems = (out: string): string[] => {
         const rows = [...(column?.querySelectorAll('li') ?? [])].map((li) => clean(li.textContent))
         if (clean(column?.querySelector('h2')?.textContent) !== clean(operator.displayName))
           problems.push(`${url}: no column of ${slug}`)
-        // Reachable from the header: its own row, or the row in the card of the main operator
+        // Reachable from the header
         const link = document.querySelector(`#${OPERATORS_ID} a[href="#${columnId(slug)}"]`)
         if (!link) problems.push(`${url}: the header has no link to ${slug}`)
-        // Only a main operator may be marked before the reader chooses one
-        const marked = link?.getAttribute('aria-current') === 'true'
-        if (!city.primary && marked) problems.push(`${url}: ${slug} is marked, nobody chose it`)
-        if (Boolean(column?.closest('div[data-operator]')) !== Boolean(city.primary))
-          problems.push(
-            `${url}: the header is not the one for a city with${city.primary ? '' : 'out'} a main operator`,
-          )
+        // Nobody may be marked before the reader chooses
+        if (link?.getAttribute('aria-current') === 'true')
+          problems.push(`${url}: ${slug} is marked, nobody chose it`)
         for (const { name, priceNormal } of quickTickets(operator.tickets).tickets)
           if (
             !rows.some(
