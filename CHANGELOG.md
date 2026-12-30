@@ -4,6 +4,12 @@ Changes of Kasownik.eu, newest first. A GitHub workflow adds the entries of ever
 its commit messages (see "Commit messages" in [README.md](README.md)). Do not add entries by hand. Entries up to
 2026-12-10 were reconstructed from the git history.
 
+## 2026-12-30
+
+### Other changes
+
+- **feat**: a city with a main operator is that operator's page, with one plain line about the others and no operator buttons in the shortcuts bar
+
 ## 2026-12-23
 
 ### Modified existing operators
