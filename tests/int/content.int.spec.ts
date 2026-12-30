@@ -83,6 +83,7 @@ describe('content views', () => {
   it('builds cities from the operators that list them, primary operator first', () => {
     expect(getCities('pl').map((city) => city.slug)).toEqual(['testowo', 'wspolne'])
     expect(getCity(city('wspolne'), 'pl')?.operators).toEqual(['inny', 'testowy'])
+    expect(getCity(city('testowo'), 'pl')?.lines).toEqual({})
     expect(getCity(city('testowo'), 'pl')).toMatchObject({
       id: 'polska/slaskie/testowo',
       params: city('testowo'),
@@ -209,7 +210,15 @@ describe('content validation', () => {
     await write('operator.json', {
       name: 'Testowy',
       displayName: { pl: 'Testowy' },
-      related: [{ operator: 'ghost', relation: 'regional', ticketValidity: 'invalid' }],
+      related: [
+        { operator: 'ghost', relation: 'regional', ticketValidity: 'invalid' },
+        {
+          operator: 'testowy',
+          relation: 'sharedArea',
+          ticketValidity: 'invalid',
+          cities: [{ city: 'nowhere', ticketValidity: 'valid' }],
+        },
+      ],
     })
     await write('cities.json', [
       { slug: 'wspolne', name: { pl: 'Inna nazwa' }, primary: true },
@@ -219,6 +228,7 @@ describe('content validation', () => {
     expect(problems()).toEqual(
       expect.arrayContaining([
         expect.stringMatching(/related operator "ghost" does not exist/),
+        expect.stringMatching(/ticket rule for "nowhere" needs a city that both/),
         expect.stringMatching(/city "wspolne" \(slaskie\) has a different name/),
         expect.stringMatching(
           /city "polska\/slaskie\/wspolne" is marked primary by several operators/,

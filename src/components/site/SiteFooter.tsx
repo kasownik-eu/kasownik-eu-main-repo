@@ -11,10 +11,12 @@ type Props = {
   children: React.ReactNode
   actionLabel: string
   actionHref?: string
+  // The page has a Markdown twin next to it (city and operator pages): linked for language models
+  markdown?: boolean
 }
 
 // Black site footer: tram strip, the page's note and one yellow action button
-export function SiteFooter({ children, actionLabel, actionHref = REPORT_URL }: Props) {
+export function SiteFooter({ children, actionLabel, actionHref = REPORT_URL, markdown }: Props) {
   const t = useTranslations('SiteFooter')
 
   return (
@@ -30,7 +32,24 @@ export function SiteFooter({ children, actionLabel, actionHref = REPORT_URL }: P
           {actionLabel}
         </Button>
       </div>
-      <div className="mx-auto mt-4 flex w-full max-w-6xl px-4 text-sm sm:justify-end sm:px-6">
+      <div className="mx-auto mt-4 flex w-full max-w-6xl flex-wrap gap-x-6 px-4 text-sm sm:justify-end sm:px-6">
+        {/* For language models and people who feed pages to one: plain links, so any HTML-to-text converter keeps them.
+            The twin is relative: page URLs always end with a slash (trailingSlash), so it resolves next to the page */}
+        <span className="inline-flex min-h-11 flex-wrap items-center gap-x-3">
+          <span>{t('forAi')}</span>
+          {markdown && (
+            <a
+              href="index.html.md"
+              type="text/markdown"
+              className="underline underline-offset-3 hover:text-primary"
+            >
+              {t('markdownVersion')}
+            </a>
+          )}
+          <a href="/llms.txt" className="underline underline-offset-3 hover:text-primary">
+            llms.txt
+          </a>
+        </span>
         <a
           href={PRIVACY_HREF}
           hrefLang="pl"

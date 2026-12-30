@@ -25,7 +25,7 @@ export async function CityBreadcrumbs({ city, region, section = 'cities' }: Prop
   const listHref = section === 'cities' ? '/cities' : '/operators'
 
   return (
-    <Breadcrumb aria-label={t('breadcrumbs')} className="py-4">
+    <Breadcrumb aria-label={t('breadcrumbs')} className="pt-3 pb-1 sm:py-4">
       <BreadcrumbList>
         <BreadcrumbItem>
           <BreadcrumbLink render={<Link href={listHref} />}>{t(section)}</BreadcrumbLink>

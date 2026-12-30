@@ -32,8 +32,12 @@
   ],
   "currency": "PLN",
   "paymentInfo": {
-    "pl": "gotówka lub karta płatnicza w automatach (w pojazdach według piktogramu na drzwiach), płatność w aplikacjach i na Elektronicznym Koncie Pasażera",
-    "en": "cash or payment card at machines (on board as shown on the door pictogram), payment in apps and on the Electronic Passenger Account"
+    "pl": "gotówka lub karta płatnicza w automatach na przystankach; aplikacje i Elektroniczne Konto Pasażera",
+    "en": "cash or payment card at ticket machines at stops; apps and the Electronic Passenger Account"
+  },
+  "paymentOnBoard": {
+    "pl": "automat biletowy: gotówka albo karta, zależnie od znaku na drzwiach pojazdu. Kupiony bilet od razu skasuj.",
+    "en": "a ticket machine: cash or card, depending on the sign on the vehicle door. Validate the ticket right after buying it."
   },
   "hotline": "607 600 070",
   "servicePoint": {

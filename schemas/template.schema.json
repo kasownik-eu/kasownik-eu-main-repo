@@ -51,6 +51,35 @@
           {
             "type": "object",
             "properties": {
+              "sections": {
+                "minItems": 2,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "purchase",
+                    "help",
+                    "tickets",
+                    "zones",
+                    "cities",
+                    "related"
+                  ]
+                }
+              },
+              "type": {
+                "type": "string",
+                "const": "sectionNav"
+              }
+            },
+            "required": [
+              "sections",
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
               "type": {
                 "type": "string",
                 "const": "purchaseMethods"
@@ -450,6 +479,35 @@
               }
             },
             "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "sections": {
+                "minItems": 2,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "purchase",
+                    "help",
+                    "tickets",
+                    "zones",
+                    "cities",
+                    "related"
+                  ]
+                }
+              },
+              "type": {
+                "type": "string",
+                "const": "sectionNav"
+              }
+            },
+            "required": [
+              "sections",
               "type"
             ],
             "additionalProperties": false
@@ -863,6 +921,35 @@
           {
             "type": "object",
             "properties": {
+              "sections": {
+                "minItems": 2,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "purchase",
+                    "help",
+                    "tickets",
+                    "zones",
+                    "cities",
+                    "related"
+                  ]
+                }
+              },
+              "type": {
+                "type": "string",
+                "const": "sectionNav"
+              }
+            },
+            "required": [
+              "sections",
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
               "type": {
                 "type": "string",
                 "const": "purchaseMethods"
@@ -1262,6 +1349,35 @@
               }
             },
             "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "sections": {
+                "minItems": 2,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "purchase",
+                    "help",
+                    "tickets",
+                    "zones",
+                    "cities",
+                    "related"
+                  ]
+                }
+              },
+              "type": {
+                "type": "string",
+                "const": "sectionNav"
+              }
+            },
+            "required": [
+              "sections",
               "type"
             ],
             "additionalProperties": false

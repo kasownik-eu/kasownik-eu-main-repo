@@ -1051,6 +1051,33 @@
       }
     }
   ],
+  "concessions": {
+    "url": "https://www.wroclaw.pl/komunikacja/uprawnienia-do-ulg",
+    "seniors": [
+      {
+        "who": {
+          "pl": "Od 65. urodzin",
+          "en": "From your 65th birthday"
+        },
+        "fare": "free",
+        "document": {
+          "pl": "dowód osobisty lub inny dokument ze zdjęciem potwierdzający wiek",
+          "en": "your identity card or another photo ID that proves your age"
+        }
+      },
+      {
+        "who": {
+          "pl": "Emeryci i renciści przed 65. urodzinami",
+          "en": "Old-age and disability pensioners under 65"
+        },
+        "fare": "reduced",
+        "document": {
+          "pl": "legitymację emeryta-rencisty i dokument potwierdzający tożsamość",
+          "en": "your pensioner’s card (legitymacja emeryta-rencisty) and an identity document"
+        }
+      }
+    ]
+  },
   "rulesNote": {
     "pl": "Bilet papierowy skasuj w kasowniku od razu po wejściu do pojazdu; bilet kupiony w kasowniku, automacie w pojeździe lub w aplikacji jest ważny od zakupu. Bagaż i zwierzęta przewozisz bezpłatnie.",
     "en": "Validate a paper ticket right after boarding; a ticket bought at the on-board validator or machine or in an app is valid from purchase. Luggage and animals travel free."

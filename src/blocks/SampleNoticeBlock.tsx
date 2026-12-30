@@ -8,7 +8,9 @@ import type { BlockProps } from './types'
 
 // Only for operators flagged `sampleData`: names, prices and rules are made up
 export async function SampleNoticeBlock({ ctx }: BlockProps<'sampleNotice'>) {
-  if (!ctx.operator.sampleData) return null
+  // The header of a city shows prices of all its operators
+  const shown = ctx.page === 'city' ? [ctx.operator, ...ctx.sameCity] : [ctx.operator]
+  if (!shown.some(({ sampleData }) => sampleData)) return null
   const t = await getTranslations('CityPage')
 
   return (

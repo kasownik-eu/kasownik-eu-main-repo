@@ -297,6 +297,76 @@
     },
     {
       "file": "tickets",
+      "path": "tickets[0].notes.pl",
+      "value": "W metrze skasuj bilet papierowy przed wejściem na peron: w bramce wejściowej lub w kasowniku przy windzie.",
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/",
+      "quote": "Skasuj bilet od razu po wejściu do pojazdu, a w przypadku metra w bramce wejściowej na peron lub w kasowniku przy windzie."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[1].notes.pl",
+      "value": "W metrze skasuj bilet papierowy przed wejściem na peron: w bramce wejściowej lub w kasowniku przy windzie.",
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/",
+      "quote": "Skasuj bilet od razu po wejściu do pojazdu, a w przypadku metra w bramce wejściowej na peron lub w kasowniku przy windzie."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[2].notes.pl",
+      "value": "W metrze skasuj bilet papierowy przed wejściem na peron: w bramce wejściowej lub w kasowniku przy windzie.",
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/",
+      "quote": "Skasuj bilet od razu po wejściu do pojazdu, a w przypadku metra w bramce wejściowej na peron lub w kasowniku przy windzie."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[3].notes.pl",
+      "value": "W metrze skasuj bilet papierowy przed wejściem na peron: w bramce wejściowej lub w kasowniku przy windzie.",
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/",
+      "quote": "Skasuj bilet od razu po wejściu do pojazdu, a w przypadku metra w bramce wejściowej na peron lub w kasowniku przy windzie."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[4].notes.pl",
+      "value": "W metrze skasuj bilet papierowy przed wejściem na peron: w bramce wejściowej lub w kasowniku przy windzie.",
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/",
+      "quote": "Skasuj bilet od razu po wejściu do pojazdu, a w przypadku metra w bramce wejściowej na peron lub w kasowniku przy windzie."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[5].notes.pl",
+      "value": "W metrze skasuj bilet papierowy przed wejściem na peron: w bramce wejściowej lub w kasowniku przy windzie.",
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/",
+      "quote": "Skasuj bilet od razu po wejściu do pojazdu, a w przypadku metra w bramce wejściowej na peron lub w kasowniku przy windzie."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[6].notes.pl",
+      "value": "W metrze skasuj bilet papierowy przed wejściem na peron: w bramce wejściowej lub w kasowniku przy windzie.",
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/",
+      "quote": "Skasuj bilet od razu po wejściu do pojazdu, a w przypadku metra w bramce wejściowej na peron lub w kasowniku przy windzie."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[7].notes.pl",
+      "value": "W metrze skasuj bilet papierowy przed wejściem na peron: w bramce wejściowej lub w kasowniku przy windzie.",
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/",
+      "quote": "Skasuj bilet od razu po wejściu do pojazdu, a w przypadku metra w bramce wejściowej na peron lub w kasowniku przy windzie."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[8].notes.pl",
+      "value": "W metrze skasuj bilet papierowy przed wejściem na peron: w bramce wejściowej lub w kasowniku przy windzie.",
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/",
+      "quote": "Skasuj bilet od razu po wejściu do pojazdu, a w przypadku metra w bramce wejściowej na peron lub w kasowniku przy windzie."
+    },
+    {
+      "file": "tickets",
+      "path": "tickets[9].notes.pl",
+      "value": "W metrze skasuj bilet papierowy przed wejściem na peron: w bramce wejściowej lub w kasowniku przy windzie.",
+      "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/",
+      "quote": "Skasuj bilet od razu po wejściu do pojazdu, a w przypadku metra w bramce wejściowej na peron lub w kasowniku przy windzie."
+    },
+    {
+      "file": "tickets",
       "path": "tickets[22].notes.pl",
       "value": "Oferta Warszawa+ dla pasażerów rozliczających się z podatków w gminie, która podpisała porozumienie z ZTM.",
       "url": "https://www.wtp.waw.pl/ceny-i-rodzaje-biletow/bilety-dlugookresowe/",

@@ -16,6 +16,7 @@
             "type": "string",
             "enum": [
               "operator",
+              "cities",
               "tickets",
               "purchase",
               "zones"

@@ -8,6 +8,7 @@ import { useTranslations } from 'next-intl'
 import { Toaster } from '@/components/ui/sonner'
 import { useRouter } from '@/i18n/navigation'
 import { svgDataUri, coinSvg, ticketSvg } from '@/lib/pickupSvgs'
+import { TRAM_H, TRAM_LENGTH, tramSvg } from '@/lib/tramSvgs'
 import { clickStreak } from '@/lib/triggers'
 
 // Tram track along the top of the black footer, with a stop platform; the tram rolls in to the platform
@@ -15,6 +16,7 @@ import { clickStreak } from '@/lib/triggers'
 // The tram can be dragged along the track; it wraps around at the screen edges and, after 5 s of
 // inactivity, rolls back to the platform front first (always driving forward, wrapping around the edge if needed).
 // Without JS or with reduced motion it simply stands still (reduced motion: it jumps back, no animation).
+const tramUri = svgDataUri(tramSvg)
 const HOME_RATIO = 0.62
 const IDLE_MS = 4500
 // Momentum: release speed (px/ms) decays exponentially with this time constant, so the coasting distance
@@ -38,38 +40,19 @@ export function Tram({
   style?: React.CSSProperties
   main?: boolean
 }) {
+  // The same picture the game draws (src/lib/tramSvgs.ts), as an image: no game code or assets are loaded here
   return (
-    <svg
-      viewBox="0 0 112 14"
-      width="112"
-      height="14"
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={tramUri}
+      alt=""
+      width={TRAM_LENGTH}
+      height={TRAM_H}
+      draggable={false}
       data-tram={main ? 'main' : 'clone'}
       style={style}
       className={className}
-    >
-      <g className="fill-rail">
-        <rect x="32" y="3" width="7" height="8" />
-        <rect x="69" y="3" width="7" height="8" />
-      </g>
-      <g className="fill-highlight">
-        <rect x="0" y="1" width="34" height="12" rx="3" />
-        <rect x="37" y="1" width="34" height="12" rx="3" />
-        <path d="M77 1h25a8 6 0 0 1 8 6 8 6 0 0 1-8 6H77a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3z" />
-      </g>
-      <g className="fill-primary">
-        <rect x="7" y="4" width="20" height="6" rx="1.5" />
-        <rect x="44" y="4" width="20" height="6" rx="1.5" />
-        <rect x="80" y="4" width="16" height="6" rx="1.5" />
-      </g>
-      <path
-        d="M50 3.5v7M58 3.5v7M50 7h8"
-        fill="none"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        className="stroke-chrome"
-      />
-      <path d="M101 3.5a5 4 0 0 1 0 7z" className="fill-chrome" />
-    </svg>
+    />
   )
 }
 export function TramStrip() {
@@ -269,7 +252,7 @@ export function TramStrip() {
       <Tram
         main
         style={{ left: 'var(--tram-x, 62%)' }}
-        className="absolute top-0 cursor-grab group-data-[phase=drag]/track:cursor-grabbing group-data-[phase=go]/track:transition-[left] group-data-[phase=go]/track:duration-[4s] group-data-[phase=go]/track:ease-[cubic-bezier(0.2,0.7,0.3,1)] group-data-[phase=home]/track:transition-[left] group-data-[phase=home]/track:duration-[2s] group-data-[phase=home]/track:ease-in-out group-data-[phase=start]/track:-left-[120px]!"
+        className="absolute top-0 cursor-grab group-data-[phase=drag]/track:cursor-grabbing group-data-[phase=go]/track:transition-[left] group-data-[phase=go]/track:duration-[4s] group-data-[phase=go]/track:ease-[cubic-bezier(0.2,0.7,0.3,1)] group-data-[phase=home]/track:transition-[left] group-data-[phase=home]/track:duration-[2s] group-data-[phase=home]/track:ease-in-out group-data-[phase=start]/track:-left-[100px]!"
       />
       {/* wrap-around copies, only shown once the tram has been moved */}
       <Tram

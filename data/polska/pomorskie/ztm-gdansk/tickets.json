@@ -584,5 +584,32 @@
       }
     }
   ],
+  "concessions": {
+    "url": "https://ztm.gda.pl/bilety/ulgi-w-oplatach,a,3022",
+    "seniors": [
+      {
+        "who": {
+          "pl": "Od 70. urodzin",
+          "en": "From your 70th birthday"
+        },
+        "fare": "free",
+        "document": {
+          "pl": "dokument, z którego widać, kim jesteś i ile masz lat",
+          "en": "a document that proves your identity and age"
+        }
+      },
+      {
+        "who": {
+          "pl": "Emeryci i renciści",
+          "en": "Old-age and disability pensioners"
+        },
+        "fare": "reduced",
+        "document": {
+          "pl": "legitymację emeryta-rencisty i dokument ze zdjęciem",
+          "en": "your pensioner’s card (legitymacja emeryta-rencisty) and a photo ID"
+        }
+      }
+    ]
+  },
   "rulesUrl": "https://ztm.gda.pl/o-nas/przepisy-porzadkowe,a,7238"
 }

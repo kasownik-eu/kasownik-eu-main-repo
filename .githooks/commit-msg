@@ -1,0 +1,6 @@
+#!/bin/sh
+# Checks the commit message against the staged changes. Rules: .githooks/rules.mjs
+amend=""
+# An amended commit is compared with its parent's parent, not with the commit being replaced
+if ps -o args= -p "$PPID" 2>/dev/null | grep -qE -- ' --amend( |$)'; then amend="--amend"; fi
+exec node "$(dirname "$0")/check.mjs" --message-file "$1" $amend

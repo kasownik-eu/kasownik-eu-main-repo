@@ -1,4 +1,4 @@
-import { StoreIcon } from 'lucide-react'
+import { ClockIcon, StoreIcon } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 import React from 'react'
 
@@ -72,26 +72,32 @@ function PricesPreview({ t }: { t: T }) {
     { name: t('prices.ticket2'), validity: t('prices.validity2') },
   ]
 
+  const grid = 'grid grid-cols-[minmax(0,1fr)_4rem_4rem] items-center gap-3 px-4'
+
   return (
-    <div className="grid gap-3 p-4">
-      {tickets.map((ticket) => (
-        <div key={ticket.name} className="rounded-xl border-2 px-4 py-3">
-          <div className="border-b-2 border-dashed pb-2.5 font-semibold">{ticket.name}</div>
-          <div className="grid grid-cols-3 gap-2 pt-2.5">
+    <div className="p-4">
+      <div className="overflow-hidden rounded-xl border-2">
+        <div className={cn(grid, fieldLabel, 'border-b-2 py-2')}>
+          <span>{t('prices.ticket')}</span>
+          <span>{t('prices.normal')}</span>
+          <span>{t('prices.reduced')}</span>
+        </div>
+        {tickets.map((ticket) => (
+          <div key={ticket.name} className={cn(grid, 'border-line-soft py-3 not-last:border-b')}>
             <div>
-              <div className={fieldLabel}>{t('prices.validity')}</div>
-              <div>{ticket.validity}</div>
+              <div className="leading-snug font-semibold">{ticket.name}</div>
+              <div className="mt-0.5 flex items-center gap-1.5 text-sm text-muted-foreground">
+                <ClockIcon className="size-3.5" />
+                {ticket.validity}
+              </div>
             </div>
             {/* Price placeholders: the tour shows the layout, not real prices */}
-            {[t('prices.normal'), t('prices.reduced')].map((label) => (
-              <div key={label}>
-                <div className={fieldLabel}>{label}</div>
-                <span className="mt-1.5 block h-[18px] w-16 max-w-full rounded-[6px] bg-line-soft" />
-              </div>
+            {['normal', 'reduced'].map((key) => (
+              <span key={key} className="block h-[18px] rounded-[6px] bg-line-soft" />
             ))}
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   )
 }

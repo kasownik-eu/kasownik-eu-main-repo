@@ -98,3 +98,29 @@ export function TicketNotches() {
     </>
   )
 }
+
+// The same bites for a stub torn off a ticket: a full-width `relative` part of the card whose top edge (phones) or left
+// edge (from lg) is the tear line; the card must not clip its overflow
+export function StubNotches() {
+  const notch =
+    'pointer-events-none absolute -top-[11px] size-5 rounded-full border-2 border-foreground bg-background lg:-left-[11px]'
+
+  return (
+    <>
+      <span
+        aria-hidden="true"
+        className={cn(
+          notch,
+          '-left-[11px] [clip-path:inset(0_0_0_9px)] lg:[clip-path:inset(9px_0_0_0)]',
+        )}
+      />
+      <span
+        aria-hidden="true"
+        className={cn(
+          notch,
+          '-right-[11px] [clip-path:inset(0_9px_0_0)] lg:top-auto lg:right-auto lg:-bottom-[11px] lg:[clip-path:inset(0_0_9px_0)]',
+        )}
+      />
+    </>
+  )
+}

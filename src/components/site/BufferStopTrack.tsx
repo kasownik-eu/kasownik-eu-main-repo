@@ -43,7 +43,7 @@ export function BufferStopTrack() {
       <div className="absolute top-[-4px] right-[4px] box-border h-[28px] w-[22px] rounded-[4px] border-[3px] border-primary-foreground bg-[repeating-linear-gradient(-45deg,var(--primary)_0_10px,var(--primary-foreground)_10px_20px)] md:right-[24px] md:h-[50px] md:w-[40px]" />
       {/* the tram: right-anchored at the buffer, slid off to the left until it starts rolling */}
       <div className="absolute top-0 right-[32px] group-data-[phase=go]/track:transition-transform group-data-[phase=go]/track:duration-[3s] group-data-[phase=go]/track:ease-[cubic-bezier(0.2,0.7,0.3,1)] group-data-[phase=start]/track:-translate-x-[100vw] md:right-[70px]">
-        <Tram className="h-auto w-[157px] md:w-[336px]" />
+        <Tram className="h-auto w-[135px] md:w-[288px]" />
       </div>
     </div>
   )

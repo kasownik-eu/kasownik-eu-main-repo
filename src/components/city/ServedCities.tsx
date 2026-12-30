@@ -1,51 +1,66 @@
-import { ChevronRightIcon } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
+import Link from 'next/link'
 import React from 'react'
 
-import { Card } from '@/components/ui/card'
-import { cityHref } from '@/i18n/hrefs'
-import { Link } from '@/i18n/navigation'
+import { buttonVariants } from '@/components/ui/button'
 import type { CityRef } from '@/content'
+import { cn } from '@/lib/utils'
 
 import { Section } from './Section'
+import { anchorOf } from './sections'
 
 type Props = {
-  cities: CityRef[]
+  // `href`: the city's page, with this operator chosen there. `others`: names of the other operators that run in the city
+  cities: (CityRef & { href: string; others: string[] })[]
+  // anchorSuffix() of the operator
+  suffix?: string
 }
 
-// Every city that points to this operator; each opens the same content in that city's context
-export async function ServedCities({ cities }: Props) {
+// Every city that points to this operator; each opens the same content in that city's context. Compact on purpose: some
+// carriers serve over 40 cities, and all their links stay in the page
+export async function ServedCities({ cities, suffix }: Props) {
   if (!cities.length) return null
 
   const t = await getTranslations('OperatorPage')
+  const shared = cities.some(({ others }) => others.length)
+  const regions = [...new Set(cities.map((city) => city.region))]
 
   return (
-    <Section id="cities" title={t('servedCities')} lead={t('servedCitiesLead')}>
-      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {cities.map((city) => (
-          <li key={city.id}>
-            <Card className="gap-0 py-0 shadow-xs transition-colors hover:bg-highlight">
-              <Link
-                href={cityHref(city.params)}
-                className="group flex min-h-12 items-center justify-between gap-2 px-3 py-2 font-medium"
-              >
-                <span className="min-w-0">
-                  <span className="block truncate">{city.name}</span>
-                  {city.region && (
-                    <span className="block truncate text-xs font-normal text-muted-foreground">
-                      {city.region}
-                    </span>
-                  )}
-                </span>
-                <ChevronRightIcon
-                  aria-hidden="true"
-                  className="size-4 shrink-0 text-muted-foreground motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
-                />
-              </Link>
-            </Card>
-          </li>
+    <Section
+      id={anchorOf('cities', suffix)}
+      title={t('servedCities')}
+      lead={[t('servedCitiesLead'), shared && t('servedCitiesShared')].filter(Boolean).join(' ')}
+    >
+      <div className="grid gap-5">
+        {regions.map((region) => (
+          <div key={region ?? ''}>
+            {/* The region only matters when there is more than one */}
+            {regions.length > 1 && region && <h3 className="mb-2.5 font-semibold">{region}</h3>}
+            <ul className="flex flex-wrap gap-2">
+              {cities
+                .filter((city) => city.region === region)
+                .map((city) => (
+                  <li key={city.id}>
+                    <Link
+                      href={city.href}
+                      className={cn(
+                        buttonVariants({ variant: 'outline' }),
+                        'h-auto min-h-11 flex-wrap gap-x-1.5 gap-y-0 px-3.5 py-1 text-[0.9375rem] whitespace-normal hover:bg-highlight',
+                      )}
+                    >
+                      {city.name}
+                      {city.others.length > 0 && (
+                        <span className="text-sm font-normal text-muted-foreground">
+                          {t('alsoOperator', { operator: city.others.join(', ') })}
+                        </span>
+                      )}
+                    </Link>
+                  </li>
+                ))}
+            </ul>
+          </div>
         ))}
-      </ul>
+      </div>
     </Section>
   )
 }

@@ -5,10 +5,24 @@ import type {
   CityView,
   OperatorSummary,
   OperatorView,
+  PurchaseFlowView,
+  RelatedView,
   TicketView,
   ZonesView,
 } from '@/content'
 import type { Locale } from '@/i18n/routing'
+import {
+  chooserLines,
+  jointLines,
+  otherLabel,
+  otherOperators,
+  relatedInCity,
+  sharedAreas,
+  sharesPage,
+  ticketExchange,
+  ticketRule,
+} from '@/components/city/cityOperators'
+import { reducedIsHalf } from '@/components/city/ticketGroups'
 
 // Plain-text (Markdown) twins of the city and operator pages, for language models and other agents. Pure functions
 // from the content views to strings: no file access, no React, no next-intl. Every fixed string is in
@@ -36,6 +50,9 @@ const cell = (value: string | number | null | undefined) =>
     .trim()
 
 const link = (label: string, url: string) => `[${label}](${url})`
+
+// The banner of every page, in front of everything an agent might quote
+const testNotice = (m: Messages) => `> ${m.TestStageNotice.text}`
 
 const section = (level: number, title: string, ...body: (string | null | false | undefined)[]) =>
   [`${'#'.repeat(level)} ${title}`, ...body.filter((part): part is string => Boolean(part))].join(
@@ -101,6 +118,7 @@ const ticketsSection = (operator: OperatorView, level: number, m: Messages, loca
   const hasModes = tickets.some((ticket) => ticket.transportModes?.length)
   const modeName = (mode: string) => m.TransportModes[mode as keyof Messages['TransportModes']]
   const parts: string[] = []
+  if (tickets.some((ticket) => ticket.priceReduced != null)) parts.push(t.reducedHint)
 
   for (const category of CATEGORIES) {
     const rows = tickets.filter((ticket) => ticket.category === category)
@@ -124,7 +142,9 @@ const ticketsSection = (operator: OperatorView, level: number, m: Messages, loca
             ticket.validity ?? '',
             ticket.scope ?? '',
             ...(hasModes ? [(ticket.transportModes ?? []).map(modeName).join(', ')] : []),
-            price(ticket.priceNormal, operator.currency, locale, m),
+            ticket.priceNormal == null && ticket.priceReduced == null && ticket.notes
+              ? t.priceInNote
+              : price(ticket.priceNormal, operator.currency, locale, m),
             price(ticket.priceReduced, operator.currency, locale, m),
             ticket.whereToBuy ?? '',
           ]),
@@ -194,24 +214,30 @@ const ticketsSection = (operator: OperatorView, level: number, m: Messages, loca
 const purchaseSection = (operator: OperatorView, level: number, m: Messages) => {
   const p = m.PurchaseMethods
   const methods = operator.purchaseMethods.map((method) => {
-    const title = method.title || p.type[method.type]
-    const steps = method.steps ?? []
+    const title = method.title || (method.app ? p.app[method.app] : p.type[method.type])
+    const { flows } = method
     const kinds = (method.validation ?? []).map((kind) =>
       kind === 'none' ? method.noValidationText || p.noValidationDefault : p.validationHint[kind],
     )
+    const stepLines = (steps: PurchaseFlowView['steps']) =>
+      numbered(
+        steps.map(
+          (step) =>
+            `[${step.kind === 'buy' ? m.Llm.stepBuy : m.Llm.stepValidate}] ${cell(step.text)}`,
+        ),
+      )
+    const titled = (flow: PurchaseFlowView) =>
+      `**${flow.titles.join(' / ')}**\n\n${stepLines(flow.steps)}`
     return section(
       level + 1,
       title,
       method.subtitle,
-      steps.length > 0 &&
-        numbered(
-          steps.map(
-            (step) =>
-              `[${step.kind === 'buy' ? m.Llm.stepBuy : m.Llm.stepValidate}] ${cell(step.text)}`,
-          ),
-        ),
+      // Several flows are alternatives: each has its own title and its own numbering
+      ...(flows.length > 1
+        ? [m.Llm.purchaseVariants, ...flows.map(titled)]
+        : flows.map((flow) => (flow.titles.length > 1 ? titled(flow) : stepLines(flow.steps)))),
       // Without steps of its own the method only has the short hint of how it is validated
-      !steps.some((step) => step.kind === 'validate') &&
+      !flows.some((flow) => flow.steps.some((step) => step.kind === 'validate')) &&
         kinds.length > 0 &&
         `${m.Llm.purchaseValidation}: ${kinds.join(' ')}`,
     )
@@ -289,14 +315,14 @@ const zonesSection = (zones: ZonesView | null, level: number, m: Messages) => {
   )
 }
 
-const relatedSection = (operator: OperatorView, level: number, m: Messages, ctx: Context) => {
-  if (!operator.related.length) return null
+const relatedSection = (related: RelatedView[], level: number, m: Messages, ctx: Context) => {
+  if (!related.length) return null
   const r = m.RelatedOperators
   return section(
     level,
     r.title,
     bullets(
-      operator.related.map((row) =>
+      related.map((row) =>
         [
           `${link(row.operator.displayName, ctx.links.operator(row.operator).md)} (${r.relation[row.relation]})`,
           `${m.Llm.relatedValidity}: ${r.validity[row.ticketValidity]}`,
@@ -323,20 +349,82 @@ const sourcesSection = (operator: OperatorView, level: number, m: Messages) => {
   return section(level, m.SourceFooter.sources, bullets([...lines, ...items]))
 }
 
+// What the ticket is worth in the vehicles of another company, and which those are, city by city: the same as above the
+// prices of the operator page
+const sharedLines = (operator: OperatorView, m: Messages) => {
+  const t = m.CityOperators
+  return sharedAreas(operator)
+    .map(({ name, validity, cities, joint }) => {
+      const values = { from: operator.displayName, to: name, operator: name }
+      return [
+        validity
+          ? `**${fmt(t[validity], values)}**`
+          : `**${fmt(t.alsoRuns, values)}.** ${fmt(t.unknownPair, values)}`,
+        cities.some(({ lines }) => lines) && ` ${fmt(t.inCity.lead, values)}`,
+        '\n\n',
+        bullets([
+          ...cities.map(({ city, lines }) =>
+            lines
+              ? `${city.name}: ${Array.isArray(lines) ? lines.join(', ') : fmt(t.inCity.except, { lines: lines.except.join(', ') })}`
+              : city.name,
+          ),
+          ...(joint.length ? [fmt(t.inCity.joint, { lines: joint.join(', ') })] : []),
+        ]),
+      ]
+        .filter(Boolean)
+        .join('')
+    })
+    .join('\n\n')
+}
+
 // Everything an operator page says, as the sections below `level - 1`: a city page nests it under its own heading
-export const operatorSections = (operator: OperatorView, level: number, ctx: Context): string[] => {
+export const operatorSections = (
+  operator: OperatorView,
+  level: number,
+  ctx: Context,
+  // On a city page only the ones that concern the city
+  related: RelatedView[] = operator.related,
+): string[] => {
   const m = MESSAGES[ctx.locale]
   const { locale } = ctx
-  const cities = operator.cities.map((city) => link(city.name, ctx.links.city(city).md))
+  const alsoHere = (id: string) =>
+    (operator.sharedCities[id]?.operators ?? []).flatMap(({ slug, displayName }) =>
+      slug === operator.slug ? [] : displayName,
+    )
+  const cities = operator.cities.map((city) => {
+    const others = alsoHere(city.id).join(', ')
+    const name = link(city.name, ctx.links.city(city).md)
+    return others ? `${name} (${fmt(m.OperatorPage.alsoOperator, { operator: others })})` : name
+  })
   return [
     cities.length > 0 &&
       section(level, m.OperatorPage.servedCities, m.OperatorPage.servedCitiesLead, bullets(cities)),
     purchaseSection(operator, level, m),
+    seniors(operator, level, m),
     ticketsSection(operator, level, m, locale),
     zonesSection(operator.zones, level, m),
-    relatedSection(operator, level, m, ctx),
+    relatedSection(related, level, m, ctx),
     sourcesSection(operator, level, m),
   ].filter((part): part is string => Boolean(part))
+}
+
+// The same rows as under the prices of the page (QuickAnswer)
+const seniors = ({ concessions, tickets }: OperatorView, level: number, m: Messages) => {
+  if (!concessions) return null
+  const reduced = reducedIsHalf(tickets) ? 'reducedHalf' : 'reduced'
+  return section(
+    level,
+    m.Seniors.title,
+    bullets(
+      concessions.seniors.map(({ who, fare, document }) =>
+        fmt(m.Seniors[fare === 'free' ? 'free' : reduced].replace(/<\/?b>/g, '**'), {
+          who,
+          document,
+        }),
+      ),
+    ),
+    link(m.Llm.concessions, concessions.url),
+  )
 }
 
 const facts = (operator: OperatorView, m: Messages, locale: Locale) => {
@@ -347,7 +435,9 @@ const facts = (operator: OperatorView, m: Messages, locale: Locale) => {
       operator.timetableUrl && `${m.Llm.timetable}: ${operator.timetableUrl}`,
       operator.hotline && `${m.Llm.hotline}: ${operator.hotline}`,
       operator.servicePoint && `${m.Llm.servicePoint}: ${cell(operator.servicePoint)}`,
-      operator.paymentInfo && `${m.Llm.payment}: ${cell(operator.paymentInfo)}`,
+      operator.paymentOnBoard && `${m.Llm.paymentOnBoard}: ${cell(operator.paymentOnBoard)}`,
+      operator.paymentInfo &&
+        `${operator.paymentOnBoard ? m.Llm.paymentBefore : m.Llm.payment}: ${cell(operator.paymentInfo)}`,
       `${m.Llm.currency}: ${operator.currency}`,
       operator.transportModes.length &&
         `${m.Llm.modes}: ${operator.transportModes.map(modeName).join(', ')}`,
@@ -373,9 +463,11 @@ export const operatorMarkdown = (
   const m = MESSAGES[ctx.locale]
   return [
     `# ${operator.displayName}${operator.name !== operator.displayName ? ` — ${operator.name}` : ''}`,
+    testNotice(m),
     operator.sampleData && `> ${m.Llm.sampleWarning}`,
     operator.description,
     pageLinks(ctx.links.operator(operator), otherLanguage, m),
+    sharedLines(operator, m),
     facts(operator, m, ctx.locale),
     ...operatorSections(operator, 2, ctx),
     `---\n\n${m.Llm.disclaimer}`,
@@ -385,7 +477,114 @@ export const operatorMarkdown = (
     .concat('\n')
 }
 
-// The Markdown twin of a city page: the main operator's content, the other operators as links
+// What the header of a city page with several operators says about them together: are the tickets shared, whose lines
+// they are. Like there, nothing is claimed that the data does not state
+const cityOperators = (city: CityView, operators: OperatorView[], m: Messages, ctx: Context) => {
+  const t = m.CityOperators
+  const modeName = (mode: string) => m.TransportModes[mode as keyof Messages['TransportModes']]
+  const exchange = ticketExchange(operators, city)
+  const shared = operators.length > 1
+  const joint = jointLines(operators, city)
+  if (shared && !sharesPage(city)) {
+    const [main] = operators
+    return section(
+      2,
+      m.Llm.operatorsInCity,
+      bullets([
+        `${link(main.displayName, ctx.links.operator(main).md)} (${m.Llm.primaryOperator})`,
+        ...otherOperators(operators, city).map(({ operator, lines, validity, note }) => {
+          const names = { from: main.displayName, to: operator.displayName }
+          const label = fmt(t.other[otherLabel(lines)], {
+            lines: lines?.join(', ') ?? '',
+            operator: link(operator.displayName, ctx.links.operator(operator).md),
+          })
+          if (validity === 'invalid') return `${label}, ${t.other.separate}`
+          if (validity === null) return `${label}. ${t.unknown}`
+          const worth = validity === 'valid' ? t.other.valid : t.partial
+          return `${label}. ${note ? cell(note) : fmt(worth, names)}`
+        }),
+      ]),
+      joint.length > 0 && `${fmt(t.inCity.joint, { lines: joint.join(', ') })}.`,
+    )
+  }
+  return section(
+    2,
+    m.Llm.operatorsInCity,
+    shared &&
+      (exchange.mutual
+        ? exchange.mutual.note
+          ? `**${t.whoseTicket}** ${exchange.mutual.note}`
+          : t.mutual[exchange.mutual.validity]
+        : `${exchange.separate ? t.separate : t.ownTickets} ${t.checkVehicle}`),
+    shared &&
+      !exchange.mutual &&
+      bullets([
+        ...exchange.known.map(({ from, to, validity, note }) =>
+          [fmt(t[validity], { from: from.displayName, to: to.displayName }), note && cell(note)]
+            .filter(Boolean)
+            .join(' '),
+        ),
+        ...(exchange.unknown ? [t.unknown] : []),
+      ]),
+    bullets(
+      operators.map((operator) => {
+        const about = [
+          shared && linesHere(operator, city, joint, m),
+          operator.transportModes.length > 0 &&
+            `${m.OperatorHeader.factNetworkModes}: ${operator.transportModes.map(modeName).join(', ')}`,
+        ].filter(Boolean)
+        // With several operators and none marked as primary, the order says nothing about them
+        const main = !shared || city.primary === operator.slug
+        return [
+          link(operator.displayName, ctx.links.operator(operator).md),
+          main && ` (${m.Llm.primaryOperator})`,
+          shared && about.length > 0 && `. ${about.join('. ')}`,
+        ]
+          .filter(Boolean)
+          .join('')
+      }),
+    ),
+    joint.length > 0 && `${fmt(t.inCity.joint, { lines: joint.join(', ') })}.`,
+  )
+}
+
+// The operator's lines in a shared city; those that take either ticket are listed apart
+const linesHere = (operator: OperatorView, city: CityView, joint: string[], m: Messages) => {
+  const t = m.CityOperators
+  const lines = city.lines[operator.slug]?.filter((line) => !joint.includes(line))
+  if (lines?.length) return `${t.linesHere}: ${lines.join(', ')}`
+  return chooserLines(operator.slug, city, joint) === 'others' && `${t.linesHere}: ${t.otherLines}`
+}
+
+// Which vehicles are this operator's and what its ticket is worth in the others: a reader that takes only its part of the
+// page must not miss it
+const whoseVehicles = (
+  operator: OperatorView,
+  operators: OperatorView[],
+  city: CityView,
+  m: Messages,
+) => {
+  const lines = linesHere(operator, city, jointLines(operators, city), m)
+  const others = operators.filter(({ slug }) => slug !== operator.slug)
+  return bullets([
+    ...(lines ? [lines] : []),
+    ...others.map((other) => {
+      const rule = ticketRule(operator, other, city)
+      const values = {
+        from: operator.displayName,
+        to: other.displayName,
+        operator: other.displayName,
+      }
+      return rule
+        ? [fmt(m.CityOperators[rule.validity], values), rule.note && cell(rule.note)]
+            .filter(Boolean)
+            .join(' ')
+        : `${fmt(m.CityOperators.alsoRuns, values)}. ${fmt(m.CityOperators.unknownPair, values)}`
+    }),
+  ])
+}
+
+// The Markdown twin of a city page: its operators together, then the whole content of those whose page it is
 export const cityMarkdown = (
   city: CityView,
   operators: OperatorView[],
@@ -393,45 +592,28 @@ export const cityMarkdown = (
   otherLanguage: PageLinks | null = null,
 ): string => {
   const m = MESSAGES[ctx.locale]
-  const [main, ...others] = operators
   const verified = city.verifiedAt
     ? `${m.Llm.verified}: ${new Date(city.verifiedAt).toLocaleDateString(ctx.locale, { dateStyle: 'long', timeZone: 'UTC' })}`
     : null
   return [
     `# ${city.name}`,
+    testNotice(m),
     operators.some((operator) => operator.sampleData) && `> ${m.Llm.sampleWarning}`,
     pageLinks(ctx.links.city(city), otherLanguage, m),
     bullets(
       [city.region && `${m.Llm.region}: ${city.region}`, verified].filter(Boolean) as string[],
     ),
-    section(
-      2,
-      m.Llm.operatorsInCity,
-      bullets(
-        operators.map(
-          (operator, index) =>
-            `${link(operator.displayName, ctx.links.operator(operator).md)}${index === 0 ? ` (${m.Llm.primaryOperator})` : ''}`,
-        ),
-      ),
-    ),
-    section(
-      2,
-      fmt(m.Llm.operatorContent, { operator: main.displayName }),
-      main.description,
-      facts(main, m, ctx.locale),
-      ...operatorSections(main, 3, ctx),
-    ),
-    others.length > 0 &&
+    cityOperators(city, operators, m, ctx),
+    ...(sharesPage(city) ? operators : operators.slice(0, 1)).map((operator) =>
       section(
         2,
-        m.Llm.otherOperators,
-        bullets(
-          others.map(
-            (operator) =>
-              `${link(operator.displayName, ctx.links.operator(operator).md)}${operator.description ? `: ${cell(operator.description)}` : ''}`,
-          ),
-        ),
+        fmt(m.Llm.operatorContent, { operator: operator.displayName }),
+        sharesPage(city) && whoseVehicles(operator, operators, city, m),
+        operator.description,
+        facts(operator, m, ctx.locale),
+        ...operatorSections(operator, 3, ctx, relatedInCity(operator.related, city)),
       ),
+    ),
     `---\n\n${m.Llm.disclaimer}`,
   ]
     .filter(Boolean)
@@ -461,7 +643,12 @@ export const llmsTxt = (input: {
   const parts = [
     '# Kasownik.eu',
     `> ${MESSAGES.en.Llm.siteSummary}\n> ${MESSAGES.pl.Llm.siteSummary}`,
+    `${MESSAGES.en.TestStageNotice.text}\n\n${MESSAGES.pl.TestStageNotice.text}`,
     `${MESSAGES.en.Llm.disclaimer}\n\n${MESSAGES.pl.Llm.disclaimer}`,
+    // how to read the site as an agent: plain paragraphs, the llms.txt format allows no heading before the link sections
+    ...(['en', 'pl'] as const).map(
+      (locale) => `**${MESSAGES[locale].Llm.agentsHeading}**\n\n${MESSAGES[locale].Llm.agents}`,
+    ),
   ]
   for (const locale of locales) {
     const m = MESSAGES[locale]
@@ -509,6 +696,7 @@ export const fullMarkdown = (
   return [
     `# Kasownik.eu (${locale})`,
     `> ${m.Llm.siteSummary}`,
+    testNotice(m),
     m.Llm.disclaimer,
     section(
       2,
@@ -526,6 +714,7 @@ export const fullMarkdown = (
         operator.sampleData && `> ${m.Llm.sampleWarning}`,
         operator.description,
         pageLinks(ctx.links.operator(operator), null, m),
+        sharedLines(operator, m),
         facts(operator, m, locale),
         ...operatorSections(operator, 3, ctx),
       ]
